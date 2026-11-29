@@ -11,8 +11,8 @@ export interface FreeShippingProgressProps {
 
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 const DEFAULT_LABELS = {
-  left: (amount: string) => `${amount} 더 담으면 무료배송`,
-  done: "무료배송이에요",
+  left: (amount: string) => `무료배송까지 ${amount} 남았어요`,
+  done: "무료배송이 적용됐어요",
   bar: "무료배송까지",
 };
 
@@ -31,7 +31,8 @@ export function FreeShippingProgress({
     <div className="grid gap-1.5">
       <p
         aria-live="polite"
-        className={`text-sm font-medium ${done ? "text-emerald-700" : "text-slate-800"}`}
+        aria-atomic="true"
+        className={`text-sm font-semibold tabular-nums ${done ? "text-emerald-700" : "text-slate-800"}`}
       >
         {done ? labels.done : labels.left(format(threshold - total))}
       </p>
@@ -39,7 +40,7 @@ export function FreeShippingProgress({
         value={Math.min(total, threshold)}
         max={threshold}
         aria-label={labels.bar}
-        className="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-emerald-500 [&::-webkit-progress-bar]:bg-slate-100 [&::-webkit-progress-value]:bg-emerald-500 [&::-webkit-progress-value]:transition-all"
+        className="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-emerald-500 [&::-webkit-progress-bar]:bg-slate-100 [&::-webkit-progress-value]:bg-emerald-500 motion-safe:[&::-webkit-progress-value]:transition-[width]"
       />
     </div>
   );

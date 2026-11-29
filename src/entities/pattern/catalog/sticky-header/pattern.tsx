@@ -5,11 +5,19 @@ export const stickyHeaderPattern: Pattern = {
 
   name: "Sticky Header",
   nameKo: "고정 헤더",
-  aliases: ["상단 고정", "스티키 헤더", "fixed header", "sticky top bar"],
+  aliases: [
+    "상단 고정",
+    "스티키 헤더",
+    "자동 숨김 헤더",
+    "스크롤 헤더",
+    "hide on scroll",
+    "fixed header",
+    "sticky top bar",
+  ],
   category: "layout",
-  summary: "스크롤해도 남는 상단",
+  summary: "항상 보이거나 위로 스크롤하면 돌아오는 헤더",
   description:
-    "목록을 내려도 화면 위에 제목과 주요 동작이 남아 있는 패턴입니다. 내용이 아래로 지나가기 시작할 때만 그림자를 넣어 평소에는 가볍게 보입니다.",
+    "주문 내역에서 제목과 필터를 항상 표시하거나, 목록을 내릴 때 숨기고 다시 올릴 때 표시합니다. 두 방식을 같은 목록에서 비교할 수 있습니다.",
   tags: [...BASE_TAGS, "position: sticky", "Scroll"],
   loadGuide: () => import("@/entities/pattern/catalog/sticky-header/guide").then((m) => m.guide),
   loadPreview: () =>

@@ -578,9 +578,16 @@
     "aliases": ["password meter", "strength indicator", "password strength"]
   },
   "sticky-header": {
-    "summary": "A top bar that stays while you scroll.",
-    "description": "A sticky header keeps the title and main actions at the top of the screen as people scroll down a list. A shadow appears only once content starts passing underneath, so it looks light the rest of the time.",
-    "aliases": ["fixed header", "sticky top bar", "pinned header"]
+    "summary": "A header that stays visible or returns when you scroll up.",
+    "description": "Compare two ways to keep the order title and filter within reach. Pin the header throughout the list, or hide it on downward scroll and reveal it on upward scroll.",
+    "aliases": [
+      "fixed header",
+      "sticky top bar",
+      "pinned header",
+      "auto-hide header",
+      "hide on scroll",
+      "scroll header"
+    ]
   },
   "sticky-action-bar": {
     "summary": "A main button that's always visible on mobile.",

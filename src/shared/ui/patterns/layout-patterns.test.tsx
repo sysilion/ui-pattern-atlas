@@ -16,6 +16,32 @@ import { ZPatternDemo } from "@/entities/pattern/catalog/z-pattern/ZPatternDemo"
 import { ResponsiveGrid } from "@/shared/ui/patterns/responsive-grid/ResponsiveGrid";
 
 describe("StickyHeader", () => {
+  it("preserves the list position and reveals the header on upward scroll in auto-hide mode", async () => {
+    render(<StickyHeaderDemo />);
+    const list = screen.getByRole("region", { name: "주문 목록" });
+    const header = screen.getByRole("banner");
+    Object.defineProperty(list, "scrollHeight", { value: 640 });
+    Object.defineProperty(list, "clientHeight", { value: 208 });
+    const scroll = (top: number) => fireEvent.scroll(list, { target: { scrollTop: top } });
+    scroll(80);
+    expect(header).not.toHaveClass("-translate-y-full");
+    await userEvent.click(screen.getByRole("button", { name: "위로 스크롤하면 표시" }));
+    expect(list.scrollTop).toBe(80);
+    scroll(120);
+    expect(header).toHaveClass("-translate-y-full");
+    scroll(118);
+    expect(header).toHaveClass("-translate-y-full");
+    scroll(105);
+    expect(header).not.toHaveClass("-translate-y-full");
+    scroll(150);
+    await userEvent.click(screen.getByRole("button", { name: "항상 표시" }));
+    expect(header).not.toHaveClass("-translate-y-full");
+    await userEvent.selectOptions(screen.getByRole("combobox"), "배송 완료");
+    expect(
+      screen.getAllByRole("listitem").every((item) => item.textContent.includes("배송 완료")),
+    ).toBe(true);
+  });
+
   it("adds its divider once the list scrolls", () => {
     render(<StickyHeaderDemo />);
     const header = screen.getByRole("banner");

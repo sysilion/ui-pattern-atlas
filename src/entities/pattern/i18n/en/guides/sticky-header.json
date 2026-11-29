@@ -1,11 +1,11 @@
 {
   "whenToUse": [
     "The title, filters, and search are needed all the time on a long list.",
-    "You keep telling people which screen they're on.",
+    "On a small screen, make room while reading down the list and bring the filter back on upward scroll.",
     "The header is short, a single line."
   ],
   "whenNotToUse": [
-    "The header is tall and covers much of the screen (hide it depending on scroll direction).",
+    "The list is too short to need scrolling.",
     "Long reading-focused texts (use the screen fully).",
     "Multi-line headers on small screens."
   ],
@@ -24,7 +24,7 @@
   "accessibility": [
     "It uses position: sticky, so the document flow and reading order stay the same.",
     "Add scroll-margin-top so the fixed header doesn't cover headings when jumping to anchors.",
-    "The shadow appears only after scrolling, to mark the edge.",
+    "Reveal the header when it receives keyboard focus and switch instantly when reduced motion is requested.",
     "The title inside the header is the screen's name, so it's an h element."
   ]
 }

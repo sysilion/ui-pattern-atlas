@@ -12839,67 +12839,93 @@
   }
 }
 
-/* Sticky header: rows scroll under the header; it gains a shadow. */
+/* Orders: scroll under the pinned header, switch modes, scroll down, then up. */
 .thumb-sh-cursor {
   animation-name: thumb-sh-cursor;
 }
 .thumb-sh-list {
   animation-name: thumb-sh-list;
 }
-.thumb-sh-shadow {
-  animation-name: thumb-sh-shadow;
+.thumb-sh-mode {
+  animation-name: thumb-sh-mode;
+}
+.thumb-sh-header {
+  animation-name: thumb-sh-header;
 }
 @keyframes thumb-sh-cursor {
-  0% {
+  0%,
+  100% {
     opacity: 0;
-    transform: translate(150px, 104px);
+    transform: translate(90px, 88px);
   }
   6% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(90px, 88px);
   }
-  10% {
-    transform: translate(88px, 80px);
+  19% {
+    transform: translate(90px, 58px);
   }
-  60% {
-    transform: translate(88px, 40px);
+  31%,
+  36% {
+    transform: translate(117px, 12px);
   }
-  74% {
+  44% {
+    transform: translate(93px, 92px);
+  }
+  60%,
+  67% {
+    transform: translate(93px, 47px);
+  }
+  77% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(93px, 82px);
   }
-  80%,
-  100% {
+  85%,
+  99% {
     opacity: 0;
-    transform: translate(150px, 104px);
+    transform: translate(93px, 82px);
+  }
+}
+@keyframes thumb-sh-mode {
+  0%,
+  34%,
+  100% {
+    transform: translateX(0);
+  }
+  36%,
+  96% {
+    transform: translateX(100%);
   }
 }
 @keyframes thumb-sh-list {
   0%,
-  10% {
+  6%,
+  100% {
     transform: translateY(0);
+  }
+  19%,
+  44% {
+    transform: translateY(-26px);
   }
   60%,
-  90% {
-    transform: translateY(-60px);
+  67% {
+    transform: translateY(-78px);
   }
-  96%,
+  77%,
+  96% {
+    transform: translateY(-36px);
+  }
+}
+@keyframes thumb-sh-header {
+  0%,
+  45%,
+  72%,
   100% {
     transform: translateY(0);
   }
-}
-@keyframes thumb-sh-shadow {
-  0%,
-  17% {
-    opacity: 0;
-  }
-  18%,
-  92% {
-    opacity: 1;
-  }
-  93%,
-  100% {
-    opacity: 0;
+  50%,
+  67% {
+    transform: translateY(-100%);
   }
 }
 /* Sticky action bar: the page scrolls under the bar; 장바구니 담기 → 담았어요. */
@@ -30339,7 +30365,7 @@
   }
 }
 
-/* Free shipping progress: 담기 twice → 8,000원 → 3,000원 → 무료배송이에요. */
+/* Free shipping progress: cart banner updates after each 담기 click. */
 
 .thumb-pfs-cursor {
   animation-name: thumb-pfs-cursor;
@@ -30372,11 +30398,11 @@
   }
   18%,
   24% {
-    transform: translate(131px, 53px);
+    transform: translate(143px, 58px);
   }
   42%,
   48% {
-    transform: translate(131px, 68px);
+    transform: translate(143px, 76px);
   }
   62% {
     opacity: 1;
