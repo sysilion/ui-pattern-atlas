@@ -21,7 +21,7 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     { name: "피츠의 법칙", slug: "fitts-law", reason: "버튼 크기와 거리" },
-    { name: "고정 헤더", slug: "sticky-header", reason: "머리글을 늘 보이게 할 때" },
+    { name: "고정 헤더", slug: "fixed-header", reason: "머리글을 늘 보이게 할 때" },
   ],
   accessibility: [
     "익숙한 랜드마크(header, nav, main) 구조를 따릅니다.",

@@ -4,8 +4,11 @@ import { describe, expect, it } from "vitest";
 
 import { CardGridDemo } from "@/entities/pattern/catalog/card-grid/CardGridDemo";
 import { DashboardLayoutDemo } from "@/entities/pattern/catalog/dashboard-layout/DashboardLayoutDemo";
+import { FixedHeaderDemo } from "@/entities/pattern/catalog/fixed-header/FixedHeaderDemo";
+import { FPatternDemo } from "@/entities/pattern/catalog/f-pattern/FPatternDemo";
 import { FullBleedDemo } from "@/entities/pattern/catalog/full-bleed/FullBleedDemo";
 import { HeroSectionDemo } from "@/entities/pattern/catalog/hero-section/HeroSectionDemo";
+import { HybridHeaderDemo } from "@/entities/pattern/catalog/hybrid-header/HybridHeaderDemo";
 import { MagazineLayoutDemo } from "@/entities/pattern/catalog/magazine-layout/MagazineLayoutDemo";
 import { SafeAreaDemo } from "@/entities/pattern/catalog/safe-area/SafeAreaDemo";
 import { SidebarLayoutDemo } from "@/entities/pattern/catalog/sidebar-layout/SidebarLayoutDemo";
@@ -15,55 +18,78 @@ import { StickyHeaderDemo } from "@/entities/pattern/catalog/sticky-header/Stick
 import { ZPatternDemo } from "@/entities/pattern/catalog/z-pattern/ZPatternDemo";
 import { ResponsiveGrid } from "@/shared/ui/patterns/responsive-grid/ResponsiveGrid";
 
-describe("StickyHeader", () => {
-  it("compares Fixed, Sticky, and Hybrid modes while preserving list position", async () => {
-    render(<StickyHeaderDemo />);
-    const list = screen.getByRole("region", { name: "주문 목록" });
+describe("FixedHeader", () => {
+  it("stays pinned at the top and adds a shadow once the list scrolls", async () => {
+    render(<FixedHeaderDemo />);
+    const list = screen.getByRole("region", { name: "고정 헤더 주문 목록" });
     const header = screen.getByRole("banner");
-    Object.defineProperty(list, "scrollHeight", { value: 640 });
-    Object.defineProperty(list, "clientHeight", { value: 192 });
-    const scroll = (top: number) => fireEvent.scroll(list, { target: { scrollTop: top } });
+    expect(header).toHaveClass("border-transparent");
+    expect(screen.getByRole("status")).toHaveTextContent("본문 위를 따라와요");
 
-    expect(screen.getByRole("button", { name: "Fixed" })).toHaveAttribute("aria-pressed", "true");
-    scroll(80);
-    expect(header).not.toHaveClass("-translate-y-full");
-    expect(screen.getByRole("status")).toHaveTextContent("Fixed");
+    fireEvent.scroll(list, { target: { scrollTop: 40 } });
+    expect(header).toHaveClass("shadow-sm");
+    expect(screen.getByRole("status")).toHaveTextContent("계속 고정돼요");
 
-    await userEvent.click(screen.getByRole("button", { name: "Sticky" }));
-    expect(list.scrollTop).toBe(80);
-    expect(list.firstElementChild).toHaveTextContent("이번 달 주문 14건");
-    scroll(10);
-    expect(screen.getByRole("status")).toHaveTextContent("원래 자리");
-    scroll(60);
-    expect(screen.getByRole("status")).toHaveTextContent("상단에 닿아");
-
-    await userEvent.click(screen.getByRole("button", { name: "Hybrid" }));
-    expect(list.scrollTop).toBe(60);
-    scroll(120);
-    expect(header).toHaveClass("-translate-y-full");
-    scroll(118);
-    expect(header).toHaveClass("-translate-y-full");
-    scroll(105);
-    expect(header).not.toHaveClass("-translate-y-full");
-    expect(screen.getByRole("status")).toHaveTextContent("다시 나타났어요");
-
-    scroll(150);
-    await userEvent.click(screen.getByRole("button", { name: "Fixed" }));
-    expect(header).not.toHaveClass("-translate-y-full");
     await userEvent.selectOptions(screen.getByRole("combobox"), "배송 완료");
     expect(
       screen.getAllByRole("listitem").every((item) => item.textContent.includes("배송 완료")),
     ).toBe(true);
   });
+});
 
-  it("adds its divider once the list scrolls", () => {
+describe("StickyHeader", () => {
+  it("starts below the summary banner and docks once scrolled past it", async () => {
     render(<StickyHeaderDemo />);
+    const list = screen.getByRole("region", { name: "스티키 헤더 주문 목록" });
     const header = screen.getByRole("banner");
-    expect(header).toHaveClass("border-transparent");
-    const scroller = header.parentElement!;
-    scroller.scrollTop = 40;
-    fireEvent.scroll(scroller);
+    expect(list.firstElementChild).toHaveTextContent("이번 달 주문 14건");
+    expect(screen.getByRole("status")).toHaveTextContent("원래 자리");
+
+    fireEvent.scroll(list, { target: { scrollTop: 60 } });
     expect(header).toHaveClass("shadow-sm");
+    expect(screen.getByRole("status")).toHaveTextContent("상단에 닿아");
+
+    await userEvent.selectOptions(screen.getByRole("combobox"), "배송 중");
+    expect(
+      screen.getAllByRole("listitem").every((item) => item.textContent.includes("배송 중")),
+    ).toBe(true);
+  });
+});
+
+describe("HybridHeader", () => {
+  it("hides on downward scroll and reveals again on upward scroll", async () => {
+    render(<HybridHeaderDemo />);
+    const list = screen.getByRole("region", { name: "하이브리드 헤더 주문 목록" });
+    const header = screen.getByRole("banner");
+    Object.defineProperty(list, "scrollHeight", { value: 640 });
+    Object.defineProperty(list, "clientHeight", { value: 208 });
+    const scroll = (top: number) => fireEvent.scroll(list, { target: { scrollTop: top } });
+
+    scroll(120);
+    expect(header).toHaveClass("-translate-y-full");
+    expect(screen.getByRole("status")).toHaveTextContent("헤더를 숨겼어요");
+
+    scroll(118);
+    expect(header).toHaveClass("-translate-y-full");
+
+    scroll(105);
+    expect(header).not.toHaveClass("-translate-y-full");
+    expect(screen.getByRole("status")).toHaveTextContent("다시 나타났어요");
+
+    await userEvent.selectOptions(screen.getByRole("combobox"), "배송 완료");
+    expect(
+      screen.getAllByRole("listitem").every((item) => item.textContent.includes("배송 완료")),
+    ).toBe(true);
+  });
+});
+
+describe("FPattern", () => {
+  it("toggles the F-shaped scanning path overlay", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<FPatternDemo />);
+    expect(container.querySelector("svg")).toBeNull();
+    await user.click(screen.getByRole("checkbox", { name: "시선 흐름 보기" }));
+    expect(container.querySelector("svg")).toBeInTheDocument();
   });
 });
 

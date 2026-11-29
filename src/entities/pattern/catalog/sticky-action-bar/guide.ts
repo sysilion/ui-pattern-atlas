@@ -14,7 +14,7 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     { name: "플로팅 액션 버튼", slug: "fab", reason: "목록 화면의 대표 행동" },
-    { name: "고정 헤더", slug: "sticky-header", reason: "위쪽에 고정할 때" },
+    { name: "스티키 헤더", slug: "sticky-header", reason: "위쪽에 고정할 때" },
   ],
   accessibility: [
     "홈 표시줄을 피하도록 safe-area-inset-bottom만큼 여백을 둡니다.",

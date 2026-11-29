@@ -9,6 +9,7 @@ export const guide: PatternGuide = {
   ],
   whenNotToUse: ["글이 많은 화면(F 패턴처럼 읽힘)", "목록, 표", "요소가 많아 흐름이 흐려질 때"],
   alternatives: [
+    { name: "F 패턴", slug: "f-pattern", reason: "글이 많은 화면의 F자 시선 흐름" },
     { name: "히어로 섹션", slug: "hero-section", reason: "제목과 행동 중심의 첫 화면" },
   ],
   accessibility: [

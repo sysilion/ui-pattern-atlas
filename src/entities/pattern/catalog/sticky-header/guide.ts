@@ -3,23 +3,32 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
-    "Fixed: 전역 탐색이나 검색처럼 어느 위치에서든 즉시 눌러야 할 때",
-    "Sticky: 상단 배너나 요약 아래에 두었다가 본문 스크롤 구간에서만 필터·탭을 고정할 때",
-    "Hybrid: 작은 화면에서 아래로 읽을 공간을 확보하고 위로 올리면 헤더를 다시 보여 줄 때",
+    "상단 배너·프로필·요약 아래에 필터나 섹션 탭을 두고 본문 스크롤 중에만 고정할 때",
+    "특정 섹션 구간 안에서만 헤더를 붙이고 다음 섹션에서 자연스럽게 넘기고 싶을 때",
+    "문서 흐름을 깨지 않고 별도 상단 여백 계산 없이 고정 바를 구현할 때",
   ],
   whenNotToUse: [
-    "목록이 짧아 스크롤할 필요가 없을 때",
-    "읽기 중심의 긴 글에서 Fixed 헤더가 화면을 계속 차지할 때",
-    "작은 화면에서 여러 줄짜리 높은 헤더를 고정할 때",
+    "페이지 맨 처음부터 항상 화면 최상단에 고정해야 할 때",
+    "조상 요소에 overflow: hidden이 걸려 sticky가 동작하지 않는 구조",
+    "작은 화면에서 여러 줄의 높은 바를 붙일 때",
   ],
   alternatives: [
+    {
+      name: "고정 헤더",
+      slug: "fixed-header",
+      reason: "처음부터 끝까지 화면 맨 위에 항상 고정할 때",
+    },
+    {
+      name: "하이브리드 헤더",
+      slug: "hybrid-header",
+      reason: "아래로 내릴 땐 숨기고 위로 올릴 때만 다시 보일 때",
+    },
     { name: "하단 고정 버튼", slug: "sticky-action-bar", reason: "주요 행동을 아래에 고정할 때" },
-    { name: "맨 위로", slug: "back-to-top", reason: "헤더 대신 처음으로 돌아가는 버튼" },
   ],
   accessibility: [
-    "position: sticky는 문서 흐름과 읽는 순서를 그대로 유지하며, position: fixed는 가려지는 본문 상단에 여백을 둡니다.",
-    "고정 헤더가 앵커 이동 시 제목을 가리지 않도록 scroll-margin-top을 둡니다.",
-    "Hybrid 모드에서 숨긴 헤더도 키보드 초점이 들어오면 표시하고, 모션 감소 설정에서는 즉시 전환합니다.",
+    "position: sticky는 문서 흐름과 DOM 순서를 유지하므로 읽는 순서가 자연스럽습니다.",
+    "붙은 헤더가 앵커 이동 시 제목을 가리지 않도록 scroll-margin-top을 둡니다.",
+    "붙기 전후에 높이 변화가 없도록 설계해 레이아웃 흔들림을 막습니다.",
     "헤더 안의 제목은 화면 이름이라 h 요소로 둡니다.",
   ],
 };

@@ -40,7 +40,7 @@ describe("roadmap catalog", () => {
   it("keeps every topic and item available in the catalog data", () => {
     expect(ROADMAP_TOPICS).toHaveLength(38);
     expect(new Set(ROADMAP_TOPICS.map(({ id }) => id)).size).toBe(ROADMAP_TOPICS.length);
-    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(447);
+    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(450);
   });
 
   it("keeps the old combined dark pattern link working after the split", () => {

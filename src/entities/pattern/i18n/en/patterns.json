@@ -577,18 +577,20 @@
     "description": "A password strength meter shows strength with a four-part bar and words such as weak, fair, and strong while people type, plus one line on how to make it stronger.",
     "aliases": ["password meter", "strength indicator", "password strength"]
   },
+  "fixed-header": {
+    "summary": "A header pinned to the top edge from the start of the page.",
+    "description": "Keeps the title and primary controls fixed at the very top regardless of scroll position. Because fixed positioning leaves document flow, pair it with top padding on the content below.",
+    "aliases": ["fixed top bar", "pinned header", "always visible header", "position fixed"]
+  },
   "sticky-header": {
-    "summary": "A header pinned with Fixed, Sticky, or Hybrid scroll behavior.",
-    "description": "Compare three header pinning modes on the same list: Fixed stays at the top from the start, Sticky docks once scrolled past the summary banner, and Hybrid hides on downward scroll and returns on upward scroll.",
-    "aliases": [
-      "fixed header",
-      "hybrid header",
-      "sticky top bar",
-      "pinned header",
-      "auto-hide header",
-      "hide on scroll",
-      "scroll header"
-    ]
+    "summary": "A header that starts in flow and docks once it reaches the top.",
+    "description": "Sits below a leading banner or summary in normal document flow, then sticks to the top edge as soon as the page scrolls past it.",
+    "aliases": ["sticky top bar", "docking header", "section sticky bar", "position sticky"]
+  },
+  "hybrid-header": {
+    "summary": "A header that hides on downward scroll and returns on upward scroll.",
+    "description": "Clears the top bar while reading down to maximize vertical space, then slides it back immediately when the user scrolls upward.",
+    "aliases": ["auto-hide header", "hide on scroll", "headroom header", "smart sticky header"]
   },
   "sticky-action-bar": {
     "summary": "A main button that's always visible on mobile.",
@@ -644,6 +646,11 @@
     "summary": "Placing information so the eye moves side to side on a simple screen.",
     "description": "A Z-pattern places elements along the Z-shaped path the eye follows on a sparse screen: top left, top right, bottom left, bottom right. The main action goes at the end of the path.",
     "aliases": ["z layout", "scanning pattern", "eye path"]
+  },
+  "f-pattern": {
+    "summary": "Placing key takeaways across the top two lines and keywords down the left spine.",
+    "description": "An F-pattern structures text-heavy pages around two horizontal scans at the top and a vertical scan down the left edge, front-loading headings with distinguishing words.",
+    "aliases": ["f layout", "f-shaped reading", "scanning pattern", "eye path"]
   },
   "full-bleed": {
     "summary": "Extending an image or background to the edges of the screen.",

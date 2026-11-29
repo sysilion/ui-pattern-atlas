@@ -1,30 +1,35 @@
 {
   "whenToUse": [
-    "Fixed: global navigation or search that must stay reachable from any scroll position.",
-    "Sticky: filters or section tabs placed under a banner or summary that dock only while scrolling through content.",
-    "Hybrid: small screens where hiding the header while reading down and revealing it on upward scroll saves space."
+    "Filters or section tabs placed below a banner, profile, or summary that dock only while scrolling through the content.",
+    "Section headers that stick within one group and scroll away naturally when the next section arrives.",
+    "Keeping a pinned bar inside normal document flow without manual top-padding offsets."
   ],
   "whenNotToUse": [
-    "The list is too short to need scrolling.",
-    "Long reading-focused articles where a Fixed header continuously covers screen space.",
-    "Multi-line tall headers pinned on small screens."
+    "Global bars that must stay pinned at the very top from the start of the page.",
+    "Layouts where an ancestor has overflow: hidden, which prevents sticky positioning from working.",
+    "Multi-line tall bars on small screens."
   ],
   "alternatives": [
+    {
+      "name": "Fixed Header",
+      "slug": "fixed-header",
+      "reason": "Pinned at the top from the start regardless of scroll."
+    },
+    {
+      "name": "Hybrid Header",
+      "slug": "hybrid-header",
+      "reason": "Hides on downward scroll and returns on upward scroll."
+    },
     {
       "name": "Sticky Action Bar",
       "slug": "sticky-action-bar",
       "reason": "Fixing the main action at the bottom."
-    },
-    {
-      "name": "Back to Top",
-      "slug": "back-to-top",
-      "reason": "A button back to the start instead of a header."
     }
   ],
   "accessibility": [
-    "position: sticky preserves document flow and reading order; position: fixed requires top spacing so content is not covered.",
-    "Add scroll-margin-top so the pinned header does not cover headings when jumping to anchors.",
-    "In Hybrid mode, reveal the hidden header when keyboard focus enters and switch instantly under reduced motion.",
+    "position: sticky preserves document flow and DOM order, so the reading order stays natural.",
+    "Add scroll-margin-top so the docked header does not cover headings on anchor jumps.",
+    "Keep the bar's height constant before and after docking to avoid layout shifts.",
     "The title inside the header is the screen's name, so it's an h element."
   ]
 }

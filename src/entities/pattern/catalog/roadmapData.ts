@@ -151,8 +151,22 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     entries: [
       {
         nameKo: "고정 헤더",
+        name: "Fixed Header",
+        description: "처음부터 끝까지 화면 맨 위에 항상 고정되는 상단",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "스티키 헤더",
         name: "Sticky Header",
-        description: "스크롤해도 남는 상단",
+        description: "원래 자리에 있다가 상단에 닿으면 붙는 상단",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "하이브리드 헤더",
+        name: "Hybrid Header",
+        description: "아래로 내릴 때 숨기고 위로 올리면 다시 나타나는 상단",
         priority: "완료",
         group: "",
       },
@@ -230,6 +244,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "Z 패턴",
         name: "Z-pattern",
         description: "단순한 화면에서 시선이 좌우로 이어지도록 정보 배치",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "F 패턴",
+        name: "F-pattern",
+        description: "글이 많은 화면에서 위쪽 두 줄과 왼쪽 축을 따라 핵심 키워드 배치",
         priority: "완료",
         group: "",
       },

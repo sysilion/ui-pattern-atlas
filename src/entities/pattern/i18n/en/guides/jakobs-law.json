@@ -22,8 +22,8 @@
       "reason": "Button size and distance."
     },
     {
-      "name": "Sticky Header",
-      "slug": "sticky-header",
+      "name": "Fixed Header",
+      "slug": "fixed-header",
       "reason": "Keeping the header always visible."
     }
   ],
