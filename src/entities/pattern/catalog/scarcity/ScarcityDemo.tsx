@@ -1,51 +1,33 @@
-import { useState } from "react";
-
-const MODES = [
-  ["a", "제약 없음"],
-  ["b", "실제 제약 알리기"],
-] as const;
+import { ConceptCompare, DiffMark, DiffMissing } from "@/entities/pattern/catalog/ConceptCompare";
 
 export function ScarcityDemo() {
-  const [mode, setMode] = useState<"a" | "b">("a");
   return (
-    <section className="grid w-80 gap-3">
-      <fieldset className="flex gap-1 rounded-lg bg-slate-100 p-1 text-xs">
-        <legend className="sr-only">비교</legend>
-        {MODES.map(([value, label]) => (
-          <label
-            key={value}
-            className="flex-1 cursor-pointer rounded-md py-1.5 text-center has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-blue-600"
-          >
-            <input
-              type="radio"
-              name="scarcity-mode"
-              className="sr-only"
-              checked={mode === value}
-              onChange={() => setMode(value)}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <div className="min-h-44 rounded-3xl border border-slate-200 bg-white p-4">
-        {mode === "a" ? (
+    <ConceptCompare
+      tone="compare"
+      left={{
+        label: "제약 없음",
+        note: "남은 좌석을 모르면 나중에 예매하려다 놓칠 수 있어요",
+        content: (
           <>
             <p className="text-sm font-bold">토요일 저녁 공연</p>
-            <p className="text-sm">11월 29일 19:00</p>
+            <p className="text-sm tabular-nums">11월 29일 19:00</p>
+            <DiffMissing label="잔여 좌석 수 표시 없음" className="mt-2.5" />
           </>
-        ) : (
+        ),
+      }}
+      right={{
+        label: "실제 제약 알리기",
+        note: "실제 남은 수를 담담하게 알리면 결정을 도와요",
+        content: (
           <>
             <p className="text-sm font-bold">토요일 저녁 공연</p>
-            <p className="text-sm">11월 29일 19:00</p>
-            <p className="mt-2 text-xs text-slate-700">남은 좌석 12석</p>
+            <p className="text-sm tabular-nums">11월 29일 19:00</p>
+            <DiffMark label="실제 남은 수량 안내" className="mt-2.5">
+              <p className="text-xs font-medium text-slate-800">남은 좌석 12석</p>
+            </DiffMark>
           </>
-        )}
-      </div>
-      <p role="status" className="text-xs text-slate-600">
-        {mode === "a"
-          ? "남은 좌석을 모르면 나중에 예매하려다 놓칠 수 있어요"
-          : "실제 남은 수를 담담하게 알리면 결정을 도와요"}
-      </p>
-    </section>
+        ),
+      }}
+    />
   );
 }

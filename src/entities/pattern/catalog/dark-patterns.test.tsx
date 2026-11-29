@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
@@ -27,7 +27,14 @@ import { SocialProofDemo } from "@/entities/pattern/catalog/social-proof/SocialP
 import { VonRestorffDemo } from "@/entities/pattern/catalog/von-restorff-effect/VonRestorffDemo";
 import { ZeigarnikDemo } from "@/entities/pattern/catalog/zeigarnik-effect/ZeigarnikDemo";
 
-const DEMOS: readonly (readonly [string, ComponentType, string, string, string, string])[] = [
+const SIDE_BY_SIDE_DEMOS: readonly (readonly [
+  string,
+  ComponentType,
+  string,
+  string,
+  string,
+  string,
+])[] = [
   [
     "Confirmshaming",
     ConfirmshamingDemo,
@@ -159,18 +166,40 @@ const DEMOS: readonly (readonly [string, ComponentType, string, string, string, 
 ];
 
 describe("dark pattern and UX psychology demos", () => {
-  it.each(DEMOS)(
-    "%s switches between its two versions",
-    async (_name, Demo, first, second, firstNote, secondNote) => {
+  it.each(SIDE_BY_SIDE_DEMOS)(
+    "%s compares both versions side by side and toggles diff callouts",
+    async (_name, Demo, leftLabel, rightLabel, leftNote, rightNote) => {
       const user = userEvent.setup();
-      render(<Demo />);
-      expect(screen.getByRole("radio", { name: first })).toBeChecked();
-      expect(screen.getByRole("status")).toHaveTextContent(firstNote);
-      await user.click(screen.getByRole("radio", { name: second }));
-      expect(screen.getByRole("radio", { name: second })).toBeChecked();
-      expect(screen.getByRole("status")).toHaveTextContent(secondNote);
+      const { container } = render(<Demo />);
+
+      const left = screen.getByRole("region", { name: leftLabel });
+      const right = screen.getByRole("region", { name: rightLabel });
+      expect(within(left).getByText(leftNote)).toBeInTheDocument();
+      expect(within(right).getByText(rightNote)).toBeInTheDocument();
+
+      const diffToggle = screen.getByRole("button", { name: "차이 강조" });
+      expect(diffToggle).toHaveAttribute("aria-pressed", "true");
+      expect(container.querySelectorAll('[data-diff-mark="on"]').length).toBeGreaterThan(0);
+
+      await user.click(diffToggle);
+      expect(diffToggle).toHaveAttribute("aria-pressed", "false");
+      expect(container.querySelectorAll('[data-diff-mark="on"]').length).toBe(0);
     },
   );
+
+  it("SneakIntoBasket updates the honest cart total only when the user opts into insurance", async () => {
+    const user = userEvent.setup();
+    render(<SneakIntoBasketDemo />);
+
+    const goodSide = screen.getByRole("region", { name: "바른 방법" });
+    const checkbox = within(goodSide).getByRole("checkbox", { name: "배송 보험 3,000원 추가" });
+    expect(checkbox).not.toBeChecked();
+    expect(within(goodSide).getByText("합계 39,000원")).toBeInTheDocument();
+
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+    expect(within(goodSide).getByText("합계 42,000원")).toBeInTheDocument();
+  });
 
   it("HicksLaw replays the Google single search box flow and keeps the 12-vs-4 comparison", async () => {
     const user = userEvent.setup();
