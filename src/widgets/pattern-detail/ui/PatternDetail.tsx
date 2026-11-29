@@ -349,8 +349,31 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
           </section>
           {/* Like the synonym and etymology lines under a dictionary headword: ruled, not boxed,
               so it never reads as another surface next to the preview. */}
-          {pattern.aliases.length > 0 || guide?.origin ? (
+          {pattern.example || pattern.aliases.length > 0 || guide?.origin ? (
             <dl className="mt-6 divide-y divide-rule border-y border-rule text-body-sm">
+              {pattern.example ? (
+                <EntryLine term={messages.detail.serviceExample}>
+                  <p className="font-medium text-ink">
+                    {pattern.example.service} · {pattern.example.title}
+                  </p>
+                  <p className="mt-0.5 text-caption text-graphite">
+                    {messages.detail.reconstructedExample}
+                  </p>
+                  {guide?.example ? (
+                    <p className="mt-2">
+                      {guide.example.commentary}{" "}
+                      <a
+                        href={guide.example.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={textLinkClassName}
+                      >
+                        {guide.example.sourceLabel}
+                      </a>
+                    </p>
+                  ) : null}
+                </EntryLine>
+              ) : null}
               {pattern.aliases.length > 0 ? (
                 <EntryLine term={messages.detail.aliases}>{pattern.aliases.join(", ")}</EntryLine>
               ) : null}

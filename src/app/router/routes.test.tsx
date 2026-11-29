@@ -44,20 +44,20 @@ describe("catalog page", () => {
     expect(screen.getByRole("button", { name: "전체" })).toHaveAttribute("aria-pressed", "true");
     // Every catalog pattern plus every comparison guide that ships a demo.
     const demoCount = PATTERNS.length + Object.keys(COMPARISON_GUIDES).length;
-    expect(screen.getByRole("status")).toHaveTextContent(`447개 항목 · 데모 ${demoCount}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`450개 항목 · 데모 ${demoCount}개`);
     const itemLinks = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
-    expect(itemLinks).toHaveLength(447);
-    expect(new Set(itemLinks).size).toBe(447);
+    expect(itemLinks).toHaveLength(450);
+    expect(new Set(itemLinks).size).toBe(450);
   });
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     const count = (name: string) => tabs.getByRole("button", { name }).lastChild?.textContent;
-    expect(count("전체")).toBe("447");
+    expect(count("전체")).toBe("450");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
     expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
@@ -271,22 +271,45 @@ describe("catalog page", () => {
     const categories = within(screen.getByRole("group", { name: "카테고리" }));
     expect(
       categories.getAllByRole("button").map((button) => button.firstChild?.textContent),
-    ).toEqual(["전체", "컴포넌트", "상황별 화면", "디자인 스타일", "UX 심리", "헷갈리는 UI"]);
+    ).toEqual(["전체", "컴포넌트", "상황별 화면", "UX 심리", "디자인 스타일", "헷갈리는 UI"]);
+    await userEvent.click(categories.getByRole("button", { name: "컴포넌트" }));
+    expect(router.state.location.search).toBe("?category=components");
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual([
+      "오버레이",
+      "카드와 갤러리",
+      "화면 배치",
+      "데이터 시각화",
+      "화면 전환과 움직임",
+      "글자 모션",
+      "제스처",
+      "이동 구조",
+      "콘텐츠 펼침",
+      "알림과 피드백",
+      "로딩",
+      "인디케이터",
+      "목록과 표",
+      "특수 입력",
+      "선택 컨트롤",
+      "텍스트 입력",
+      "버튼과 상태",
+    ]);
     await userEvent.click(categories.getByRole("button", { name: "상황별 화면" }));
     expect(router.state.location.search).toBe("?category=situations");
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
     ).toEqual([
-      "빈 화면과 오류",
-      "첫 실행",
-      "완료와 보상",
-      "반응과 공유",
       "AI 화면",
+      "완료와 보상",
       "가격과 할인 표시",
-      "검색과 탐색",
-      "가입과 로그인",
       "주문과 결제",
+      "반응과 공유",
+      "검색과 탐색",
+      "첫 실행",
+      "가입과 로그인",
       "설정과 권한",
+      "빈 화면과 오류",
       "위험한 동작과 되돌리기",
       "떠남과 다시 옴",
     ]);
@@ -297,7 +320,7 @@ describe("catalog page", () => {
     await userEvent.click(categories.getByRole("button", { name: "UX 심리" }));
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
-    ).toEqual(["다크 패턴", "UX 법칙", "인지 편향", "가격의 심리"]);
+    ).toEqual(["UX 법칙", "다크 패턴", "인지 편향", "가격의 심리"]);
     await userEvent.click(screen.getByRole("link", { name: /타협 효과 Compromise Effect/ }));
     const crumbs = within(screen.getByRole("navigation", { name: "현재 위치" }));
     expect(crumbs.getAllByRole("link").map((link) => link.textContent)).toEqual([

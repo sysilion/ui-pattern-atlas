@@ -1,5 +1,10 @@
 {
   "origin": "Named in research published by Daniel Kahneman and colleagues in the 1990s: the most intense moment (peak) and the end of an experience shape how it's remembered.",
+  "example": {
+    "commentary": "Right after the final question, a celebration screen highlights earned XP and streak progress so the lesson closes on an upbeat note that colors how the whole session is remembered.",
+    "sourceLabel": "Duolingo Help Center",
+    "sourceUrl": "https://support.duolingo.com/hc/"
+  },
   "whenToUse": [
     "You design completion screens or delivery-complete notices.",
     "You polish the final step of a long flow.",

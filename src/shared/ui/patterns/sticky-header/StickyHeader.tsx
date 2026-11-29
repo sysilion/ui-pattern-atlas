@@ -1,75 +1,38 @@
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 
-/** Follow the scroll container that owns the sticky header, or the page if omitted. */
-export function useStickyHeaderScroll(
-  scrollRef?: RefObject<HTMLElement | null>,
-  hideOnScroll = false,
-  offset = 4,
-) {
+/** True once the element (or the page if omitted) has scrolled past `offset` px. */
+export function useScrolled(scrollRef?: RefObject<HTMLElement | null>, offset = 4) {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+
   useEffect(() => {
     const element = scrollRef?.current;
     const target: HTMLElement | Window = element ?? window;
-    const scrollTop = () => (element ? element.scrollTop : window.scrollY);
-    let turningPoint = Math.max(0, scrollTop());
-    let movingDown = false;
-    setScrolled(scrollTop() > offset);
-    setHidden(false);
-
-    function update() {
-      const top = scrollTop();
-      setScrolled(top > offset);
-      if (!hideOnScroll) return;
-      const bottom = element
-        ? element.scrollHeight - element.clientHeight
-        : document.documentElement.scrollHeight - window.innerHeight;
-      const y = Math.max(0, Math.min(top, bottom));
-      turningPoint = movingDown ? Math.max(y, turningPoint) : Math.min(y, turningPoint);
-      if (y > 0 && Math.abs(y - turningPoint) < 8) return;
-      movingDown = y > turningPoint;
-      turningPoint = y;
-      setHidden(movingDown);
-    }
-
+    const readTop = () => (element ? element.scrollTop : window.scrollY);
+    const update = () => setScrolled(readTop() > offset);
+    update();
     target.addEventListener("scroll", update, { passive: true });
     return () => target.removeEventListener("scroll", update);
-  }, [scrollRef, hideOnScroll, offset]);
-  return { scrolled, hidden: hideOnScroll && hidden };
-}
+  }, [scrollRef, offset]);
 
-/** True once the element (or the page) has scrolled past `offset` px. */
-export function useScrolled(scrollRef?: RefObject<HTMLElement | null>, offset = 4) {
-  return useStickyHeaderScroll(scrollRef, false, offset).scrolled;
+  return scrolled;
 }
 
 export interface StickyHeaderProps {
   readonly title: string;
   readonly action?: ReactNode;
-  /** Adds a divider and shadow once content scrolls under it. */
+  /** Adds a divider and shadow once the header docks at the top edge. */
   readonly scrolled: boolean;
-  readonly hiddenOnScroll?: boolean;
 }
 
 /**
- * Header that stays at the top while the content scrolls (position: sticky). A shadow
- * appears only once something is underneath, so it does not look heavy at rest. Keep it
- * short; tall sticky headers eat the screen on phones.
+ * Header positioned in normal document flow (`position: sticky; top: 0`). It starts below
+ * any leading banner or summary, then docks to the top edge once scrolled past it.
  */
-export function StickyHeader({
-  title,
-  action,
-  scrolled,
-  hiddenOnScroll = false,
-}: StickyHeaderProps) {
+export function StickyHeader({ title, action, scrolled }: StickyHeaderProps) {
   return (
     <header
-      className={`sticky top-0 z-10 flex h-12 items-center justify-between bg-white/95 px-4 backdrop-blur transition-[translate,box-shadow] duration-200 has-focus-visible:translate-y-0 has-[select:open]:translate-y-0 motion-reduce:transition-none ${
-        hiddenOnScroll ? "-translate-y-full shadow-none" : ""
-      } ${
-        scrolled && !hiddenOnScroll
-          ? "border-b border-slate-200 shadow-sm"
-          : "border-b border-transparent"
+      className={`sticky top-0 z-10 flex h-12 items-center justify-between bg-white/95 px-4 backdrop-blur transition-shadow duration-200 motion-reduce:transition-none ${
+        scrolled ? "border-b border-slate-200 shadow-sm" : "border-b border-slate-100"
       }`}
     >
       <h3 className="text-sm font-semibold text-slate-900">{title}</h3>

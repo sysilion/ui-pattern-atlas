@@ -59,6 +59,11 @@ describe("English catalog text", () => {
     ];
     expect(values.filter((value) => HANGUL.test(value))).toEqual([]);
     expect(values.filter((value) => value.trim() === "")).toEqual([]);
+    for (const pattern of PATTERNS) {
+      expect(Boolean(CATALOG_TEXT_EN.patterns[pattern.slug]?.example), pattern.slug).toBe(
+        Boolean(pattern.example),
+      );
+    }
     for (const [slug, text] of Object.entries(CATALOG_TEXT_EN.patterns)) {
       expect(text.aliases.length, slug).toBeGreaterThan(0);
     }
@@ -78,6 +83,7 @@ describe("English guidance", () => {
       expect(strings(english).filter((text) => HANGUL.test(text))).toEqual([]);
       expect(strings(english).filter((text) => text.trim() === "")).toEqual([]);
       expect(Boolean(english.origin)).toBe(Boolean(korean.origin));
+      expect(Boolean(english.example)).toBe(Boolean(korean.example));
       expect(english.whenToUse).toHaveLength(korean.whenToUse.length);
       expect(english.whenNotToUse).toHaveLength(korean.whenNotToUse.length);
       expect(english.accessibility).toHaveLength(korean.accessibility.length);

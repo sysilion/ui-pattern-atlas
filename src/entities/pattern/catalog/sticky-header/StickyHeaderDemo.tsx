@@ -1,11 +1,7 @@
 import { useRef, useState } from "react";
 
-import {
-  StickyHeader,
-  useStickyHeaderScroll,
-} from "@/shared/ui/patterns/sticky-header/StickyHeader";
+import { StickyHeader, useScrolled } from "@/shared/ui/patterns/sticky-header/StickyHeader";
 
-const MODES = ["항상 표시", "위로 스크롤하면 표시"] as const;
 const ORDERS = Array.from({ length: 14 }, (_, index) => ({
   number: 2026 - index,
   status: index % 3 === 0 ? "배송 중" : "배송 완료",
@@ -13,36 +9,24 @@ const ORDERS = Array.from({ length: 14 }, (_, index) => ({
 
 export function StickyHeaderDemo() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<(typeof MODES)[number]>("항상 표시");
   const [filter, setFilter] = useState("");
-  const { scrolled, hidden } = useStickyHeaderScroll(scrollRef, mode === "위로 스크롤하면 표시");
+  const docked = useScrolled(scrollRef, 36);
 
   return (
     <div className="grid w-full max-w-xs gap-2">
-      <div role="group" aria-label="헤더 표시 방식" className="flex rounded-lg bg-slate-100 p-1">
-        {MODES.map((label) => (
-          <button
-            type="button"
-            key={label}
-            aria-pressed={mode === label}
-            onClick={() => setMode(label)}
-            className="flex-1 rounded-md px-1 py-1.5 text-xs text-slate-600 aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-slate-900 aria-pressed:shadow-sm"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
       <div
         ref={scrollRef}
         tabIndex={0}
         role="region"
-        aria-label="주문 목록"
+        aria-label="스티키 헤더 주문 목록"
         className="h-52 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white"
       >
+        <div className="border-b border-slate-100 bg-slate-50 px-4 py-2.5 text-xs text-slate-600">
+          이번 달 주문 14건
+        </div>
         <StickyHeader
           title="주문 내역"
-          scrolled={scrolled}
-          hiddenOnScroll={hidden}
+          scrolled={docked}
           action={
             <select
               aria-label="배송 상태 필터"
@@ -64,6 +48,11 @@ export function StickyHeaderDemo() {
           ))}
         </ul>
       </div>
+      <p role="status" className="text-xs text-slate-600">
+        {docked
+          ? "상단에 닿아 지금부터 맨 위에 붙어 있어요"
+          : "배너 아래 원래 자리에 있다가 상단에 닿으면 붙어요"}
+      </p>
     </div>
   );
 }

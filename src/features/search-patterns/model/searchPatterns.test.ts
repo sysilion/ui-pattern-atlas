@@ -68,4 +68,16 @@ describe("searchPatterns", () => {
   it("returns nothing when no field matches", () => {
     expect(slugsFor("존재하지않는패턴")).toEqual([]);
   });
+
+  it("finds UX laws by their service example names and scenes", () => {
+    expect(slugsFor("구글")[0]).toBe("hicks-law");
+    expect(slugsFor("검색창 하나")).toContain("hicks-law");
+    expect(slugsFor("유튜브")[0]).toBe("fitts-law");
+    expect(slugsFor("10초 이동")).toContain("fitts-law");
+    expect(slugsFor("인스타그램 릴스")[0]).toBe("jakobs-law");
+    expect(slugsFor("스포티파이")[0]).toBe("von-restorff-effect");
+    expect(slugsFor("듀오링고")[0]).toBe("peak-end-rule");
+    expect(slugsFor("링크드인")[0]).toBe("zeigarnik-effect");
+    expect(slugsFor("넷플릭스")[0]).toBe("choice-overload");
+  });
 });

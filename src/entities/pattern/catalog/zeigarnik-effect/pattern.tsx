@@ -6,8 +6,12 @@ export const zeigarnikEffectPattern: Pattern = {
   kind: "concept",
   name: "Zeigarnik Effect",
   nameKo: "자이가르닉 효과",
-  aliases: ["미완성 효과", "자이가르닉", "Zeigarnik effect", "open loops"],
+  aliases: ["미완성 효과", "자이가르닉", "링크드인", "LinkedIn", "Zeigarnik effect", "open loops"],
   category: "ux-laws",
+  example: {
+    service: "링크드인",
+    title: "프로필 완성도 남은 한 단계 채우기",
+  },
   summary: "끝내지 못한 일이 계속 떠오른다",
   description:
     "끝낸 일보다 끝내지 못한 일이 더 오래 기억에 남고 마무리하고 싶어진다는 원리입니다. 진행률과 남은 일을 보여 주면 설정이나 프로필을 끝까지 채우게 돕습니다.",

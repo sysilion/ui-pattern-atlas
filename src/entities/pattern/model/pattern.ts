@@ -34,6 +34,24 @@ export interface PatternSource {
   readonly load: SourceLoader;
 }
 
+/** Real-world service example shown on the catalog card and detail page. */
+export interface PatternExampleSummary {
+  /** Service name shown before the separator, e.g. "틴더" or "Tinder". */
+  readonly service: string;
+  /** Short scene title shown on the card, e.g. "프로필 한 장에서 결정하기". */
+  readonly title: string;
+}
+
+/** Detail-page commentary and official reference for a reconstructed service example. */
+export interface PatternExampleGuide {
+  /** How Atlas connects the reconstructed behavior to the law or pattern. */
+  readonly commentary: string;
+  /** Label for the official product documentation link. */
+  readonly sourceLabel: string;
+  /** Official product documentation URL. */
+  readonly sourceUrl: string;
+}
+
 /**
  * Guidance shown only on an entry's detail page. It lives in `<slug>/guide.ts` and is loaded
  * with the page, so the catalog bundle carries only what cards and search need.
@@ -44,6 +62,8 @@ export interface PatternGuide {
    * (e.g. why a toast is called a toast). Leave it out when the name explains itself.
    */
   readonly origin?: string;
+  /** Commentary and official reference when the entry includes a reconstructed service example. */
+  readonly example?: PatternExampleGuide;
   readonly whenToUse: readonly string[];
   readonly whenNotToUse: readonly string[];
   readonly alternatives: readonly PatternAlternative[];
@@ -60,6 +80,8 @@ interface PatternEntry {
   /** Other names people search for, in Korean or English. */
   readonly aliases: readonly string[];
   readonly category: PatternCategoryId;
+  /** Optional real-world service example surfaced right on the catalog card. */
+  readonly example?: PatternExampleSummary;
   /** One line shown on catalog cards. */
   readonly summary: string;
   readonly description: string;

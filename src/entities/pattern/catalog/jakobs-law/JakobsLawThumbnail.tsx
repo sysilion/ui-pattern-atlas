@@ -1,41 +1,43 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as JakobsLawDemo: 낯선 배치 → 익숙한 배치. */
+/** Replays the Instagram Reels familiar layout in JakobsLawDemo: right-rail like + vertical next. */
 export function JakobsLawThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-dk-jakobs-law-sa absolute inset-0 rounded bg-white shadow-sm"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative">낯선 배치</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-dk-jakobs-law-sb absolute inset-0 rounded bg-white shadow-sm" />
-          <span className="relative">익숙한 배치</span>
-        </span>
+      <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">인스타그램 릴스</span>
+        <span>세로 넘기기</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 text-[6.5px]">
+      <div className="absolute top-[20px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] bg-linear-to-br from-fuchsia-950 via-slate-900 to-slate-950 text-white">
+        <div className="thumb-anim thumb-dk-jakobs-law-v1 absolute inset-0 p-[7px] pr-[36px]">
+          <span className="inline-block rounded-full bg-white/15 px-[4px] py-[1px] text-[4.5px] text-slate-200">
+            1 / 2
+          </span>
+          <b className="mt-[26px] block text-[6.5px] leading-tight">30초 파스타 레시피</b>
+        </div>
         <div
-          className="thumb-anim thumb-dk-jakobs-law-a absolute inset-0 bg-white p-[6px]"
+          className="thumb-anim thumb-dk-jakobs-law-v2 absolute inset-0 p-[7px] pr-[36px]"
           style={{ opacity: 0 }}
         >
-          <span className="flex justify-between border-b border-slate-100 pb-[2px]">
-            <span>장바구니</span>
-            <b>동네가게</b>
+          <span className="inline-block rounded-full bg-white/15 px-[4px] py-[1px] text-[4.5px] text-slate-200">
+            2 / 2
           </span>
-          <span className="block py-[8px] text-center text-slate-500">오늘의 추천</span>
-          <span className="block rounded bg-slate-100 py-[2px] text-center">검색</span>
+          <b className="mt-[26px] block text-[6.5px] leading-tight">퇴근길 서울 노을</b>
         </div>
-        <div className="thumb-anim thumb-dk-jakobs-law-b absolute inset-0 bg-white p-[6px]">
-          <span className="flex items-center gap-[3px] border-b border-slate-100 pb-[2px]">
-            <b>동네가게</b>
-            <span className="flex-1 rounded bg-slate-100 px-[3px] text-slate-500">검색</span>
-            <span>장바구니</span>
+        <span className="absolute bottom-[6px] left-[6px] grid h-[14px] w-[42px] place-items-center rounded-[5px] bg-white/15 text-[5px] font-semibold">
+          다음 릴스
+        </span>
+        <div className="absolute top-[24px] right-[6px] flex flex-col gap-[4px]">
+          <span className="relative grid h-[18px] w-[22px] place-items-center rounded-[5px] bg-white/15 text-[4.5px] font-semibold">
+            <span
+              className="thumb-anim thumb-dk-jakobs-law-like-on absolute inset-0 rounded-[5px] bg-rose-500"
+              style={{ opacity: 0 }}
+            />
+            <span className="relative">좋아요</span>
           </span>
-          <span className="block py-[8px] text-center text-slate-500">오늘의 추천</span>
+          <span className="grid h-[18px] w-[22px] place-items-center rounded-[5px] bg-white/15 text-[4.5px] font-semibold">
+            댓글
+          </span>
         </div>
       </div>
       <ThumbCursor motion="thumb-dk-jakobs-law-cursor" />

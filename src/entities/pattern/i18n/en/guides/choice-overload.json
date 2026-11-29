@@ -1,5 +1,10 @@
 {
   "origin": "Made famous by Sheena Iyengar and Mark Lepper's 2000 jam tasting experiment: more people bought when 6 jams were offered than when 24 were.",
+  "example": {
+    "commentary": "Surfacing a daily Top 10 row narrows a huge catalog into a short ranked list so viewers can pick something to watch right away instead of stalling.",
+    "sourceLabel": "Netflix Official Top 10",
+    "sourceUrl": "https://top10.netflix.com"
+  },
   "whenToUse": [
     "Product displays, plans, or template choosers.",
     "Giving newcomers a starting point.",

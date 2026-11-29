@@ -43,8 +43,8 @@ describe("English pages", () => {
       "All",
       "Components",
       "Screen patterns",
-      "Design styles",
       "UX psychology",
+      "Design styles",
       "UI comparisons",
     ]);
     expect(screen.getByRole("button", { name: "confirmation" })).toBeInTheDocument();

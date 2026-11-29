@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
@@ -27,7 +27,14 @@ import { SocialProofDemo } from "@/entities/pattern/catalog/social-proof/SocialP
 import { VonRestorffDemo } from "@/entities/pattern/catalog/von-restorff-effect/VonRestorffDemo";
 import { ZeigarnikDemo } from "@/entities/pattern/catalog/zeigarnik-effect/ZeigarnikDemo";
 
-const DEMOS: readonly (readonly [string, ComponentType, string, string, string, string])[] = [
+const SIDE_BY_SIDE_DEMOS: readonly (readonly [
+  string,
+  ComponentType,
+  string,
+  string,
+  string,
+  string,
+])[] = [
   [
     "Confirmshaming",
     ConfirmshamingDemo,
@@ -83,54 +90,6 @@ const DEMOS: readonly (readonly [string, ComponentType, string, string, string, 
     "바른 방법",
     "닫아도 다음 화면에서 또 물어요",
     "다시 묻지 않기를 존중해요",
-  ],
-  [
-    "HicksLaw",
-    HicksLawDemo,
-    "선택지 12개",
-    "묶어서 4개",
-    "고를 것이 많을수록 결정이 느려져요",
-    "자주 찾는 것부터 묶어 줄이면 빨리 골라요",
-  ],
-  [
-    "FittsLaw",
-    FittsLawDemo,
-    "작고 먼 버튼",
-    "크고 가까운 버튼",
-    "작고 먼 버튼은 누르는 데 오래 걸려요",
-    "크고 엄지 가까이 있는 버튼은 빨리 눌러요",
-  ],
-  [
-    "JakobsLaw",
-    JakobsLawDemo,
-    "낯선 배치",
-    "익숙한 배치",
-    "장바구니와 검색 위치가 다른 서비스와 달라 헤매요",
-    "다른 서비스에서 익힌 자리에 둬요",
-  ],
-  [
-    "VonRestorff",
-    VonRestorffDemo,
-    "모두 같게",
-    "하나만 다르게",
-    "세 요금제가 똑같아 보여 기억에 남지 않아요",
-    "하나만 다르게 하면 눈에 띄고 기억돼요",
-  ],
-  [
-    "PeakEnd",
-    PeakEndDemo,
-    "밋밋한 끝",
-    "좋은 끝",
-    "배송은 잘 됐지만 끝이 밋밋해 기억에 남지 않아요",
-    "마지막 순간을 챙기면 전체 경험이 좋게 기억돼요",
-  ],
-  [
-    "Zeigarnik",
-    ZeigarnikDemo,
-    "진행률 없음",
-    "남은 일 보이기",
-    "무엇이 남았는지 몰라 끝까지 하지 않아요",
-    "끝내지 못한 일이 보이면 마무리하고 싶어져요",
   ],
   [
     "Anchoring",
@@ -204,27 +163,199 @@ const DEMOS: readonly (readonly [string, ComponentType, string, string, string, 
     "지방 20%라고 하면 지방이 많아 보여요",
     "같은 요거트도 무지방 80%라고 하면 더 건강해 보여요",
   ],
-  [
-    "ChoiceOverload",
-    ChoiceOverloadDemo,
-    "잼 24가지",
-    "6가지와 추천",
-    "종류가 너무 많아 비교하다 그냥 지나쳐요",
-    "고를 수를 줄이고 처음 고를 것을 추천하면 결정하기 쉬워요",
-  ],
 ];
 
 describe("dark pattern and UX psychology demos", () => {
-  it.each(DEMOS)(
-    "%s switches between its two versions",
-    async (_name, Demo, first, second, firstNote, secondNote) => {
+  it.each(SIDE_BY_SIDE_DEMOS)(
+    "%s compares both versions side by side and toggles diff callouts",
+    async (_name, Demo, leftLabel, rightLabel, leftNote, rightNote) => {
       const user = userEvent.setup();
-      render(<Demo />);
-      expect(screen.getByRole("radio", { name: first })).toBeChecked();
-      expect(screen.getByRole("status")).toHaveTextContent(firstNote);
-      await user.click(screen.getByRole("radio", { name: second }));
-      expect(screen.getByRole("radio", { name: second })).toBeChecked();
-      expect(screen.getByRole("status")).toHaveTextContent(secondNote);
+      const { container } = render(<Demo />);
+
+      const left = screen.getByRole("region", { name: leftLabel });
+      const right = screen.getByRole("region", { name: rightLabel });
+      expect(within(left).getByText(leftNote)).toBeInTheDocument();
+      expect(within(right).getByText(rightNote)).toBeInTheDocument();
+
+      const diffToggle = screen.getByRole("button", { name: "차이 강조" });
+      expect(diffToggle).toHaveAttribute("aria-pressed", "true");
+      expect(container.querySelectorAll('[data-diff-mark="on"]').length).toBeGreaterThan(0);
+
+      await user.click(diffToggle);
+      expect(diffToggle).toHaveAttribute("aria-pressed", "false");
+      expect(container.querySelectorAll('[data-diff-mark="on"]').length).toBe(0);
     },
   );
+
+  it("SneakIntoBasket updates the honest cart total only when the user opts into insurance", async () => {
+    const user = userEvent.setup();
+    render(<SneakIntoBasketDemo />);
+
+    const goodSide = screen.getByRole("region", { name: "바른 방법" });
+    const checkbox = within(goodSide).getByRole("checkbox", { name: "배송 보험 3,000원 추가" });
+    expect(checkbox).not.toBeChecked();
+    expect(within(goodSide).getByText("합계 39,000원")).toBeInTheDocument();
+
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+    expect(within(goodSide).getByText("합계 42,000원")).toBeInTheDocument();
+  });
+
+  it("HicksLaw replays the Google single search box flow and keeps the 12-vs-4 comparison", async () => {
+    const user = userEvent.setup();
+    render(<HicksLawDemo />);
+    expect(screen.getByRole("radio", { name: "구글 예시" })).toBeChecked();
+    expect(screen.getByText("공식 동작을 바탕으로 재구성한 예시")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "메뉴 12개" }));
+    expect(screen.getByRole("status")).toHaveTextContent("시선이 흩어져요");
+
+    await user.click(screen.getByRole("button", { name: "검색창 하나" }));
+    await user.click(screen.getByRole("button", { name: "검색" }));
+    expect(screen.getByText(/근처 카페 검색 결과/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("근처 카페");
+
+    await user.click(screen.getByRole("radio", { name: "선택지 12개" }));
+    expect(screen.getByRole("status")).toHaveTextContent("고를 것이 많을수록 결정이 느려져요");
+
+    await user.click(screen.getByRole("radio", { name: "묶어서 4개" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "자주 찾는 것부터 묶어 줄이면 빨리 골라요",
+    );
+  });
+
+  it("FittsLaw compares the YouTube player large center/skip zones and tiny corner play button", async () => {
+    const user = userEvent.setup();
+    render(<FittsLawDemo />);
+    expect(screen.getByRole("radio", { name: "유튜브 예시" })).toBeChecked();
+    expect(screen.getByText("공식 동작을 바탕으로 재구성한 예시")).toBeInTheDocument();
+
+    const centerPlay = screen.getByRole("button", { name: "가운데 큰 재생 버튼" });
+    const cornerPlay = screen.getByRole("button", { name: "구석 작은 재생 버튼" });
+    await user.click(centerPlay);
+    expect(centerPlay).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("가운데 큰 재생 버튼");
+
+    await user.click(screen.getByRole("button", { name: "+10초" }));
+    expect(screen.getByText("01:20 / 08:40")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("01:20로 10초 이동");
+
+    await user.click(cornerPlay);
+    expect(cornerPlay).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("status")).toHaveTextContent("구석 작은 재생 버튼");
+
+    await user.click(screen.getByRole("radio", { name: "작고 먼 버튼" }));
+    expect(screen.getByRole("status")).toHaveTextContent("작고 먼 버튼은 누르는 데 오래 걸려요");
+
+    await user.click(screen.getByRole("radio", { name: "크고 가까운 버튼" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "크고 엄지 가까이 있는 버튼은 빨리 눌러요",
+    );
+  });
+
+  it("JakobsLaw replays the Instagram Reels familiar layout and keeps the header comparison", async () => {
+    const user = userEvent.setup();
+    render(<JakobsLawDemo />);
+    expect(screen.getByRole("radio", { name: "릴스 예시" })).toBeChecked();
+    expect(screen.getByText("30초 파스타 레시피")).toBeInTheDocument();
+
+    const like = screen.getByRole("button", { name: "좋아요" });
+    await user.click(like);
+    expect(like).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "댓글" }));
+    expect(screen.getByText("댓글 34개 열림")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "다음 릴스" }));
+    expect(screen.getByText("퇴근길 서울 노을")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "낯선 배치" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "장바구니와 검색 위치가 다른 서비스와 달라 헤매요",
+    );
+    await user.click(screen.getByRole("radio", { name: "익숙한 배치" }));
+    expect(screen.getByRole("status")).toHaveTextContent("다른 서비스에서 익힌 자리에 둬요");
+  });
+
+  it("VonRestorff highlights the Spotify green play button alongside the pricing comparison", async () => {
+    const user = userEvent.setup();
+    render(<VonRestorffDemo />);
+    expect(screen.getByRole("radio", { name: "스포티파이 예시" })).toBeChecked();
+    const play = screen.getByRole("button", { name: "재생" });
+    await user.click(play);
+    expect(screen.getByRole("button", { name: "일시정지" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("초록색 재생 버튼");
+
+    await user.click(screen.getByRole("radio", { name: "모두 같게" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "세 요금제가 똑같아 보여 기억에 남지 않아요",
+    );
+    await user.click(screen.getByRole("radio", { name: "하나만 다르게" }));
+    expect(screen.getByRole("status")).toHaveTextContent("하나만 다르게 하면 눈에 띄고 기억돼요");
+  });
+
+  it("PeakEnd replays the Duolingo completion screen alongside the delivery comparison", async () => {
+    const user = userEvent.setup();
+    render(<PeakEndDemo />);
+    expect(screen.getByRole("radio", { name: "듀오링고 예시" })).toBeChecked();
+    await user.click(screen.getByRole("button", { name: "제출" }));
+    expect(screen.getByText("레슨 완료!")).toBeInTheDocument();
+    expect(screen.getByText("+20 XP")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "다시 풀기" }));
+    expect(screen.getByRole("button", { name: "제출" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "밋밋한 끝" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "배송은 잘 됐지만 끝이 밋밋해 기억에 남지 않아요",
+    );
+    await user.click(screen.getByRole("radio", { name: "좋은 끝" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "마지막 순간을 챙기면 전체 경험이 좋게 기억돼요",
+    );
+  });
+
+  it("Zeigarnik replays the LinkedIn profile completion step alongside the progress comparison", async () => {
+    const user = userEvent.setup();
+    render(<ZeigarnikDemo />);
+    expect(screen.getByRole("radio", { name: "링크드인 예시" })).toBeChecked();
+    expect(screen.getByRole("progressbar", { name: "프로필 완성도" })).toHaveAttribute(
+      "aria-valuenow",
+      "4",
+    );
+    await user.click(screen.getByRole("button", { name: "기술 추가" }));
+    expect(screen.getByRole("progressbar", { name: "프로필 완성도" })).toHaveAttribute(
+      "aria-valuenow",
+      "5",
+    );
+    expect(screen.getByText("프로필 완성")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "되돌리기" }));
+    expect(screen.getByRole("button", { name: "기술 추가" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "진행률 없음" }));
+    expect(screen.getByRole("status")).toHaveTextContent("무엇이 남았는지 몰라 끝까지 하지 않아요");
+    await user.click(screen.getByRole("radio", { name: "남은 일 보이기" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "끝내지 못한 일이 보이면 마무리하고 싶어져요",
+    );
+  });
+
+  it("ChoiceOverload replays the Netflix Top 10 narrowing scene alongside the jam comparison", async () => {
+    const user = userEvent.setup();
+    render(<ChoiceOverloadDemo />);
+    expect(screen.getByRole("radio", { name: "넷플릭스 예시" })).toBeChecked();
+    await user.click(screen.getByRole("button", { name: "전체 24편" }));
+    expect(screen.getByRole("status")).toHaveTextContent("전체 24편이 한 번에 보이면");
+
+    await user.click(screen.getByRole("button", { name: "오늘의 TOP 10" }));
+    await user.click(screen.getByRole("button", { name: /서울 느와르/ }));
+    expect(screen.getByRole("status")).toHaveTextContent("서울 느와르 재생 중");
+
+    await user.click(screen.getByRole("radio", { name: "잼 24가지" }));
+    expect(screen.getByRole("status")).toHaveTextContent("종류가 너무 많아 비교하다 그냥 지나쳐요");
+    await user.click(screen.getByRole("radio", { name: "6가지와 추천" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "고를 수를 줄이고 처음 고를 것을 추천하면 결정하기 쉬워요",
+    );
+  });
 });

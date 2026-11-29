@@ -12,6 +12,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const AtTop: Story = {};
-export const Scrolled: Story = { args: { scrolled: true } };
-export const HiddenOnScroll: Story = { args: { scrolled: true, hiddenOnScroll: true } };
+export const InFlow: Story = {};
+export const Docked: Story = { args: { scrolled: true } };

@@ -3,6 +3,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   origin: "사용성 전문가 제이콥 닐슨(Jakob Nielsen)이 2000년에 정리한 말에서 이름을 따왔어요.",
+  example: {
+    commentary:
+      "다른 짧은 영상 앱에서 이미 손에 익은 세로 넘기기와 오른쪽 좋아요·댓글 버튼 자리를 그대로 따랐어요. 덕분에 처음 열어 봐도 따로 배우지 않고 바로 쓸 수 있어요.",
+    sourceLabel: "Instagram 공식 고객센터",
+    sourceUrl: "https://help.instagram.com",
+  },
   whenToUse: [
     "머리글, 장바구니, 검색 위치를 정할 때",
     "새로운 배치가 정말 필요한지 따질 때",
@@ -15,7 +21,7 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     { name: "피츠의 법칙", slug: "fitts-law", reason: "버튼 크기와 거리" },
-    { name: "고정 헤더", slug: "sticky-header", reason: "머리글을 늘 보이게 할 때" },
+    { name: "고정 헤더", slug: "fixed-header", reason: "머리글을 늘 보이게 할 때" },
   ],
   accessibility: [
     "익숙한 랜드마크(header, nav, main) 구조를 따릅니다.",

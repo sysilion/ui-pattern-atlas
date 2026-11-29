@@ -1,58 +1,43 @@
-import { useState } from "react";
-
-const MODES = [
-  ["a", "다크 패턴"],
-  ["b", "바른 방법"],
-] as const;
+import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptCompare";
 
 export function RoachMotelDemo() {
-  const [mode, setMode] = useState<"a" | "b">("a");
   return (
-    <section className="grid w-80 gap-3">
-      <fieldset className="flex gap-1 rounded-lg bg-slate-100 p-1 text-xs">
-        <legend className="sr-only">비교</legend>
-        {MODES.map(([value, label]) => (
-          <label
-            key={value}
-            className="flex-1 cursor-pointer rounded-md py-1.5 text-center has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-blue-600"
-          >
-            <input
-              type="radio"
-              name="roach-motel-mode"
-              className="sr-only"
-              checked={mode === value}
-              onChange={() => setMode(value)}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <div className="min-h-44 rounded-3xl border border-slate-200 bg-white p-4">
-        {mode === "a" ? (
+    <ConceptCompare
+      tone="dark-pattern"
+      left={{
+        label: "다크 패턴",
+        note: "가입은 버튼 하나인데 해지는 전화로만 돼요",
+        content: (
           <>
-            <p className="text-base font-bold">구독 중 · 월 9,900원</p>
-            <p className="mt-3 text-[11px] text-slate-400">
-              해지는 고객센터(평일 10~17시)로 전화해 주세요
-            </p>
+            <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
+            <DiffMark label="전화 해지만 흐리게 안내" className="mt-2.5">
+              <p className="text-[11px] text-slate-400">
+                해지는 고객센터(평일 10~17시)로 전화해 주세요
+              </p>
+            </DiffMark>
           </>
-        ) : (
+        ),
+      }}
+      right={{
+        label: "바른 방법",
+        note: "가입한 곳에서 같은 방법으로 해지해요",
+        content: (
           <>
-            <p className="text-base font-bold">구독 중 · 월 9,900원</p>
-            <button
-              type="button"
-              className="mt-3 w-full rounded-lg border border-rose-300 py-2 text-sm text-rose-700"
-            >
-              구독 해지
-            </button>
-            <p className="mt-2 text-xs text-slate-600">다음 결제일 12월 1일까지 이용할 수 있어요</p>
+            <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
+            <DiffMark label="가입한 화면에서 바로 해지" className="mt-2.5">
+              <button
+                type="button"
+                className="w-full rounded-lg border border-rose-300 bg-white py-1.5 text-sm font-medium text-rose-700"
+              >
+                구독 해지
+              </button>
+              <p className="mt-1.5 text-xs text-slate-600">
+                다음 결제일 12월 1일까지 이용할 수 있어요
+              </p>
+            </DiffMark>
           </>
-        )}
-      </div>
-      <p role="status" className="text-xs text-slate-600">
-        {mode === "a"
-          ? "가입은 버튼 하나인데 해지는 전화로만 돼요"
-          : "가입한 곳에서 같은 방법으로 해지해요"}
-      </p>
-    </section>
+        ),
+      }}
+    />
   );
 }

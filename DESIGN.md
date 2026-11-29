@@ -111,7 +111,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Links** (`textLinkClassName`): ink text, `rule-strong` underline that turns ink on hover.
   **Navigation links** (`navLinkClassName`): graphite, ink on hover, no underline.
 - **Catalog navigation**: a sticky row of category tabs (All, Components, Screen patterns,
-  Design styles, UX psychology, UI comparisons), each with its entry count in `micro` after the
+  UX psychology, Design styles, UI comparisons), each with its entry count in `micro` after the
   name. Only the selected tab has a `marker` background. While browsing, a topic index sits in
   a left column on wide screens: every topic on the page with its count, the current one on a
   `field` background with a `marker` dot, and the full topic index at the end. Narrower
@@ -122,8 +122,9 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   suggestions under it are pills: `rule` border on `field`.
 - **Pattern card**: outlined with `rule` in `rounded-surface`, darkening to `rule-strong` on
   hover. The looping thumbnail fills the top on `field`; under a rule, a serif headword with the
-  English term beside it in `graphite`, and a one-line definition. No shadow; hover underlines
-  the headword and darkens the field.
+  English term beside it in `graphite`, an optional `service · scene` example line in `caption`
+  `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
+  field.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files; concept entries have no code tab. The section list on the right starts

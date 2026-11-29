@@ -1,66 +1,49 @@
-import { useState } from "react";
-
-const MODES = [
-  ["a", "다크 패턴"],
-  ["b", "바른 방법"],
-] as const;
+import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptCompare";
 
 export function DisguisedAdsDemo() {
-  const [mode, setMode] = useState<"a" | "b">("a");
   return (
-    <section className="grid w-80 gap-3">
-      <fieldset className="flex gap-1 rounded-lg bg-slate-100 p-1 text-xs">
-        <legend className="sr-only">비교</legend>
-        {MODES.map(([value, label]) => (
-          <label
-            key={value}
-            className="flex-1 cursor-pointer rounded-md py-1.5 text-center has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-blue-600"
-          >
-            <input
-              type="radio"
-              name="disguised-ads-mode"
-              className="sr-only"
-              checked={mode === value}
-              onChange={() => setMode(value)}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <div className="min-h-44 rounded-3xl border border-slate-200 bg-white p-4">
-        {mode === "a" ? (
+    <ConceptCompare
+      tone="dark-pattern"
+      left={{
+        label: "다크 패턴",
+        note: "광고가 진짜 다운로드 버튼처럼 보여요",
+        content: (
           <>
             <p className="text-sm font-bold">회의록.pdf</p>
-            <button
-              type="button"
-              className="mt-3 w-full rounded-lg bg-emerald-500 py-3 text-base font-bold text-white"
-            >
-              다운로드
-            </button>
-            <a href="#file" className="mt-2 block text-center text-[11px] text-slate-400">
-              파일 받기 (2.1MB)
-            </a>
+            <DiffMark label="광고가 진짜 버튼처럼 위장" className="mt-2">
+              <button
+                type="button"
+                className="w-full rounded-lg bg-emerald-500 py-2.5 text-sm font-bold text-white"
+              >
+                다운로드
+              </button>
+              <a href="#file" className="mt-1.5 block text-center text-[11px] text-slate-400">
+                파일 받기 (2.1MB)
+              </a>
+            </DiffMark>
           </>
-        ) : (
+        ),
+      }}
+      right={{
+        label: "바른 방법",
+        note: "광고에는 광고라고 표시하고 따로 둬요",
+        content: (
           <>
             <p className="text-sm font-bold">회의록.pdf</p>
             <button
               type="button"
-              className="mt-3 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
+              className="mt-2 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
             >
               다운로드 (2.1MB)
             </button>
-            <p className="mt-3 rounded-lg border border-dashed border-slate-300 p-2 text-xs text-slate-500">
-              <b>광고</b> 클라우드 저장 공간 100GB
-            </p>
+            <DiffMark label="광고 라벨·영역 분리" className="mt-2">
+              <p className="rounded-lg border border-dashed border-slate-300 bg-white p-2 text-xs text-slate-600">
+                <b>광고</b> 클라우드 저장 공간 100GB
+              </p>
+            </DiffMark>
           </>
-        )}
-      </div>
-      <p role="status" className="text-xs text-slate-600">
-        {mode === "a"
-          ? "광고가 진짜 다운로드 버튼처럼 보여요"
-          : "광고에는 광고라고 표시하고 따로 둬요"}
-      </p>
-    </section>
+        ),
+      }}
+    />
   );
 }

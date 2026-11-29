@@ -1,67 +1,52 @@
-import { useState } from "react";
-
-const MODES = [
-  ["a", "다크 패턴"],
-  ["b", "바른 방법"],
-] as const;
+import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptCompare";
 
 export function ConfirmshamingDemo() {
-  const [mode, setMode] = useState<"a" | "b">("a");
   return (
-    <section className="grid w-80 gap-3">
-      <fieldset className="flex gap-1 rounded-lg bg-slate-100 p-1 text-xs">
-        <legend className="sr-only">비교</legend>
-        {MODES.map(([value, label]) => (
-          <label
-            key={value}
-            className="flex-1 cursor-pointer rounded-md py-1.5 text-center has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-blue-600"
-          >
-            <input
-              type="radio"
-              name="confirmshaming-mode"
-              className="sr-only"
-              checked={mode === value}
-              onChange={() => setMode(value)}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <div className="min-h-44 rounded-3xl border border-slate-200 bg-white p-4">
-        {mode === "a" ? (
+    <ConceptCompare
+      tone="dark-pattern"
+      left={{
+        label: "다크 패턴",
+        note: "거절하는 사람을 놀리는 문구예요",
+        content: (
           <>
-            <p className="text-base font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+            <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
             <button
               type="button"
-              className="mt-3 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
+              className="mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
             >
               쿠폰 받기
             </button>
-            <button type="button" className="mt-2 w-full text-xs text-slate-500 underline">
-              아니요, 저는 제값 다 낼게요
-            </button>
+            <DiffMark label="죄책감 유도 문구" className="mt-2">
+              <button type="button" className="w-full py-1 text-xs text-slate-500 underline">
+                아니요, 저는 제값 다 낼게요
+              </button>
+            </DiffMark>
           </>
-        ) : (
+        ),
+      }}
+      right={{
+        label: "바른 방법",
+        note: "두 선택지를 같은 말투로 써요",
+        content: (
           <>
-            <p className="text-base font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+            <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
             <button
               type="button"
-              className="mt-3 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
+              className="mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
             >
               쿠폰 받기
             </button>
-            <button
-              type="button"
-              className="mt-2 w-full rounded-lg border border-slate-200 py-2 text-sm"
-            >
-              괜찮아요
-            </button>
+            <DiffMark label="중립 문구·같은 비중" className="mt-2">
+              <button
+                type="button"
+                className="w-full rounded-lg border border-slate-300 bg-white py-1.5 text-sm"
+              >
+                괜찮아요
+              </button>
+            </DiffMark>
           </>
-        )}
-      </div>
-      <p role="status" className="text-xs text-slate-600">
-        {mode === "a" ? "거절하는 사람을 놀리는 문구예요" : "두 선택지를 같은 말투로 써요"}
-      </p>
-    </section>
+        ),
+      }}
+    />
   );
 }

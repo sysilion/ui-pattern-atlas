@@ -1,5 +1,10 @@
 {
   "origin": "Named after the usability expert Jakob Nielsen, who stated it in 2000.",
+  "example": {
+    "commentary": "By keeping the vertical feed navigation and right-side like and comment buttons people already know from other short-video apps, viewers can jump right in without relearning the controls.",
+    "sourceLabel": "Instagram Help Center",
+    "sourceUrl": "https://help.instagram.com"
+  },
   "whenToUse": [
     "You place the header, cart, or search.",
     "You question whether a new layout is really needed.",
@@ -17,8 +22,8 @@
       "reason": "Button size and distance."
     },
     {
-      "name": "Sticky Header",
-      "slug": "sticky-header",
+      "name": "Fixed Header",
+      "slug": "fixed-header",
       "reason": "Keeping the header always visible."
     }
   ],

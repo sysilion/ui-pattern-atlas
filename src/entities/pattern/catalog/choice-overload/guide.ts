@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "2000년 시나 아이엔가(Sheena Iyengar)와 마크 레퍼(Mark Lepper)의 잼 시식 실험으로 널리 알려졌어요. 잼을 24가지 놓았을 때보다 6가지 놓았을 때 더 많은 사람이 샀어요.",
+  example: {
+    commentary:
+      "수많은 작품을 처음부터 다 고르는 대신 ‘오늘의 TOP 10’처럼 순위가 매겨진 묶음을 앞에 두어, 고민하다 꺼 버리지 않고 금방 볼 작품을 고를 수 있게 도와요.",
+    sourceLabel: "Netflix 공식 Top 10",
+    sourceUrl: "https://top10.netflix.com",
+  },
   whenToUse: [
     "상품 진열, 요금제, 템플릿 고르기 화면",
     "처음 쓰는 사람에게 시작점을 줄 때",

@@ -54,6 +54,22 @@ export function buildPatternMarkdown(
     `> ${pattern.description}`,
   ];
 
+  if (pattern.example) {
+    const label =
+      locale === "en"
+        ? "Reconstructed from official behavior"
+        : "공식 동작을 바탕으로 재구성한 예시";
+    const lines = [
+      `Service example: ${pattern.example.service} · ${pattern.example.title} (${label})`,
+    ];
+    if (guide.example) {
+      lines.push(
+        `${guide.example.commentary} ([${guide.example.sourceLabel}](${guide.example.sourceUrl}))`,
+      );
+    }
+    parts.push(lines.join("\n"));
+  }
+
   if (pattern.aliases.length > 0) {
     parts.push(`Also known as: ${pattern.aliases.join(", ")}`);
   }

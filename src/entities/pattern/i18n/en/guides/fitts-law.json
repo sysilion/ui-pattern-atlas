@@ -1,5 +1,10 @@
 {
   "origin": "Named after research published in 1954 by the American psychologist Paul Fitts, an aviation psychologist who studied cockpit controls for the US Air Force.",
+  "example": {
+    "commentary": "Alongside the tiny corner play button on the bottom bar, the YouTube player puts a large play control in the center and wide 10-second skip zones on either side so you can hit the main actions without aiming carefully.",
+    "sourceLabel": "YouTube Help Center",
+    "sourceUrl": "https://support.google.com/youtube"
+  },
   "whenToUse": [
     "You set the size and position of main buttons, such as pay or send.",
     "You consider the area the thumb reaches on mobile.",

@@ -55,6 +55,14 @@ export function PatternCard({ pattern, query = "", returnSearch }: PatternCardPr
             </>
           ) : null}
         </h3>
+        {pattern.example ? (
+          <p className="mt-1 text-caption font-medium text-graphite">
+            <Highlight
+              text={`${pattern.example.service} · ${pattern.example.title}`}
+              query={query}
+            />
+          </p>
+        ) : null}
         <p className="mt-1 text-body-sm text-ink/80">
           <Highlight text={pattern.summary} query={query} />
         </p>

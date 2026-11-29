@@ -1,5 +1,10 @@
 {
   "origin": "Named after the memory experiments of the German psychologist Hedwig von Restorff in 1933. It's also called the isolation effect.",
+  "example": {
+    "commentary": "On a dark playlist screen, keeping the track list and secondary controls muted makes the single bright green play button stand out immediately as the main action.",
+    "sourceLabel": "Spotify Support",
+    "sourceUrl": "https://support.spotify.com"
+  },
   "whenToUse": [
     "You mark the recommended plan or option.",
     "You make an important warning or new feature stand out in a list.",

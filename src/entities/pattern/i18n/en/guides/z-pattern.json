@@ -11,6 +11,11 @@
   ],
   "alternatives": [
     {
+      "name": "F-pattern",
+      "slug": "f-pattern",
+      "reason": "F-shaped scanning flow for text-heavy screens."
+    },
+    {
       "name": "Hero Section",
       "slug": "hero-section",
       "reason": "A first screen built around a title and an action."

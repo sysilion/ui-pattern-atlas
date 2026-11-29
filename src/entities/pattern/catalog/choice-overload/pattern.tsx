@@ -6,8 +6,19 @@ export const choiceOverloadPattern: Pattern = {
   kind: "concept",
   name: "Choice Overload",
   nameKo: "선택 과부하",
-  aliases: ["선택의 역설", "선택 마비", "choice overload", "paradox of choice"],
+  aliases: [
+    "선택의 역설",
+    "선택 마비",
+    "넷플릭스",
+    "Netflix",
+    "choice overload",
+    "paradox of choice",
+  ],
   category: "ux-laws",
+  example: {
+    service: "넷플릭스",
+    title: "‘오늘의 TOP 10’으로 후보 좁히기",
+  },
   summary: "대안이 많고 비교가 어려우면 결정을 미룬다",
   description:
     "선택지가 너무 많고 서로 비교하기 어려우면 오히려 고르지 못하고 결정을 미루는 경향입니다. 처음 보여 줄 선택지를 줄이고 추천이나 필터로 좁혀 주면 결정하기 쉬워집니다.",
