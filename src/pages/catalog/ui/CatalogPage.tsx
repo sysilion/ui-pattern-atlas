@@ -1,10 +1,11 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router";
 
 import {
   CATALOG_TABS,
   resolveCatalogCategory,
   ROADMAP_TOPICS,
+  catalogCategoryHref,
   catalogSectionFor,
   comparisonSlug,
   type RoadmapEntry,
@@ -222,7 +223,10 @@ export function CatalogPage() {
     activeTab,
   } = resolveCatalogCategory(searchParams.get(CATEGORY_PARAM));
   const isBrowsing = !text.trim();
+  // Keep sibling topics available when narrowing a search to one topic.
+  const scope = category === "status" ? category : activeTab;
   const visibleTopics = TOPICS.filter((topic) => {
+    if (!isBrowsing && scope !== "status") return scope === "all" || topic.section?.id === scope;
     if (selectedSection) return topic.section?.id === selectedSection.id;
     if (category === "status") return topic.id === "loading" || topic.id === "empty-error";
     return category === "all" || topic.id === category;
@@ -245,9 +249,11 @@ export function CatalogPage() {
     );
     return { topic, patterns, references, count: patterns.length + references.length };
   });
-  const visibleIds = new Set(visibleTopics.map((topic) => topic.id));
+  const resultGroups =
+    category === scope || isBrowsing ? groups : groups.filter(({ topic }) => topic.id === category);
+  const visibleIds = new Set(resultGroups.map(({ topic }) => topic.id));
   const results = patternMatches.filter((pattern) => visibleIds.has(pattern.category));
-  const related = groups.flatMap(({ references }) => references);
+  const related = resultGroups.flatMap(({ references }) => references);
   const total = results.length + related.length;
   const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
 
@@ -269,17 +275,48 @@ export function CatalogPage() {
   }
 
   const topicLinks = groups
-    .filter(({ count }) => count > 0)
-    .map(({ topic, count }) => ({ id: topic.id, name: topicName(topic, locale), count }));
+    .filter(({ topic, count }) => count > 0 || (!isBrowsing && topic.id === category))
+    .map(({ topic, count }) => ({
+      id: topic.id,
+      name: topicName(topic, locale),
+      count,
+      href: isBrowsing ? undefined : catalogCategoryHref(topic.id, returnSearch),
+    }));
+  const overview = isBrowsing
+    ? undefined
+    : {
+        id: scope,
+        name: messages.sections.all,
+        count: groups.reduce((sum, group) => sum + group.count, 0),
+        href: catalogCategoryHref(scope, returnSearch),
+      };
+  const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const results = resultsRef.current;
+    if (!nav || !results) return;
+    // The topic picker and wrapped controls change the height of the bar.
+    const measureNavigation = () => {
+      results.style.setProperty("--catalog-navigation-height", `${nav.offsetHeight}px`);
+    };
+    measureNavigation();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measureNavigation);
+    observer.observe(nav, { box: "border-box" });
+    return () => observer.disconnect();
+  }, []);
+
   // Sections count as reached once they pass under the sticky category bar.
   const readLine = useCallback(() => navRef.current?.getBoundingClientRect().bottom ?? 0, []);
   const currentTopic = useCurrentSection(
     isBrowsing ? topicLinks.map(({ id }) => topicSectionId(id)) : [],
     readLine,
   );
-  const currentTopicId = currentTopic?.slice(topicSectionId("").length) ?? null;
-  const showTopics = isBrowsing && total > 0;
+  const currentTopicId = isBrowsing
+    ? (currentTopic?.slice(topicSectionId("").length) ?? null)
+    : category;
+  const showTopics = overview !== undefined || topicLinks.length > 0;
 
   return (
     <div className="mx-auto max-w-page px-4 pb-24 sm:px-6">
@@ -320,15 +357,15 @@ export function CatalogPage() {
       <div className={showTopics ? "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10" : ""}>
         {showTopics ? (
           <aside className="hidden lg:block">
-            <TopicIndex topics={topicLinks} current={currentTopicId} />
+            <TopicIndex topics={topicLinks} overview={overview} current={currentTopicId} />
           </aside>
         ) : null}
 
-        <div className="min-w-0">
+        <div ref={resultsRef} className="min-w-0">
           <nav
             ref={navRef}
             aria-label={messages.nav.browse}
-            className="sticky top-0 z-10 border-b border-rule bg-paper/95 py-2 backdrop-blur"
+            className="catalog-navigation sticky top-0 z-10 border-b border-rule bg-paper/95 py-2 backdrop-blur"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3">
               <div className="flex min-w-0 max-w-full flex-1 items-center justify-between gap-1">
@@ -353,7 +390,7 @@ export function CatalogPage() {
             </div>
             {showTopics ? (
               <div className="mt-2 lg:hidden">
-                <TopicPicker topics={topicLinks} current={currentTopicId} />
+                <TopicPicker topics={topicLinks} overview={overview} current={currentTopicId} />
               </div>
             ) : null}
           </nav>
@@ -389,7 +426,7 @@ export function CatalogPage() {
                   key={topic.id}
                   id={topicSectionId(topic.id)}
                   aria-labelledby={topicHeadingId(topic.id)}
-                  className="scroll-mt-16 border-b border-rule py-8 last:border-b-0 max-lg:scroll-mt-28"
+                  className="scroll-mt-16 border-b border-rule py-8 last:border-b-0 max-lg:scroll-mt-28 max-sm:scroll-mt-0 max-sm:data-jump-up:scroll-mt-[calc(var(--catalog-navigation-height)+var(--mobile-header-height))]"
                 >
                   <div className="mb-5 flex items-baseline justify-between gap-4">
                     <div>

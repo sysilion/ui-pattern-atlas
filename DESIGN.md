@@ -115,8 +115,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   name. Only the selected tab has a `marker` background. While browsing, a topic index sits in
   a left column on wide screens: every topic on the page with its count, the current one on a
   `field` background with a `marker` dot, and the full topic index at the end. Narrower
-  screens show the current topic and a "choose a topic" select under the tabs instead. Search
-  results take the full width. Detail breadcrumbs link to both the parent category and the
+  screens show the current topic and a "choose a topic" select under the tabs instead. During search, the index and picker filter ranked results by topic and show matching counts. Detail breadcrumbs link to both the parent category and the
   specific topic (small screens drop the first step); a separate return link restores the
   catalog query and filters.
 - **Search input**: `rounded-input`, `rule-strong` border, ink border and ring on focus. The
@@ -142,6 +141,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Small-screen header**: the logo, the compact language button (KO or EN) and the site menu.
   A pattern page adds a back button for the previous results or parent topic and shortens the
   site name to "Atlas". Pages outside the catalog include the search palette button.
+  On phones, scrolling down hides the header, category tabs and topic picker together.
+  Scrolling up brings them back, with the catalog controls directly below the header.
   The site menu contains the full topic index, GitHub and the theme switch.
 - **Language menu**: the last item in the desktop header, after a thin `rule` divider: the
   current language name and a chevron as a `quiet` button. It opens a small list (`rounded-surface`,
@@ -151,8 +152,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Search**: the catalog opens with a centred search box and no visible title (the `h1` is
   screen-reader only). The box scrolls with the page. Once it scrolls out of view, a search
   button in the sticky category row returns to the box and focuses it, keeping the query and
-  category. Back to top returns to the heading. Other pages put a search button in the header that opens a command
-  palette with ⌘K / Ctrl+K: type, ↑/↓, Enter to open.
+  category. Back to top returns to the heading. On every page, ⌘K / Ctrl+K opens the search palette
+  at the current scroll position. Outside the catalog, the header also has a button for the palette.
 - **Focus**: 2px `ink` outline with 2px offset on every focusable element.
 
 ## Imagery and icons

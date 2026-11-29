@@ -117,3 +117,41 @@
     @apply rounded-tag bg-marker px-px text-marker-ink;
   }
 }
+
+@media (width < theme(--breakpoint-sm)) {
+  .site-layout {
+    --mobile-header-height: calc(--spacing(14) + 1px);
+    --visible-header-height: var(--mobile-header-height);
+  }
+
+  /* Keep an open menu or keyboard-focused control on screen while the page scrolls. */
+  .site-layout[data-header-hidden="true"]:not(
+      :has(
+        > .site-header :is(:focus-visible, [aria-expanded="true"], dialog[open]),
+        .catalog-navigation :focus-visible,
+        .catalog-navigation select:open
+      )
+    ) {
+    --visible-header-height: 0px;
+
+    .catalog-navigation {
+      top: calc(-1 * var(--catalog-navigation-height));
+    }
+  }
+
+  .site-header {
+    position: sticky;
+    top: calc(var(--visible-header-height) - var(--mobile-header-height));
+  }
+
+  .catalog-navigation {
+    top: var(--visible-header-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header,
+    .catalog-navigation {
+      transition: top 150ms ease-out;
+    }
+  }
+}

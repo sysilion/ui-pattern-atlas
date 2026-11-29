@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useMatch } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
@@ -24,10 +25,55 @@ function backHref(state: unknown, category: string): string {
     : catalogCategoryHref(category);
 }
 
+const MOBILE_VIEWPORT = "(width < 40rem)";
+const SCROLL_THRESHOLD = 8;
+
+/** Ignore small reversals and the elastic overscroll at either end of the page. */
+function useMobileHeaderHidden() {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const mobile = window.matchMedia(MOBILE_VIEWPORT);
+    function scrollPosition() {
+      const bottom = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(window.scrollY, bottom));
+    }
+
+    let turningPoint = scrollPosition();
+    let scrollingDown = false;
+    function onScroll() {
+      const y = scrollPosition();
+      turningPoint = scrollingDown ? Math.max(turningPoint, y) : Math.min(turningPoint, y);
+      if (y !== 0 && Math.abs(y - turningPoint) < SCROLL_THRESHOLD) return;
+      scrollingDown = y > turningPoint;
+      turningPoint = y;
+      setHidden(scrollingDown);
+    }
+
+    function syncViewport() {
+      window.removeEventListener("scroll", onScroll);
+      turningPoint = scrollPosition();
+      scrollingDown = false;
+      setHidden(false);
+      if (mobile.matches) window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    syncViewport();
+    mobile.addEventListener("change", syncViewport);
+    return () => {
+      mobile.removeEventListener("change", syncViewport);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return hidden;
+}
+
 export function RootLayout() {
+  const headerHidden = useMobileHeaderHidden();
   const theme = useTheme();
   const messages = useMessages();
-  // The catalog has its own large search box; elsewhere the header offers ⌘K search.
+  // The catalog has its own search field, so it only needs the palette shortcut.
   const { pathname, state } = useLocation();
   const isCatalog = pathname === "/";
   // On small screens a pattern page adds a back button and shortens the name to fit.
@@ -36,14 +82,14 @@ export function RootLayout() {
   const detail = findPatternBySlug((patternMatch ?? conceptMatch)?.params.slug ?? "");
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="site-layout flex min-h-dvh flex-col" data-header-hidden={headerHidden}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-paper focus:px-4 focus:py-2 focus:shadow-overlay"
       >
         {messages.site.skipToContent}
       </a>
-      <header className="relative z-30 border-b border-rule">
+      <header className="site-header relative z-30 border-b border-rule bg-paper">
         <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-1">
             {detail ? (
@@ -87,7 +133,7 @@ export function RootLayout() {
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            {isCatalog ? null : <PatternCommandPalette />}
+            <PatternCommandPalette showTrigger={!isCatalog} />
             <a
               href={REPOSITORY_URL}
               target="_blank"

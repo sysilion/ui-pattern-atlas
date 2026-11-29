@@ -4,11 +4,11 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   whenToUse: [
     "긴 목록에서 제목과 필터, 검색을 늘 써야 할 때",
-    "어느 화면에 있는지 계속 알려 줄 때",
+    "작은 화면에서 아래로 읽을 공간을 확보하고 위로 올리면 필터를 다시 보여 줄 때",
     "헤더가 한 줄로 짧을 때",
   ],
   whenNotToUse: [
-    "헤더가 높아 화면을 많이 가릴 때(스크롤 방향에 따라 숨기기)",
+    "목록이 짧아 스크롤할 필요가 없을 때",
     "읽기 중심의 긴 글(화면을 넓게 쓰기)",
     "작은 화면에서 여러 줄의 헤더",
   ],
@@ -19,7 +19,7 @@ export const guide: PatternGuide = {
   accessibility: [
     "position: sticky라 문서 흐름과 읽는 순서는 그대로입니다.",
     "고정 헤더가 앵커 이동 시 제목을 가리지 않도록 scroll-margin-top을 둡니다.",
-    "그림자는 스크롤했을 때만 넣어 경계를 알립니다.",
+    "숨긴 헤더도 키보드 초점이 들어오면 표시하고, 모션 감소 설정에서는 즉시 전환합니다.",
     "헤더 안의 제목은 화면 이름이라 h 요소로 둡니다.",
   ],
 };

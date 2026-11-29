@@ -16,10 +16,9 @@ import { Highlight } from "@/shared/ui/Highlight";
 import { searchPatterns } from "@/features/search-patterns/model/searchPatterns";
 
 /**
- * Header search for pages other than the catalog: a trigger button plus a ⌘K (Ctrl+K)
- * shortcut that opens a command palette. Type to filter, ↑/↓ to move, Enter to open.
+ * Site-wide ⌘K (Ctrl+K) palette with an optional header button. Type to filter, ↑/↓ to move, Enter to open.
  */
-export function PatternCommandPalette() {
+export function PatternCommandPalette({ showTrigger }: { readonly showTrigger: boolean }) {
   const messages = useMessages();
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -40,33 +39,35 @@ export function PatternCommandPalette() {
     if (open && !dialog.open) {
       dialog.showModal();
       // React's autoFocus runs before the dialog opens, so focus the query field afterwards.
-      dialog.querySelector("input")?.focus();
+      dialog.querySelector("input")?.focus({ preventScroll: true });
     }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
   return (
     <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded-control border border-rule px-2.5 text-caption text-graphite hover:border-rule-strong hover:text-ink sm:w-52"
-      >
-        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="size-4">
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z"
-          />
-        </svg>
-        <span className="sr-only sm:not-sr-only sm:flex-1 sm:text-left">
-          {messages.search.open}
-        </span>
-        <kbd className="hidden rounded-tag border border-rule px-1.5 font-sans text-micro sm:inline">
-          {commandKLabel()}
-        </kbd>
-      </button>
+      {showTrigger && (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="inline-flex h-9 items-center gap-2 rounded-control border border-rule px-2.5 text-caption text-graphite hover:border-rule-strong hover:text-ink sm:w-52"
+        >
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="size-4">
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z"
+            />
+          </svg>
+          <span className="sr-only sm:not-sr-only sm:flex-1 sm:text-left">
+            {messages.search.open}
+          </span>
+          <kbd className="hidden rounded-tag border border-rule px-1.5 font-sans text-micro sm:inline">
+            {commandKLabel()}
+          </kbd>
+        </button>
+      )}
       <dialog
         ref={dialogRef}
         aria-label={messages.search.open}

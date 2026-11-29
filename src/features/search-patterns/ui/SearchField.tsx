@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
-import { isCommandK, isEditableTarget } from "@/shared/lib/keyboard";
+import { isEditableTarget } from "@/shared/lib/keyboard";
 
 import { Button } from "@/shared/ui/primitives/Button";
 
@@ -13,14 +13,14 @@ export interface SearchFieldProps {
   readonly onValueChange: (value: string) => void;
 }
 
-/** Search box for the catalog. Press "/" or ⌘K (Ctrl+K) anywhere on the page to focus it. */
+/** Search box for the catalog. Press "/" outside a text field to focus it. */
 export function SearchField({ inputRef, value, onValueChange }: SearchFieldProps) {
   const messages = useMessages();
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       const isSlash = event.key === SLASH_KEY && !event.metaKey && !event.ctrlKey && !event.altKey;
-      if (isCommandK(event) || (isSlash && !isEditableTarget(event.target))) {
+      if (isSlash && !isEditableTarget(event.target)) {
         event.preventDefault();
         inputRef.current?.focus();
       }

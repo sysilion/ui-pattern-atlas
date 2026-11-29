@@ -1,10 +1,24 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 function observeScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
+  let frame = 0;
+  function afterLayout() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(onChange);
+  }
+  function afterStickyTransition(event: TransitionEvent) {
+    if (event.propertyName === "top") onChange();
+  }
+  // A direction change can reposition the sticky bar after the last scroll event.
+  window.addEventListener("scroll", afterLayout, { passive: true });
+  window.addEventListener("scrollend", afterLayout);
+  document.addEventListener("transitionend", afterStickyTransition);
   window.addEventListener("resize", onChange);
   return () => {
-    window.removeEventListener("scroll", onChange);
+    cancelAnimationFrame(frame);
+    window.removeEventListener("scroll", afterLayout);
+    window.removeEventListener("scrollend", afterLayout);
+    document.removeEventListener("transitionend", afterStickyTransition);
     window.removeEventListener("resize", onChange);
   };
 }
@@ -34,8 +48,10 @@ export function useCurrentSection(ids: readonly string[], readLine: () => number
 /** Scrolls a section into view, honouring reduced motion, and moves focus to its heading. */
 export function goToSection(sectionId: string, headingId: string) {
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
-  document
-    .getElementById(sectionId)
-    ?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  // An upward jump reveals the mobile header above the category bar.
+  section.toggleAttribute("data-jump-up", section.getBoundingClientRect().top < 0);
+  section.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
   document.getElementById(headingId)?.focus({ preventScroll: true });
 }

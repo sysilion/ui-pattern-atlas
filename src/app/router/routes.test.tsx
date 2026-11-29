@@ -60,7 +60,7 @@ describe("catalog page", () => {
     expect(count("전체")).toBe("447");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
-    expect(topics.map((link) => link.getAttribute("href"))).toEqual(
+    expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
       screen
         .getAllByRole("heading", { level: 2 })
         .map((heading) => `#${heading.closest("section")?.id}`),
@@ -100,6 +100,30 @@ describe("catalog page", () => {
     const results = screen.getByRole("region", { name: "검색 결과" });
     expect(within(results).getAllByRole("link")[0]).toHaveTextContent("모달 다이얼로그");
     expect(router.state.location.search).toBe("?q=%EB%AA%A8%EB%8B%AC");
+  });
+
+  it("keeps the topic menu when a suggestion is selected and filters without losing the query", async () => {
+    const router = renderAt("/");
+    await userEvent.click(screen.getByRole("button", { name: "알림" }));
+    const menu = within(screen.getByRole("navigation", { name: "주제 목차" }));
+    const resultLinks = () =>
+      within(screen.getByRole("region", { name: "검색 결과" })).getAllByRole("link");
+    const originalResults = resultLinks().map((link) => link.getAttribute("href"));
+    const firstTopic = menu.getAllByRole("link")[1]!;
+    const topicId = new URL((firstTopic as HTMLAnchorElement).href).searchParams.get("category");
+    const count = Number(firstTopic.lastElementChild?.textContent);
+    await userEvent.click(firstTopic);
+    expect(screen.getByRole("searchbox")).toHaveValue("알림");
+    expect(new URLSearchParams(router.state.location.search).get("category")).toBe(topicId);
+    expect(resultLinks()).toHaveLength(count);
+    const picker = screen.getByRole("combobox");
+    expect(picker).toHaveValue(topicId);
+    await userEvent.selectOptions(picker, within(picker).getAllByRole("option")[0]!);
+    expect(screen.getByRole("searchbox")).toHaveValue("알림");
+    await userEvent.click(
+      within(screen.getByRole("group", { name: "카테고리" })).getByRole("button", { name: "전체" }),
+    );
+    expect(resultLinks().map((link) => link.getAttribute("href"))).toEqual(originalResults);
   });
 
   it("keeps each keystroke in the search box while the URL catches up (Korean IME)", async () => {
@@ -303,6 +327,69 @@ describe("catalog page", () => {
 const siteHeader = () => within(screen.getAllByRole("banner")[0]!);
 
 describe("small-screen header", () => {
+  it("uses the full catalog bar height when its rows resize", () => {
+    const measurements = new Map<Element, () => void>();
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private readonly onResize: () => void) {}
+        observe(element: Element) {
+          measurements.set(element, this.onResize);
+        }
+        disconnect() {}
+      },
+    );
+    try {
+      renderAt("/?category=navigation");
+      const bar = screen.getByRole("navigation", { name: "둘러보기" });
+      const height = vi.spyOn(bar, "offsetHeight", "get");
+      for (const pixels of [114, 66]) {
+        height.mockReturnValue(pixels);
+        measurements.get(bar)?.();
+        expect(bar.parentElement?.style.getPropertyValue("--catalog-navigation-height")).toBe(
+          `${pixels}px`,
+        );
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([true, false])("tracks scroll direction only on mobile (mobile: %s)", (mobile) => {
+    const matchMedia = window.matchMedia.bind(window);
+    const media = vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      ...matchMedia(query),
+      matches: query === "(width < 40rem)" && mobile,
+    }));
+    const height = vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(3000);
+    function scrollTo(y: number) {
+      vi.stubGlobal("scrollY", y);
+      fireEvent.scroll(window);
+    }
+
+    try {
+      renderAt("/?q=toast");
+      const layout = screen.getByRole("banner").parentElement;
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+      scrollTo(400);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(397);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(375);
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+      scrollTo(3600);
+      scrollTo(3000 - window.innerHeight);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(-10);
+      scrollTo(0);
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+    } finally {
+      media.mockRestore();
+      height.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("offers the theme and a compact language menu on the catalog", async () => {
     renderAt("/");
     const user = userEvent.setup();
@@ -397,12 +484,30 @@ describe("mobile header navigation", () => {
 });
 
 describe("header search (⌘K)", () => {
-  it("is hidden on the catalog, where ⌘K focuses the main search box", async () => {
-    renderAt("/");
-    expect(screen.queryByRole("button", { name: /패턴 검색/ })).not.toBeInTheDocument();
-    await userEvent.keyboard("{Meta>}k{/Meta}");
-    expect(screen.getByRole("searchbox", { name: "UI 패턴 검색" })).toHaveFocus();
-  });
+  it.each(["Meta", "Control"])(
+    "opens the palette in place on the catalog with %s+K",
+    async (modifier) => {
+      const search = "?q=toast&category=components";
+      const router = renderAt(`/${search}`);
+      const catalogInput = screen.getByRole("searchbox");
+      expect(screen.queryByRole("button", { name: /패턴 검색/ })).not.toBeInTheDocument();
+      const scrollTo = vi.spyOn(window, "scrollTo");
+      try {
+        await userEvent.keyboard(`{${modifier}>}k{/${modifier}}`);
+        const dialog = screen.getByRole("dialog", { name: "패턴 검색" });
+        const input = within(dialog).getByRole("combobox");
+        expect(input).toHaveFocus();
+        await userEvent.type(input, "modal{ArrowDown}");
+        expect(catalogInput).toHaveValue("toast");
+        fireEvent(dialog, new Event("cancel", { cancelable: true }));
+        expect(dialog).not.toHaveAttribute("open");
+        expect(router.state.location.search).toBe(search);
+        expect(scrollTo).not.toHaveBeenCalled();
+      } finally {
+        scrollTo.mockRestore();
+      }
+    },
+  );
 
   it("opens from the header button, filters, and opens a pattern with the keyboard", async () => {
     const router = renderAt("/patterns/toast");
