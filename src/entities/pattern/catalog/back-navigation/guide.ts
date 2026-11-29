@@ -12,7 +12,19 @@ export const guide: PatternGuide = {
     "목록 내용이 그사이 크게 바뀌는 경우(새로 고침 안내)",
     "한 화면짜리 흐름",
   ],
-  alternatives: [{ name: "브레드크럼", slug: "breadcrumb", reason: "상위 단계로 올라갈 때" }],
+  alternatives: [
+    {
+      name: "히스토리 뒤로 가기",
+      slug: "history-back",
+      reason: "여러 진입 경로의 방문 순서를 따라 직전 화면으로 돌아갈 때",
+    },
+    {
+      name: "계층 뒤로 가기",
+      slug: "hierarchy-back",
+      reason: "진입 경로와 무관하게 상위 부모 화면으로 올라갈 때",
+    },
+    { name: "브레드크럼", slug: "breadcrumb", reason: "상위 단계로 올라갈 때" },
+  ],
   accessibility: [
     '뒤로 버튼은 "목록으로 돌아가기"처럼 어디로 가는지 이름에 담습니다.',
     "돌아오면 스크롤 위치를 되살리고 열었던 항목으로 포커스를 옮깁니다.",

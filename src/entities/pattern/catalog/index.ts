@@ -105,6 +105,8 @@ import { megaMenuPattern } from "@/entities/pattern/catalog/mega-menu/pattern";
 import { tableOfContentsPattern } from "@/entities/pattern/catalog/table-of-contents/pattern";
 import { backToTopPattern } from "@/entities/pattern/catalog/back-to-top/pattern";
 import { backNavigationPattern } from "@/entities/pattern/catalog/back-navigation/pattern";
+import { historyBackPattern } from "@/entities/pattern/catalog/history-back/pattern";
+import { hierarchyBackPattern } from "@/entities/pattern/catalog/hierarchy-back/pattern";
 import { horizontalScrollPattern } from "@/entities/pattern/catalog/horizontal-scroll/pattern";
 import { readMorePattern } from "@/entities/pattern/catalog/read-more/pattern";
 import { disclosurePattern } from "@/entities/pattern/catalog/disclosure/pattern";
@@ -516,6 +518,8 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   tableOfContentsPattern,
   backToTopPattern,
   backNavigationPattern,
+  historyBackPattern,
+  hierarchyBackPattern,
   horizontalScrollPattern,
   readMorePattern,
   disclosurePattern,

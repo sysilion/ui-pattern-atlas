@@ -827,6 +827,20 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         group: "",
       },
       {
+        nameKo: "히스토리 뒤로 가기",
+        name: "History Back",
+        description: "방문한 순서대로 직전 화면으로 돌아가기",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "계층 뒤로 가기",
+        name: "Hierarchy Back",
+        description: "진입 경로와 무관하게 현재 화면의 상위 계층으로 이동",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "가로 스크롤",
         name: "Horizontal Scroll",
         description: "넓은 콘텐츠를 좌우로 탐색",

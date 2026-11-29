@@ -11,6 +11,16 @@
   ],
   "alternatives": [
     {
+      "name": "History Back",
+      "slug": "history-back",
+      "reason": "Returning along the chronological visit stack across entry points."
+    },
+    {
+      "name": "Hierarchy Back",
+      "slug": "hierarchy-back",
+      "reason": "Moving one level up to the structural parent regardless of entry path."
+    },
+    {
       "name": "Breadcrumb",
       "slug": "breadcrumb",
       "reason": "Going up a level."

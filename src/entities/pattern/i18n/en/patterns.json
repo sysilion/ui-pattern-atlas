@@ -135,6 +135,14 @@
     "summary": "Going back to where you were, with the list's scroll restored.",
     "description": "Back navigation restores the scroll position and opened item when people return from a detail screen to a list, so they continue instead of searching again from the top."
   },
+  "history-back": {
+    "summary": "Returning to the previous screen in visit order.",
+    "description": "History back steps backward through the chronological stack of screens the user actually visited. Whether they arrived from search, a notification, or a related item, it returns them to the exact screen they just left."
+  },
+  "hierarchy-back": {
+    "summary": "Moving one level up in the hierarchy, regardless of how you arrived.",
+    "description": "Hierarchy back (Up navigation) moves strictly one level up in the app's information architecture regardless of the entry path. Even when a user lands on a deep screen from a notification or shared link, it takes them cleanly to the parent category or list."
+  },
   "horizontal-scroll": {
     "summary": "Browsing wide content sideways.",
     "description": "Horizontal scroll lays several cards in a row that people browse sideways: swiped by hand, or moved one screen at a time with previous and next buttons on wide screens."

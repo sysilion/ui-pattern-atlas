@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BackNavigationDemo } from "@/entities/pattern/catalog/back-navigation/BackNavigationDemo";
 import { BackToTopDemo } from "@/entities/pattern/catalog/back-to-top/BackToTopDemo";
 import { BottomTabBarDemo } from "@/entities/pattern/catalog/bottom-tab-bar/BottomTabBarDemo";
+import { HierarchyBackDemo } from "@/entities/pattern/catalog/hierarchy-back/HierarchyBackDemo";
+import { HistoryBackDemo } from "@/entities/pattern/catalog/history-back/HistoryBackDemo";
 import { HorizontalScrollDemo } from "@/entities/pattern/catalog/horizontal-scroll/HorizontalScrollDemo";
 import { InfiniteScrollDemo } from "@/entities/pattern/catalog/infinite-scroll/InfiniteScrollDemo";
 import { LoadMoreDemo } from "@/entities/pattern/catalog/load-more/LoadMoreDemo";
@@ -162,6 +164,48 @@ describe("BackNavigation", () => {
     await user.click(screen.getByRole("button", { name: "목록으로 돌아가기" }));
     expect(screen.getByRole("list", { name: "공지 목록" }).scrollTop).toBe(150);
     expect(screen.getByRole("button", { name: "공지 7" })).toHaveFocus();
+  });
+});
+
+describe("HistoryBack", () => {
+  it("pops screens in visit order and follows the user's new path", async () => {
+    const user = userEvent.setup();
+    render(<HistoryBackDemo />);
+    expect(screen.getByRole("heading", { name: "휴대용 케이스" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "무선 이어폰 화면으로 뒤로 가기" }));
+    expect(screen.getByRole("heading", { name: "무선 이어폰" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "검색 화면으로 뒤로 가기" }));
+    expect(screen.getByRole("heading", { name: "검색" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "이전 방문 화면 없음" })).toBeDisabled();
+
+    // Navigating directly from 검색 to 휴대용 케이스 makes 검색 the new history target.
+    await user.click(screen.getByRole("button", { name: "휴대용 케이스" }));
+    expect(screen.getByRole("button", { name: "검색 화면으로 뒤로 가기" })).toBeEnabled();
+    expect(screen.getByLabelText("방문 기록")).toHaveTextContent("방문 기록: 검색 → 휴대용 케이스");
+  });
+});
+
+describe("HierarchyBack", () => {
+  it("moves up parent levels from a deep link until reaching root", async () => {
+    const user = userEvent.setup();
+    render(<HierarchyBackDemo />);
+    expect(screen.getByText("알림으로 바로 열림")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "무선 이어폰" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "상위 이어폰 화면으로 이동" }));
+    expect(screen.getByRole("heading", { name: "이어폰" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "상위 음향 화면으로 이동" }));
+    expect(screen.getByRole("heading", { name: "음향" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "상위 홈 화면으로 이동" }));
+    expect(screen.getByRole("heading", { name: "홈" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "상위 화면 없음" })).toBeDisabled();
+
+    // Re-entering via deep link restores the full hierarchy path.
+    await user.click(screen.getByRole("button", { name: "알림으로 무선 이어폰 바로 열기" }));
+    expect(screen.getByText("알림으로 바로 열림")).toBeInTheDocument();
+    expect(screen.getByLabelText("계층 경로")).toHaveTextContent(
+      "계층: 홈 › 음향 › 이어폰 › 무선 이어폰",
+    );
   });
 });
 

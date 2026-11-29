@@ -44883,3 +44883,195 @@
     opacity: 0;
   }
 }
+
+/* History back: 휴대용 케이스 → ← 무선 이어폰 → ← 검색, popping the visit trail. */
+.thumb-histb-cursor {
+  animation-name: thumb-histb-cursor;
+}
+.thumb-histb-s1 {
+  animation-name: thumb-histb-s1;
+}
+.thumb-histb-s2 {
+  animation-name: thumb-histb-s2;
+}
+.thumb-histb-s3 {
+  animation-name: thumb-histb-s3;
+}
+@keyframes thumb-histb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(38px, 14px) scale(1);
+  }
+  21% {
+    transform: translate(38px, 14px) scale(0.75);
+  }
+  24% {
+    transform: translate(38px, 14px) scale(1);
+  }
+  34% {
+    transform: translate(64px, 34px) scale(1);
+  }
+  46% {
+    transform: translate(38px, 14px) scale(1);
+  }
+  49% {
+    transform: translate(38px, 14px) scale(0.75);
+  }
+  52% {
+    transform: translate(38px, 14px) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-histb-s1 {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  93% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-histb-s2 {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  49% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-histb-s3 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  51%,
+  93% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Hierarchy back: deep-linked 무선 이어폰 → ← 이어폰 → ← 음향 along IA hierarchy. */
+.thumb-hierb-cursor {
+  animation-name: thumb-hierb-cursor;
+}
+.thumb-hierb-s1 {
+  animation-name: thumb-hierb-s1;
+}
+.thumb-hierb-s2 {
+  animation-name: thumb-hierb-s2;
+}
+.thumb-hierb-s3 {
+  animation-name: thumb-hierb-s3;
+}
+@keyframes thumb-hierb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(36px, 14px) scale(1);
+  }
+  21% {
+    transform: translate(36px, 14px) scale(0.75);
+  }
+  24% {
+    transform: translate(36px, 14px) scale(1);
+  }
+  34% {
+    transform: translate(64px, 34px) scale(1);
+  }
+  46% {
+    transform: translate(36px, 14px) scale(1);
+  }
+  49% {
+    transform: translate(36px, 14px) scale(0.75);
+  }
+  52% {
+    transform: translate(36px, 14px) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-hierb-s1 {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  93% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-hierb-s2 {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  49% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-hierb-s3 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  51%,
+  93% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}

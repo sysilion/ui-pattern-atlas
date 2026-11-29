@@ -99,6 +99,20 @@
     "jump to the top of the page"
   ],
   "back-navigation": ["back button", "scroll restoration", "back to list"],
+  "history-back": [
+    "temporal back",
+    "history navigation",
+    "browser back",
+    "previous screen",
+    "go back in visit order"
+  ],
+  "hierarchy-back": [
+    "hierarchical back",
+    "up navigation",
+    "parent navigation",
+    "go up a level",
+    "return to parent category from a deep link"
+  ],
   "horizontal-scroll": ["horizontal list", "card row", "carousel row", "slider row"],
   "tabs": ["tab menu", "tab bar", "tablist"],
   "accordion": [
