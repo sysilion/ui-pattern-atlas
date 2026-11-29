@@ -111,7 +111,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Links** (`textLinkClassName`): ink text, `rule-strong` underline that turns ink on hover.
   **Navigation links** (`navLinkClassName`): graphite, ink on hover, no underline.
 - **Catalog navigation**: a sticky row of category tabs (All, Components, Screen patterns,
-  Design styles, UX psychology, UI comparisons), each with its entry count in `micro` after the
+  UX psychology, Design styles, UI comparisons), each with its entry count in `micro` after the
   name. Only the selected tab has a `marker` background. While browsing, a topic index sits in
   a left column on wide screens: every topic on the page with its count, the current one on a
   `field` background with a `marker` dot, and the full topic index at the end. Narrower

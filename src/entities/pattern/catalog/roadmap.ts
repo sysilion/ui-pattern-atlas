@@ -36,16 +36,16 @@ export function comparisonSlug(entry: RoadmapEntry): string {
 // Components are named by what they are (a button, a list); situations by when they appear
 // (the first run, finishing a task). A new topic goes to whichever question its name answers.
 const SITUATION_TOPICS: readonly string[] = [
-  "onboarding",
-  "completion",
-  "empty-error",
-  "reaction-share",
   "ai",
+  "completion",
   "pricing-display",
-  "search-discovery",
-  "auth",
   "checkout",
+  "reaction-share",
+  "search-discovery",
+  "onboarding",
+  "auth",
   "settings",
+  "empty-error",
   "risky-actions",
   "leave-return",
 ];
@@ -62,15 +62,15 @@ export const CATALOG_SECTIONS = [
     includes: (topic) => SITUATION_TOPICS.includes(topic.id),
   },
   {
-    id: "styles",
-    label: "디자인 스타일",
-    includes: (topic) => topic.id === "design-style" || topic.id === "typography-style",
-  },
-  {
     id: "ux-psychology",
     label: "UX 심리",
     includes: (topic) =>
-      ["dark-patterns", "ux-laws", "cognitive-bias", "pricing-psychology"].includes(topic.id),
+      ["ux-laws", "dark-patterns", "cognitive-bias", "pricing-psychology"].includes(topic.id),
+  },
+  {
+    id: "styles",
+    label: "디자인 스타일",
+    includes: (topic) => topic.id === "design-style" || topic.id === "typography-style",
   },
   { id: "ui-comparison", label: "헷갈리는 UI", includes: (topic) => topic.kind === "비교" },
 ] as const satisfies readonly {
