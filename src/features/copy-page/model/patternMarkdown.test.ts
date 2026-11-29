@@ -75,6 +75,18 @@ describe("loadPatternMarkdown", () => {
     expect(markdown).not.toContain("## Implementation");
     expect(markdown).toContain("## Accessibility");
   });
+
+  it("includes the reconstructed service example and official source link when present", async () => {
+    const markdown = await loadPatternMarkdown(
+      requirePattern("hicks-law"),
+      "https://atlas.example/concepts/hicks-law",
+    );
+
+    expect(markdown).toContain(
+      "Service example: 구글 · 첫 화면에 검색창 하나만 두기 (공식 동작을 바탕으로 재구성한 예시)",
+    );
+    expect(markdown).toContain("[Google 검색 고객센터](https://support.google.com/websearch)");
+  });
 });
 
 describe("English page copy", () => {

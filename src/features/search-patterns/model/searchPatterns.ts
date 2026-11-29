@@ -46,8 +46,12 @@ function scoreToken(pattern: Pattern, token: string): number {
   if (aliases.includes(token)) return SCORE.exactAlias;
   if (names.some((name) => name.includes(token))) return SCORE.nameContains;
   if (aliases.some((alias) => alias.includes(token))) return SCORE.aliasContains;
+  if (pattern.example && normalizeSearchText(pattern.example.service).includes(token))
+    return SCORE.aliasContains;
 
   if (normalizeSearchText(pattern.summary).includes(token)) return SCORE.summary;
+  if (pattern.example && normalizeSearchText(pattern.example.title).includes(token))
+    return SCORE.summary;
   if (normalizeSearchText(pattern.description).includes(token)) return SCORE.description;
 
   const category = getCategory(pattern.category);

@@ -32,4 +32,20 @@ describe("PatternDetail", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     expect(loadGuide).toHaveBeenCalledTimes(2);
   });
+
+  it("shows the reconstructed service example notice and official guide link for UX law examples", async () => {
+    const hicksLaw = findPatternBySlug("hicks-law");
+    if (!hicksLaw) throw new Error("Missing pattern: hicks-law");
+
+    render(
+      <MemoryRouter initialEntries={["/concepts/hicks-law"]}>
+        <PatternDetail pattern={hicksLaw} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("구글 · 첫 화면에 검색창 하나만 두기")).toBeInTheDocument();
+    expect(screen.getByText("공식 동작을 바탕으로 재구성한 예시")).toBeInTheDocument();
+    const link = await screen.findByRole("link", { name: "Google 검색 고객센터" });
+    expect(link).toHaveAttribute("href", "https://support.google.com/websearch");
+  });
 });

@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1927년 심리학자 블루마 자이가르닉(Bluma Zeigarnik)의 연구에서 이름을 따왔어요. 식당 종업원이 계산 전 주문은 잘 기억하다가 계산이 끝나면 잊는다는 관찰에서 시작된 것으로 알려져 있어요.",
+  example: {
+    commentary:
+      "프로필 상단에 현재 완성도와 비어 있는 마지막 한 단계를 함께 보여 줘요. 끝내지 못한 칸이 눈에 보이면 자연스럽게 마저 채워 두고 싶어져요.",
+    sourceLabel: "LinkedIn 공식 고객센터",
+    sourceUrl: "https://www.linkedin.com/help/linkedin",
+  },
   whenToUse: [
     "프로필, 설정 체크리스트처럼 단계가 있는 일",
     "남은 일이 무엇인지 보여 줄 때",

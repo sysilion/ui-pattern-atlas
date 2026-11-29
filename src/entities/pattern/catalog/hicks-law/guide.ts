@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1952년 영국 심리학자 윌리엄 에드먼드 힉(William Edmund Hick)과 미국 심리학자 레이 하이먼(Ray Hyman)의 실험에서 이름을 따왔어요. 그래서 힉-하이먼 법칙이라고도 해요.",
+  example: {
+    commentary:
+      "첫 화면에서 수많은 메뉴와 링크를 덜어 내고 검색창 하나에 집중하게 해, 들어오자마자 망설이지 않고 바로 검색을 시작할 수 있어요. 위 ‘선택지 12개 / 묶어서 4개’ 탭에서는 선택 구조 자체도 함께 비교해 볼 수 있어요.",
+    sourceLabel: "Google 검색 고객센터",
+    sourceUrl: "https://support.google.com/websearch",
+  },
   whenToUse: [
     "메뉴, 고객센터 첫 화면처럼 첫 선택을 고르게 할 때",
     "선택지를 묶을지 펼칠지 정할 때",

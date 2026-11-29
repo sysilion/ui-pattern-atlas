@@ -100,6 +100,8 @@ const ko = {
     similar: "비슷한 패턴",
     aliases: "다른 이름",
     origin: "이름의 유래",
+    serviceExample: "서비스 예시",
+    reconstructedExample: "공식 동작을 바탕으로 재구성한 예시",
     planned: "(준비 중)",
     implementationNote:
       "React 19, TypeScript, Tailwind CSS v4 기준이며 UI 라이브러리 없이 동작합니다. 컴포넌트 파일 하나만 복사해도 됩니다.",
@@ -247,6 +249,8 @@ const en: Messages = {
     similar: "Similar patterns",
     aliases: "Also called",
     origin: "Word origin",
+    serviceExample: "Service example",
+    reconstructedExample: "Reconstructed from official behavior",
     planned: "(planned)",
     implementationNote:
       "Built for React 19, TypeScript, and Tailwind CSS v4, with no UI library. Copying the component file alone is enough.",

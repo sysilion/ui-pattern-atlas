@@ -6,8 +6,12 @@ export const peakEndRulePattern: Pattern = {
   kind: "concept",
   name: "Peak-End Rule",
   nameKo: "피크엔드 법칙",
-  aliases: ["피크 엔드 규칙", "절정과 끝", "peak-end rule", "memory bias"],
+  aliases: ["피크 엔드 규칙", "절정과 끝", "듀오링고", "Duolingo", "peak-end rule", "memory bias"],
   category: "ux-laws",
+  example: {
+    service: "듀오링고",
+    title: "마지막 문제 뒤 완료 축하 화면",
+  },
   summary: "가장 강한 순간과 끝이 기억을 정한다",
   description:
     "사람들은 경험 전체의 평균보다 가장 강렬했던 순간과 마지막 순간으로 그 경험을 기억한다는 원리입니다. 결제, 배송 완료처럼 끝나는 화면을 챙기면 전체가 좋게 기억됩니다.",

@@ -1812,37 +1812,65 @@
   "hicks-law": {
     "summary": "More choices make decisions slower.",
     "description": "Hick's law says that the more options there are, the longer it takes to choose one. Grouping the most-used items first and showing fewer options at once helps people choose quickly.",
-    "aliases": ["Hick-Hyman law", "choice reaction time"]
+    "aliases": ["Hick-Hyman law", "choice reaction time", "Google"],
+    "example": {
+      "service": "Google",
+      "title": "Starting with a single search box"
+    }
   },
   "fitts-law": {
     "summary": "Large, near buttons are easy to press.",
     "description": "Fitts's law says the larger and closer a target is, the faster and more accurately it can be pressed. Make frequently used main buttons large and place them where a finger or cursor reaches easily.",
-    "aliases": ["Fitts law", "target size", "target distance"]
+    "aliases": ["Fitts law", "target size", "target distance", "YouTube", "video player"],
+    "example": {
+      "service": "YouTube",
+      "title": "Tiny corner controls vs. large center play"
+    }
   },
   "jakobs-law": {
     "summary": "People expect things to work the way they're used to.",
     "description": "Jakob's law says people spend most of their time on other services, so they expect yours to work the same way. Keeping familiar places for things like the logo, search, and cart lets people use it without learning.",
-    "aliases": ["Jakob's law of internet UX", "conventions", "familiarity"]
+    "aliases": ["Jakob's law of internet UX", "conventions", "familiarity", "Instagram Reels"],
+    "example": {
+      "service": "Instagram Reels",
+      "title": "Familiar vertical swipe and right rail"
+    }
   },
   "von-restorff-effect": {
     "summary": "The one that stands out is remembered.",
     "description": "The Von Restorff effect says that among similar things, the one that looks different stands out and is remembered. Set apart only the one thing people must notice with color, size, or a border, and keep the rest the same.",
-    "aliases": ["isolation effect", "von Restorff"]
+    "aliases": ["isolation effect", "von Restorff", "Spotify"],
+    "example": {
+      "service": "Spotify",
+      "title": "One standout green play button"
+    }
   },
   "peak-end-rule": {
     "summary": "The most intense moment and the end shape the memory.",
     "description": "The peak-end rule says people remember an experience by its most intense moment and its end rather than the average of the whole. Taking care of ending screens, such as payment and delivery complete, makes the whole thing remembered well.",
-    "aliases": ["peak-end", "memory bias"]
+    "aliases": ["peak-end", "memory bias", "Duolingo"],
+    "example": {
+      "service": "Duolingo",
+      "title": "Celebration screen after the final question"
+    }
   },
   "zeigarnik-effect": {
     "summary": "Unfinished tasks keep coming to mind.",
     "description": "The Zeigarnik effect says unfinished tasks stay in memory longer than finished ones and make people want to wrap them up. Showing progress and what's left helps people complete settings or a profile.",
-    "aliases": ["open loops", "unfinished task effect", "Zeigarnik"]
+    "aliases": ["open loops", "unfinished task effect", "Zeigarnik", "LinkedIn"],
+    "example": {
+      "service": "LinkedIn",
+      "title": "Finishing the last profile step"
+    }
   },
   "choice-overload": {
     "summary": "With many hard-to-compare options, people put off deciding.",
     "description": "Choice overload is the tendency to put off deciding when there are too many options that are hard to compare. Showing fewer options first and narrowing them with recommendations or filters makes deciding easier.",
-    "aliases": ["paradox of choice", "choice paralysis"]
+    "aliases": ["paradox of choice", "choice paralysis", "Netflix"],
+    "example": {
+      "service": "Netflix",
+      "title": "Narrowing choices with Today's Top 10"
+    }
   },
   "loss-aversion": {
     "summary": "Losses weigh more than gains of the same size.",

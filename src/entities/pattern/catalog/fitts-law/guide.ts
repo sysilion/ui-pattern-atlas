@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1954년 미국 심리학자 폴 피츠(Paul Fitts)가 발표한 연구에서 이름을 따왔어요. 미 공군에서 조종석 조작 장치를 연구하던 항공 심리학자였어요.",
+  example: {
+    commentary:
+      "유튜브 플레이어는 하단 구석의 작은 재생 버튼뿐 아니라 화면 한가운데 큼직한 재생 버튼과 양옆 넓은 10초 이동 영역을 함께 제공해요. 두 방식을 번갈아 눌러 보면 버튼 크기와 손 이동 거리가 조작 속도를 얼마나 바꾸는지 바로 느낄 수 있어요.",
+    sourceLabel: "YouTube 공식 고객센터",
+    sourceUrl: "https://support.google.com/youtube",
+  },
   whenToUse: [
     "결제, 보내기처럼 주요 버튼의 크기와 위치를 정할 때",
     "모바일에서 엄지가 닿는 영역을 고려할 때",

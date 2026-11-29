@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "대니얼 카너먼(Daniel Kahneman)과 동료들이 1990년대에 발표한 연구에서 정리된 이름이에요. 경험의 가장 강한 순간(peak)과 끝(end)이 기억을 좌우한다는 뜻이에요.",
+  example: {
+    commentary:
+      "레슨의 마지막 문제를 끝내자마자 완료 축하와 획득 XP, 연속 학습 기록을 한눈에 띄워 줘요. 마무리 순간을 기분 좋게 남기면 학습 전체가 긍정적으로 기억돼요.",
+    sourceLabel: "Duolingo 공식 고객센터",
+    sourceUrl: "https://support.duolingo.com/hc/",
+  },
   whenToUse: [
     "완료 화면, 배송 완료 알림을 설계할 때",
     "긴 흐름의 마지막 단계를 다듬을 때",

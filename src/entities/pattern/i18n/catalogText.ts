@@ -4,13 +4,14 @@ import { PATTERNS } from "@/entities/pattern/catalog";
 import type { RoadmapEntry, RoadmapTopic } from "@/entities/pattern/catalog/roadmap";
 import { patternForRoadmapEntry } from "@/entities/pattern/catalog/roadmapLinks";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
-import type { GuideLoader, Pattern } from "@/entities/pattern/model/pattern";
+import type { GuideLoader, Pattern, PatternExampleSummary } from "@/entities/pattern/model/pattern";
 
 /** What cards and search show for a pattern, in one language. */
 export interface PatternText {
   readonly summary: string;
   readonly description: string;
   readonly aliases: readonly string[];
+  readonly example?: PatternExampleSummary;
 }
 
 export interface TopicText {
@@ -75,6 +76,7 @@ export function localizePattern(pattern: Pattern, locale: Locale): Pattern {
       summary: text.summary,
       description: text.description,
       aliases: text.aliases,
+      example: text.example ?? pattern.example,
       loadGuide: englishGuideLoader(pattern.slug) ?? pattern.loadGuide,
     };
     localizedCopies.set(pattern, copy);
