@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 
+export type StickyHeaderMode = "fixed" | "sticky" | "hybrid";
+
 /** Follow the scroll container that owns the sticky header, or the page if omitted. */
 export function useStickyHeaderScroll(
   scrollRef?: RefObject<HTMLElement | null>,
@@ -49,22 +51,27 @@ export interface StickyHeaderProps {
   /** Adds a divider and shadow once content scrolls under it. */
   readonly scrolled: boolean;
   readonly hiddenOnScroll?: boolean;
+  /** Use `fixed` to pin to the viewport from the start, or `sticky` to dock when reaching the top. */
+  readonly position?: "sticky" | "fixed";
 }
 
 /**
- * Header that stays at the top while the content scrolls (position: sticky). A shadow
- * appears only once something is underneath, so it does not look heavy at rest. Keep it
- * short; tall sticky headers eat the screen on phones.
+ * Header that pins at the top during scroll. Supports fixed (always pinned), sticky (docks
+ * once it reaches the top edge), and hybrid (hides on downward scroll and reveals on upward
+ * scroll) patterns. Keep it short; tall pinned headers eat the screen on phones.
  */
 export function StickyHeader({
   title,
   action,
   scrolled,
   hiddenOnScroll = false,
+  position = "sticky",
 }: StickyHeaderProps) {
   return (
     <header
-      className={`sticky top-0 z-10 flex h-12 items-center justify-between bg-white/95 px-4 backdrop-blur transition-[translate,box-shadow] duration-200 has-focus-visible:translate-y-0 has-[select:open]:translate-y-0 motion-reduce:transition-none ${
+      className={`${
+        position === "fixed" ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } z-10 flex h-12 items-center justify-between bg-white/95 px-4 backdrop-blur transition-[translate,box-shadow] duration-200 has-focus-visible:translate-y-0 has-[select:open]:translate-y-0 motion-reduce:transition-none ${
         hiddenOnScroll ? "-translate-y-full shadow-none" : ""
       } ${
         scrolled && !hiddenOnScroll

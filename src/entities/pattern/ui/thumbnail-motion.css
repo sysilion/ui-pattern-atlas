@@ -12849,6 +12849,9 @@
 .thumb-sh-mode {
   animation-name: thumb-sh-mode;
 }
+.thumb-sh-banner {
+  animation-name: thumb-sh-banner;
+}
 .thumb-sh-header {
   animation-name: thumb-sh-header;
 }
@@ -12856,76 +12859,127 @@
   0%,
   100% {
     opacity: 0;
-    transform: translate(90px, 88px);
+    transform: translate(88px, 86px);
   }
-  6% {
+  5% {
     opacity: 1;
-    transform: translate(90px, 88px);
+    transform: translate(88px, 86px);
   }
-  19% {
-    transform: translate(90px, 58px);
+  18% {
+    transform: translate(88px, 56px);
   }
-  31%,
-  36% {
-    transform: translate(117px, 12px);
+  28%,
+  34% {
+    transform: translate(88px, 12px);
   }
-  44% {
-    transform: translate(93px, 92px);
+  40% {
+    transform: translate(88px, 86px);
   }
-  60%,
-  67% {
-    transform: translate(93px, 47px);
+  54% {
+    transform: translate(88px, 50px);
   }
-  77% {
+  62%,
+  68% {
+    transform: translate(133px, 12px);
+  }
+  73% {
+    transform: translate(88px, 86px);
+  }
+  82% {
+    transform: translate(88px, 50px);
+  }
+  92% {
     opacity: 1;
-    transform: translate(93px, 82px);
+    transform: translate(88px, 82px);
   }
-  85%,
+  97%,
   99% {
     opacity: 0;
-    transform: translate(93px, 82px);
+    transform: translate(88px, 82px);
   }
 }
 @keyframes thumb-sh-mode {
   0%,
-  34%,
+  31%,
   100% {
     transform: translateX(0);
   }
-  36%,
-  96% {
+  33%,
+  65% {
     transform: translateX(100%);
+  }
+  67%,
+  97% {
+    transform: translateX(200%);
+  }
+}
+@keyframes thumb-sh-banner {
+  0%,
+  31%,
+  65%,
+  100% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  33%,
+  41% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  48%,
+  63% {
+    opacity: 1;
+    transform: translateY(-15px);
   }
 }
 @keyframes thumb-sh-list {
   0%,
-  6%,
+  5%,
   100% {
     transform: translateY(0);
   }
-  19%,
-  44% {
-    transform: translateY(-26px);
+  18%,
+  31% {
+    transform: translateY(-28px);
   }
-  60%,
-  67% {
+  33%,
+  41% {
+    transform: translateY(15px);
+  }
+  54%,
+  73% {
+    transform: translateY(-42px);
+  }
+  82%,
+  85% {
     transform: translateY(-78px);
   }
-  77%,
-  96% {
-    transform: translateY(-36px);
+  92%,
+  97% {
+    transform: translateY(-42px);
   }
 }
 @keyframes thumb-sh-header {
   0%,
-  45%,
-  72%,
+  31%,
   100% {
     transform: translateY(0);
   }
-  50%,
-  67% {
-    transform: translateY(-100%);
+  33%,
+  41% {
+    transform: translateY(15px);
+  }
+  48%,
+  73% {
+    transform: translateY(0);
+  }
+  78%,
+  85% {
+    transform: translateY(-17px);
+  }
+  90%,
+  97% {
+    transform: translateY(0);
   }
 }
 /* Sticky action bar: the page scrolls under the bar; 장바구니 담기 → 담았어요. */

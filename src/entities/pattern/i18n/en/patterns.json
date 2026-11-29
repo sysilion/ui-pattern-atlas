@@ -578,10 +578,11 @@
     "aliases": ["password meter", "strength indicator", "password strength"]
   },
   "sticky-header": {
-    "summary": "A header that stays visible or returns when you scroll up.",
-    "description": "Compare two ways to keep the order title and filter within reach. Pin the header throughout the list, or hide it on downward scroll and reveal it on upward scroll.",
+    "summary": "A header pinned with Fixed, Sticky, or Hybrid scroll behavior.",
+    "description": "Compare three header pinning modes on the same list: Fixed stays at the top from the start, Sticky docks once scrolled past the summary banner, and Hybrid hides on downward scroll and returns on upward scroll.",
     "aliases": [
       "fixed header",
+      "hybrid header",
       "sticky top bar",
       "pinned header",
       "auto-hide header",

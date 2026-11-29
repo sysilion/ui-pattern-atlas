@@ -8,17 +8,20 @@ export const stickyHeaderPattern: Pattern = {
   aliases: [
     "상단 고정",
     "스티키 헤더",
+    "하이브리드 헤더",
     "자동 숨김 헤더",
     "스크롤 헤더",
-    "hide on scroll",
+    "도달 시 고정",
     "fixed header",
+    "hybrid header",
+    "hide on scroll",
     "sticky top bar",
   ],
   category: "layout",
-  summary: "항상 보이거나 위로 스크롤하면 돌아오는 헤더",
+  summary: "Fixed·Sticky·Hybrid 방식으로 스크롤에 반응해 상단에 고정되는 헤더",
   description:
-    "주문 내역에서 제목과 필터를 항상 표시하거나, 목록을 내릴 때 숨기고 다시 올릴 때 표시합니다. 두 방식을 같은 목록에서 비교할 수 있습니다.",
-  tags: [...BASE_TAGS, "position: sticky", "Scroll"],
+    "처음부터 맨 위에 고정하는 Fixed, 원래 자리에 있다가 상단에 닿으면 붙는 Sticky, 아래로 내릴 때 숨기고 위로 올리면 다시 나타나는 Hybrid 방식을 같은 목록에서 비교합니다.",
+  tags: [...BASE_TAGS, "position: sticky", "position: fixed", "Hybrid", "Scroll"],
   loadGuide: () => import("@/entities/pattern/catalog/sticky-header/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/sticky-header/StickyHeaderDemo").then(

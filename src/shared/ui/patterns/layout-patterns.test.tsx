@@ -16,25 +16,39 @@ import { ZPatternDemo } from "@/entities/pattern/catalog/z-pattern/ZPatternDemo"
 import { ResponsiveGrid } from "@/shared/ui/patterns/responsive-grid/ResponsiveGrid";
 
 describe("StickyHeader", () => {
-  it("preserves the list position and reveals the header on upward scroll in auto-hide mode", async () => {
+  it("compares Fixed, Sticky, and Hybrid modes while preserving list position", async () => {
     render(<StickyHeaderDemo />);
     const list = screen.getByRole("region", { name: "주문 목록" });
     const header = screen.getByRole("banner");
     Object.defineProperty(list, "scrollHeight", { value: 640 });
-    Object.defineProperty(list, "clientHeight", { value: 208 });
+    Object.defineProperty(list, "clientHeight", { value: 192 });
     const scroll = (top: number) => fireEvent.scroll(list, { target: { scrollTop: top } });
+
+    expect(screen.getByRole("button", { name: "Fixed" })).toHaveAttribute("aria-pressed", "true");
     scroll(80);
     expect(header).not.toHaveClass("-translate-y-full");
-    await userEvent.click(screen.getByRole("button", { name: "위로 스크롤하면 표시" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Fixed");
+
+    await userEvent.click(screen.getByRole("button", { name: "Sticky" }));
     expect(list.scrollTop).toBe(80);
+    expect(list.firstElementChild).toHaveTextContent("이번 달 주문 14건");
+    scroll(10);
+    expect(screen.getByRole("status")).toHaveTextContent("원래 자리");
+    scroll(60);
+    expect(screen.getByRole("status")).toHaveTextContent("상단에 닿아");
+
+    await userEvent.click(screen.getByRole("button", { name: "Hybrid" }));
+    expect(list.scrollTop).toBe(60);
     scroll(120);
     expect(header).toHaveClass("-translate-y-full");
     scroll(118);
     expect(header).toHaveClass("-translate-y-full");
     scroll(105);
     expect(header).not.toHaveClass("-translate-y-full");
+    expect(screen.getByRole("status")).toHaveTextContent("다시 나타났어요");
+
     scroll(150);
-    await userEvent.click(screen.getByRole("button", { name: "항상 표시" }));
+    await userEvent.click(screen.getByRole("button", { name: "Fixed" }));
     expect(header).not.toHaveClass("-translate-y-full");
     await userEvent.selectOptions(screen.getByRole("combobox"), "배송 완료");
     expect(

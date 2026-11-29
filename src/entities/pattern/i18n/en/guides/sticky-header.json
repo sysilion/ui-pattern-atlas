@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "The title, filters, and search are needed all the time on a long list.",
-    "On a small screen, make room while reading down the list and bring the filter back on upward scroll.",
-    "The header is short, a single line."
+    "Fixed: global navigation or search that must stay reachable from any scroll position.",
+    "Sticky: filters or section tabs placed under a banner or summary that dock only while scrolling through content.",
+    "Hybrid: small screens where hiding the header while reading down and revealing it on upward scroll saves space."
   ],
   "whenNotToUse": [
     "The list is too short to need scrolling.",
-    "Long reading-focused texts (use the screen fully).",
-    "Multi-line headers on small screens."
+    "Long reading-focused articles where a Fixed header continuously covers screen space.",
+    "Multi-line tall headers pinned on small screens."
   ],
   "alternatives": [
     {
@@ -22,9 +22,9 @@
     }
   ],
   "accessibility": [
-    "It uses position: sticky, so the document flow and reading order stay the same.",
-    "Add scroll-margin-top so the fixed header doesn't cover headings when jumping to anchors.",
-    "Reveal the header when it receives keyboard focus and switch instantly when reduced motion is requested.",
+    "position: sticky preserves document flow and reading order; position: fixed requires top spacing so content is not covered.",
+    "Add scroll-margin-top so the pinned header does not cover headings when jumping to anchors.",
+    "In Hybrid mode, reveal the hidden header when keyboard focus enters and switch instantly under reduced motion.",
     "The title inside the header is the screen's name, so it's an h element."
   ]
 }

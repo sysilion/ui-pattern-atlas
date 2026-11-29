@@ -15,3 +15,4 @@ type Story = StoryObj<typeof meta>;
 export const AtTop: Story = {};
 export const Scrolled: Story = { args: { scrolled: true } };
 export const HiddenOnScroll: Story = { args: { scrolled: true, hiddenOnScroll: true } };
+export const Fixed: Story = { args: { scrolled: true, position: "fixed" } };
