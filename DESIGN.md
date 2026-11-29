@@ -152,8 +152,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Search**: the catalog opens with a centred search box and no visible title (the `h1` is
   screen-reader only). The box scrolls with the page. Once it scrolls out of view, a search
   button in the sticky category row returns to the box and focuses it, keeping the query and
-  category. Back to top returns to the heading. Other pages put a search button in the header that opens a command
-  palette with ⌘K / Ctrl+K: type, ↑/↓, Enter to open.
+  category. Back to top returns to the heading. On every page, ⌘K / Ctrl+K opens the search palette
+  at the current scroll position. Outside the catalog, the header also has a button for the palette.
 - **Focus**: 2px `ink` outline with 2px offset on every focusable element.
 
 ## Imagery and icons

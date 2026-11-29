@@ -484,12 +484,30 @@ describe("mobile header navigation", () => {
 });
 
 describe("header search (⌘K)", () => {
-  it("is hidden on the catalog, where ⌘K focuses the main search box", async () => {
-    renderAt("/");
-    expect(screen.queryByRole("button", { name: /패턴 검색/ })).not.toBeInTheDocument();
-    await userEvent.keyboard("{Meta>}k{/Meta}");
-    expect(screen.getByRole("searchbox", { name: "UI 패턴 검색" })).toHaveFocus();
-  });
+  it.each(["Meta", "Control"])(
+    "opens the palette in place on the catalog with %s+K",
+    async (modifier) => {
+      const search = "?q=toast&category=components";
+      const router = renderAt(`/${search}`);
+      const catalogInput = screen.getByRole("searchbox");
+      expect(screen.queryByRole("button", { name: /패턴 검색/ })).not.toBeInTheDocument();
+      const scrollTo = vi.spyOn(window, "scrollTo");
+      try {
+        await userEvent.keyboard(`{${modifier}>}k{/${modifier}}`);
+        const dialog = screen.getByRole("dialog", { name: "패턴 검색" });
+        const input = within(dialog).getByRole("combobox");
+        expect(input).toHaveFocus();
+        await userEvent.type(input, "modal{ArrowDown}");
+        expect(catalogInput).toHaveValue("toast");
+        fireEvent(dialog, new Event("cancel", { cancelable: true }));
+        expect(dialog).not.toHaveAttribute("open");
+        expect(router.state.location.search).toBe(search);
+        expect(scrollTo).not.toHaveBeenCalled();
+      } finally {
+        scrollTo.mockRestore();
+      }
+    },
+  );
 
   it("opens from the header button, filters, and opens a pattern with the keyboard", async () => {
     const router = renderAt("/patterns/toast");

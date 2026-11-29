@@ -73,7 +73,7 @@ export function RootLayout() {
   const headerHidden = useMobileHeaderHidden();
   const theme = useTheme();
   const messages = useMessages();
-  // The catalog has its own large search box; elsewhere the header offers ⌘K search.
+  // The catalog has its own search field, so it only needs the palette shortcut.
   const { pathname, state } = useLocation();
   const isCatalog = pathname === "/";
   // On small screens a pattern page adds a back button and shortens the name to fit.
@@ -133,7 +133,7 @@ export function RootLayout() {
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            {isCatalog ? null : <PatternCommandPalette />}
+            <PatternCommandPalette showTrigger={!isCatalog} />
             <a
               href={REPOSITORY_URL}
               target="_blank"
