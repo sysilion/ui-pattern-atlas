@@ -5,6 +5,7 @@ import {
   CATALOG_TABS,
   resolveCatalogCategory,
   ROADMAP_TOPICS,
+  catalogCategoryHref,
   catalogSectionFor,
   comparisonSlug,
   type RoadmapEntry,
@@ -222,7 +223,10 @@ export function CatalogPage() {
     activeTab,
   } = resolveCatalogCategory(searchParams.get(CATEGORY_PARAM));
   const isBrowsing = !text.trim();
+  // Keep sibling topics available when narrowing a search to one topic.
+  const scope = category === "status" ? category : activeTab;
   const visibleTopics = TOPICS.filter((topic) => {
+    if (!isBrowsing && scope !== "status") return scope === "all" || topic.section?.id === scope;
     if (selectedSection) return topic.section?.id === selectedSection.id;
     if (category === "status") return topic.id === "loading" || topic.id === "empty-error";
     return category === "all" || topic.id === category;
@@ -245,9 +249,11 @@ export function CatalogPage() {
     );
     return { topic, patterns, references, count: patterns.length + references.length };
   });
-  const visibleIds = new Set(visibleTopics.map((topic) => topic.id));
+  const resultGroups =
+    category === scope || isBrowsing ? groups : groups.filter(({ topic }) => topic.id === category);
+  const visibleIds = new Set(resultGroups.map(({ topic }) => topic.id));
   const results = patternMatches.filter((pattern) => visibleIds.has(pattern.category));
-  const related = groups.flatMap(({ references }) => references);
+  const related = resultGroups.flatMap(({ references }) => references);
   const total = results.length + related.length;
   const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
 
@@ -269,15 +275,28 @@ export function CatalogPage() {
   }
 
   const topicLinks = groups
-    .filter(({ count }) => count > 0)
-    .map(({ topic, count }) => ({ id: topic.id, name: topicName(topic, locale), count }));
+    .filter(({ topic, count }) => count > 0 || (!isBrowsing && topic.id === category))
+    .map(({ topic, count }) => ({
+      id: topic.id,
+      name: topicName(topic, locale),
+      count,
+      href: isBrowsing ? undefined : catalogCategoryHref(topic.id, returnSearch),
+    }));
+  const overview = isBrowsing
+    ? undefined
+    : {
+        id: scope,
+        name: messages.sections.all,
+        count: groups.reduce((sum, group) => sum + group.count, 0),
+        href: catalogCategoryHref(scope, returnSearch),
+      };
   const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const nav = navRef.current;
     const results = resultsRef.current;
     if (!nav || !results) return;
-    // Search results omit the topic picker, and translated controls can wrap.
+    // The topic picker and wrapped controls change the height of the bar.
     const measureNavigation = () => {
       results.style.setProperty("--catalog-navigation-height", `${nav.offsetHeight}px`);
     };
@@ -294,8 +313,10 @@ export function CatalogPage() {
     isBrowsing ? topicLinks.map(({ id }) => topicSectionId(id)) : [],
     readLine,
   );
-  const currentTopicId = currentTopic?.slice(topicSectionId("").length) ?? null;
-  const showTopics = isBrowsing && total > 0;
+  const currentTopicId = isBrowsing
+    ? (currentTopic?.slice(topicSectionId("").length) ?? null)
+    : category;
+  const showTopics = overview !== undefined || topicLinks.length > 0;
 
   return (
     <div className="mx-auto max-w-page px-4 pb-24 sm:px-6">
@@ -336,7 +357,7 @@ export function CatalogPage() {
       <div className={showTopics ? "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10" : ""}>
         {showTopics ? (
           <aside className="hidden lg:block">
-            <TopicIndex topics={topicLinks} current={currentTopicId} />
+            <TopicIndex topics={topicLinks} overview={overview} current={currentTopicId} />
           </aside>
         ) : null}
 
@@ -369,7 +390,7 @@ export function CatalogPage() {
             </div>
             {showTopics ? (
               <div className="mt-2 lg:hidden">
-                <TopicPicker topics={topicLinks} current={currentTopicId} />
+                <TopicPicker topics={topicLinks} overview={overview} current={currentTopicId} />
               </div>
             ) : null}
           </nav>

@@ -60,7 +60,7 @@ describe("catalog page", () => {
     expect(count("전체")).toBe("447");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
-    expect(topics.map((link) => link.getAttribute("href"))).toEqual(
+    expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
       screen
         .getAllByRole("heading", { level: 2 })
         .map((heading) => `#${heading.closest("section")?.id}`),
@@ -100,6 +100,30 @@ describe("catalog page", () => {
     const results = screen.getByRole("region", { name: "검색 결과" });
     expect(within(results).getAllByRole("link")[0]).toHaveTextContent("모달 다이얼로그");
     expect(router.state.location.search).toBe("?q=%EB%AA%A8%EB%8B%AC");
+  });
+
+  it("keeps the topic menu when a suggestion is selected and filters without losing the query", async () => {
+    const router = renderAt("/");
+    await userEvent.click(screen.getByRole("button", { name: "알림" }));
+    const menu = within(screen.getByRole("navigation", { name: "주제 목차" }));
+    const resultLinks = () =>
+      within(screen.getByRole("region", { name: "검색 결과" })).getAllByRole("link");
+    const originalResults = resultLinks().map((link) => link.getAttribute("href"));
+    const firstTopic = menu.getAllByRole("link")[1]!;
+    const topicId = new URL((firstTopic as HTMLAnchorElement).href).searchParams.get("category");
+    const count = Number(firstTopic.lastElementChild?.textContent);
+    await userEvent.click(firstTopic);
+    expect(screen.getByRole("searchbox")).toHaveValue("알림");
+    expect(new URLSearchParams(router.state.location.search).get("category")).toBe(topicId);
+    expect(resultLinks()).toHaveLength(count);
+    const picker = screen.getByRole("combobox");
+    expect(picker).toHaveValue(topicId);
+    await userEvent.selectOptions(picker, within(picker).getAllByRole("option")[0]!);
+    expect(screen.getByRole("searchbox")).toHaveValue("알림");
+    await userEvent.click(
+      within(screen.getByRole("group", { name: "카테고리" })).getByRole("button", { name: "전체" }),
+    );
+    expect(resultLinks().map((link) => link.getAttribute("href"))).toEqual(originalResults);
   });
 
   it("keeps each keystroke in the search box while the URL catches up (Korean IME)", async () => {

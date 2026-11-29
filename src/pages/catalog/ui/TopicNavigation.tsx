@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 import { useMessages } from "@/shared/i18n/messages";
 import { goToSection } from "@/shared/lib/useCurrentSection";
@@ -9,6 +9,7 @@ export interface TopicLink {
   readonly id: string;
   readonly name: string;
   readonly count: number;
+  readonly href?: string;
 }
 
 export const topicSectionId = (id: string) => `topic-${id}`;
@@ -22,12 +23,16 @@ const ROADMAP_OPTION = "__roadmap";
  */
 export function TopicIndex({
   topics,
+  overview,
   current,
 }: {
   readonly topics: readonly TopicLink[];
+  readonly overview?: TopicLink;
   readonly current: string | null;
 }) {
   const messages = useMessages();
+  const location = useLocation();
+  const choices = overview ? [overview, ...topics] : topics;
   const listRef = useRef<HTMLUListElement>(null);
   // The list scrolls on its own when it is taller than the screen; keep the current topic in it.
   useEffect(() => {
@@ -51,12 +56,14 @@ export function TopicIndex({
         ref={listRef}
         className="relative mt-2 max-h-[calc(100dvh-10rem)] space-y-0.5 overflow-y-auto"
       >
-        {topics.map((topic) => (
+        {choices.map((topic) => (
           <li key={topic.id}>
-            <a
-              href={`#${topicSectionId(topic.id)}`}
+            <Link
+              to={topic.href ?? { search: location.search, hash: `#${topicSectionId(topic.id)}` }}
               aria-current={current === topic.id ? "location" : undefined}
               onClick={(event) => {
+                if (topic.href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                  return;
                 event.preventDefault();
                 goToSection(topicSectionId(topic.id), topicHeadingId(topic.id));
               }}
@@ -68,7 +75,7 @@ export function TopicIndex({
               />
               <span className="min-w-0 flex-1 truncate">{topic.name}</span>
               <span className="text-micro font-normal text-subtle tabular-nums">{topic.count}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -89,14 +96,17 @@ export function TopicIndex({
  */
 export function TopicPicker({
   topics,
+  overview,
   current,
 }: {
   readonly topics: readonly TopicLink[];
+  readonly overview?: TopicLink;
   readonly current: string | null;
 }) {
   const messages = useMessages();
   const navigate = useNavigate();
-  const active = topics.find((topic) => topic.id === current) ?? topics[0];
+  const choices = overview ? [overview, ...topics] : topics;
+  const active = choices.find((topic) => topic.id === current) ?? choices[0];
   if (!active) return null;
   return (
     <div className="flex min-h-10 items-center justify-between gap-3 border-t border-rule px-1">
@@ -116,11 +126,15 @@ export function TopicPicker({
           onChange={(event) => {
             const id = event.target.value;
             if (id === ROADMAP_OPTION) navigate("/roadmap");
-            else goToSection(topicSectionId(id), topicHeadingId(id));
+            else {
+              const choice = choices.find((topic) => topic.id === id);
+              if (choice?.href) navigate(choice.href);
+              else goToSection(topicSectionId(id), topicHeadingId(id));
+            }
           }}
           className="absolute inset-0 cursor-pointer opacity-0 focus-visible:outline-none"
         >
-          {topics.map((topic) => (
+          {choices.map((topic) => (
             <option key={topic.id} value={topic.id}>
               {`${topic.name} (${topic.count})`}
             </option>
