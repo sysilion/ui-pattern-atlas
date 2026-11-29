@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { loadCatalogText, localizedPatterns } from "@/entities/pattern/i18n/catalogText";
 
 import {
   normalizeSearchText,
@@ -41,6 +42,29 @@ describe("searchPatterns", () => {
     );
   });
 
+  it.each([
+    ["오른쪽에서 열리는 패널", "drawer"],
+    ["끝까지 내리면", "infinite-scroll"],
+    ["저장 안 하고 나가면", "unsaved-changes"],
+    ["hint 마우스를 올리면", "tooltip"],
+  ])("finds %s on the Korean page", (query, slug) => {
+    expect(slugsFor(query)[0]).toBe(slug);
+  });
+
+  it.each([
+    ["slide-out panel", "drawer"],
+    ["gray placeholders", "skeleton"],
+    ["under the field", "inline-validation"],
+    ["bring back an item", "undo"],
+  ])("finds %s on Korean and English pages", async (text, slug) => {
+    await loadCatalogText("en");
+    for (const locale of ["ko", "en"] as const) {
+      expect(searchPatterns(localizedPatterns(locale), { text, category: "all" })[0]?.slug).toBe(
+        slug,
+      );
+    }
+  });
+
   it("matches a multi-word name typed with or without spaces", () => {
     expect(slugsFor("modal dialog")[0]).toBe("modal-dialog");
     expect(slugsFor("emptystate")[0]).toBe("empty-state");
@@ -79,5 +103,19 @@ describe("searchPatterns", () => {
     expect(slugsFor("듀오링고")[0]).toBe("peak-end-rule");
     expect(slugsFor("링크드인")[0]).toBe("zeigarnik-effect");
     expect(slugsFor("넷플릭스")[0]).toBe("choice-overload");
+    expect(slugsFor("애플")[0]).toBe("progressive-disclosure");
+  });
+
+  it("finds patterns by natural-language UI decision queries", () => {
+    expect(slugsFor("버튼 눈에 띄게")).toContain("von-restorff-effect");
+    expect(slugsFor("고급 옵션 펼치기")).toEqual(
+      expect.arrayContaining(["progressive-disclosure", "disclosure"]),
+    );
+    expect(slugsFor("나란히 놓인 버튼")).toContain("button");
+    expect(slugsFor("똑같이 강조하지 않기")).toContain("button");
+    expect(slugsFor("아직 쓸 일 없는 옵션 숨기기")).toContain("progressive-disclosure");
+    expect(slugsFor("안 쓰는 옵션 숨기기")).toEqual(
+      expect.arrayContaining(["progressive-disclosure", "disabled-button"]),
+    );
   });
 });
