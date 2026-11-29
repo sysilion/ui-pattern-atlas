@@ -142,6 +142,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Small-screen header**: the logo, the compact language button (KO or EN) and the site menu.
   A pattern page adds a back button for the previous results or parent topic and shortens the
   site name to "Atlas". Pages outside the catalog include the search palette button.
+  On phones, scrolling down hides the header, category tabs and topic picker together.
+  Scrolling up brings them back, with the catalog controls directly below the header.
   The site menu contains the full topic index, GitHub and the theme switch.
 - **Language menu**: the last item in the desktop header, after a thin `rule` divider: the
   current language name and a chevron as a `quiet` button. It opens a small list (`rounded-surface`,

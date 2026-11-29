@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router";
 
 import {
@@ -271,7 +271,23 @@ export function CatalogPage() {
   const topicLinks = groups
     .filter(({ count }) => count > 0)
     .map(({ topic, count }) => ({ id: topic.id, name: topicName(topic, locale), count }));
+  const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const results = resultsRef.current;
+    if (!nav || !results) return;
+    // Search results omit the topic picker, and translated controls can wrap.
+    const measureNavigation = () => {
+      results.style.setProperty("--catalog-navigation-height", `${nav.offsetHeight}px`);
+    };
+    measureNavigation();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measureNavigation);
+    observer.observe(nav, { box: "border-box" });
+    return () => observer.disconnect();
+  }, []);
+
   // Sections count as reached once they pass under the sticky category bar.
   const readLine = useCallback(() => navRef.current?.getBoundingClientRect().bottom ?? 0, []);
   const currentTopic = useCurrentSection(
@@ -324,11 +340,11 @@ export function CatalogPage() {
           </aside>
         ) : null}
 
-        <div className="min-w-0">
+        <div ref={resultsRef} className="min-w-0">
           <nav
             ref={navRef}
             aria-label={messages.nav.browse}
-            className="sticky top-0 z-10 border-b border-rule bg-paper/95 py-2 backdrop-blur"
+            className="catalog-navigation sticky top-0 z-10 border-b border-rule bg-paper/95 py-2 backdrop-blur"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3">
               <div className="flex min-w-0 max-w-full flex-1 items-center justify-between gap-1">
@@ -389,7 +405,7 @@ export function CatalogPage() {
                   key={topic.id}
                   id={topicSectionId(topic.id)}
                   aria-labelledby={topicHeadingId(topic.id)}
-                  className="scroll-mt-16 border-b border-rule py-8 last:border-b-0 max-lg:scroll-mt-28"
+                  className="scroll-mt-16 border-b border-rule py-8 last:border-b-0 max-lg:scroll-mt-28 max-sm:scroll-mt-0 max-sm:data-jump-up:scroll-mt-[calc(var(--catalog-navigation-height)+var(--mobile-header-height))]"
                 >
                   <div className="mb-5 flex items-baseline justify-between gap-4">
                     <div>

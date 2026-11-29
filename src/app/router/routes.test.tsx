@@ -303,6 +303,69 @@ describe("catalog page", () => {
 const siteHeader = () => within(screen.getAllByRole("banner")[0]!);
 
 describe("small-screen header", () => {
+  it("uses the full catalog bar height when its rows resize", () => {
+    const measurements = new Map<Element, () => void>();
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private readonly onResize: () => void) {}
+        observe(element: Element) {
+          measurements.set(element, this.onResize);
+        }
+        disconnect() {}
+      },
+    );
+    try {
+      renderAt("/?category=navigation");
+      const bar = screen.getByRole("navigation", { name: "둘러보기" });
+      const height = vi.spyOn(bar, "offsetHeight", "get");
+      for (const pixels of [114, 66]) {
+        height.mockReturnValue(pixels);
+        measurements.get(bar)?.();
+        expect(bar.parentElement?.style.getPropertyValue("--catalog-navigation-height")).toBe(
+          `${pixels}px`,
+        );
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([true, false])("tracks scroll direction only on mobile (mobile: %s)", (mobile) => {
+    const matchMedia = window.matchMedia.bind(window);
+    const media = vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      ...matchMedia(query),
+      matches: query === "(width < 40rem)" && mobile,
+    }));
+    const height = vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(3000);
+    function scrollTo(y: number) {
+      vi.stubGlobal("scrollY", y);
+      fireEvent.scroll(window);
+    }
+
+    try {
+      renderAt("/?q=toast");
+      const layout = screen.getByRole("banner").parentElement;
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+      scrollTo(400);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(397);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(375);
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+      scrollTo(3600);
+      scrollTo(3000 - window.innerHeight);
+      expect(layout).toHaveAttribute("data-header-hidden", String(mobile));
+      scrollTo(-10);
+      scrollTo(0);
+      expect(layout).toHaveAttribute("data-header-hidden", "false");
+    } finally {
+      media.mockRestore();
+      height.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("offers the theme and a compact language menu on the catalog", async () => {
     renderAt("/");
     const user = userEvent.setup();
