@@ -43,6 +43,13 @@ describe("roadmap catalog", () => {
     expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(523);
   });
 
+  it("opens icon names under the components tab", () => {
+    expect(resolveCatalogCategory("icon-names")).toMatchObject({
+      category: "icon-names",
+      activeTab: "components",
+    });
+  });
+
   it("keeps the old combined dark pattern link working after the split", () => {
     expect(resolveCatalogCategory("dark-pattern-ux")).toMatchObject({
       category: "dark-patterns",

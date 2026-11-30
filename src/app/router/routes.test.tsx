@@ -309,6 +309,7 @@ describe("catalog page", () => {
       "선택 컨트롤",
       "텍스트 입력",
       "버튼과 상태",
+      "아이콘 이름",
     ]);
     await userEvent.click(categories.getByRole("button", { name: "상황별 화면" }));
     expect(router.state.location.search).toBe("?category=situations");

@@ -32,9 +32,10 @@ export function comparisonSlug(entry: RoadmapEntry): string {
     .replace(/^-|-$/g, "");
 }
 
-// Icon names and UX research stay available through All and the full topic index.
-// Components are named by what they are (a button, a list); situations by when they appear
-// (the first run, finishing a task). A new topic goes to whichever question its name answers.
+// UX research stays available through All and the full topic index.
+// Components are named by what they are (a button, a list, an icon); situations by when they
+// appear (the first run, finishing a task). A new topic goes to whichever question its name
+// answers.
 const SITUATION_TOPICS: readonly string[] = [
   "ai",
   "completion",
@@ -55,7 +56,9 @@ export const CATALOG_SECTIONS = [
   {
     id: "components",
     label: "컴포넌트",
-    includes: (topic) => topic.kind === "컴포넌트" && !SITUATION_TOPICS.includes(topic.id),
+    includes: (topic) =>
+      (topic.kind === "컴포넌트" && !SITUATION_TOPICS.includes(topic.id)) ||
+      topic.id === "icon-names",
   },
   {
     id: "situations",
