@@ -52885,8 +52885,3 @@
     opacity: 0;
   }
 }
-
-/* User-triggered pause toggle (WCAG 2.2.2): stop every looping thumbnail on its base frame. */
-:root[data-thumb-motion="paused"] .thumb-anim {
-  animation: none !important;
-}

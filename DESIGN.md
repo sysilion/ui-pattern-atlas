@@ -163,6 +163,4 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - No photos or illustrations. Each pattern is shown by its own looping thumbnail, which
   replays the same use case as its detail page demo (see `AGENTS.md`).
 - Motion: only the thumbnails loop; they stop on their representative frame under
-  `prefers-reduced-motion` or when the visitor presses the on-page pause toggle in the header
-  (stored per browser and synced to `<html data-thumb-motion="paused">`), meeting WCAG 2.2.2
-  (Pause, Stop, Hide).
+  `prefers-reduced-motion`.

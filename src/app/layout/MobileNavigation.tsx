@@ -17,14 +17,10 @@ export function MobileNavigation({
   repositoryUrl,
   theme,
   onToggleTheme,
-  motionPaused,
-  onToggleMotion,
 }: {
   readonly repositoryUrl: string;
   readonly theme: ResolvedTheme;
   readonly onToggleTheme: () => void;
-  readonly motionPaused: boolean;
-  readonly onToggleMotion: () => void;
 }) {
   const messages = useMessages();
   const [open, setOpen] = useState(false);
@@ -127,14 +123,6 @@ export function MobileNavigation({
           className={`mt-2 border-t border-rule pt-2 ${linkClassName}`}
         >
           {theme === "dark" ? messages.theme.toLight : messages.theme.toDark}
-        </button>
-        <button
-          type="button"
-          aria-pressed={motionPaused}
-          onClick={onToggleMotion}
-          className={linkClassName}
-        >
-          {motionPaused ? messages.motion.play : messages.motion.pause}
         </button>
       </nav>
     </div>
