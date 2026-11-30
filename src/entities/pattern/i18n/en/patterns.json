@@ -43,6 +43,10 @@
     "summary": "A dialog that asks once more before continuing.",
     "description": "A confirmation dialog asks whether to continue or cancel right before something hard to undo. Wrapped in a Promise, it reads as one line, await confirm(), so each screen doesn't have to manage its own modal state."
   },
+  "keyboard-shortcuts-modal": {
+    "summary": "A quick reference dialog listing keyboard shortcuts opened with ?.",
+    "description": "Keyboard shortcuts modal groups key chords with semantic <kbd> tags in one scannable sheet so power users can check shortcuts and press Escape to return straight to their work."
+  },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
     "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task, and can carry a short action such as undo (a snackbar)."
@@ -147,6 +151,14 @@
     "summary": "Browsing wide content sideways.",
     "description": "Horizontal scroll lays several cards in a row that people browse sideways: swiped by hand, or moved one screen at a time with previous and next buttons on wide screens."
   },
+  "navigation-rail": {
+    "summary": "A slim vertical icon rail for medium viewports and tablets.",
+    "description": "Navigation rail sits along the left edge between mobile bottom tabs and full desktop sidebars, switching 3 to 7 top-level destinations while leaving generous room for content."
+  },
+  "skip-link": {
+    "summary": "A focus-revealed link that lets keyboard users skip past header navigation.",
+    "description": "Skip link is the first focusable element on a page, staying visually hidden until tabbed to so keyboard and screen-reader users can jump straight to the main content."
+  },
   "tabs": {
     "summary": "A menu that switches between related content on the same screen.",
     "description": "Tabs split related content into panels and show one panel at a time, so people can switch quickly between information at the same level without leaving the page."
@@ -214,6 +226,14 @@
   "floating-label": {
     "summary": "A label that moves up once you type.",
     "description": "A floating label sits inside the field and moves up, smaller, when the field gets focus or a value. It saves vertical space, and the label stays visible after input."
+  },
+  "inline-edit": {
+    "summary": "Clicking text to edit and save it right in place.",
+    "description": "Inline edit displays a clean text label until activated, then swaps into an input where users press Enter to save or Escape to revert without opening a separate form."
+  },
+  "formatting-toolbar": {
+    "summary": "A floating toolbar that appears beside selected text for quick styling.",
+    "description": "Floating formatting toolbar (bubble menu) reveals compact toggles like bold, italic, and code only when text is selected, keeping the writing surface uncluttered."
   },
   "switch": {
     "summary": "A setting that turns on or off as soon as it's pressed.",
@@ -387,6 +407,10 @@
     "summary": "Drawing thousands of items lightly.",
     "description": "A virtualized list draws only the few rows visible on screen out of thousands, so even very long lists stay fast. The full height is kept, so the scrollbar shows the real position."
   },
+  "diff-viewer": {
+    "summary": "Comparing removed and added text or code line by line.",
+    "description": "Diff viewer displays deletions (-) and additions (+) side by side with clear symbols, tinted rows, and an option to hide unchanged context lines."
+  },
   "card": {
     "summary": "One tile with an image, a title, and a summary.",
     "description": "A card bundles an image, a title, and a short summary into one box so many pieces of content can sit side by side. Pressing anywhere opens it, but the only link is the title, which keeps screen readers concise."
@@ -522,6 +546,10 @@
   "full-bleed": {
     "summary": "Extending an image or background to the edges of the screen.",
     "description": "Full bleed keeps text at a comfortable reading width while letting photos and backgrounds stretch to the edges of the screen. Named grid lines do it without negative margins."
+  },
+  "resizable-split-pane": {
+    "summary": "Dragging or using arrow keys on a divider to resize two panes.",
+    "description": "Resizable split pane places an accessible separator between adjacent panels so users can rebalance widths within safe minimum and maximum bounds."
   },
   "skeleton": {
     "summary": "A loading state with gray shapes where the content will be.",
@@ -1075,6 +1103,26 @@
     "summary": "Work in progress and finished steps, in order.",
     "description": "Agent steps show what an agent is doing as ordered steps. Finished steps have a check and a one-line result, the current step a spinner, and the rest are dimmed, so people can see how far it has come."
   },
+  "tool-approval": {
+    "summary": "Reviewing and approving an agent's external action before it runs.",
+    "description": "Tool approval pauses an AI agent before side-effecting calls such as sending mail or modifying files, summarizing the action and target so the user can explicitly approve or reject it."
+  },
+  "canvas-split-view": {
+    "summary": "Editing an AI-generated document side by side with the chat.",
+    "description": "Canvas split view pairs the conversation on one side with an editable document or code canvas on the other, letting users request revisions and edit directly without losing chat context."
+  },
+  "inline-ai": {
+    "summary": "Invoking AI commands right inside an editor without leaving the text.",
+    "description": "Inline AI lets users trigger commands like polish or summarize directly inside a writing surface, previewing the suggestion in place before applying or canceling it."
+  },
+  "voice-mode": {
+    "summary": "Hands-free AI voice conversation with live state and captions.",
+    "description": "Voice mode focuses the interface on spoken interaction, clearly separating listening, thinking, and speaking states with waveform visuals, live captions, and a prominent stop control."
+  },
+  "context-pills": {
+    "summary": "Inspecting and pruning the files and memories an AI references.",
+    "description": "Context pills surface the documents, rules, and saved memories currently attached to an AI prompt as removable chips so users can control what shapes the response."
+  },
   "pricing-plan-comparison": {
     "summary": "Plans side by side with total price, billing cycle, and benefits.",
     "description": "A pricing plan comparison uses the same rows and price units for every plan so cost and benefits can be compared quickly. It keeps the recommended mark separate from the actual selected state."
@@ -1167,6 +1215,18 @@
     "summary": "Deletion that shows what's lost and confirms by typing.",
     "description": "Account deletion shows what goes away with the account, asks optionally why people are leaving, and enables the button only after a set word is typed. Once requested, it says until when it can be undone."
   },
+  "passkey-login": {
+    "summary": "Signing in without a password using a passkey and device biometrics.",
+    "description": "Passkey login authenticates users via WebAuthn and device biometrics like Face ID or Touch ID, while keeping a clear fallback path to password sign-in when needed."
+  },
+  "magic-link": {
+    "summary": "Signing in with a one-time email link instead of a password.",
+    "description": "Magic link lets users enter their email to receive a time-limited sign-in link, followed by a confirmation screen that shows the address and lets them fix typos."
+  },
+  "active-sessions": {
+    "summary": "Reviewing signed-in devices and revoking unfamiliar sessions remotely.",
+    "description": "Active sessions lists every device currently logged into an account with its location and last activity, marking the current device so users can safely sign out other sessions."
+  },
   "cart": {
     "summary": "A cart that totals only the products you selected.",
     "description": "A cart lists saved products where people choose what to buy this time, change quantities, and remove items. The total and the order button count only the selected products, so the amount to pay is always visible."
@@ -1214,6 +1274,10 @@
   "connected-accounts": {
     "summary": "Account links that won't let you remove the last sign-in method.",
     "description": "Connected accounts list outside accounts used for sign-in, such as Kakao and Google, to connect and disconnect. When an account has no password and only one connection, the disconnect button is locked with the reason, so people can't lose every way into their account by mistake."
+  },
+  "cookie-consent-banner": {
+    "summary": "A fair consent banner offering Essential only, Accept all, and category toggles.",
+    "description": "Cookie consent banner asks permission before setting non-essential analytics or marketing cookies, placing reject and accept actions on equal footing alongside granular settings."
   },
   "type-to-confirm": {
     "summary": "A delete button that turns on only after typing the name.",
@@ -1539,6 +1603,30 @@
       "title": "Showing real remaining rooms"
     }
   },
+  "halo-effect": {
+    "summary": "One standout positive trait colors judgment of the whole product.",
+    "description": "The halo effect describes how a strong single impression—such as a high rating or polished look—leads people to assume other attributes are equally strong. Show practical constraints alongside headline scores for balanced decisions.",
+    "example": {
+      "service": "Coupang",
+      "title": "Showing delivery time and return terms beside star ratings"
+    }
+  },
+  "status-quo-bias": {
+    "summary": "People prefer keeping their current state even when a better option exists.",
+    "description": "Status quo bias makes switching feel riskier and heavier than staying put. Clearly showing what changes and guaranteeing an easy way back lowers the barrier to adopting better options.",
+    "example": {
+      "service": "GitHub",
+      "title": "Reversible new UI preview with an anytime switch-back toggle"
+    }
+  },
+  "bandwagon-effect": {
+    "summary": "Choosing an option simply because many other people chose it.",
+    "description": "The bandwagon effect pulls users toward whichever choice looks most popular. Pair popularity badges with clear fit criteria so people pick what actually matches their needs.",
+    "example": {
+      "service": "Musinsa",
+      "title": "Filtering real-time rankings by age and body-fit criteria"
+    }
+  },
   "framing-effect": {
     "summary": "The same information is judged differently depending on how it's put.",
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
@@ -1699,6 +1787,54 @@
       "title": "Clean spacing and hierarchy on template cards"
     }
   },
+  "law-of-proximity": {
+    "summary": "Elements placed close together are perceived as a single related group.",
+    "description": "A core Gestalt principle: tight spacing inside a group and generous spacing between groups communicates structure immediately without extra borders or dividers.",
+    "example": {
+      "service": "Toss",
+      "title": "Grouping account balances and transfer actions with whitespace"
+    }
+  },
+  "law-of-common-region": {
+    "summary": "Elements sharing a bounded area or surface are perceived as grouped.",
+    "description": "Wrapping related content in a subtle border or card background cleanly separates dense information blocks like shipping details and payment totals.",
+    "example": {
+      "service": "Naver Map",
+      "title": "Separating place hours and walking directions into distinct cards"
+    }
+  },
+  "law-of-similarity": {
+    "summary": "Elements that look alike are assumed to share the same role or behavior.",
+    "description": "Consistent shape, color, and styling unify controls that perform similar roles while visually separating primary actions from secondary ones.",
+    "example": {
+      "service": "Figma",
+      "title": "Unifying secondary toolbar actions while highlighting Share"
+    }
+  },
+  "serial-position-effect": {
+    "summary": "People remember the first and last items in a sequence best.",
+    "description": "Because primacy and recency anchor memory, placing core destinations at the start and end of navigation bars makes them easier to recall and reach.",
+    "example": {
+      "service": "Instagram",
+      "title": "Anchoring Home and Profile at opposite ends of the bottom tab bar"
+    }
+  },
+  "postels-law": {
+    "summary": "Be liberal in the input you accept and strict in the output you produce.",
+    "description": "Accept varied user input such as hyphens, spaces, and mixed case gracefully, normalize it automatically, and keep displayed and stored data clean and consistent.",
+    "example": {
+      "service": "KakaoBank",
+      "title": "Cleaning hyphens and labels automatically on pasted account numbers"
+    }
+  },
+  "parkinsons-law": {
+    "summary": "A task expands to fill the time and scope left open for it.",
+    "description": "Open-ended forms invite procrastination and drop-off. Realistic time estimates, clear step counts, and smart defaults help users finish much faster.",
+    "example": {
+      "service": "Karrot",
+      "title": "Pre-filling location defaults for a 1-minute listing flow"
+    }
+  },
   "progressive-disclosure": {
     "summary": "Show only what is needed now, and reveal the rest on demand.",
     "description": "Progressive disclosure surfaces essential choices first while keeping advanced or not-yet-relevant options hidden until needed, reducing cognitive load without removing expert controls.",
@@ -1746,5 +1882,129 @@
       "service": "GitHub",
       "title": "Continuing a daily contribution graph streak"
     }
+  },
+  "repeatable-fields": {
+    "summary": "Adding and removing a group of fields entered together, one row at a time.",
+    "description": "Repeatable fields group the inputs that belong together, such as an item and its quantity, into one row that people add or remove as often as needed. Adding a row moves focus to its first field; removing one moves focus to the row that takes its place."
+  },
+  "column-mapping": {
+    "summary": "Connecting an uploaded file's columns to your fields, checked against the first row.",
+    "description": "Column mapping lets people connect each column of an imported CSV or spreadsheet to the field the service expects. Column names can differ; a person picks the pairs and checks them against the first row's real values before importing."
+  },
+  "rule-builder": {
+    "summary": "Adding conditions and switching between all and any to define an audience.",
+    "description": "A rule builder combines several conditions into one set and lets people choose how they combine: match all (intersection) or match any (union). The audience size is recalculated on every change, so the difference shows right away."
+  },
+  "overflow-tabs": {
+    "summary": "Moving trailing tabs into a More button when space runs out.",
+    "description": "Overflow tabs keep as many leading tabs as fit in the row and move the rest into a More button. When people pick a tab from it, the button takes that tab's name and selected underline, so they never lose track of where they are."
+  },
+  "chart-brushing": {
+    "summary": "Dragging across a chart to narrow a linked list to that interval.",
+    "description": "Chart brushing lets people drag across a chart to select a continuous interval. The interval is highlighted, and the list and totals that show the same data narrow to that period, so people pick a range by the shape of the graph."
+  },
+  "image-hotspots": {
+    "summary": "Pressing a marker on an image to open a note about that part.",
+    "description": "Image hotspots place markers on the parts of a photo or drawing worth explaining. Pressing a marker opens a short note beside it; pressing another swaps the note, so people learn where each part is along with what it does."
+  },
+  "scroll-shadows": {
+    "summary": "Shading only the edges where more content is waiting.",
+    "description": "Scroll shadows shade the top or bottom edge of a fixed-height scroll area wherever content is hidden. At the start only the bottom is shaded, halfway both edges are, and at the end only the top remains, pointing to where there is more to read."
+  },
+  "seat-map": {
+    "summary": "Picking free seats on the room's layout, reflected in the booking summary.",
+    "description": "A seat map lays out seats as they are in the theatre or cinema; people press free seats to pick or cancel them. Sold seats are marked with a symbol as well as colour, and the chosen seats and price update in the summary below."
+  },
+  "marquee-selection": {
+    "summary": "Dragging a box from empty space to select everything it touches.",
+    "description": "Marquee selection lets people drag a box from empty space among files or photos; every item the box touches is selected. As the box grows or shrinks, items crossing its edge are selected or released and the count follows."
+  },
+  "fill-handle": {
+    "summary": "Dragging the corner of a selection to continue its values.",
+    "description": "A fill handle sits on the corner of the selected cells; dragging it continues the selection's pattern into the next cells. While dragging, the range and the values to be filled are previewed faintly, and releasing writes them."
+  },
+  "minimap": {
+    "summary": "A corner overview of a large canvas with the part in view outlined.",
+    "description": "A minimap shows a small overview of a diagram, map or document larger than the screen, with a rectangle for the part currently in view. Dragging the rectangle moves the main view; zooming in makes the rectangle smaller."
+  },
+  "upload-queue": {
+    "summary": "Per-file upload progress, retrying only the files that failed.",
+    "description": "An upload queue gives each file its own row with progress and outcome. A failed file shows why with its own retry button; retrying restarts only that row, and finished files stay finished."
+  },
+  "interactive-transcript": {
+    "summary": "Highlighting the sentence being played and seeking to any sentence.",
+    "description": "An interactive transcript lists a recording's script with timestamps and highlights the sentence being played. Pressing a sentence seeks there; when people scroll the transcript themselves, following pauses so they keep their place."
+  },
+  "fare-calendar": {
+    "summary": "Showing each day's lowest fare so dates can be compared before choosing.",
+    "description": "A fare calendar shows the lowest price in every date cell. People compare days at a glance before pressing anything, the cheapest day is labelled in words, and choosing a day updates the trip and price below."
+  },
+  "stay-availability": {
+    "summary": "After check-in, leaving only check-outs that do not cross a sold-out night.",
+    "description": "Stay availability picks check-in and check-out against a property's night-by-night inventory. Once check-in is chosen, only check-out dates reachable without crossing a sold-out night remain: if Saturday night is sold out, a Saturday check-out works but Sunday does not."
+  },
+  "waypoint-reorder": {
+    "summary": "Reordering an itinerary so map numbers, route and leg times follow.",
+    "description": "Waypoint reorder lets people drag the stops of a trip or delivery route into a new order; pin numbers, the route line and each leg's travel time redraw together. A selected stop stays selected wherever it moves."
+  },
+  "product-variant-selector": {
+    "summary": "Choosing colour and size against each combination's stock, updating the buy button.",
+    "description": "A product variant selector combines options such as colour and size. Sizes sold out in the chosen colour are marked in words and disabled; when a colour change makes the chosen size unavailable, the size is released with an explanation instead of being swapped silently."
+  },
+  "split-bill": {
+    "summary": "Splitting a total among people so it always adds up, with what is left shown on edits.",
+    "description": "Split bill divides a shared cost among several people. The first split adds up to the exact total, down to the last won; editing one share shows what is left or over right away, and the rest can be re-split among the others."
+  },
+  "service-booking": {
+    "summary": "Keeping staff and time that still fit when the service changes, releasing only what does not.",
+    "description": "Service booking chooses a service, a staff member and a start time that affect each other. Changing the service keeps the staff member and time if they still fit; only what no longer fits is released, with the reason and the next time that works."
+  },
+  "pickup-store-finder": {
+    "summary": "Finding a store that can supply the whole cart, on a map and in a list.",
+    "description": "A pickup store finder shows which stores can supply everything in the cart, as map pins and store cards together. Changing a quantity re-checks every store and shows the same shortage reason on pin and card; the chosen store stays chosen until the person picks another."
+  },
+  "search-this-area": {
+    "summary": "Keeping results while the map moves and replacing them on request.",
+    "description": "Search this area keeps the current results while people move the map, then swaps pins, list and count for the new area together when they press a \"Search this area\" button. Results never shift while people are looking around."
+  },
+  "gantt-chart": {
+    "summary": "Drawing tasks as bars on a date axis, pushing linked tasks when one grows.",
+    "description": "A Gantt chart draws tasks as bars on a date axis so their start and end show at a glance. Tasks that wait for another are linked, so lengthening one bar pushes the ones after it and the new end date shows at once."
+  },
+  "candlestick-chart": {
+    "summary": "Drawing each day's open, high, low and close as one candle.",
+    "description": "A candlestick chart draws each period's open and close as a body and its high and low as a wick, showing how far the price moved. Korean markets use red for rising and blue for falling while many others use green for rising, so the direction also needs hollow and filled bodies and words."
+  },
+  "choropleth-map": {
+    "summary": "Colouring each region in a few steps by its value.",
+    "description": "A choropleth map colours regions in a few steps by value so high and low areas stand out. Equal tiles keep large regions from looking more important, and pressing a legend step keeps only its regions in colour for comparison."
+  },
+  "slash-command-menu": {
+    "summary": "Typing / in the text to pick a block, replacing what was typed with it.",
+    "description": "A slash command menu opens a list of blocks when / is typed in a document. Typing more narrows the list and Enter turns the typed text, such as /table, into that block; Escape closes the list and leaves the text as typed."
+  },
+  "time-zone-converter": {
+    "summary": "Picking a time in one city and showing the same moment elsewhere.",
+    "description": "A time zone converter shows the same moment in other cities as a date and time are picked in a base city. Cities on another date say previous or next day, times outside working hours are marked, and the gap follows daylight saving for the chosen date."
+  },
+  "edit-conflict": {
+    "summary": "Merging when someone else saved first, asking only about fields both changed.",
+    "description": "Edit conflict resolution merges changes when someone else saved the same item while this person was editing, without discarding their input. Fields only one side changed merge on their own; only fields both changed differently show the two values side by side to choose from."
+  },
+  "subscribe-and-save": {
+    "summary": "One-time and subscription prices side by side, with delivery dates that follow the interval.",
+    "description": "Subscribe and save shows the one-time and subscription prices side by side and asks for a delivery interval when subscribing. Changing the interval updates the next delivery dates and the four-week cost at once, and the skip and cancel terms sit above the button."
+  },
+  "return-exchange": {
+    "summary": "Returning or exchanging part of an order, with shipping costs shown by reason.",
+    "description": "Return and exchange lets people pick which items of an order to exchange or return. Who pays shipping depends on the reason, so the fee and refund are written out before the request is sent, and an exchange waits until the new size is chosen."
+  },
+  "reschedule": {
+    "summary": "Keeping the current booking until the new time is confirmed, with the price difference up front.",
+    "description": "Reschedule moves an existing booking to another date or time. The current booking stays on screen and stays booked until the new time is confirmed, and a line before the button shows from and to with any difference such as weekend pricing."
+  },
+  "waitlist": {
+    "summary": "Joining the waitlist for a sold-out session, with the place in line and payment deadline.",
+    "description": "A waitlist lets people ask for a seat alert on a sold-out session. A session that still has seats is offered first; joining shows the current place in line and how long there is to pay after an alert, and leaving takes one press."
   }
 }

@@ -114,6 +114,8 @@
     "return to parent category from a deep link"
   ],
   "horizontal-scroll": ["horizontal list", "card row", "carousel row", "slider row"],
+  "navigation-rail": ["icon rail", "vertical nav rail", "slim sidebar", "tablet navigation"],
+  "skip-link": ["skip to content", "skip navigation", "bypass blocks"],
   "tabs": ["tab menu", "tab bar", "tablist"],
   "accordion": [
     "collapse",
@@ -151,6 +153,8 @@
   "tag-input": ["tags", "chips input", "token field", "keyword input"],
   "multi-step-form": ["wizard", "stepper form", "step form", "checkout steps"],
   "floating-label": ["float label", "material input", "animated label"],
+  "inline-edit": ["click to edit", "edit in place", "inline title edit"],
+  "formatting-toolbar": ["bubble menu", "rich text toolbar", "selection toolbar"],
   "switch": ["toggle", "toggle switch", "on off"],
   "segmented-control": ["segmented button", "button group", "toggle group", "view switcher"],
   "checkbox": ["indeterminate", "select all", "check box", "tick box"],
@@ -219,6 +223,7 @@
   "sortable-list": ["reorder list", "drag to reorder", "drag and drop list"],
   "grouped-list": ["sectioned list", "sticky header list", "section headers"],
   "virtualized-list": ["virtual scroll", "windowing", "virtual list"],
+  "diff-viewer": ["text diff", "code diff", "change comparison", "line diff"],
   "card": ["content card", "article card", "tile"],
   "carousel": ["slider", "slideshow", "banner carousel", "rotating banner"],
   "image-gallery": ["product gallery", "thumbnail grid", "photo gallery"],
@@ -258,6 +263,7 @@
   "z-pattern": ["z layout", "scanning pattern", "eye path"],
   "f-pattern": ["f layout", "f-shaped reading", "scanning pattern", "eye path"],
   "full-bleed": ["edge to edge", "breakout", "wide image"],
+  "resizable-split-pane": ["split pane", "resizable panels", "draggable divider", "splitter"],
   "skeleton": [
     "skeleton loading",
     "placeholder",
@@ -413,6 +419,11 @@
   "edit-prompt": ["edit message", "rewrite prompt", "edit question"],
   "file-attachment": ["attachments", "upload chips", "attach files"],
   "agent-steps": ["agent progress", "task steps", "progress steps"],
+  "tool-approval": ["human in the loop", "HITL", "agent confirmation", "approve tool call"],
+  "canvas-split-view": ["artifact view", "AI canvas", "side-by-side editor", "document canvas"],
+  "inline-ai": ["slash command AI", "inline assistant", "editor AI menu", "rewrite in place"],
+  "voice-mode": ["voice chat", "voice assistant", "spoken mode", "live voice UI"],
+  "context-pills": ["context chips", "AI memory pills", "referenced files", "prune context"],
   "pricing-plan-comparison": ["pricing table", "plan comparison", "price comparison"],
   "strikethrough-price": ["sale price", "reference price", "list price", "original price"],
   "discount-badge": ["sale badge", "percent off", "discount rate"],
@@ -442,6 +453,9 @@
   "password-reset": ["forgot password", "reset password", "password recovery"],
   "two-factor-auth": ["2FA", "MFA", "two-step verification", "one-time code"],
   "account-deletion": ["delete account", "close account", "cancel account"],
+  "passkey-login": ["WebAuthn", "biometric login", "passwordless passkey", "Face ID login"],
+  "magic-link": ["email link login", "passwordless email", "one-click sign in"],
+  "active-sessions": ["device management", "logged-in devices", "remote sign out", "session list"],
   "cart": ["shopping cart", "basket", "bag"],
   "checkout-summary": ["order summary", "payment summary", "order total"],
   "address-form": ["shipping address", "address lookup", "postcode search"],
@@ -454,6 +468,8 @@
   "language-picker": ["language switcher", "locale picker", "language settings"],
   "privacy-settings": ["privacy controls", "visibility settings", "data download"],
   "connected-accounts": ["linked accounts", "sign-in methods", "social accounts"],
+  "keyboard-shortcuts-modal": ["shortcuts cheat sheet", "hotkey modal", "keyboard help"],
+  "cookie-consent-banner": ["cookie banner", "GDPR consent", "cookie preferences"],
   "type-to-confirm": ["type to delete", "confirm by typing", "delete confirmation"],
   "trash": ["recycle bin", "recently deleted", "soft delete"],
   "autosave-indicator": ["autosave status", "saving indicator", "saved status"],
@@ -537,6 +553,9 @@
   "social-proof": ["Airbnb", "bandwagon effect", "herd behavior"],
   "scarcity": ["Booking.com", "scarcity principle", "limited availability"],
   "framing-effect": ["Notion", "framing", "positive vs negative framing"],
+  "halo-effect": ["Coupang", "halo bias", "first impression bias", "rating halo"],
+  "status-quo-bias": ["GitHub", "inertia bias", "resistance to change", "keeping current state"],
+  "bandwagon-effect": ["Musinsa", "herd mentality", "popularity bias", "follow the crowd"],
   "compromise-effect": ["Starbucks", "middle option", "middle plan", "extremeness aversion"],
   "decoy-effect": ["The Economist", "attraction effect", "asymmetric dominance"],
   "left-digit-effect": ["IKEA", "charm pricing", "left-digit bias", "price ending"],
@@ -567,6 +586,17 @@
   "doherty-threshold": ["Slack", "400ms", "response time", "perceived speed"],
   "teslers-law": ["Uber", "conservation of complexity", "teslers law"],
   "aesthetic-usability-effect": ["Canva", "visual polish", "aesthetic usability"],
+  "law-of-proximity": ["Toss", "gestalt proximity", "spacing grouping", "visual grouping"],
+  "law-of-common-region": [
+    "Naver Map",
+    "gestalt common region",
+    "enclosure principle",
+    "card grouping"
+  ],
+  "law-of-similarity": ["Figma", "gestalt similarity", "visual consistency", "matching styles"],
+  "serial-position-effect": ["Instagram", "primacy effect", "recency effect", "first and last"],
+  "postels-law": ["KakaoBank", "robustness principle", "forgiving input", "input normalization"],
+  "parkinsons-law": ["Karrot", "parkinsons law", "time boxing UX", "task scope"],
   "progressive-disclosure": [
     "Apple",
     "staged disclosure",
@@ -579,5 +609,79 @@
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
   "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
-  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"]
+  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+  "repeatable-fields": [
+    "repeater",
+    "dynamic form fields",
+    "line items",
+    "field array",
+    "add another row"
+  ],
+  "column-mapping": [
+    "field mapping",
+    "import mapping",
+    "CSV import",
+    "spreadsheet import",
+    "match columns to fields"
+  ],
+  "rule-builder": [
+    "query builder",
+    "segment builder",
+    "condition builder",
+    "audience builder",
+    "AND OR conditions"
+  ],
+  "overflow-tabs": [
+    "priority plus navigation",
+    "priority+ tabs",
+    "responsive tabs",
+    "more tab",
+    "collapse tabs into a menu"
+  ],
+  "chart-brushing": [
+    "brushing",
+    "brush selection",
+    "linked brushing",
+    "drag to select a date range on a chart"
+  ],
+  "image-hotspots": ["hotspots", "image markers", "annotated image", "interactive product photo"],
+  "scroll-shadows": [
+    "scroll shadow",
+    "overflow shadow",
+    "scroll affordance",
+    "edge shadow on a scroll box"
+  ],
+  "seat-map": ["seat picker", "seat selection", "seating chart", "pick seats at the cinema"],
+  "marquee-selection": ["rubber band selection", "drag to select", "box select", "lasso selection"],
+  "fill-handle": ["autofill", "fill series", "fill right", "drag to fill cells"],
+  "minimap": ["overview map", "navigator", "canvas overview", "where am i on the canvas"],
+  "upload-queue": ["upload list", "multiple file upload progress", "retry failed upload"],
+  "interactive-transcript": [
+    "synced transcript",
+    "clickable transcript",
+    "jump to a sentence in a video"
+  ],
+  "fare-calendar": ["price calendar", "lowest fare by date", "cheapest day calendar"],
+  "stay-availability": ["check-in check-out picker", "hotel date availability", "sold out night"],
+  "waypoint-reorder": ["itinerary reorder", "route stops", "reorder stops on a map"],
+  "product-variant-selector": [
+    "product options",
+    "size and colour picker",
+    "sold out variant",
+    "sku selector"
+  ],
+  "split-bill": ["split the bill", "expense split", "share costs", "settle up"],
+  "service-booking": ["appointment booking", "salon booking", "staff and time picker"],
+  "pickup-store-finder": ["click and collect", "store pickup", "in-store stock for the whole cart"],
+  "search-this-area": ["redo search here", "search as the map moves", "map area search"],
+  "gantt-chart": ["project schedule", "timeline bars", "dependency chart"],
+  "candlestick-chart": ["ohlc chart", "stock chart", "price candles"],
+  "choropleth-map": ["tile map", "filled map", "regional heat map"],
+  "slash-command-menu": ["slash menu", "block insert menu", "inline command menu"],
+  "time-zone-converter": ["world clock", "meeting time planner", "timezone picker"],
+  "edit-conflict": ["save conflict", "concurrent edit", "three-way merge form"],
+  "subscribe-and-save": ["subscription purchase", "auto delivery", "repeat delivery"],
+  "return-exchange": ["return request", "exchange request", "returns flow"],
+  "reschedule": ["change booking", "move appointment", "rebook"],
+  "waitlist": ["waiting list", "seat alert", "sold-out notify"]
 }
