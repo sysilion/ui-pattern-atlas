@@ -32,7 +32,6 @@ export function comparisonSlug(entry: RoadmapEntry): string {
     .replace(/^-|-$/g, "");
 }
 
-// UX research stays available through All and the full topic index.
 // Components are named by what they are (a button, a list, an icon); situations by when they
 // appear (the first run, finishing a task). A new topic goes to whichever question its name
 // answers.
@@ -75,6 +74,7 @@ export const CATALOG_SECTIONS = [
         "habit-motivation",
         "pricing-psychology",
         "dark-patterns",
+        "ux-research",
       ].includes(topic.id),
   },
   {

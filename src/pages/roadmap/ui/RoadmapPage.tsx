@@ -17,12 +17,14 @@ import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
-const topicGroups = [...CATALOG_SECTIONS, { id: "other" as const }].map((section) => ({
-  ...section,
-  topics: ROADMAP_TOPICS.filter(
-    (topic) => (catalogSectionFor(topic)?.id ?? "other") === section.id,
-  ),
-}));
+const topicGroups = [...CATALOG_SECTIONS, { id: "other" as const }]
+  .map((section) => ({
+    ...section,
+    topics: ROADMAP_TOPICS.filter(
+      (topic) => (catalogSectionFor(topic)?.id ?? "other") === section.id,
+    ),
+  }))
+  .filter((section) => section.topics.length > 0);
 
 export function RoadmapPage() {
   const [params] = useSearchParams();

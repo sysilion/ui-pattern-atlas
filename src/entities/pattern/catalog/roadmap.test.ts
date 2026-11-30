@@ -50,6 +50,13 @@ describe("roadmap catalog", () => {
     });
   });
 
+  it("opens UX research under the UX psychology tab", () => {
+    expect(resolveCatalogCategory("ux-research")).toMatchObject({
+      category: "ux-research",
+      activeTab: "ux-psychology",
+    });
+  });
+
   it("keeps the old combined dark pattern link working after the split", () => {
     expect(resolveCatalogCategory("dark-pattern-ux")).toMatchObject({
       category: "dark-patterns",
