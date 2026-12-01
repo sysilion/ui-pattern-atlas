@@ -23,7 +23,7 @@ export const guide: PatternGuide = {
       slug: "bottom-sheet",
       reason: "모바일에서 손이 닿기 쉬운 아래쪽에 동작을 모을 때",
     },
-    { name: "셀렉트", reason: "동작이 아니라 값을 하나 고를 때" },
+    { name: "셀렉트", slug: "select", reason: "동작이 아니라 값을 하나 고를 때" },
   ],
   accessibility: [
     '트리거 버튼에 aria-haspopup="menu"와 aria-expanded를 주고, 메뉴는 role="menu", 항목은 role="menuitem"으로 둡니다.',

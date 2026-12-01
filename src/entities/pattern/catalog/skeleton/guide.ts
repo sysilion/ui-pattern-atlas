@@ -15,8 +15,8 @@ export const guide: PatternGuide = {
     "실제 레이아웃과 전혀 다른 모양의 자리 표시일 때",
   ],
   alternatives: [
-    { name: "Spinner", reason: "작은 영역이나 짧은 처리" },
-    { name: "Progress Bar", reason: "진행률을 알 수 있는 긴 작업" },
+    { name: "스피너", slug: "spinner", reason: "작은 영역이나 짧은 처리" },
+    { name: "프로그레스 바", slug: "progress-bar", reason: "진행률을 알 수 있는 긴 작업" },
     { name: "빈 화면", slug: "empty-state", reason: "불러온 결과가 없을 때" },
   ],
   accessibility: [

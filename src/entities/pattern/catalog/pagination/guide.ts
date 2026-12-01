@@ -13,8 +13,8 @@ export const guide: PatternGuide = {
     "모바일에서 작은 숫자 버튼을 연속으로 눌러야 할 때(더 보기 버튼 검토)",
   ],
   alternatives: [
-    { name: "Load More", reason: "모바일에서 이어서 보기" },
-    { name: "Infinite Scroll", reason: "탐색형 피드" },
+    { name: "더 보기 버튼", slug: "load-more", reason: "모바일에서 이어서 보기" },
+    { name: "무한 스크롤", slug: "infinite-scroll", reason: "탐색형 피드" },
   ],
   accessibility: [
     "<nav aria-label>로 감싸 페이지 이동 영역임을 알립니다.",

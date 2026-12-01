@@ -17,7 +17,7 @@ export const guide: PatternGuide = {
   alternatives: [
     { name: "모달 다이얼로그", slug: "modal-dialog", reason: "짧고 중요한 결정" },
     { name: "아코디언", slug: "accordion", reason: "페이지 안에서 펼쳐 보는 설정" },
-    { name: "Bottom Sheet", reason: "모바일에서 한 손으로 다루는 선택지" },
+    { name: "바텀시트", slug: "bottom-sheet", reason: "모바일에서 한 손으로 다루는 선택지" },
   ],
   accessibility: [
     "모달 <dialog>로 열어 포커스를 패널 안에 가두고 배경을 inert 상태로 만듭니다.",

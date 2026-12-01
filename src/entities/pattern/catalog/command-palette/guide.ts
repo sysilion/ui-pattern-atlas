@@ -14,7 +14,7 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     { name: "드롭다운 메뉴", slug: "dropdown-menu", reason: "한 대상에 대한 몇 개의 동작" },
-    { name: "검색창", reason: "명령이 아니라 콘텐츠를 찾을 때" },
+    { name: "검색창", slug: "search-field", reason: "명령이 아니라 콘텐츠를 찾을 때" },
   ],
   accessibility: [
     '입력창은 role="combobox", 목록은 role="listbox"와 그룹(role="group")으로 두고 aria-activedescendant로 선택 항목을 알립니다.',

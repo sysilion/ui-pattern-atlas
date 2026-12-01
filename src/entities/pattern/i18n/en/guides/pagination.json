@@ -12,10 +12,12 @@
   "alternatives": [
     {
       "name": "Load More",
+      "slug": "load-more",
       "reason": "Continuing on mobile."
     },
     {
       "name": "Infinite Scroll",
+      "slug": "infinite-scroll",
       "reason": "Exploratory feeds."
     }
   ],
