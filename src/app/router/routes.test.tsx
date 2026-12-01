@@ -670,6 +670,30 @@ describe("roadmap and comparison", () => {
     );
   });
 
+  it("shows decision questions on comparison index cards and highlights matched descriptions", async () => {
+    renderAt("/compare");
+    const spinnerCard = screen.getByRole("link", { name: /스피너 · 스켈레톤/ });
+    expect(spinnerCard).toHaveTextContent("로딩 중에 콘텐츠 윤곽을 보여줄까?");
+    expect(spinnerCard).not.toHaveTextContent("콘텐츠 배치가 알려진 영역을 채울 때");
+
+    const search = screen.getByRole("searchbox", { name: "비교쌍 검색" });
+    await userEvent.type(search, "동의");
+    expect(screen.getByRole("status")).toHaveTextContent("1개 비교쌍");
+    const switchCard = screen.getByRole("link", { name: /토글 · 체크박스/ });
+    expect(switchCard).toHaveTextContent("설정을 즉시 반영할 때와 동의·목록 선택 값을 모을 때");
+    const marks = Array.from(switchCard.querySelectorAll("mark")).map((node) => node.textContent);
+    expect(marks).toContain("동의");
+
+    await userEvent.clear(search);
+    await userEvent.type(search, "toast snackbar");
+    const toastCard = screen.getByRole("link", { name: /토스트 · 스낵바/ });
+    expect(toastCard).not.toHaveTextContent("이 카탈로그에서는 짧은 결과 안내와");
+
+    await userEvent.clear(search);
+    await userEvent.type(search, "없는비교항목");
+    expect(screen.getByRole("status")).toHaveTextContent("검색에 맞는 비교쌍이 없어요.");
+  });
+
   it("opens a comparison guide without an interactive demo and handles unknown slugs", async () => {
     const router = renderAt("/compare/pagination-infinite-scroll");
     expect(

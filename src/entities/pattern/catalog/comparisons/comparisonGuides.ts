@@ -1,6 +1,69 @@
 import type { PreviewLoader } from "@/entities/pattern/model/pattern";
 
 /**
+ * One-line decision questions shown on the comparison index cards. Kept alongside scenarios
+ * so every comparison guide carries its Korean prompt without pulling demos into the main bundle.
+ */
+const QUESTIONS: Readonly<Record<string, string>> = {
+  "switch-checkbox": "설정을 즉시 반영할까, 모아서 저장할까?",
+  "tabs-segmented-control": "콘텐츠를 바꿀까, 보기 방식을 바꿀까?",
+  "modal-dialog-bottom-sheet": "결정을 받을까, 빠른 행동을 제공할까?",
+  "toast-snackbar": "결과만 짧게 알릴까, 되돌리기 동작도 붙일까?",
+  "tooltip-popover": "짧은 설명만 띄울까, 버튼과 옵션을 넣을까?",
+  "spinner-skeleton": "로딩 중에 콘텐츠 윤곽을 보여줄까?",
+  "radio-group-checkbox": "하나만 고를까, 여러 개를 고를까?",
+  "chip-badge": "조건을 선택할까, 상태를 표시할까?",
+  "number-stepper-slider": "정확한 단위로 조절할까, 범위에서 빠르게 고를까?",
+  "hamburger-kebab": "전체 메뉴를 열까, 항목별 추가 동작을 열까?",
+  "alert-dialog-toast": "흐름을 멈추고 확인받을까, 방해 없이 스쳐 알릴까?",
+  "non-modal-popup-modal-dialog": "뒤 화면을 계속 쓸까, 응답 전까지 막아둘까?",
+  "bottom-sheet-drawer": "아래에서 짧게 열까, 옆에서 넓게 열까?",
+  "alert-banner-push-notification": "화면 안에서 알릴까, 앱 밖에서도 알릴까?",
+  "alert-confirmation-dialog": "확인만 받을까, 진행 여부를 고르게 할까?",
+  "helper-text-error-message": "입력 전에 규칙을 알릴까, 고칠 점을 알릴까?",
+  "placeholder-label": "입력 예시를 보여줄까, 칸의 이름을 남겨둘까?",
+  "autocomplete-search-suggestion": "입력 중인 단어를 완성할까, 관련 검색어를 제안할까?",
+  "pagination-infinite-scroll": "쪽으로 이동할까, 아래로 계속 불러올까?",
+  "progress-bar-step-indicator": "완료 비율을 보여줄까, 현재 단계를 보여줄까?",
+  "accordion-read-more": "여러 항목 중 골라 펼칠까, 긴 글 하나를 펼칠까?",
+  "filter-sort": "보이는 항목을 거를까, 순서만 바꿀까?",
+  "kebab-meatballs": "세로 점으로 둘까, 가로 점으로 둘까?",
+  "share-export": "다른 사람에게 보낼까, 파일로 꺼낼까?",
+  "close-back": "떠 있는 창을 닫을까, 이전 화면으로 돌아갈까?",
+  "refresh-undo": "새 데이터를 불러올까, 방금 작업을 취소할까?",
+  "search-zoom-in": "내용을 찾을까, 대상을 크게 볼까?",
+  "edit-compose": "있는 항목을 고칠까, 새 항목을 쓸까?",
+  "dropdown-picker": "옵션 목록을 펼칠까, 전용 선택기를 열까?",
+  "carousel-horizontal-scroll": "한 장씩 넘길까, 자유롭게 옆으로 밀까?",
+  "top-bar-bottom-tab-bar": "화면 제목을 둘까, 주요 목적지를 전환할까?",
+  "floating-action-button-sticky-action-bar": "주요 버튼 하나만 띄울까, 요약과 함께 고정할까?",
+  "text-field-textarea": "짧은 값을 받을까, 여러 줄 문장을 받을까?",
+  "password-otp": "반복해 쓰는 비밀번호일까, 일회성 인증번호일까?",
+  "clear-show-password": "입력값을 비울까, 가린 값을 보여줄까?",
+  "character-counter-max-length": "현재 길이를 보여줄까, 입력을 딱 잘라 막을까?",
+  "numeric-keypad-keyboard": "숫자만 주로 입력할까, 문자와 기호도 입력할까?",
+  "date-input-date-picker": "아는 날짜를 바로 칠까, 달력에서 고를까?",
+  "required-optional": "반드시 받아야 할까, 건너뛰어도 될까?",
+  "badge-notification-dot": "정확한 개수를 보여줄까, 새 소식 유무만 알릴까?",
+  "onboarding-coach-mark": "전체 흐름을 소개할까, 화면 한 곳을 짚어줄까?",
+  "dim-blur": "배경을 어둡게 눌러둘까, 흐리게 처리할까?",
+  "like-wishlist": "콘텐츠에 반응할까, 관심 상품을 모아둘까?",
+  "wishlist-cart": "나중에 다시 볼까, 지금 결제할 후보에 담을까?",
+  "bookmark-like": "나중에 보려고 저장할까, 호감을 표시할까?",
+  "follow-subscribe-to-notifications": "피드에 새 글을 모을까, 알림 조건을 정할까?",
+  "share-copy-link": "보낼 곳을 고를까, 주소만 복사할까?",
+  "rating-review": "점수만 빠르게 받을까, 경험 글까지 받을까?",
+  "recently-viewed-wishlist": "열어 본 기록을 보여줄까, 직접 고른 항목을 모을까?",
+  "like-reaction": "긍정 반응 하나만 둘까, 여러 감정을 고르게 할까?",
+  "save-download": "앱 목록에 보관할까, 기기에 파일로 내려받을까?",
+  "history-back-hierarchy-back": "방문 순서대로 돌아갈까, 상위 화면으로 올라갈까?",
+  "fixed-header-sticky-header": "처음부터 상단에 붙일까, 스크롤 중 닿을 때 붙일까?",
+  "breadcrumb-hierarchy-back": "전체 경로를 보여줄까, 한 단계 위로만 보낼까?",
+  "popover-dropdown-menu": "옵션 패널을 띄울까, 바로 실행되는 메뉴를 열까?",
+  "optimistic-ui-skeleton": "성공 결과를 먼저 반영할까, 뼈대를 먼저 보여줄까?",
+};
+
+/**
  * What each comparison asks the reader to try. Kept apart from the demo components so the
  * comparison pages can name every guide without pulling all demos into the main bundle;
  * the demos load on demand from their own chunk.
@@ -77,6 +140,7 @@ const SCENARIOS: Readonly<Record<string, string>> = {
 };
 
 export interface ComparisonGuide {
+  readonly question: string;
   readonly scenario: string;
   readonly loadPreview: PreviewLoader;
 }
@@ -90,6 +154,7 @@ export const COMPARISON_GUIDES: Readonly<Record<string, ComparisonGuide>> = Obje
   Object.entries(SCENARIOS).map(([slug, scenario]) => [
     slug,
     {
+      question: QUESTIONS[slug] ?? "",
       scenario,
       loadPreview: () =>
         loadPreviews().then((previews) => {

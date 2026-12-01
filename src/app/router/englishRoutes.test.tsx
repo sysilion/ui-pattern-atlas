@@ -184,4 +184,19 @@ describe("English pages", () => {
       screen.getByText("Turn on event news and check whether it needs saving."),
     ).toBeInTheDocument();
   });
+
+  it("shows English decision questions and description highlights on the comparison index", async () => {
+    renderIn("en", "/compare");
+    const spinnerCard = screen.getByRole("link", { name: /Spinner · Skeleton/ });
+    expect(spinnerCard).toHaveTextContent("Can we show the layout outline while loading?");
+    expect(screen.getByRole("main").textContent).not.toMatch(HANGUL);
+
+    const search = screen.getByRole("searchbox", { name: "Search comparisons" });
+    await userEvent.type(search, "consent");
+    expect(screen.getByRole("status")).toHaveTextContent("1 comparison");
+    const switchCard = screen.getByRole("link", { name: /Switch · Checkbox/ });
+    expect(switchCard).toHaveTextContent("Criteria");
+    const marks = Array.from(switchCard.querySelectorAll("mark")).map((node) => node.textContent);
+    expect(marks).toContain("consent");
+  });
 });
