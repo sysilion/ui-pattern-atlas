@@ -134,7 +134,7 @@ function SectionNavigation({ similar }: { readonly similar: readonly Pattern[] }
                 <SectionLink
                   id={section.id}
                   aria-current={current === section.id ? "location" : undefined}
-                  className={`-ml-px block border-l border-transparent pl-4 text-caption hover:border-ink aria-[current=location]:border-ink aria-[current=location]:font-bold aria-[current=location]:text-ink ${navLinkClassName}`}
+                  className={`-ml-px block border-l border-transparent pl-4 text-caption hover:border-ink aria-[current=location]:border-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink ${navLinkClassName}`}
                 >
                   {section.label}
                 </SectionLink>

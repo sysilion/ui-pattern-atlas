@@ -30,6 +30,9 @@ const RULES = [
   { name: "arbitrary font size", pattern: /\btext-\[\d/ },
   { name: "arbitrary radius", pattern: /\brounded-\[/ },
   { name: "default type scale step", pattern: /\btext-(?:xs|sm|base|lg|xl|[2-9]xl)\b/ },
+  // Chrome is Pretendard only, at 600 at most (DESIGN.md → Typography).
+  { name: "serif in chrome", pattern: /\bfont-serif\b/ },
+  { name: "weight above 600", pattern: /\bfont-(?:bold|extrabold|black)\b/ },
 ];
 
 const chromeFiles = Object.entries(sources).filter(

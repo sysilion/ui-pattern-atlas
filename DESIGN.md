@@ -55,22 +55,23 @@ components and thumbnails are light-only samples; they keep their own palette in
 | `serif` | Noto Serif KR (600, 700) | Pattern demos and thumbnails only, never site chrome |
 | `mono`  | System monospace         | Code only                                            |
 
-Headwords are told apart from body text by size, weight and tighter tracking. Both web fonts
+Headwords are told apart from body text by size, weight and tighter tracking. Keyboard hints
+(`<kbd>`) are chrome too: give them `font-sans`, since Tailwind's base styles set them in
+`mono`. Both web fonts
 are self-hosted from npm and split by `unicode-range`. Korean text wraps between words
 (`word-break: keep-all`).
 
-| Token             | Size / line height / tracking | Use                                    |
-| ----------------- | ----------------------------- | -------------------------------------- |
-| `text-display-lg` | 48 / 1.1 / −0.025em           | Catalog title from `sm` up             |
-| `text-display`    | 40 / 1.15 / −0.025em          | Page titles                            |
-| `text-title`      | 28 / 1.25 / −0.015em          | Section and category headings          |
-| `text-headword`   | 19 / 1.4                      | Pattern names in cards and lists       |
-| `text-lead`       | 17 / 1.75                     | Intro paragraphs, pattern descriptions |
-| `text-body`       | 16 / 1.75                     | Body copy and guidance lists           |
-| `text-body-sm`    | 15 / 1.6                      | Card definitions, category tabs        |
-| `text-caption`    | 14 / 1.5                      | Meta, buttons, navigation              |
-| `text-micro`      | 12 / 1.4                      | Counts and keyboard hints              |
-| `text-code`       | 13 / 1.85                     | Code blocks                            |
+| Token           | Size / line height / tracking | Use                                                |
+| --------------- | ----------------------------- | -------------------------------------------------- |
+| `text-display`  | 40 / 1.15 / −0.025em          | Page titles                                        |
+| `text-title`    | 28 / 1.25 / −0.015em          | Section and category headings; 24 / 1.3 below `sm` |
+| `text-headword` | 19 / 1.4                      | Pattern names in cards and lists                   |
+| `text-lead`     | 17 / 1.75                     | Intro paragraphs, pattern descriptions             |
+| `text-body`     | 16 / 1.75                     | Body copy and guidance lists                       |
+| `text-body-sm`  | 15 / 1.6                      | Card definitions, category tabs                    |
+| `text-caption`  | 14 / 1.5                      | Meta, buttons, navigation                          |
+| `text-micro`    | 12 / 1.4                      | Counts and keyboard hints                          |
+| `text-code`     | 13 / 1.85                     | Code blocks                                        |
 
 Weights: 400 body, 500 emphasis and section titles (`title`), 600 page titles (`display`) and
 headwords. Pretendard thickens as it grows, so 700 is never used and 28px section titles
