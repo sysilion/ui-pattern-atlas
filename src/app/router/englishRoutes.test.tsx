@@ -199,4 +199,18 @@ describe("English pages", () => {
     const marks = Array.from(switchCard.querySelectorAll("mark")).map((node) => node.textContent);
     expect(marks).toContain("consent");
   });
+
+  it("offers to widen a narrowed empty catalog search in English", async () => {
+    const router = renderIn("en", "/?category=ui-comparison&q=dropzone");
+    expect(screen.getByText("No patterns match 'dropzone'")).toBeInTheDocument();
+    expect(
+      screen.getByText("No results in UI comparisons. You can search across all patterns instead."),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Search all for 'dropzone'" }));
+    expect(router.state.location.search).toBe("?q=dropzone");
+    expect(screen.getByRole("link", { name: /File Upload/ })).toHaveAttribute(
+      "href",
+      "/en/patterns/file-upload",
+    );
+  });
 });

@@ -74,7 +74,10 @@ const ko = {
     ] as readonly string[],
     status: (total: number, demos: number) => `${total}개 항목 · 데모 ${demos}개`,
     emptyCategory: "이 카테고리에는 아직 패턴이 없어요",
-    tryOtherWords: "다른 이름이나 생김새로 찾아보세요.",
+    emptyInScope: (scope: string) =>
+      `${scope}에서 찾지 못했어요. 전체 범위에서 다시 찾아볼 수 있어요.`,
+    tryOtherWords: "철자를 확인하거나 다른 이름·생김새로 찾아보세요.",
+    searchInAll: (query: string) => `전체에서 '${query}' 다시 찾기`,
     showAll: "전체 패턴 보기",
     comparisonIndex: "비교 가이드 목차",
     topicIndex: "주제 목차",
@@ -229,7 +232,10 @@ const en: Messages = {
     status: (total: number, demos: number) =>
       `${count(total, "item", "items")} · ${count(demos, "demo", "demos")}`,
     emptyCategory: "No patterns in this category yet",
-    tryOtherWords: "Try another name or describe how it looks.",
+    emptyInScope: (scope: string) =>
+      `No results in ${scope}. You can search across all patterns instead.`,
+    tryOtherWords: "Check the spelling or try another name or description.",
+    searchInAll: (query: string) => `Search all for '${query}'`,
     showAll: "Show all patterns",
     comparisonIndex: "Comparison index",
     topicIndex: "Topics",

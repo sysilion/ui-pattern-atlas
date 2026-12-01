@@ -353,8 +353,39 @@ describe("catalog page", () => {
   it("shows an empty state and resets the search", async () => {
     renderAt("/?q=zzzz");
     expect(screen.getByText("'zzzz'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    expect(
+      screen.getByText("철자를 확인하거나 다른 이름·생김새로 찾아보세요."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /전체에서 'zzzz' 다시 찾기/ }),
+    ).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "전체 패턴 보기" }));
     expect(getCardLinks()).toHaveLength(PATTERNS.length);
+  });
+
+  it("lets a narrowed empty search widen to all patterns without retyping the query", async () => {
+    const router = renderAt(
+      "/?category=ui-comparison&q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C",
+    );
+    expect(screen.getByText("'파일 업로드'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    expect(
+      screen.getByText("헷갈리는 UI에서 찾지 못했어요. 전체 범위에서 다시 찾아볼 수 있어요."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "전체 패턴 보기" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "전체에서 '파일 업로드' 다시 찾기" }));
+    expect(router.state.location.search).toBe("?q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C");
+    expect(screen.getByRole("searchbox", { name: "UI 패턴 검색" })).toHaveValue("파일 업로드");
+    expect(getCardLinks().map((link) => link.getAttribute("href"))).toContain(
+      "/patterns/file-upload",
+    );
+  });
+
+  it("names the narrowed topic when a topic search has no matches", () => {
+    renderAt("/?category=overlay&q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C");
+    expect(
+      screen.getByText("오버레이에서 찾지 못했어요. 전체 범위에서 다시 찾아볼 수 있어요."),
+    ).toBeInTheDocument();
   });
 
   it("ignores an unknown category in the URL", () => {

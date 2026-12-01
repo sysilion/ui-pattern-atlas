@@ -222,7 +222,16 @@ export function CatalogPage() {
     section: selectedSection,
     activeTab,
   } = resolveCatalogCategory(searchParams.get(CATEGORY_PARAM));
-  const isBrowsing = !text.trim();
+  const trimmedText = text.trim();
+  const isBrowsing = !trimmedText;
+  const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === category);
+  const currentScopeLabel = selectedTopic
+    ? topicName(selectedTopic, locale)
+    : selectedSection
+      ? messages.sections[selectedSection.id]
+      : category === "status"
+        ? messages.sections.components
+        : null;
   // Keep sibling topics available when narrowing a search to one topic.
   const scope = category === "status" ? category : activeTab;
   const visibleTopics = TOPICS.filter((topic) => {
@@ -407,16 +416,42 @@ export function CatalogPage() {
           {total === 0 ? (
             <div className="py-20">
               <p className="font-serif text-title font-semibold">
-                {text ? messages.search.noMatch(text) : messages.catalog.emptyCategory}
+                {trimmedText
+                  ? messages.search.noMatch(trimmedText)
+                  : messages.catalog.emptyCategory}
               </p>
-              <p className="mt-2 text-graphite">{messages.catalog.tryOtherWords}</p>
-              <Button
-                variant="primary"
-                className="mt-6"
-                onClick={() => updateParams({ text: "", category: "all" })}
-              >
-                {messages.catalog.showAll}
-              </Button>
+              <p className="mt-2 text-graphite">
+                {trimmedText && currentScopeLabel
+                  ? messages.catalog.emptyInScope(currentScopeLabel)
+                  : messages.catalog.tryOtherWords}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                {trimmedText && currentScopeLabel ? (
+                  <>
+                    <Button
+                      variant="primary"
+                      className="max-w-full text-left"
+                      onClick={() => updateParams({ category: "all" })}
+                    >
+                      {messages.catalog.searchInAll(trimmedText)}
+                    </Button>
+                    <Button
+                      variant="quiet"
+                      className="px-3 py-2"
+                      onClick={() => updateParams({ text: "", category: "all" })}
+                    >
+                      {messages.catalog.showAll}
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    variant="primary"
+                    onClick={() => updateParams({ text: "", category: "all" })}
+                  >
+                    {messages.catalog.showAll}
+                  </Button>
+                )}
+              </div>
             </div>
           ) : isBrowsing ? (
             groups.map(({ topic, patterns, references, count }) => {
