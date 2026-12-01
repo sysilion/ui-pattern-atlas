@@ -129,8 +129,10 @@ a pattern's Korean summary, description or guide, update its English text as wel
    `refactor:`, etc.).
 4. Run `mise run verify` before opening the pull request, and fill in the pull request
    template.
-5. [`ci.yml`](.github/workflows/ci.yml) runs `mise run verify` on every pull request against
-   `main`. A maintainer reviews and merges it.
+5. [`ci.yml`](.github/workflows/ci.yml) runs the same checks as `mise run verify` on every
+   pull request against `main`, as parallel `lint`, `typecheck`, `test` and `build` jobs, so the
+   pull request shows which one failed. The `ci` job passes only when all of them pass. A
+   maintainer reviews and merges it.
 
 ## Deployment
 
