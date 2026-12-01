@@ -4,7 +4,36 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
+
+// The `@` alias is defined by this file, so it cannot resolve while the config itself loads.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
+import { localizeIndexHtmlForEnglish } from "./src/app/englishIndexHtml";
+
+/**
+ * Emits `en/index.html`, the built page with an English <head>, so link previews of English
+ * addresses show English text and the English Open Graph image. Pages serves it for `/en/`,
+ * and `public/_redirects` rewrites every deeper English route to it.
+ */
+function englishIndexHtml(): Plugin {
+  return {
+    name: "english-index-html",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_options, bundle) {
+      const page = bundle["index.html"];
+      if (page?.type !== "asset" || typeof page.source !== "string") {
+        this.error("english-index-html: built index.html not found");
+      }
+      this.emitFile({
+        type: "asset",
+        fileName: "en/index.html",
+        source: localizeIndexHtmlForEnglish(page.source),
+      });
+    },
+  };
+}
 
 /**
  * Maps each catalog folder to its pattern category by reading the entry file, so thumbnails
@@ -38,7 +67,7 @@ function thumbnailChunkName(moduleId: string): string | null {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), englishIndexHtml()],
   build: {
     rolldownOptions: {
       output: {
