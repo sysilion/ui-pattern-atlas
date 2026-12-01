@@ -1,4 +1,5 @@
 import { BASE_TAGS, type Pattern } from "@/entities/pattern/model/pattern";
+import { withSerifFont } from "@/entities/pattern/ui/withSerifFont";
 
 export const signaturePadPattern: Pattern = {
   slug: "signature-pad",
@@ -12,10 +13,11 @@ export const signaturePadPattern: Pattern = {
     "손가락이나 마우스로 칸 안에 서명을 그려 이미지로 받는 패턴입니다. 지우고 다시 그릴 수 있고, 그리기 어려운 사람을 위해 이름 입력으로 대신할 수 있게 합니다.",
   tags: [...BASE_TAGS, "Canvas", "Pointer"],
   loadGuide: () => import("@/entities/pattern/catalog/signature-pad/guide").then((m) => m.guide),
-  loadPreview: () =>
+  loadPreview: withSerifFont(() =>
     import("@/entities/pattern/catalog/signature-pad/SignaturePadDemo").then(
       (m) => m.SignaturePadDemo,
     ),
+  ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/signature-pad/SignaturePadThumbnail").then(
       (m) => m.SignaturePadThumbnail,

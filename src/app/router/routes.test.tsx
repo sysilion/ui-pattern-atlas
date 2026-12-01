@@ -353,8 +353,39 @@ describe("catalog page", () => {
   it("shows an empty state and resets the search", async () => {
     renderAt("/?q=zzzz");
     expect(screen.getByText("'zzzz'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    expect(
+      screen.getByText("철자를 확인하거나 다른 이름·생김새로 찾아보세요."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /전체에서 'zzzz' 다시 찾기/ }),
+    ).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "전체 패턴 보기" }));
     expect(getCardLinks()).toHaveLength(PATTERNS.length);
+  });
+
+  it("lets a narrowed empty search widen to all patterns without retyping the query", async () => {
+    const router = renderAt(
+      "/?category=ui-comparison&q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C",
+    );
+    expect(screen.getByText("'파일 업로드'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    expect(
+      screen.getByText("헷갈리는 UI에서 찾지 못했어요. 전체 범위에서 다시 찾아볼 수 있어요."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "전체 패턴 보기" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "전체에서 '파일 업로드' 다시 찾기" }));
+    expect(router.state.location.search).toBe("?q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C");
+    expect(screen.getByRole("searchbox", { name: "UI 패턴 검색" })).toHaveValue("파일 업로드");
+    expect(getCardLinks().map((link) => link.getAttribute("href"))).toContain(
+      "/patterns/file-upload",
+    );
+  });
+
+  it("names the narrowed topic when a topic search has no matches", () => {
+    renderAt("/?category=overlay&q=%ED%8C%8C%EC%9D%BC+%EC%97%85%EB%A1%9C%EB%93%9C");
+    expect(
+      screen.getByText("오버레이에서 찾지 못했어요. 전체 범위에서 다시 찾아볼 수 있어요."),
+    ).toBeInTheDocument();
   });
 
   it("ignores an unknown category in the URL", () => {
@@ -668,6 +699,30 @@ describe("roadmap and comparison", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  it("shows decision questions on comparison index cards and highlights matched descriptions", async () => {
+    renderAt("/compare");
+    const spinnerCard = screen.getByRole("link", { name: /스피너 · 스켈레톤/ });
+    expect(spinnerCard).toHaveTextContent("로딩 중에 콘텐츠 윤곽을 보여줄까?");
+    expect(spinnerCard).not.toHaveTextContent("콘텐츠 배치가 알려진 영역을 채울 때");
+
+    const search = screen.getByRole("searchbox", { name: "비교쌍 검색" });
+    await userEvent.type(search, "동의");
+    expect(screen.getByRole("status")).toHaveTextContent("1개 비교쌍");
+    const switchCard = screen.getByRole("link", { name: /토글 · 체크박스/ });
+    expect(switchCard).toHaveTextContent("설정을 즉시 반영할 때와 동의·목록 선택 값을 모을 때");
+    const marks = Array.from(switchCard.querySelectorAll("mark")).map((node) => node.textContent);
+    expect(marks).toContain("동의");
+
+    await userEvent.clear(search);
+    await userEvent.type(search, "toast snackbar");
+    const toastCard = screen.getByRole("link", { name: /토스트 · 스낵바/ });
+    expect(toastCard).not.toHaveTextContent("이 카탈로그에서는 짧은 결과 안내와");
+
+    await userEvent.clear(search);
+    await userEvent.type(search, "없는비교항목");
+    expect(screen.getByRole("status")).toHaveTextContent("검색에 맞는 비교쌍이 없어요.");
   });
 
   it("opens a comparison guide without an interactive demo and handles unknown slugs", async () => {

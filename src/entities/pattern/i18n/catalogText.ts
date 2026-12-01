@@ -31,6 +31,8 @@ export interface CatalogText {
     readonly groups: Readonly<Record<string, string>>;
     /** Comparison pair descriptions, keyed by the pair's English name. */
     readonly descriptions: Readonly<Record<string, string>>;
+    /** One-line decision questions shown on comparison index cards, keyed by comparison slug. */
+    readonly questions: Readonly<Record<string, string>>;
     /** What each comparison demo asks the reader to try, keyed by comparison slug. */
     readonly scenarios: Readonly<Record<string, string>>;
   };
@@ -114,6 +116,11 @@ export function categoryName(category: PatternCategoryId, locale: Locale): strin
 
 export function comparisonGroupName(group: string, locale: Locale): string {
   return catalogText(locale)?.comparisons.groups[group] ?? group;
+}
+
+/** One-line decision question for a comparison index card, in the page language. */
+export function comparisonQuestion(slug: string, question: string, locale: Locale): string {
+  return catalogText(locale)?.comparisons.questions[slug] ?? question;
 }
 
 /** What a comparison demo asks the reader to try, in the page language. */

@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { COMPARISON_GUIDES } from "@/entities/pattern/catalog/comparisons/comparisonGuides";
 import {
   COMPARISON_TOPIC,
   comparisonSlug,
@@ -9,6 +10,7 @@ import {
 import {
   categoryName,
   comparisonGroupName,
+  comparisonQuestion,
   comparisonScenario,
   comparisonTitle,
   englishGuideLoader,
@@ -44,9 +46,16 @@ describe("English catalog text", () => {
     expect(Object.keys(CATALOG_TEXT_EN.comparisons.groups).toSorted()).toEqual(
       [...new Set(pairs.map((pair) => pair.group))].toSorted(),
     );
+    expect(Object.keys(CATALOG_TEXT_EN.comparisons.questions).toSorted()).toEqual(
+      pairs.map((pair) => comparisonSlug(pair)).toSorted(),
+    );
     expect(Object.keys(CATALOG_TEXT_EN.comparisons.scenarios).toSorted()).toEqual(
       pairs.map((pair) => comparisonSlug(pair)).toSorted(),
     );
+    for (const pair of pairs) {
+      const slug = comparisonSlug(pair);
+      expect(COMPARISON_GUIDES[slug]?.question.trim() ?? "", slug).not.toBe("");
+    }
   });
 
   it("has no Korean and no empty text", () => {
@@ -55,6 +64,7 @@ describe("English catalog text", () => {
       ...Object.values(CATALOG_TEXT_EN.topics).flatMap(strings),
       ...Object.values(CATALOG_TEXT_EN.comparisons.groups),
       ...Object.values(CATALOG_TEXT_EN.comparisons.descriptions),
+      ...Object.values(CATALOG_TEXT_EN.comparisons.questions),
       ...Object.values(CATALOG_TEXT_EN.comparisons.scenarios),
     ];
     expect(values.filter((value) => HANGUL.test(value))).toEqual([]);
@@ -133,6 +143,10 @@ describe("localized catalog", () => {
     if (!pair) throw new Error("No comparison pairs");
     expect(comparisonTitle(pair, "en")).toBe(pair.name.replace(" / ", " · "));
     expect(comparisonGroupName(pair.group, "en")).not.toMatch(HANGUL);
+    expect(comparisonQuestion(comparisonSlug(pair), "원문 질문", "en")).toBe(
+      CATALOG_TEXT_EN.comparisons.questions[comparisonSlug(pair)],
+    );
+    expect(comparisonQuestion(comparisonSlug(pair), "원문 질문", "ko")).toBe("원문 질문");
     expect(comparisonScenario(comparisonSlug(pair), "원문", "en")).toBe(
       CATALOG_TEXT_EN.comparisons.scenarios[comparisonSlug(pair)],
     );

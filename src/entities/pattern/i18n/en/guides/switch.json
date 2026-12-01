@@ -12,6 +12,7 @@
   "alternatives": [
     {
       "name": "Checkbox",
+      "slug": "checkbox",
       "reason": "A choice applied along with a form submission."
     },
     {

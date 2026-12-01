@@ -177,7 +177,7 @@ function PaletteContent({ onClose }: { readonly onClose: () => void }) {
               onClick={() => openPattern(pattern)}
               className="flex cursor-pointer items-baseline gap-2 rounded-control px-3 py-2.5 aria-selected:bg-field"
             >
-              <span className="font-serif text-headword font-semibold">
+              <span className="text-headword font-semibold">
                 <Highlight text={patternHeadword(pattern, locale)} query={query} />
               </span>
               {patternSecondaryName(pattern, locale) ? (

@@ -15,7 +15,7 @@ export const guide: PatternGuide = {
   alternatives: [
     { name: "탭", slug: "tabs", reason: "서로 다른 콘텐츠 패널 전환" },
     { name: "스위치", slug: "switch", reason: "켜고 끄는 두 가지 상태" },
-    { name: "Select", reason: "선택지가 6개 이상" },
+    { name: "셀렉트", slug: "select", reason: "선택지가 6개 이상" },
   ],
   accessibility: [
     "네이티브 라디오 입력을 사용해 방향키 이동과 선택을 브라우저가 처리합니다.",

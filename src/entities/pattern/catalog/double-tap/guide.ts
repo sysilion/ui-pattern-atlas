@@ -13,8 +13,8 @@ export const guide: PatternGuide = {
     "버튼 없이 제스처만 있을 때",
   ],
   alternatives: [
-    { name: "좋아요 버튼", reason: "눈에 보이는 버튼으로 반응할 때" },
-    { name: "반응 고르기", reason: "여러 감정 중에서 고를 때" },
+    { name: "좋아요", slug: "like-button", reason: "눈에 보이는 버튼으로 반응할 때" },
+    { name: "이모지 반응", slug: "emoji-reaction", reason: "여러 감정 중에서 고를 때" },
   ],
   accessibility: [
     "좋아요 버튼은 aria-pressed로 상태를 알리고 키보드로 켜고 끌 수 있습니다.",
