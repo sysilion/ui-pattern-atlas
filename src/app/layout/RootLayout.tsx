@@ -103,23 +103,34 @@ export function RootLayout() {
                 </svg>
               </Link>
             ) : null}
-            <Link to="/" className="inline-flex items-center gap-2 font-serif text-lead font-bold">
-              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="size-6 shrink-0">
+            <Link to="/" className="inline-flex items-center gap-2 text-lead font-semibold">
+              {/* Pretendard sits its caps ~1px above the line box centre; lift the mark to match. */}
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+                className="size-6 shrink-0 -translate-y-px"
+              >
+                {/* A pattern card with the site's highlighter showing behind it. */}
+                <rect x="14" y="17" width="44" height="38" rx="8" className="fill-marker" />
                 <rect
-                  x="3"
-                  y="3"
-                  width="58"
-                  height="58"
-                  rx="13"
+                  x="6"
+                  y="11"
+                  width="44"
+                  height="38"
+                  rx="8"
                   className="fill-paper stroke-ink"
                   strokeWidth="4"
                 />
-                <rect x="14" y="45" width="36" height="8" rx="3" className="fill-marker" />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
+                <rect x="13" y="21" width="26" height="5" rx="2.5" className="fill-ink" />
+                <rect
+                  x="13"
+                  y="32"
+                  width="18"
+                  height="5"
+                  rx="2.5"
                   className="fill-ink"
-                  d="M30.4 11H34.2L44.8 37.2H48V40H36.6V37.2H39.4L36.9 30.8H26.1L23.6 37.2H26.8V40H16V37.2H19.4L30.4 11ZM31.5 17.8L27.3 28H35.7L31.5 17.8Z"
+                  opacity="0.35"
                 />
               </svg>
               {detail ? (
