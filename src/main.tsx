@@ -1,9 +1,7 @@
-// Self-hosted fonts (no CDN). Both are split by unicode-range, so browsers download only
-// the glyph slices a page actually uses. Noto Serif KR: only the weights the pattern demos
-// and thumbnails use (the site chrome itself is Pretendard only).
+// Self-hosted Pretendard (no CDN), split by unicode-range so browsers download only the glyph
+// slices a page actually uses. Noto Serif KR is not loaded here: the few pattern samples that
+// need it bring it along (entities/pattern/ui/withSerifFont).
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-import "@fontsource/noto-serif-kr/600.css";
-import "@fontsource/noto-serif-kr/700.css";
 import "@/app/styles/global.css";
 
 import { StrictMode } from "react";

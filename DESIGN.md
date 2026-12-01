@@ -57,9 +57,10 @@ components and thumbnails are light-only samples; they keep their own palette in
 
 Headwords are told apart from body text by size, weight and tighter tracking. Keyboard hints
 (`<kbd>`) are chrome too: give them `font-sans`, since Tailwind's base styles set them in
-`mono`. Both web fonts
-are self-hosted from npm and split by `unicode-range`. Korean text wraps between words
-(`word-break: keep-all`).
+`mono`. Both web fonts are self-hosted from npm and split by `unicode-range`. Pretendard
+loads with the first CSS; Noto Serif KR does not. A pattern whose demo or thumbnail uses
+`font-serif` wraps that loader in `withSerifFont`, so the serif arrives with the sample. Korean
+text wraps between words (`word-break: keep-all`).
 
 | Token           | Size / line height / tracking | Use                                                |
 | --------------- | ----------------------------- | -------------------------------------------------- |

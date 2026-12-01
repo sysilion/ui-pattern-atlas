@@ -6,8 +6,8 @@
  * these tokens; they stick to the default Tailwind palette so they can be copied anywhere.
  */
 @theme {
-  /* Typefaces: see DESIGN.md → Typography. Both are self-hosted (see main.tsx).
-     The site chrome is sans only; serif is for pattern demos and thumbnails. */
+  /* Typefaces: see DESIGN.md → Typography. Both are self-hosted. The site chrome is sans only
+     (main.tsx); serif is for pattern samples and loads with them (withSerifFont). */
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Segoe UI", sans-serif;

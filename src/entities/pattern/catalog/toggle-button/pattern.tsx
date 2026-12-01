@@ -1,4 +1,5 @@
 import { BASE_TAGS, type Pattern } from "@/entities/pattern/model/pattern";
+import { withSerifFont } from "@/entities/pattern/ui/withSerifFont";
 
 export const toggleButtonPattern: Pattern = {
   slug: "toggle-button",
@@ -12,14 +13,16 @@ export const toggleButtonPattern: Pattern = {
     "누르면 켜지고 다시 누르면 꺼지는 버튼입니다. 굵게, 기울임처럼 여러 개를 함께 켤 수 있는 서식 도구에서 쓰며, 켜진 상태가 계속 보입니다.",
   tags: [...BASE_TAGS, "aria-pressed", "toolbar"],
   loadGuide: () => import("@/entities/pattern/catalog/toggle-button/guide").then((m) => m.guide),
-  loadPreview: () =>
+  loadPreview: withSerifFont(() =>
     import("@/entities/pattern/catalog/toggle-button/ToggleButtonDemo").then(
       (m) => m.ToggleButtonDemo,
     ),
-  loadThumbnail: () =>
+  ),
+  loadThumbnail: withSerifFont(() =>
     import("@/entities/pattern/catalog/toggle-button/ToggleButtonThumbnail").then(
       (m) => m.ToggleButtonThumbnail,
     ),
+  ),
   sources: [
     {
       fileName: "ToggleButton.tsx",
