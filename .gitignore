@@ -20,3 +20,6 @@ mise.local.lock
 mise.*.local.toml
 mise.*.local.lock
 .miserc.local.toml
+
+# Wrangler local state
+.wrangler/
