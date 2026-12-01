@@ -20,7 +20,7 @@ export const catalogCardClassName =
   "group flex h-full flex-col overflow-hidden rounded-surface border border-rule transition-colors hover:border-rule-strong motion-reduce:transition-none";
 export const catalogCardBodyClassName = "flex-1 border-t border-rule px-4 pt-3.5 pb-4";
 export const catalogCardHeadwordClassName =
-  "font-serif text-headword font-semibold decoration-1 underline-offset-4 group-hover:underline";
+  "text-headword font-semibold decoration-1 underline-offset-4 group-hover:underline";
 
 export interface PatternCardProps {
   readonly pattern: Pattern;

@@ -42,7 +42,7 @@ function Section({ id, children }: { readonly id: SectionId; readonly children: 
   const label = GUIDE_SECTIONS.find((section) => section.id === id)?.label;
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
-      <h2 id={`${id}-heading`} className="font-serif text-title font-bold">
+      <h2 id={`${id}-heading`} className="text-title font-medium">
         <SectionLink id={id} className="group inline-flex items-baseline gap-2">
           {label}
           <span
@@ -324,9 +324,7 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
               tabIndex={-1}
               className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
             >
-              <span className="font-serif text-display font-bold">
-                {patternHeadword(pattern, locale)}
-              </span>
+              <span className="text-display font-semibold">{patternHeadword(pattern, locale)}</span>
               {secondaryName ? (
                 <>
                   {" "}

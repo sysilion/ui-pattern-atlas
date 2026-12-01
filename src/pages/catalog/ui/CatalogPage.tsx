@@ -130,7 +130,7 @@ function ReferenceList({
           <li key={href} className="border-t border-rule">
             <Link to={href} state={{ returnSearch }} className="group block py-4">
               <h3 className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-serif text-headword font-semibold underline-offset-4 group-hover:underline">
+                <span className="text-headword font-semibold underline-offset-4 group-hover:underline">
                   <Highlight text={text.title} query={query} />
                 </span>
                 {text.secondaryName ? (
@@ -415,7 +415,7 @@ export function CatalogPage() {
 
           {total === 0 ? (
             <div className="py-20">
-              <p className="font-serif text-title font-semibold">
+              <p className="text-title font-medium">
                 {trimmedText
                   ? messages.search.noMatch(trimmedText)
                   : messages.catalog.emptyCategory}
@@ -468,7 +468,7 @@ export function CatalogPage() {
                       <h2
                         id={topicHeadingId(topic.id)}
                         tabIndex={-1}
-                        className="font-serif text-title font-bold"
+                        className="text-title font-medium"
                       >
                         {topicName(topic, locale)}
                       </h2>
@@ -513,7 +513,7 @@ export function CatalogPage() {
             })
           ) : (
             <section aria-labelledby="search-results" className="space-y-8 py-10">
-              <h2 id="search-results" className="font-serif text-title font-bold">
+              <h2 id="search-results" className="text-title font-medium">
                 {messages.catalog.searchResults}
               </h2>
               {results.length > 0 ? (

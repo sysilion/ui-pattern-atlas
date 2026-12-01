@@ -20,7 +20,7 @@ function RouteErrorPage() {
 
   return (
     <div role="alert" className="mx-auto max-w-page px-4 py-24 sm:px-6">
-      <h1 className="font-serif text-title font-bold">{messages.error.title}</h1>
+      <h1 className="text-title font-medium">{messages.error.title}</h1>
       <p className="mt-3 text-caption text-graphite">{message}</p>
       <Link to="/" className={`mt-6 inline-block text-caption ${textLinkClassName}`}>
         {messages.error.home}

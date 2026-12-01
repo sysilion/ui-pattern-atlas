@@ -1,5 +1,6 @@
 // Self-hosted fonts (no CDN). Both are split by unicode-range, so browsers download only
-// the glyph slices a page actually uses. Noto Serif KR: only the weights the site uses.
+// the glyph slices a page actually uses. Noto Serif KR: only the weights the pattern demos
+// and thumbnails use (the site chrome itself is Pretendard only).
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@fontsource/noto-serif-kr/600.css";
 import "@fontsource/noto-serif-kr/700.css";

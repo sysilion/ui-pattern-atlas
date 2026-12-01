@@ -82,7 +82,7 @@ function ComparisonIndex() {
         parents={[{ label: messages.comparison.title, to: catalogCategoryHref("ui-comparison") }]}
         current={messages.comparison.index}
       />
-      <h1 className="mt-8 font-serif text-display font-bold">{messages.comparison.title}</h1>
+      <h1 className="mt-8 text-display font-semibold">{messages.comparison.title}</h1>
       <p className="mt-3 text-lead text-graphite">{messages.comparison.lead}</p>
       <label className="mt-8 grid max-w-search gap-1 text-caption">
         {messages.comparison.search}
@@ -103,9 +103,7 @@ function ComparisonIndex() {
         if (pairs.length === 0) return null;
         return (
           <section key={group} className="mt-10 border-t border-rule pt-6">
-            <h2 className="font-serif text-title font-bold">
-              {comparisonGroupName(group, locale)}
-            </h2>
+            <h2 className="text-title font-medium">{comparisonGroupName(group, locale)}</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pairs.map((pair) => {
                 const slug = comparisonSlug(pair);
@@ -121,7 +119,7 @@ function ComparisonIndex() {
                       className="group block h-full rounded-surface bg-field p-4 hover:bg-field-hover"
                     >
                       <h3 className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-serif text-headword font-semibold underline-offset-4 group-hover:underline">
+                        <span className="text-headword font-semibold underline-offset-4 group-hover:underline">
                           <Highlight text={title} query={query} />
                         </span>
                         {locale === "en" ? null : (
@@ -198,7 +196,7 @@ function ComparisonDetail({ slug }: { readonly slug: string }) {
       />
       <header className="mt-8">
         <p className="text-caption text-graphite">{comparisonGroupName(pair.group, locale)}</p>
-        <h1 className="mt-2 font-serif text-display font-bold">{title}</h1>
+        <h1 className="mt-2 text-display font-semibold">{title}</h1>
         {locale === "en" ? null : <p className="mt-2 text-headword text-graphite">{pair.name}</p>}
       </header>
       {demo ? (
@@ -213,7 +211,7 @@ function ComparisonDetail({ slug }: { readonly slug: string }) {
         </section>
       ) : null}
       <section aria-labelledby="selection-guide" className="mt-10 border-t border-rule pt-6">
-        <h2 id="selection-guide" className="font-serif text-title font-bold">
+        <h2 id="selection-guide" className="text-title font-medium">
           {messages.comparison.criteria}
         </h2>
         <p className="mt-3 text-lead">{pairDescription(pair, locale)}</p>

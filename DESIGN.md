@@ -1,7 +1,7 @@
 # Design System
 
 UI Pattern Atlas is a dictionary of UI patterns. The site looks like one: ink on white
-paper, serif headwords, and a single highlighter colour that marks what you selected or
+paper, plain sans headwords, and a single highlighter colour that marks what you selected or
 searched for. The patterns themselves are the colourful part; the chrome stays quiet.
 
 Tokens live in [`src/app/styles/global.css`](src/app/styles/global.css) (`@theme`). Use the
@@ -49,29 +49,32 @@ components and thumbnails are light-only samples; they keep their own palette in
 
 ## Typography
 
-| Family  | Font                     | Use                                               |
-| ------- | ------------------------ | ------------------------------------------------- |
-| `sans`  | Pretendard Variable      | Everything except headwords and code              |
-| `serif` | Noto Serif KR (600, 700) | Headwords: page titles, section and pattern names |
-| `mono`  | System monospace         | Code only                                         |
+| Family  | Font                     | Use                                                  |
+| ------- | ------------------------ | ---------------------------------------------------- |
+| `sans`  | Pretendard Variable      | All site chrome, headwords included                  |
+| `serif` | Noto Serif KR (600, 700) | Pattern demos and thumbnails only, never site chrome |
+| `mono`  | System monospace         | Code only                                            |
 
-Both web fonts are self-hosted from npm and split by `unicode-range`. Korean text wraps
-between words (`word-break: keep-all`).
+Headwords are told apart from body text by size, weight and tighter tracking. Both web fonts
+are self-hosted from npm and split by `unicode-range`. Korean text wraps between words
+(`word-break: keep-all`).
 
-| Token             | Size / line height | Use                                    |
-| ----------------- | ------------------ | -------------------------------------- |
-| `text-display-lg` | 48 / 1.1           | Catalog title from `sm` up             |
-| `text-display`    | 40 / 1.15          | Page titles                            |
-| `text-title`      | 24 / 1.3           | Section and category headings          |
-| `text-headword`   | 19 / 1.4           | Pattern names in cards and lists       |
-| `text-lead`       | 17 / 1.75          | Intro paragraphs, pattern descriptions |
-| `text-body`       | 16 / 1.75          | Body copy and guidance lists           |
-| `text-body-sm`    | 15 / 1.6           | Card definitions, category tabs        |
-| `text-caption`    | 14 / 1.5           | Meta, buttons, navigation              |
-| `text-micro`      | 12 / 1.4           | Counts and keyboard hints              |
-| `text-code`       | 13 / 1.85          | Code blocks                            |
+| Token             | Size / line height / tracking | Use                                    |
+| ----------------- | ----------------------------- | -------------------------------------- |
+| `text-display-lg` | 48 / 1.1 / −0.025em           | Catalog title from `sm` up             |
+| `text-display`    | 40 / 1.15 / −0.025em          | Page titles                            |
+| `text-title`      | 28 / 1.25 / −0.015em          | Section and category headings          |
+| `text-headword`   | 19 / 1.4                      | Pattern names in cards and lists       |
+| `text-lead`       | 17 / 1.75                     | Intro paragraphs, pattern descriptions |
+| `text-body`       | 16 / 1.75                     | Body copy and guidance lists           |
+| `text-body-sm`    | 15 / 1.6                      | Card definitions, category tabs        |
+| `text-caption`    | 14 / 1.5                      | Meta, buttons, navigation              |
+| `text-micro`      | 12 / 1.4                      | Counts and keyboard hints              |
+| `text-code`       | 13 / 1.85                     | Code blocks                            |
 
-Weights: 400 body, 500 emphasis, 600 headwords, 700 titles. Paragraphs fill the width of
+Weights: 400 body, 500 emphasis and section titles (`title`), 600 page titles (`display`) and
+headwords. Pretendard thickens as it grows, so 700 is never used and 28px section titles
+stay at 500. Paragraphs fill the width of
 their content column (about 57rem on the detail page, ~55 Korean characters per line), so
 text lines up with the preview and code blocks beside it.
 
@@ -121,7 +124,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Search input**: `rounded-input`, `rule-strong` border, ink border and ring on focus. The
   suggestions under it are pills: `rule` border on `field`.
 - **Pattern card**: outlined with `rule` in `rounded-surface`, darkening to `rule-strong` on
-  hover. The looping thumbnail fills the top on `field`; under a rule, a serif headword with the
+  hover. The looping thumbnail fills the top on `field`; under a rule, a semibold headword with the
   English term beside it in `graphite`, an optional `service · scene` example line in `caption`
   `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
   field.
