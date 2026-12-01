@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { withSerifFont } from "@/entities/pattern/ui/withSerifFont";
 
@@ -41,5 +41,25 @@ describe("serif font loading", () => {
   it("resolves to what the wrapped loader returns", async () => {
     const load = withSerifFont(() => Promise.resolve("sample"));
     await expect(load()).resolves.toBe("sample");
+  });
+
+  it("rejects when the sample itself fails to load", async () => {
+    const load = withSerifFont(() => Promise.reject(new Error("sample failed")));
+    await expect(load()).rejects.toThrow("sample failed");
+  });
+
+  it("still resolves the sample when the font fails to load", async () => {
+    vi.resetModules();
+    vi.doMock("@/entities/pattern/ui/serifFont", () => {
+      throw new Error("font chunk failed");
+    });
+    try {
+      const { withSerifFont: freshWithSerifFont } =
+        await import("@/entities/pattern/ui/withSerifFont");
+      await expect(freshWithSerifFont(() => Promise.resolve("sample"))()).resolves.toBe("sample");
+    } finally {
+      vi.doUnmock("@/entities/pattern/ui/serifFont");
+      vi.resetModules();
+    }
   });
 });

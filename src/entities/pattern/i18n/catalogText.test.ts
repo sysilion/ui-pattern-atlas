@@ -54,7 +54,7 @@ describe("English catalog text", () => {
     );
     for (const pair of pairs) {
       const slug = comparisonSlug(pair);
-      expect(COMPARISON_GUIDES[slug]?.question.trim(), slug).not.toBe("");
+      expect(COMPARISON_GUIDES[slug]?.question.trim() ?? "", slug).not.toBe("");
     }
   });
 
