@@ -24,7 +24,7 @@ export function MobileMenuThumbnail() {
         <p className="thumb-anim thumb-mm-price absolute top-[30px] left-[8px] text-[7px] text-slate-600">
           가격 페이지
         </p>
-        <ul className="thumb-anim thumb-mm-open absolute top-[26px] right-[5px] w-[54px] rounded-[5px] border border-slate-200 bg-white py-[1px] text-[7px] shadow-md opacity-0">
+        <ul className="thumb-anim thumb-mm-open absolute top-[26px] right-[5px] w-[58px] rounded-[5px] border border-slate-200 bg-white py-[1px] text-[7px] shadow-md opacity-0">
           {LINKS.map((link) => (
             <li
               key={link}

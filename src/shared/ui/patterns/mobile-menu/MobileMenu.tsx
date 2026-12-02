@@ -72,7 +72,7 @@ export function MobileMenu({
         onKeyDown={(event) => {
           if (event.key === "Escape") close();
         }}
-        className="absolute top-full right-0 z-20 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+        className="absolute top-full right-0 z-20 mt-2 w-40 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
       >
         <ul className="space-y-0.5">
           {links.map((link) => (
