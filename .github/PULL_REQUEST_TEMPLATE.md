@@ -16,7 +16,7 @@
 
 ## Verification
 
-- [ ] `mise run verify` passes (`format:check`, `lint`, `typecheck`, `test:coverage`, `build`, `build-storybook`)
+- [ ] `mise run verify` passes (`format:check`, `lint`, `typecheck`, `test:coverage`, `test:layout`, `build`, `build-storybook`)
 
 ## Pattern & Design Checklist
 

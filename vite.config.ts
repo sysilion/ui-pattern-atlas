@@ -4,8 +4,9 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { playwright } from "@vitest/browser-playwright";
 import type { Plugin } from "vite";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // The `@` alias is defined by this file, so it cannot resolve while the config itself loads.
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
@@ -90,9 +91,34 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "jsdom",
-    setupFiles: ["./src/test/setup.ts"],
-    css: false,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          environment: "jsdom",
+          setupFiles: ["./src/test/setup.ts"],
+          css: false,
+          exclude: [...configDefaults.exclude, "**/*.browser.test.{ts,tsx}"],
+        },
+      },
+      {
+        // Layout checks need real text measurement, so they run in Chrome. Playwright drives the
+        // Chrome already installed on the machine (GitHub's Ubuntu runners ship one), so nothing
+        // is downloaded.
+        extends: true,
+        test: {
+          name: "layout",
+          include: ["src/**/*.browser.test.{ts,tsx}"],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({ launchOptions: { channel: "chrome" } }),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],

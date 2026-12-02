@@ -29,26 +29,29 @@ export function DonerDemo() {
           className="absolute inset-0 flex items-end bg-slate-900/30"
           onClick={() => setOpen(false)}
         >
-          <fieldset
+          <div
             onClick={(event) => event.stopPropagation()}
             className="w-full rounded-t-2xl bg-white p-4"
           >
-            <legend className="mb-2 text-sm font-bold text-slate-900">정렬</legend>
-            {SORTS.map((item) => (
-              <label key={item} className="flex items-center gap-2 py-1.5 text-sm">
-                <input
-                  type="radio"
-                  name="doner-sort"
-                  checked={item === sort}
-                  onChange={() => {
-                    setSort(item);
-                    setOpen(false);
-                  }}
-                />
-                {item}
-              </label>
-            ))}
-          </fieldset>
+            {/* A legend sits on its fieldset's top edge, so the padding belongs to the sheet. */}
+            <fieldset>
+              <legend className="mb-2 text-sm font-bold text-slate-900">정렬</legend>
+              {SORTS.map((item) => (
+                <label key={item} className="flex items-center gap-2 py-1.5 text-sm">
+                  <input
+                    type="radio"
+                    name="doner-sort"
+                    checked={item === sort}
+                    onChange={() => {
+                      setSort(item);
+                      setOpen(false);
+                    }}
+                  />
+                  {item}
+                </label>
+              ))}
+            </fieldset>
+          </div>
         </div>
       ) : null}
     </section>

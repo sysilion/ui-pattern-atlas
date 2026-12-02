@@ -50,6 +50,11 @@ description = "Run tests with coverage thresholds"
 depends = ["install"]
 run = "pnpm run test:coverage"
 
+[tasks."test:layout"]
+description = "Check in Chrome that thumbnail labels stay inside their boxes (needs Google Chrome)"
+depends = ["install"]
+run = "pnpm run test:layout"
+
 [tasks.build]
 description = "Build into dist/ for the site root (Cloudflare Pages)"
 depends = ["install"]
@@ -62,7 +67,7 @@ run = "pnpm run preview"
 
 [tasks.verify]
 alias = "ci"
-description = "Full local quality gate: format check, lint, typecheck, coverage, app and Storybook builds"
+description = "Full local quality gate: format check, lint, typecheck, coverage, thumbnail layout, app and Storybook builds"
 depends = ["install"]
 run = "pnpm run verify"
 

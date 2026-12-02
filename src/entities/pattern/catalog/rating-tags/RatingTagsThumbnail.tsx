@@ -16,9 +16,13 @@ export function RatingTagsThumbnail() {
         <div className="thumb-anim thumb-rt-on">
           <p className="mt-[5px] text-slate-700">좋았던 점을 골라 주세요</p>
           <p className="mt-[3px] flex flex-wrap gap-[2px]">
-            <span className="relative rounded-full border border-slate-200 px-[4px] py-[1px]">
-              친절해요
-              <span className="thumb-anim thumb-rt-pick absolute -inset-px rounded-full border border-blue-600 bg-blue-50 px-[4px] py-[1px] text-blue-800">
+            {/* The chip reserves the width of "✓ 친절해요" so the picked label fits on one line. */}
+            <span className="relative grid rounded-full border border-slate-200 px-[4px] py-[1px] text-center">
+              <span className="col-start-1 row-start-1">친절해요</span>
+              <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                ✓ 친절해요
+              </span>
+              <span className="thumb-anim thumb-rt-pick absolute -inset-px grid place-items-center rounded-full border border-blue-600 bg-blue-50 text-blue-800">
                 ✓ 친절해요
               </span>
             </span>

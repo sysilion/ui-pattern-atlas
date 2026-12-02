@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   sync:
+    # Run only in this repository: a fork would otherwise open standards pull requests in itself.
+    if: github.repository == 'ydj515/ui-pattern-atlas'
     uses: ydj515/ci-workflows/.github/workflows/sync-dev-standards.yml@v1.3.2
     with:
       standards_owner: ydj515
