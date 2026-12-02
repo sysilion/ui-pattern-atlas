@@ -54232,3 +54232,2113 @@
     opacity: 0;
   }
 }
+
+/* Notification dot: opening the bell clears the dot, a new notification brings it back. */
+.thumb-xnd-cursor {
+  animation-name: thumb-xnd-cursor;
+}
+@keyframes thumb-xnd-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(88px, 40px) scale(1);
+  }
+  24% {
+    transform: translate(88px, 40px) scale(0.75);
+  }
+  26%,
+  42% {
+    transform: translate(88px, 40px) scale(1);
+  }
+  56% {
+    transform: translate(88px, 78px) scale(1);
+  }
+  58% {
+    transform: translate(88px, 78px) scale(0.75);
+  }
+  60% {
+    transform: translate(88px, 78px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 78px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 78px);
+  }
+}
+.thumb-xnd-dot {
+  animation-name: thumb-xnd-dot;
+}
+@keyframes thumb-xnd-dot {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  58% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Dim: 쿠폰 받기 opens the dialog over a dark page, 닫기 closes it. */
+.thumb-xdm-cursor {
+  animation-name: thumb-xdm-cursor;
+}
+@keyframes thumb-xdm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 66px) scale(1);
+  }
+  22% {
+    transform: translate(88px, 66px) scale(0.75);
+  }
+  24%,
+  48% {
+    opacity: 1;
+    transform: translate(88px, 66px) scale(1);
+  }
+  60% {
+    transform: translate(88px, 67px) scale(1);
+  }
+  62% {
+    transform: translate(88px, 67px) scale(0.75);
+  }
+  64%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 67px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 67px);
+  }
+}
+.thumb-xdm-open {
+  animation-name: thumb-xdm-open;
+}
+@keyframes thumb-xdm-open {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Blur: 쿠폰 받기 opens the dialog over a blurred page, 닫기 closes it. */
+.thumb-xbl-cursor {
+  animation-name: thumb-xbl-cursor;
+}
+@keyframes thumb-xbl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 66px) scale(1);
+  }
+  22% {
+    transform: translate(88px, 66px) scale(0.75);
+  }
+  24%,
+  48% {
+    opacity: 1;
+    transform: translate(88px, 66px) scale(1);
+  }
+  60% {
+    transform: translate(88px, 67px) scale(1);
+  }
+  62% {
+    transform: translate(88px, 67px) scale(0.75);
+  }
+  64%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 67px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 67px);
+  }
+}
+.thumb-xbl-open {
+  animation-name: thumb-xbl-open;
+}
+@keyframes thumb-xbl-open {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Follow: 팔로우 turns into 팔로잉 and adds a follower, then back. */
+.thumb-xfw-cursor {
+  animation-name: thumb-xfw-cursor;
+}
+@keyframes thumb-xfw-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(134px, 45px) scale(1);
+  }
+  22% {
+    transform: translate(134px, 45px) scale(0.75);
+  }
+  24%,
+  56% {
+    opacity: 1;
+    transform: translate(134px, 45px) scale(1);
+  }
+  68% {
+    transform: translate(134px, 45px) scale(1);
+  }
+  70% {
+    transform: translate(134px, 45px) scale(0.75);
+  }
+  72%,
+  88% {
+    opacity: 1;
+    transform: translate(134px, 45px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(134px, 45px);
+  }
+}
+.thumb-xfw-before {
+  animation-name: thumb-xfw-before;
+}
+@keyframes thumb-xfw-before {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+  72% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-xfw-after {
+  animation-name: thumb-xfw-after;
+}
+@keyframes thumb-xfw-after {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Recently viewed: each opened product joins the strip, last one first. */
+.thumb-xrv-cursor {
+  animation-name: thumb-xrv-cursor;
+}
+@keyframes thumb-xrv-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(34px, 24px) scale(1);
+  }
+  20% {
+    transform: translate(34px, 24px) scale(0.75);
+  }
+  22%,
+  36% {
+    opacity: 1;
+    transform: translate(34px, 24px) scale(1);
+  }
+  48% {
+    transform: translate(142px, 24px) scale(1);
+  }
+  50% {
+    transform: translate(142px, 24px) scale(0.75);
+  }
+  52%,
+  88% {
+    opacity: 1;
+    transform: translate(142px, 24px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(142px, 24px);
+  }
+}
+.thumb-xrv-none {
+  animation-name: thumb-xrv-none;
+}
+@keyframes thumb-xrv-none {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-xrv-some {
+  animation-name: thumb-xrv-some;
+}
+@keyframes thumb-xrv-some {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrv-one {
+  animation-name: thumb-xrv-one;
+}
+@keyframes thumb-xrv-one {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrv-two {
+  animation-name: thumb-xrv-two;
+}
+@keyframes thumb-xrv-two {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Helper text: the rule stays in view while the password is typed. */
+.thumb-xhp-cursor {
+  animation-name: thumb-xhp-cursor;
+}
+@keyframes thumb-xhp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(70px, 56px) scale(1);
+  }
+  20% {
+    transform: translate(70px, 56px) scale(0.75);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: translate(70px, 56px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(70px, 56px);
+  }
+}
+.thumb-xhp-focus {
+  animation-name: thumb-xhp-focus;
+}
+@keyframes thumb-xhp-focus {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xhp-a {
+  animation-name: thumb-xhp-a;
+}
+@keyframes thumb-xhp-a {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xhp-b {
+  animation-name: thumb-xhp-b;
+}
+@keyframes thumb-xhp-b {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xhp-c {
+  animation-name: thumb-xhp-c;
+}
+@keyframes thumb-xhp-c {
+  0% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Required mark: 다음 with an empty name shows the error, then the name lets it through. */
+.thumb-xrq-cursor {
+  animation-name: thumb-xrq-cursor;
+}
+@keyframes thumb-xrq-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(88px, 84px) scale(1);
+  }
+  16% {
+    transform: translate(88px, 84px) scale(0.75);
+  }
+  18%,
+  24% {
+    opacity: 1;
+    transform: translate(88px, 84px) scale(1);
+  }
+  36% {
+    transform: translate(60px, 23px) scale(1);
+  }
+  38% {
+    transform: translate(60px, 23px) scale(0.75);
+  }
+  40%,
+  58% {
+    opacity: 1;
+    transform: translate(60px, 23px) scale(1);
+  }
+  70% {
+    transform: translate(88px, 84px) scale(1);
+  }
+  72% {
+    transform: translate(88px, 84px) scale(0.75);
+  }
+  74%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 84px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 84px);
+  }
+}
+.thumb-xrq-error {
+  animation-name: thumb-xrq-error;
+}
+@keyframes thumb-xrq-error {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrq-empty {
+  animation-name: thumb-xrq-empty;
+}
+@keyframes thumb-xrq-empty {
+  0% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-xrq-name {
+  animation-name: thumb-xrq-name;
+}
+@keyframes thumb-xrq-name {
+  0% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrq-done {
+  animation-name: thumb-xrq-done;
+}
+@keyframes thumb-xrq-done {
+  0% {
+    opacity: 0;
+  }
+  72% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Placeholder: the example shows until the number is typed. */
+.thumb-yph-cursor {
+  animation-name: thumb-yph-cursor;
+}
+@keyframes thumb-yph-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(70px, 62px) scale(1);
+  }
+  20% {
+    transform: translate(70px, 62px) scale(0.75);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: translate(70px, 62px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(70px, 62px);
+  }
+}
+.thumb-yph-focus {
+  animation-name: thumb-yph-focus;
+}
+@keyframes thumb-yph-focus {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yph-example {
+  animation-name: thumb-yph-example;
+}
+@keyframes thumb-yph-example {
+  0% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yph-a {
+  animation-name: thumb-yph-a;
+}
+@keyframes thumb-yph-a {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yph-b {
+  animation-name: thumb-yph-b;
+}
+@keyframes thumb-yph-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Label: the name of the field focuses it, the name of the checkbox ticks it. */
+.thumb-ylb-cursor {
+  animation-name: thumb-ylb-cursor;
+}
+@keyframes thumb-ylb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(40px, 31px) scale(1);
+  }
+  20% {
+    transform: translate(40px, 31px) scale(0.75);
+  }
+  22%,
+  40% {
+    opacity: 1;
+    transform: translate(40px, 31px) scale(1);
+  }
+  52% {
+    transform: translate(70px, 78px) scale(1);
+  }
+  54% {
+    transform: translate(70px, 78px) scale(0.75);
+  }
+  56%,
+  88% {
+    opacity: 1;
+    transform: translate(70px, 78px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(70px, 78px);
+  }
+}
+.thumb-ylb-focus {
+  animation-name: thumb-ylb-focus;
+}
+@keyframes thumb-ylb-focus {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ylb-check {
+  animation-name: thumb-ylb-check;
+}
+@keyframes thumb-ylb-check {
+  0% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Character counter: the count rises and turns red past the limit. */
+.thumb-ycc-cursor {
+  animation-name: thumb-ycc-cursor;
+}
+@keyframes thumb-ycc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(120px, 56px) scale(1);
+  }
+  20% {
+    transform: translate(120px, 56px) scale(0.75);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: translate(120px, 56px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(120px, 56px);
+  }
+}
+.thumb-ycc-focus {
+  animation-name: thumb-ycc-focus;
+}
+@keyframes thumb-ycc-focus {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ycc-empty {
+  animation-name: thumb-ycc-empty;
+}
+@keyframes thumb-ycc-empty {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ycc-some {
+  animation-name: thumb-ycc-some;
+}
+@keyframes thumb-ycc-some {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ycc-over {
+  animation-name: thumb-ycc-over;
+}
+@keyframes thumb-ycc-over {
+  0% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Max length: typing stops at eight characters and the hint says so. */
+.thumb-yml-cursor {
+  animation-name: thumb-yml-cursor;
+}
+@keyframes thumb-yml-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(120px, 56px) scale(1);
+  }
+  20% {
+    transform: translate(120px, 56px) scale(0.75);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: translate(120px, 56px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(120px, 56px);
+  }
+}
+.thumb-yml-focus {
+  animation-name: thumb-yml-focus;
+}
+@keyframes thumb-yml-focus {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yml-empty {
+  animation-name: thumb-yml-empty;
+}
+@keyframes thumb-yml-empty {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yml-some {
+  animation-name: thumb-yml-some;
+}
+@keyframes thumb-yml-some {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yml-hint {
+  animation-name: thumb-yml-hint;
+}
+@keyframes thumb-yml-hint {
+  0% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yml-full {
+  animation-name: thumb-yml-full;
+}
+@keyframes thumb-yml-full {
+  0% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Clear button: the X empties the field. */
+.thumb-ycl-cursor {
+  animation-name: thumb-ycl-cursor;
+}
+@keyframes thumb-ycl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  34% {
+    transform: translate(144px, 62px) scale(1);
+  }
+  36% {
+    transform: translate(144px, 62px) scale(0.75);
+  }
+  38%,
+  88% {
+    opacity: 1;
+    transform: translate(144px, 62px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(144px, 62px);
+  }
+}
+.thumb-ycl-filled {
+  animation-name: thumb-ycl-filled;
+}
+@keyframes thumb-ycl-filled {
+  0% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ycl-empty {
+  animation-name: thumb-ycl-empty;
+}
+@keyframes thumb-ycl-empty {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Numeric keypad: 3, then 0 three times. */
+.thumb-ynk-cursor {
+  animation-name: thumb-ynk-cursor;
+}
+@keyframes thumb-ynk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(126px, 33px) scale(1);
+  }
+  18% {
+    transform: translate(126px, 33px) scale(0.75);
+  }
+  20%,
+  24% {
+    opacity: 1;
+    transform: translate(126px, 33px) scale(1);
+  }
+  36% {
+    transform: translate(88px, 96px) scale(1);
+  }
+  38% {
+    transform: translate(88px, 96px) scale(0.75);
+  }
+  40%,
+  41% {
+    opacity: 1;
+    transform: translate(88px, 96px) scale(1);
+  }
+  52% {
+    transform: translate(88px, 96px) scale(1);
+  }
+  54% {
+    transform: translate(88px, 96px) scale(0.75);
+  }
+  56%,
+  57% {
+    opacity: 1;
+    transform: translate(88px, 96px) scale(1);
+  }
+  68% {
+    transform: translate(88px, 96px) scale(1);
+  }
+  70% {
+    transform: translate(88px, 96px) scale(0.75);
+  }
+  72%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 96px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 96px);
+  }
+}
+.thumb-ynk-a {
+  animation-name: thumb-ynk-a;
+}
+@keyframes thumb-ynk-a {
+  0% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ynk-b {
+  animation-name: thumb-ynk-b;
+}
+@keyframes thumb-ynk-b {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ynk-c {
+  animation-name: thumb-ynk-c;
+}
+@keyframes thumb-ynk-c {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ynk-d {
+  animation-name: thumb-ynk-d;
+}
+@keyframes thumb-ynk-d {
+  0% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ynk-e {
+  animation-name: thumb-ynk-e;
+}
+@keyframes thumb-ynk-e {
+  0% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Popup: 담기 works behind it, then 닫기 puts it away. */
+.thumb-ypu-cursor {
+  animation-name: thumb-ypu-cursor;
+}
+@keyframes thumb-ypu-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(148px, 18px) scale(1);
+  }
+  22% {
+    transform: translate(148px, 18px) scale(0.75);
+  }
+  24%,
+  46% {
+    opacity: 1;
+    transform: translate(148px, 18px) scale(1);
+  }
+  58% {
+    transform: translate(146px, 94px) scale(1);
+  }
+  60% {
+    transform: translate(146px, 94px) scale(0.75);
+  }
+  62%,
+  88% {
+    opacity: 1;
+    transform: translate(146px, 94px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(146px, 94px);
+  }
+}
+.thumb-ypu-zero {
+  animation-name: thumb-ypu-zero;
+}
+@keyframes thumb-ypu-zero {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ypu-one {
+  animation-name: thumb-ypu-one;
+}
+@keyframes thumb-ypu-one {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ypu-open {
+  animation-name: thumb-ypu-open;
+}
+@keyframes thumb-ypu-open {
+  0% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ypu-closed {
+  animation-name: thumb-ypu-closed;
+}
+@keyframes thumb-ypu-closed {
+  0% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Export: pick PDF, press 내보내기, read the file name. */
+.thumb-yex-cursor {
+  animation-name: thumb-yex-cursor;
+}
+@keyframes thumb-yex-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(67px, 43px) scale(1);
+  }
+  22% {
+    transform: translate(67px, 43px) scale(0.75);
+  }
+  24%,
+  40% {
+    opacity: 1;
+    transform: translate(67px, 43px) scale(1);
+  }
+  52% {
+    transform: translate(88px, 66px) scale(1);
+  }
+  54% {
+    transform: translate(88px, 66px) scale(0.75);
+  }
+  56%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 66px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 66px);
+  }
+}
+.thumb-yex-csv {
+  animation-name: thumb-yex-csv;
+}
+@keyframes thumb-yex-csv {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yex-pdf {
+  animation-name: thumb-yex-pdf;
+}
+@keyframes thumb-yex-pdf {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yex-done {
+  animation-name: thumb-yex-done;
+}
+@keyframes thumb-yex-done {
+  0% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Close button: the X puts the notice away, the button brings it back. */
+.thumb-ycb-cursor {
+  animation-name: thumb-ycb-cursor;
+}
+@keyframes thumb-ycb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(142px, 47px) scale(1);
+  }
+  24% {
+    transform: translate(142px, 47px) scale(0.75);
+  }
+  26%,
+  54% {
+    opacity: 1;
+    transform: translate(142px, 47px) scale(1);
+  }
+  66% {
+    transform: translate(88px, 56px) scale(1);
+  }
+  68% {
+    transform: translate(88px, 56px) scale(0.75);
+  }
+  70%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 56px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 56px);
+  }
+}
+.thumb-ycb-open {
+  animation-name: thumb-ycb-open;
+}
+@keyframes thumb-ycb-open {
+  0% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ycb-closed {
+  animation-name: thumb-ycb-closed;
+}
+@keyframes thumb-ycb-closed {
+  0% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Refresh button: the icon turns while loading, then two more orders. */
+.thumb-yrf-cursor {
+  animation-name: thumb-yrf-cursor;
+}
+@keyframes thumb-yrf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(138px, 48px) scale(1);
+  }
+  22% {
+    transform: translate(138px, 48px) scale(0.75);
+  }
+  24%,
+  88% {
+    opacity: 1;
+    transform: translate(138px, 48px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(138px, 48px);
+  }
+}
+.thumb-yrf-old {
+  animation-name: thumb-yrf-old;
+}
+@keyframes thumb-yrf-old {
+  0% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yrf-before {
+  animation-name: thumb-yrf-before;
+}
+@keyframes thumb-yrf-before {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yrf-busy {
+  animation-name: thumb-yrf-busy;
+}
+@keyframes thumb-yrf-busy {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yrf-new {
+  animation-name: thumb-yrf-new;
+}
+@keyframes thumb-yrf-new {
+  0% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yrf-spin {
+  animation-name: thumb-yrf-spin;
+}
+@keyframes thumb-yrf-spin {
+  0%,
+  24% {
+    transform: rotate(0deg);
+  }
+  57%,
+  100% {
+    transform: rotate(720deg);
+  }
+}
+
+/* Zoom controls: + to 150% and 200%, − back to 100%. */
+.thumb-yzm-cursor {
+  animation-name: thumb-yzm-cursor;
+}
+@keyframes thumb-yzm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(115px, 94px) scale(1);
+  }
+  16% {
+    transform: translate(115px, 94px) scale(0.75);
+  }
+  18%,
+  20% {
+    opacity: 1;
+    transform: translate(115px, 94px) scale(1);
+  }
+  32% {
+    transform: translate(115px, 94px) scale(1);
+  }
+  34% {
+    transform: translate(115px, 94px) scale(0.75);
+  }
+  36%,
+  50% {
+    opacity: 1;
+    transform: translate(115px, 94px) scale(1);
+  }
+  62% {
+    transform: translate(61px, 94px) scale(1);
+  }
+  64% {
+    transform: translate(61px, 94px) scale(0.75);
+  }
+  66%,
+  67% {
+    opacity: 1;
+    transform: translate(61px, 94px) scale(1);
+  }
+  78% {
+    transform: translate(61px, 94px) scale(1);
+  }
+  80% {
+    transform: translate(61px, 94px) scale(0.75);
+  }
+  82%,
+  88% {
+    opacity: 1;
+    transform: translate(61px, 94px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(61px, 94px);
+  }
+}
+.thumb-yzm-a {
+  animation-name: thumb-yzm-a;
+}
+@keyframes thumb-yzm-a {
+  0% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 0;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-yzm-b {
+  animation-name: thumb-yzm-b;
+}
+@keyframes thumb-yzm-b {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yzm-c {
+  animation-name: thumb-yzm-c;
+}
+@keyframes thumb-yzm-c {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-yzm-map {
+  animation-name: thumb-yzm-map;
+  transform-origin: 50% 50%;
+}
+@keyframes thumb-yzm-map {
+  0%,
+  16% {
+    transform: scale(1);
+  }
+  20%,
+  34% {
+    transform: scale(1.5);
+  }
+  38%,
+  64% {
+    transform: scale(2);
+  }
+  68%,
+  80% {
+    transform: scale(1.5);
+  }
+  84%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Download button: press, then the file starts. */
+.thumb-ydl-cursor {
+  animation-name: thumb-ydl-cursor;
+}
+@keyframes thumb-ydl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  30% {
+    transform: translate(88px, 55px) scale(1);
+  }
+  32% {
+    transform: translate(88px, 55px) scale(0.75);
+  }
+  34%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 55px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 55px);
+  }
+}
+.thumb-ydl-done {
+  animation-name: thumb-ydl-done;
+}
+@keyframes thumb-ydl-done {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

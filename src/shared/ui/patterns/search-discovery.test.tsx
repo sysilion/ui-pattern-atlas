@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { RecentSearchesDemo } from "@/entities/pattern/catalog/recent-searches/RecentSearchesDemo";
+import { RecentlyViewedDemo } from "@/entities/pattern/catalog/recently-viewed/RecentlyViewedDemo";
 import { SearchFiltersDemo } from "@/entities/pattern/catalog/search-filters/SearchFiltersDemo";
 import { SearchScopeTabsDemo } from "@/entities/pattern/catalog/search-scope-tabs/SearchScopeTabsDemo";
 import { SearchSortDemo } from "@/entities/pattern/catalog/search-sort/SearchSortDemo";
@@ -141,5 +142,23 @@ describe("SearchScopeTabs", () => {
     expect(screen.getByRole("tab", { name: "전체 5" })).toHaveAttribute("aria-selected", "true");
     await user.keyboard("{End}{ArrowLeft}");
     expect(screen.getByRole("tab", { name: "브랜드 1" })).toHaveFocus();
+  });
+});
+
+describe("RecentlyViewed", () => {
+  it("puts the last viewed item first, keeps one of each and clears", async () => {
+    const user = userEvent.setup();
+    render(<RecentlyViewedDemo />);
+    const recent = within(screen.getByRole("region", { name: "최근 본 상품" }));
+    const shop = within(screen.getByRole("list", { name: "상품" }));
+    const names = () => recent.getAllByRole("listitem").map((item) => item.textContent);
+    expect(recent.getByText("아직 본 상품이 없어요")).toBeInTheDocument();
+    await user.click(shop.getByRole("button", { name: "머그컵" }));
+    await user.click(shop.getByRole("button", { name: "캔버스 백" }));
+    expect(names()).toEqual(["캔버스 백", "머그컵"]);
+    await user.click(recent.getByRole("button", { name: "머그컵" }));
+    expect(names()).toEqual(["머그컵", "캔버스 백"]);
+    await user.click(recent.getByRole("button", { name: "최근 본 상품 지우기" }));
+    expect(recent.getByText("아직 본 상품이 없어요")).toBeInTheDocument();
   });
 });

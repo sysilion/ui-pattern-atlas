@@ -6,6 +6,7 @@ import { AvatarDemo } from "@/entities/pattern/catalog/avatar/AvatarDemo";
 import { AvatarGroupDemo } from "@/entities/pattern/catalog/avatar-group/AvatarGroupDemo";
 import { BadgeDemo } from "@/entities/pattern/catalog/badge/BadgeDemo";
 import { FeatureDotDemo } from "@/entities/pattern/catalog/feature-dot/FeatureDotDemo";
+import { NotificationDotDemo } from "@/entities/pattern/catalog/notification-dot/NotificationDotDemo";
 import { PageIndicatorDemo } from "@/entities/pattern/catalog/page-indicator/PageIndicatorDemo";
 import { PasswordStrengthMeterDemo } from "@/entities/pattern/catalog/password-strength-meter/PasswordStrengthMeterDemo";
 import { PresenceDemo } from "@/entities/pattern/catalog/presence/PresenceDemo";
@@ -97,6 +98,21 @@ describe("Presence", () => {
     expect(screen.getByRole("img", { name: "김하늘, 자리 비움" })).toBeInTheDocument();
     await user.selectOptions(screen.getByRole("combobox", { name: "내 상태" }), "자리 비움");
     expect(screen.getByRole("img", { name: "나, 자리 비움" })).toBeInTheDocument();
+  });
+});
+
+describe("NotificationDot", () => {
+  it("says there is news in the button name until it is opened", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<NotificationDotDemo />);
+    const dot = () => container.querySelector(".bg-rose-600");
+    expect(dot()).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "알림, 새 알림 있음" }));
+    expect(screen.getByRole("button", { name: "알림" })).toBeInTheDocument();
+    expect(dot()).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "새 알림 오기" }));
+    expect(screen.getByRole("button", { name: "알림, 새 알림 있음" })).toBeInTheDocument();
+    expect(dot()).toBeInTheDocument();
   });
 });
 

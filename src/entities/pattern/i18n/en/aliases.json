@@ -239,6 +239,7 @@
   "page-indicator": ["dots", "pagination dots", "carousel dots"],
   "unread-indicator": ["unread dot", "new item marker", "unread state"],
   "presence": ["online status", "availability", "away status"],
+  "notification-dot": ["red dot", "new notification dot", "alert dot"],
   "feature-dot": ["new badge", "discovery dot", "new feature dot"],
   "scroll-progress": ["reading progress", "scroll indicator", "progress bar"],
   "password-strength-meter": [
@@ -713,5 +714,23 @@
   "color-contrast": ["contrast ratio", "text contrast", "WCAG contrast"],
   "border-radius": ["rounded corners", "corner radius", "nested radius"],
   "elevation": ["drop shadow", "box shadow", "shadow level", "depth"],
-  "aspect-ratio": ["image ratio", "16:9", "crop ratio"]
+  "aspect-ratio": ["image ratio", "16:9", "crop ratio"],
+  "dim": ["scrim", "dark overlay", "dimmed background"],
+  "blur": ["backdrop blur", "background blur", "frosted overlay"],
+  "follow": ["following", "subscribe", "follow account"],
+  "recently-viewed": ["recent items", "viewing history", "last viewed"],
+  "helper-text": ["hint text", "field hint", "input help"],
+  "required-mark": ["required field", "optional field", "mandatory mark", "required asterisk"],
+  "placeholder": ["placeholder text", "input hint", "example text"],
+  "label": ["form label", "field label", "input label"],
+  "character-counter": ["character count", "letter count", "remaining characters"],
+  "max-length": ["maxlength", "length limit", "character limit"],
+  "clear-button": ["clear input", "reset field", "clear icon"],
+  "numeric-keypad": ["number pad", "PIN pad", "amount keypad"],
+  "popup": ["popup", "pop-up", "non-modal dialog", "layer popup"],
+  "export": ["export data", "export to CSV", "save as file"],
+  "close-button": ["dismiss button", "X button", "close icon"],
+  "refresh-button": ["reload", "sync button", "update button"],
+  "zoom-controls": ["zoom in", "zoom out", "magnify", "scale buttons"],
+  "download-button": ["download link", "save file", "get file"]
 }

@@ -175,6 +175,7 @@ import { avatarGroupPattern } from "@/entities/pattern/catalog/avatar-group/patt
 import { pageIndicatorPattern } from "@/entities/pattern/catalog/page-indicator/pattern";
 import { unreadIndicatorPattern } from "@/entities/pattern/catalog/unread-indicator/pattern";
 import { presencePattern } from "@/entities/pattern/catalog/presence/pattern";
+import { notificationDotPattern } from "@/entities/pattern/catalog/notification-dot/pattern";
 import { featureDotPattern } from "@/entities/pattern/catalog/feature-dot/pattern";
 import { scrollProgressPattern } from "@/entities/pattern/catalog/scroll-progress/pattern";
 import { passwordStrengthMeterPattern } from "@/entities/pattern/catalog/password-strength-meter/pattern";
@@ -482,6 +483,24 @@ import { tiltCardPattern } from "@/entities/pattern/catalog/tilt-card/pattern";
 import { cursorLabelPattern } from "@/entities/pattern/catalog/cursor-label/pattern";
 import { ripplePattern } from "@/entities/pattern/catalog/ripple/pattern";
 import { cursorTrailPattern } from "@/entities/pattern/catalog/cursor-trail/pattern";
+import { dimPattern } from "@/entities/pattern/catalog/dim/pattern";
+import { blurPattern } from "@/entities/pattern/catalog/blur/pattern";
+import { followPattern } from "@/entities/pattern/catalog/follow/pattern";
+import { recentlyViewedPattern } from "@/entities/pattern/catalog/recently-viewed/pattern";
+import { helperTextPattern } from "@/entities/pattern/catalog/helper-text/pattern";
+import { requiredMarkPattern } from "@/entities/pattern/catalog/required-mark/pattern";
+import { placeholderPattern } from "@/entities/pattern/catalog/placeholder/pattern";
+import { labelPattern } from "@/entities/pattern/catalog/label/pattern";
+import { characterCounterPattern } from "@/entities/pattern/catalog/character-counter/pattern";
+import { maxLengthPattern } from "@/entities/pattern/catalog/max-length/pattern";
+import { clearButtonPattern } from "@/entities/pattern/catalog/clear-button/pattern";
+import { numericKeypadPattern } from "@/entities/pattern/catalog/numeric-keypad/pattern";
+import { popupPattern } from "@/entities/pattern/catalog/popup/pattern";
+import { exportPattern } from "@/entities/pattern/catalog/export/pattern";
+import { closeButtonPattern } from "@/entities/pattern/catalog/close-button/pattern";
+import { refreshButtonPattern } from "@/entities/pattern/catalog/refresh-button/pattern";
+import { zoomControlsPattern } from "@/entities/pattern/catalog/zoom-controls/pattern";
+import { downloadButtonPattern } from "@/entities/pattern/catalog/download-button/pattern";
 import { typeScalePattern } from "@/entities/pattern/catalog/type-scale/pattern";
 import { fontWeightPattern } from "@/entities/pattern/catalog/font-weight/pattern";
 import { textAlignmentPattern } from "@/entities/pattern/catalog/text-alignment/pattern";
@@ -667,6 +686,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   storiesPattern,
   topLoadingBarPattern,
   badgePattern,
+  notificationDotPattern,
   statusDotPattern,
   tagPattern,
   avatarPattern,
@@ -981,6 +1001,24 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   cursorLabelPattern,
   ripplePattern,
   cursorTrailPattern,
+  dimPattern,
+  blurPattern,
+  followPattern,
+  recentlyViewedPattern,
+  helperTextPattern,
+  requiredMarkPattern,
+  placeholderPattern,
+  labelPattern,
+  characterCounterPattern,
+  maxLengthPattern,
+  clearButtonPattern,
+  numericKeypadPattern,
+  popupPattern,
+  exportPattern,
+  closeButtonPattern,
+  refreshButtonPattern,
+  zoomControlsPattern,
+  downloadButtonPattern,
   typeScalePattern,
   fontWeightPattern,
   textAlignmentPattern,

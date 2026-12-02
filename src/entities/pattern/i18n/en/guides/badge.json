@@ -5,15 +5,15 @@
     "The count changes often."
   ],
   "whenNotToUse": [
-    "The count doesn't matter, only that something is new (use a feature dot).",
+    "The count doesn't matter, only that something is new (use a notification dot).",
     "You're showing a state (use a status dot).",
     "You'd put one on every menu item until none stands out."
   ],
   "alternatives": [
     {
-      "name": "Feature Dot",
-      "slug": "feature-dot",
-      "reason": "Marking something new without a count."
+      "name": "Notification Dot",
+      "slug": "notification-dot",
+      "reason": "Signaling news without a count."
     },
     {
       "name": "Unread Indicator",

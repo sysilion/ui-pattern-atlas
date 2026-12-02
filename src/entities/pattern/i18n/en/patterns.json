@@ -471,6 +471,10 @@
     "summary": "Showing online and away.",
     "description": "Presence puts a small dot on the corner of an avatar to show whether the person is online or away. People can change their own status."
   },
+  "notification-dot": {
+    "summary": "A dot saying there is something new.",
+    "description": "A notification dot puts a small dot on an icon to say that something new arrived. It shows no count, and it disappears once the notifications are opened."
+  },
   "feature-dot": {
     "summary": "A dot on a newly added menu item.",
     "description": "A feature dot draws attention to a new menu item and disappears once it's opened. A dot that stays after it's been seen means nothing, so whether it was opened is remembered."
@@ -2126,5 +2130,77 @@
   "aspect-ratio": {
     "summary": "The width-to-height ratio of photos and video.",
     "description": "Aspect ratio is the width-to-height ratio of a photo or video. The same photo loses different parts at each ratio. Reserving the space by ratio stops the page from jumping when a photo loads late."
+  },
+  "dim": {
+    "summary": "A dark layer behind a dialog.",
+    "description": "A dim covers the screen behind a dialog with a see-through black layer. The change in brightness says only the dialog can be answered now, and pressing the layer closes it."
+  },
+  "blur": {
+    "summary": "The screen behind a dialog, out of focus.",
+    "description": "A blur puts the screen behind a dialog out of focus. It stays light, so colors and layout still say where you were, while the unreadable text keeps attention on the dialog."
+  },
+  "follow": {
+    "summary": "Getting an account's new posts in the feed.",
+    "description": "A follow button keeps new posts from a person or shop coming to your feed. Pressing it changes the text to \"Following\" to show the current state, and pressing again undoes it."
+  },
+  "recently-viewed": {
+    "summary": "Opened items, collected automatically.",
+    "description": "Recently viewed collects the products or posts people opened so they can go back. The last one comes first, seeing one again moves it to the front, and the history can be cleared."
+  },
+  "helper-text": {
+    "summary": "A note that stays under the field.",
+    "description": "Helper text keeps the rule or reason for a field in view below it. Unlike a placeholder, it does not vanish when people type, so the rule can be checked again while writing."
+  },
+  "required-mark": {
+    "summary": "Telling must-fill fields from skippable ones.",
+    "description": "Required and optional marks put \"(required)\" or \"(optional)\" beside a field name to say which must be filled. A required field left empty gets focus and says what to fix."
+  },
+  "placeholder": {
+    "summary": "A short example inside an empty field.",
+    "description": "A placeholder shows in faint text how to fill an empty field. It goes away once something is typed, so the name of the field stays above it as a label."
+  },
+  "label": {
+    "summary": "The name that says what a field is for.",
+    "description": "A label is a name that always shows above a field or beside a checkbox. Pressing it selects the field, and it stays after a value is typed."
+  },
+  "character-counter": {
+    "summary": "The current length beside the limit.",
+    "description": "A character counter shows how much is typed and the limit below a field. Going over does not block typing; it says how many characters to cut, so people can trim at the end."
+  },
+  "max-length": {
+    "summary": "Input that stops at the limit.",
+    "description": "A max length stops input once a set number of characters is typed. The limit is written beforehand and reaching it is announced, so people know why nothing more goes in."
+  },
+  "clear-button": {
+    "summary": "Emptying a field in one press.",
+    "description": "A clear button is an X at the end of a filled field that empties it in one press. Focus stays in the field, so people can type again right away."
+  },
+  "numeric-keypad": {
+    "summary": "Big number buttons on the screen.",
+    "description": "A numeric keypad puts big buttons from 0 to 9 on the screen. The device keyboard never covers it, so the value and the next button stay in the same place."
+  },
+  "popup": {
+    "summary": "A small notice that does not block the page.",
+    "description": "A non-modal popup opens a small window at one side while the page behind stays usable. People can go on without reading it, or put it away with close or not today."
+  },
+  "export": {
+    "summary": "Turning content into a file of a chosen format.",
+    "description": "Export takes what is on the screen out as a file, like CSV or PDF. It shows what will be included and in which format, then says the name of the file."
+  },
+  "close-button": {
+    "summary": "The X that puts away what is open.",
+    "description": "A close button is an X in the corner of a window or notice that puts it away. It does not change screens; what was underneath comes back. It does not mean save or cancel."
+  },
+  "refresh-button": {
+    "summary": "Fetching the latest again.",
+    "description": "A refresh button fetches the latest content without leaving the screen. What is there stays while it loads, and it says when it was just updated."
+  },
+  "zoom-controls": {
+    "summary": "Making what is in view bigger, step by step.",
+    "description": "Zoom controls put zoom in, zoom out and the current scale beside a map or picture. People who find pinching hard can zoom one step at a time, and the buttons stop at the ends."
+  },
+  "download-button": {
+    "summary": "Taking a file to the device.",
+    "description": "A download button takes a file to the device and writes the format and size on it. People know what they get before pressing, and it is told apart from saving inside the app."
   }
 }
