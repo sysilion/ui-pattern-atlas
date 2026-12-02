@@ -23016,11 +23016,11 @@
   }
   12%,
   18% {
-    transform: translate(40px, 15px);
+    transform: translate(32px, 22px);
   }
   38%,
   44% {
-    transform: translate(65px, 32px);
+    transform: translate(60px, 45px);
   }
   58% {
     opacity: 1;
@@ -23262,11 +23262,11 @@
   }
   12%,
   18% {
-    transform: translate(137px, 15px);
+    transform: translate(144px, 22px);
   }
   34%,
   40% {
-    transform: translate(105px, 39px);
+    transform: translate(103px, 52px);
   }
   54% {
     opacity: 1;
@@ -23339,15 +23339,15 @@
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  14%,
-  20% {
-    transform: translate(89px, 33px);
+  30%,
+  38% {
+    transform: translate(120px, 44px);
   }
-  34% {
+  52% {
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  40%,
+  58%,
   100% {
     opacity: 0;
     transform: translate(150px, 104px);
@@ -23355,28 +23355,28 @@
 }
 @keyframes thumb-chev-list {
   0%,
-  20% {
+  38% {
     opacity: 1;
   }
-  21%,
-  96% {
+  39%,
+  90% {
     opacity: 0;
   }
-  97%,
+  91%,
   100% {
     opacity: 1;
   }
 }
 @keyframes thumb-chev-detail {
   0%,
-  20% {
+  38% {
     opacity: 0;
   }
-  21%,
-  96% {
+  39%,
+  90% {
     opacity: 1;
   }
-  97%,
+  91%,
   100% {
     opacity: 0;
   }
@@ -23387,6 +23387,9 @@
 }
 .thumb-caret-list {
   animation-name: thumb-caret-list;
+}
+.thumb-caret-flip {
+  animation-name: thumb-caret-flip;
 }
 .thumb-caret-a {
   animation-name: thumb-caret-a;
@@ -23405,11 +23408,11 @@
   }
   12%,
   18% {
-    transform: translate(126px, 19px);
+    transform: translate(140px, 28px);
   }
   34%,
   40% {
-    transform: translate(114px, 48px);
+    transform: translate(112px, 73px);
   }
   54% {
     opacity: 1;
@@ -23435,6 +23438,21 @@
     opacity: 0;
   }
 }
+@keyframes thumb-caret-flip {
+  0%,
+  18% {
+    transform: none;
+  }
+  20%,
+  40% {
+    transform: rotate(180deg);
+  }
+  42%,
+  100% {
+    transform: none;
+  }
+}
+
 @keyframes thumb-caret-a {
   0%,
   40% {
@@ -23646,11 +23664,11 @@
   }
   12%,
   18% {
-    transform: translate(137px, 15px);
+    transform: translate(144px, 22px);
   }
   34%,
   40% {
-    transform: translate(89px, 85px);
+    transform: translate(76px, 80px);
   }
   54% {
     opacity: 1;
@@ -23728,11 +23746,11 @@
   }
   12%,
   18% {
-    transform: translate(40px, 15px);
+    transform: translate(32px, 22px);
   }
   34%,
   40% {
-    transform: translate(48px, 61px);
+    transform: translate(40px, 84px);
   }
   54% {
     opacity: 1;
@@ -23810,11 +23828,11 @@
   }
   12%,
   18% {
-    transform: translate(130px, 15px);
+    transform: translate(125px, 22px);
   }
   34%,
   40% {
-    transform: translate(89px, 49px);
+    transform: translate(45px, 62px);
   }
   54% {
     opacity: 1;
@@ -23878,6 +23896,9 @@
 .thumb-stairs-done {
   animation-name: thumb-stairs-done;
 }
+.thumb-stairs-intro {
+  animation-name: thumb-stairs-intro;
+}
 @keyframes thumb-stairs-cursor {
   0% {
     opacity: 0;
@@ -23889,11 +23910,11 @@
   }
   12%,
   18% {
-    transform: translate(130px, 15px);
+    transform: translate(125px, 22px);
   }
   34%,
   40% {
-    transform: translate(114px, 61px);
+    transform: translate(113px, 89px);
   }
   54% {
     opacity: 1;
@@ -23931,6 +23952,21 @@
   95%,
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes thumb-stairs-intro {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  94% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
   }
 }
 /* Sliders: open the filter → 무료 배송만 → 적용. */
