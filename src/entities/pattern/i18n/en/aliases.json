@@ -683,5 +683,11 @@
   "subscribe-and-save": ["subscription purchase", "auto delivery", "repeat delivery"],
   "return-exchange": ["return request", "exchange request", "returns flow"],
   "reschedule": ["change booking", "move appointment", "rebook"],
-  "waitlist": ["waiting list", "seat alert", "sold-out notify"]
+  "waitlist": ["waiting list", "seat alert", "sold-out notify"],
+  "split-flap": ["split-flap display", "departure board", "flip board", "flap display"],
+  "shiny-text": ["shimmer text", "text shimmer", "shining text", "light sweep"],
+  "ken-burns": ["slow zoom", "photo pan", "pan and zoom"],
+  "image-magnifier": ["image zoom", "loupe", "magnifying glass", "product zoom"],
+  "image-accordion": ["expanding gallery", "accordion gallery", "expanding cards"],
+  "halftone": ["halftone effect", "dot pattern", "print dots"]
 }

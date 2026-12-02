@@ -467,6 +467,12 @@ import { resumePromptPattern } from "@/entities/pattern/catalog/resume-prompt/pa
 import { subscriptionCancellationPattern } from "@/entities/pattern/catalog/subscription-cancellation/pattern";
 import { dormantAccountPattern } from "@/entities/pattern/catalog/dormant-account/pattern";
 import { updatePromptPattern } from "@/entities/pattern/catalog/update-prompt/pattern";
+import { splitFlapPattern } from "@/entities/pattern/catalog/split-flap/pattern";
+import { shinyTextPattern } from "@/entities/pattern/catalog/shiny-text/pattern";
+import { kenBurnsPattern } from "@/entities/pattern/catalog/ken-burns/pattern";
+import { imageMagnifierPattern } from "@/entities/pattern/catalog/image-magnifier/pattern";
+import { imageAccordionPattern } from "@/entities/pattern/catalog/image-accordion/pattern";
+import { halftonePattern } from "@/entities/pattern/catalog/halftone/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -936,6 +942,12 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   subscriptionCancellationPattern,
   dormantAccountPattern,
   updatePromptPattern,
+  splitFlapPattern,
+  shinyTextPattern,
+  kenBurnsPattern,
+  imageMagnifierPattern,
+  imageAccordionPattern,
+  halftonePattern,
 ];
 
 const categoryOrder = new Map<string, number>(

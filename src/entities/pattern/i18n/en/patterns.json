@@ -2006,5 +2006,29 @@
   "waitlist": {
     "summary": "Joining the waitlist for a sold-out session, with the place in line and payment deadline.",
     "description": "A waitlist lets people ask for a seat alert on a sold-out session. A session that still has seats is offered first; joining shows the current place in line and how long there is to pay after an alert, and leaving takes one press."
+  },
+  "split-flap": {
+    "summary": "Text that flips cell by cell like a departure board.",
+    "description": "A split flap changes text the way airport and station departure boards do: each cell flips through several characters and stops. Cells stop from left to right, so the new text arrives in reading order."
+  },
+  "shiny-text": {
+    "summary": "A band of light passing over the letters.",
+    "description": "Shiny text sends a slanted band of light across the letters so they seem to glint. The band is a gradient clipped to the letters, so the text can still be selected and copied."
+  },
+  "ken-burns": {
+    "summary": "A still photo that slowly zooms and drifts.",
+    "description": "The Ken Burns effect slowly zooms and pans a still photo so it feels like film. Only the photo moves; the caption stays put so it is easy to read."
+  },
+  "image-magnifier": {
+    "summary": "A round lens that enlarges the spot under the pointer.",
+    "description": "An image magnifier enlarges only the part under the pointer in a round lens. People can check details such as a label or texture while the whole picture stays in view."
+  },
+  "image-accordion": {
+    "summary": "A row of photos where the one you point at widens.",
+    "description": "An image accordion lines up narrow photos and widens the one people point at or press. Everything stays visible in a small space while one item opens up."
+  },
+  "halftone": {
+    "summary": "A photo drawn with dots of different sizes.",
+    "description": "Halftone turns light and dark into dot size so a photo looks printed: dots are large in dark areas and small in light ones. It uses CSS only, so the original photo and its alt text stay."
   }
 }

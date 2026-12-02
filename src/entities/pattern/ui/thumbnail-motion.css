@@ -52925,3 +52925,419 @@
     opacity: 0;
   }
 }
+
+/* Split flap: 다음 열차 → each cell flips to the next train. */
+
+.thumb-xsf-cursor {
+  animation-name: thumb-xsf-cursor;
+}
+@keyframes thumb-xsf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(30px, 75px) scale(1);
+  }
+  18% {
+    transform: translate(30px, 75px) scale(0.75);
+  }
+  20% {
+    transform: translate(30px, 75px) scale(1);
+  }
+  30% {
+    transform: translate(60px, 96px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(60px, 96px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(60px, 96px);
+  }
+}
+
+.thumb-xsf-old {
+  animation-name: thumb-xsf-old;
+}
+@keyframes thumb-xsf-old {
+  0%,
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+  24% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  92% {
+    opacity: 0;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thumb-xsf-new {
+  animation-name: thumb-xsf-new;
+}
+@keyframes thumb-xsf-new {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  25% {
+    opacity: 1;
+    transform: scaleY(0.1);
+  }
+  30%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+}
+
+/* Shiny text: 다시 보기 → a band of light crosses the heading twice. */
+
+.thumb-xsh-cursor {
+  animation-name: thumb-xsh-cursor;
+}
+@keyframes thumb-xsh-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(28px, 89px) scale(1);
+  }
+  18% {
+    transform: translate(28px, 89px) scale(0.75);
+  }
+  20% {
+    transform: translate(28px, 89px) scale(1);
+  }
+  30% {
+    transform: translate(60px, 100px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(60px, 100px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(60px, 100px);
+  }
+}
+
+.thumb-xsh-band {
+  transform: translateX(140px);
+  animation-name: thumb-xsh-band;
+}
+@keyframes thumb-xsh-band {
+  0%,
+  20% {
+    transform: translateX(-40px);
+  }
+  42%,
+  44% {
+    transform: translateX(140px);
+  }
+  45%,
+  46% {
+    transform: translateX(-40px);
+  }
+  68%,
+  100% {
+    transform: translateX(140px);
+  }
+}
+
+/* Ken Burns: the photo drifts closer and back. */
+
+.thumb-xkb-drift {
+  animation-name: thumb-xkb-drift;
+}
+@keyframes thumb-xkb-drift {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.25) translate(-5%, -4%);
+  }
+}
+
+/* Image magnifier: the lens goes down the label, and its copy moves the other way. */
+
+.thumb-xim-cursor {
+  animation-name: thumb-xim-cursor;
+}
+@keyframes thumb-xim-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(88px, 51px);
+  }
+  36% {
+    transform: translate(88px, 51px);
+  }
+  52% {
+    transform: translate(88px, 67px);
+  }
+  80% {
+    transform: translate(88px, 67px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 67px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 67px);
+  }
+}
+
+.thumb-xim-lens {
+  transform: translateY(-6px);
+  animation-name: thumb-xim-lens;
+}
+@keyframes thumb-xim-lens {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  16%,
+  36% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  52%,
+  86% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.thumb-xim-copy {
+  transform: translate(-141.7px, -69.1px);
+  animation-name: thumb-xim-copy;
+}
+@keyframes thumb-xim-copy {
+  0%,
+  36% {
+    transform: translate(-141.7px, -69.1px);
+  }
+  52%,
+  100% {
+    transform: translate(-141.7px, -104.3px);
+  }
+}
+
+/* Image accordion: pointing at 남산 widens it, then 한강 again. */
+
+.thumb-xia-cursor {
+  animation-name: thumb-xia-cursor;
+}
+@keyframes thumb-xia-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(40px, 66px);
+  }
+  32% {
+    transform: translate(133px, 66px);
+  }
+  64% {
+    transform: translate(133px, 66px);
+  }
+  74% {
+    transform: translate(21px, 66px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(21px, 66px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(21px, 66px);
+  }
+}
+
+.thumb-xia-first {
+  animation-name: thumb-xia-first;
+}
+@keyframes thumb-xia-first {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xia-third {
+  animation-name: thumb-xia-third;
+}
+@keyframes thumb-xia-third {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Halftone: 원본 → 하프톤. */
+
+.thumb-xht-cursor {
+  animation-name: thumb-xht-cursor;
+}
+@keyframes thumb-xht-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  26% {
+    transform: translate(126px, 13px) scale(1);
+  }
+  28% {
+    transform: translate(126px, 13px) scale(0.75);
+  }
+  30% {
+    transform: translate(126px, 13px) scale(1);
+  }
+  62% {
+    transform: translate(50px, 13px) scale(1);
+  }
+  64% {
+    transform: translate(50px, 13px) scale(0.75);
+  }
+  66% {
+    transform: translate(50px, 13px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(50px, 13px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(50px, 13px);
+  }
+}
+
+.thumb-xht-dots {
+  animation-name: thumb-xht-dots;
+}
+@keyframes thumb-xht-dots {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xht-photo {
+  animation-name: thumb-xht-photo;
+}
+@keyframes thumb-xht-photo {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
