@@ -23101,11 +23101,11 @@
   }
   12%,
   18% {
-    transform: translate(138px, 33px);
+    transform: translate(146px, 40px);
   }
   34%,
   40% {
-    transform: translate(115px, 61px);
+    transform: translate(110px, 81px);
   }
   54% {
     opacity: 1;
@@ -23166,7 +23166,7 @@
   }
   46%,
   94% {
-    transform: translateY(-16px);
+    transform: translateY(-22px);
   }
   98%,
   100% {
@@ -23194,11 +23194,11 @@
   }
   12%,
   18% {
-    transform: translate(138px, 16px);
+    transform: translate(143px, 22px);
   }
   34%,
   40% {
-    transform: translate(117px, 31px);
+    transform: translate(128px, 46px);
   }
   54% {
     opacity: 1;
