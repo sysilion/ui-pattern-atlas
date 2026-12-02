@@ -15,8 +15,8 @@ export function PullToRefreshThumbnail() {
           새로고침을 완료했어요
         </span>
       </div>
-      <div className="absolute inset-x-3 top-[32px] overflow-hidden">
-        <div className="thumb-anim thumb-pull-hint grid h-5 place-items-center rounded bg-blue-50 text-blue-700">
+      <div className="absolute inset-x-3 top-[30px] h-[70px] overflow-hidden">
+        <div className="thumb-anim thumb-pull-hint absolute inset-x-0 top-0 grid h-5 place-items-center rounded bg-blue-50 text-blue-700">
           아래로 당기기
         </div>
         <div className="thumb-anim thumb-pull-release absolute inset-x-0 top-0 grid h-5 place-items-center rounded bg-blue-50 text-blue-700">

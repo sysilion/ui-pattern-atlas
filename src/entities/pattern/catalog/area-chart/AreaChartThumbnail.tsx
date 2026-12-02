@@ -17,7 +17,7 @@ export function AreaChartThumbnail() {
           <span className="relative h-[11px] flex-1 leading-[11px]">14일</span>
         </p>
         <b className="mt-[3px] block">일별 방문자</b>
-        <svg viewBox="0 0 320 160" className="w-[124px]">
+        <svg viewBox="0 0 320 160" className="w-[124px] overflow-visible">
           {[0, 1000, 2000].map((value) => (
             <g key={value}>
               <line x1={34} x2={308} y1={y(value)} y2={y(value)} className="stroke-slate-200" />

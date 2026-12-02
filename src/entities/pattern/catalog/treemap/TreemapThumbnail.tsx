@@ -53,9 +53,13 @@ export function TreemapThumbnail() {
                   className={SHADES[rank]}
                 />
                 {w > 56 && h > 30 ? (
-                  <text x={x + 9} y={y + 24} className="fill-white text-[17px] font-semibold">
+                  <text
+                    x={x + 9}
+                    y={y + (h > 52 ? 24 : 16)}
+                    className={`fill-white font-semibold ${h > 52 ? "text-[17px]" : "text-[14px]"}`}
+                  >
                     {label}
-                    <tspan x={x + 9} dy={22} className="font-normal">
+                    <tspan x={x + 9} dy={h > 52 ? 22 : 16} className="font-normal">
                       {value}GB
                     </tspan>
                   </text>

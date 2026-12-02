@@ -1,12 +1,12 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
 const PINS = [
-  { title: "거실 식물 배치", height: 24, tone: "bg-emerald-200" },
-  { title: "작은 주방 수납", height: 14, tone: "bg-amber-200" },
-  { title: "침실 조명", height: 20, tone: "bg-indigo-200" },
-  { title: "현관 꾸미기", height: 30, tone: "bg-rose-200" },
-  { title: "책상 정리", height: 12, tone: "bg-sky-200" },
-  { title: "욕실 타일", height: 18, tone: "bg-slate-200" },
+  { title: "거실 식물 배치", height: 18, tone: "bg-emerald-200" },
+  { title: "작은 주방 수납", height: 12, tone: "bg-amber-200" },
+  { title: "침실 조명", height: 15, tone: "bg-indigo-200" },
+  { title: "현관 꾸미기", height: 21, tone: "bg-rose-200" },
+  { title: "책상 정리", height: 10, tone: "bg-sky-200" },
+  { title: "욕실 타일", height: 15, tone: "bg-slate-200" },
 ] as const;
 
 function Layout({ columns, motion }: { readonly columns: number; readonly motion: string }) {
