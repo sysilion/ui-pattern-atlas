@@ -44,20 +44,20 @@ describe("catalog page", () => {
     expect(screen.getByRole("button", { name: "전체" })).toHaveAttribute("aria-pressed", "true");
     // Every catalog pattern plus every comparison guide that ships a demo.
     const demoCount = PATTERNS.length + Object.keys(COMPARISON_GUIDES).length;
-    expect(screen.getByRole("status")).toHaveTextContent(`529개 항목 · 데모 ${demoCount}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`538개 항목 · 데모 ${demoCount}개`);
     const itemLinks = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
-    expect(itemLinks).toHaveLength(529);
-    expect(new Set(itemLinks).size).toBe(529);
+    expect(itemLinks).toHaveLength(538);
+    expect(new Set(itemLinks).size).toBe(538);
   });
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     const count = (name: string) => tabs.getByRole("button", { name }).lastChild?.textContent;
-    expect(count("전체")).toBe("529");
+    expect(count("전체")).toBe("538");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
     expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
@@ -299,6 +299,7 @@ describe("catalog page", () => {
       "화면 전환과 움직임",
       "글자 모션",
       "제스처",
+      "커서 반응",
       "이동 구조",
       "콘텐츠 펼침",
       "알림과 피드백",

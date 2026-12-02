@@ -689,5 +689,14 @@
   "ken-burns": ["slow zoom", "photo pan", "pan and zoom"],
   "image-magnifier": ["image zoom", "loupe", "magnifying glass", "product zoom"],
   "image-accordion": ["expanding gallery", "accordion gallery", "expanding cards"],
-  "halftone": ["halftone effect", "dot pattern", "print dots"]
+  "halftone": ["halftone effect", "dot pattern", "print dots"],
+  "magnetic-button": ["magnetic cursor", "sticky button", "attracting button"],
+  "image-trail": ["image trail effect", "mouse image trail", "picture trail"],
+  "hover-reveal": ["hover image", "image on hover", "list preview"],
+  "blend-cursor": ["difference cursor", "inverted cursor", "mix-blend cursor"],
+  "spotlight": ["cursor light", "glow cursor", "spotlight effect"],
+  "tilt-card": ["3D card", "parallax card", "hover tilt"],
+  "cursor-label": ["cursor text", "cursor tooltip", "following label"],
+  "ripple": ["ripple effect", "touch ripple", "ink effect", "press wave"],
+  "cursor-trail": ["mouse trail", "pointer trail", "cursor tail"]
 }

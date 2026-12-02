@@ -2030,5 +2030,41 @@
   "halftone": {
     "summary": "A photo drawn with dots of different sizes.",
     "description": "Halftone turns light and dark into dot size so a photo looks printed: dots are large in dark areas and small in light ones. It uses CSS only, so the original photo and its alt text stay."
+  },
+  "magnetic-button": {
+    "summary": "A button that leans toward a nearby pointer.",
+    "description": "A magnetic button leans a little toward a nearby pointer and returns when it leaves. It draws attention to the target while being pressed like any other button."
+  },
+  "image-trail": {
+    "summary": "Photos left behind along the pointer's path.",
+    "description": "An image trail shows photos one by one along the path of the pointer and fades them out. It is decoration that hints at a large body of work; choosing a photo needs its own control."
+  },
+  "hover-reveal": {
+    "summary": "Pointing at a name shows its photo beside the pointer.",
+    "description": "A hover reveal keeps a plain list of names and shows the photo of the one people point at beside the pointer. The list stays short and people get a preview before choosing."
+  },
+  "blend-cursor": {
+    "summary": "A circle that follows the pointer and inverts colours.",
+    "description": "A blend mode cursor is a circle that follows the pointer and inverts what is under it. It uses mix-blend-mode: difference, so black letters turn white and a white background turns black."
+  },
+  "spotlight": {
+    "summary": "A light that follows the pointer over a dark panel.",
+    "description": "A spotlight brightens the words on a dark panel as it follows the pointer. The text can be read without it; the light only adds brightness."
+  },
+  "tilt-card": {
+    "summary": "A card that leans toward the pointer.",
+    "description": "A tilt card leans in three dimensions toward the pointer while a soft glare moves over it. It feels like a card in the hand, which suits memberships and collectibles."
+  },
+  "cursor-label": {
+    "summary": "A word beside the pointer saying what a press does.",
+    "description": "A cursor label puts a short word such as Play beside the pointer to say what a press will do. Photos and videos need no button drawn on top."
+  },
+  "ripple": {
+    "summary": "A wave that spreads from the point of the press.",
+    "description": "A ripple spreads a faint circle from the point that was pressed to show the press landed. It starts at the pointer or finger, or in the middle for a keyboard press."
+  },
+  "cursor-trail": {
+    "summary": "A tail of dots that follows the pointer.",
+    "description": "A cursor trail draws a tail of dots behind the pointer. Each dot eases toward the one ahead, so the tail bends smoothly and gathers when the pointer stops."
   }
 }

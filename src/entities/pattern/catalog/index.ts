@@ -473,6 +473,15 @@ import { kenBurnsPattern } from "@/entities/pattern/catalog/ken-burns/pattern";
 import { imageMagnifierPattern } from "@/entities/pattern/catalog/image-magnifier/pattern";
 import { imageAccordionPattern } from "@/entities/pattern/catalog/image-accordion/pattern";
 import { halftonePattern } from "@/entities/pattern/catalog/halftone/pattern";
+import { magneticButtonPattern } from "@/entities/pattern/catalog/magnetic-button/pattern";
+import { imageTrailPattern } from "@/entities/pattern/catalog/image-trail/pattern";
+import { hoverRevealPattern } from "@/entities/pattern/catalog/hover-reveal/pattern";
+import { blendCursorPattern } from "@/entities/pattern/catalog/blend-cursor/pattern";
+import { spotlightPattern } from "@/entities/pattern/catalog/spotlight/pattern";
+import { tiltCardPattern } from "@/entities/pattern/catalog/tilt-card/pattern";
+import { cursorLabelPattern } from "@/entities/pattern/catalog/cursor-label/pattern";
+import { ripplePattern } from "@/entities/pattern/catalog/ripple/pattern";
+import { cursorTrailPattern } from "@/entities/pattern/catalog/cursor-trail/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -948,6 +957,15 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   imageMagnifierPattern,
   imageAccordionPattern,
   halftonePattern,
+  magneticButtonPattern,
+  imageTrailPattern,
+  hoverRevealPattern,
+  blendCursorPattern,
+  spotlightPattern,
+  tiltCardPattern,
+  cursorLabelPattern,
+  ripplePattern,
+  cursorTrailPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

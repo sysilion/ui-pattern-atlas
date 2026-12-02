@@ -42,6 +42,12 @@ export const PATTERN_CATEGORIES = [
     description: "손가락으로 누르거나 밀고 당기는 동작",
   },
   {
+    id: "cursor",
+    label: "Cursor effects",
+    labelKo: "커서 반응",
+    description: "포인터를 따라 움직이거나 모습이 바뀌는 화면",
+  },
+  {
     id: "navigation",
     label: "Navigation",
     labelKo: "이동",

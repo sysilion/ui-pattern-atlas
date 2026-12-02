@@ -158,5 +158,9 @@
   "ui-comparison": {
     "name": "UI comparisons",
     "description": "Look-alike UI side by side in the same situation, compared by purpose and behavior."
+  },
+  "cursor": {
+    "name": "Cursor effects",
+    "description": "Screens that follow the pointer or change as it moves."
   }
 }
