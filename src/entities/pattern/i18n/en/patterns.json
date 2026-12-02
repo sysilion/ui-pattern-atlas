@@ -2066,5 +2066,65 @@
   "cursor-trail": {
     "summary": "A tail of dots that follows the pointer.",
     "description": "A cursor trail draws a tail of dots behind the pointer. Each dot eases toward the one ahead, so the tail bends smoothly and gathers when the pointer stops."
+  },
+  "padding": {
+    "summary": "The space between a box's edge and its content.",
+    "description": "Padding is the space between the edge of a box and what is inside it. Too little makes text stick to the edge; too much makes the box look large for its content."
+  },
+  "margin": {
+    "summary": "The space outside a box, between it and others.",
+    "description": "Margin is the space outside a box that keeps it away from others. Close boxes read as one group; distant ones read as separate."
+  },
+  "gutter": {
+    "summary": "The gap between columns in a grid.",
+    "description": "A gutter is the empty gap between columns in a grid. Too narrow and items merge; too wide and the row is hard to read across."
+  },
+  "line-height": {
+    "summary": "The distance between lines of text.",
+    "description": "Line height is the height of a line compared with the letter size. Korean body text reads well at around 1.6 times the size; large headings use less."
+  },
+  "letter-spacing": {
+    "summary": "The space between letters.",
+    "description": "Letter spacing is the space between letters. Tightening a large Korean heading slightly makes it look solid; too tight and letters collide, too wide and words fall apart."
+  },
+  "section-spacing": {
+    "summary": "The gap between large groups of content.",
+    "description": "Section spacing is the larger gap that separates one group of heading and content from the next. It must be clearly larger than the gaps inside a group to show where each ends."
+  },
+  "container-width": {
+    "summary": "The widest space that content may take.",
+    "description": "Container width is the widest space content may take. On wide screens, long lines make the next one hard to find; narrow ones break so often that reading stops and starts."
+  },
+  "type-scale": {
+    "summary": "The ratio that sets text sizes.",
+    "description": "A type scale sets the heading, subheading and body sizes by one ratio. Too small a step hides which line is the heading; too large a step lets the heading crowd out the body."
+  },
+  "font-weight": {
+    "summary": "Marking important text by its thickness.",
+    "description": "Font weight uses the thickness of letters to mark what matters. With nothing bold, the eye has nowhere to rest; with everything bold, nothing stands out."
+  },
+  "text-alignment": {
+    "summary": "How lines of text line up at their edges.",
+    "description": "Text alignment decides how lines of text line up. Left alignment makes the next line easy to find, centring suits short text, and justifying opens gaps between words in narrow boxes."
+  },
+  "line-break": {
+    "summary": "Where long text moves to the next line.",
+    "description": "Line breaking decides where long text moves to the next line. Korean broken between letters splits words in two, so break at words, and even out line lengths in headings for a neater look."
+  },
+  "color-contrast": {
+    "summary": "The brightness gap between text and background.",
+    "description": "Color contrast is the brightness difference between text and its background. Too little is hard to read in sunlight or with weak eyesight. Keep body text at 4.5:1 or more, less important text included."
+  },
+  "border-radius": {
+    "summary": "How far the corners of a box are cut.",
+    "description": "Border radius is how far the corners of a box are cut. Square looks firm and round looks soft. A box inside a box needs the outer value minus the padding for the corners to look parallel."
+  },
+  "elevation": {
+    "summary": "Showing height above the page with shadow.",
+    "description": "Elevation shows how high a box floats above the page with a shadow. Without one a menu blends into what is behind; too dark and only the shadow is seen. Higher layers get wider, softer shadows."
+  },
+  "aspect-ratio": {
+    "summary": "The width-to-height ratio of photos and video.",
+    "description": "Aspect ratio is the width-to-height ratio of a photo or video. The same photo loses different parts at each ratio. Reserving the space by ratio stops the page from jumping when a photo loads late."
   }
 }

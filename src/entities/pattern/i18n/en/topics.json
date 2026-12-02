@@ -162,5 +162,13 @@
   "cursor": {
     "name": "Cursor effects",
     "description": "Screens that follow the pointer or change as it moves."
+  },
+  "spacing": {
+    "name": "Spacing",
+    "description": "The same screen with different amounts of space."
+  },
+  "foundations": {
+    "name": "Design foundations",
+    "description": "The same screen with one basic choice changed, such as size, color or shape."
   }
 }

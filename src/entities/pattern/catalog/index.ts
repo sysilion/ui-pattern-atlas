@@ -482,6 +482,21 @@ import { tiltCardPattern } from "@/entities/pattern/catalog/tilt-card/pattern";
 import { cursorLabelPattern } from "@/entities/pattern/catalog/cursor-label/pattern";
 import { ripplePattern } from "@/entities/pattern/catalog/ripple/pattern";
 import { cursorTrailPattern } from "@/entities/pattern/catalog/cursor-trail/pattern";
+import { typeScalePattern } from "@/entities/pattern/catalog/type-scale/pattern";
+import { fontWeightPattern } from "@/entities/pattern/catalog/font-weight/pattern";
+import { textAlignmentPattern } from "@/entities/pattern/catalog/text-alignment/pattern";
+import { lineBreakPattern } from "@/entities/pattern/catalog/line-break/pattern";
+import { colorContrastPattern } from "@/entities/pattern/catalog/color-contrast/pattern";
+import { borderRadiusPattern } from "@/entities/pattern/catalog/border-radius/pattern";
+import { elevationPattern } from "@/entities/pattern/catalog/elevation/pattern";
+import { aspectRatioPattern } from "@/entities/pattern/catalog/aspect-ratio/pattern";
+import { paddingPattern } from "@/entities/pattern/catalog/padding/pattern";
+import { marginPattern } from "@/entities/pattern/catalog/margin/pattern";
+import { gutterPattern } from "@/entities/pattern/catalog/gutter/pattern";
+import { lineHeightPattern } from "@/entities/pattern/catalog/line-height/pattern";
+import { letterSpacingPattern } from "@/entities/pattern/catalog/letter-spacing/pattern";
+import { sectionSpacingPattern } from "@/entities/pattern/catalog/section-spacing/pattern";
+import { containerWidthPattern } from "@/entities/pattern/catalog/container-width/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -966,6 +981,21 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   cursorLabelPattern,
   ripplePattern,
   cursorTrailPattern,
+  typeScalePattern,
+  fontWeightPattern,
+  textAlignmentPattern,
+  lineBreakPattern,
+  colorContrastPattern,
+  borderRadiusPattern,
+  elevationPattern,
+  aspectRatioPattern,
+  paddingPattern,
+  marginPattern,
+  gutterPattern,
+  lineHeightPattern,
+  letterSpacingPattern,
+  sectionSpacingPattern,
+  containerWidthPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

@@ -54108,3 +54108,127 @@
     transform: translate(148px, 34px);
   }
 }
+
+/* Spacing: 알맞게 → 좁게 → 넓게 → 알맞게. Shared by every spacing thumbnail. */
+
+.thumb-xsp-cursor {
+  animation-name: thumb-xsp-cursor;
+}
+@keyframes thumb-xsp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(34px, 13px) scale(1);
+  }
+  20% {
+    transform: translate(34px, 13px) scale(0.75);
+  }
+  22% {
+    transform: translate(34px, 13px) scale(1);
+  }
+  42% {
+    transform: translate(141px, 13px) scale(1);
+  }
+  44% {
+    transform: translate(141px, 13px) scale(0.75);
+  }
+  46% {
+    transform: translate(141px, 13px) scale(1);
+  }
+  66% {
+    transform: translate(88px, 13px) scale(1);
+  }
+  68% {
+    transform: translate(88px, 13px) scale(0.75);
+  }
+  70% {
+    transform: translate(88px, 13px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 13px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 13px);
+  }
+}
+
+.thumb-xsp-fit {
+  animation-name: thumb-xsp-fit;
+}
+@keyframes thumb-xsp-fit {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xsp-tight {
+  animation-name: thumb-xsp-tight;
+}
+@keyframes thumb-xsp-tight {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-xsp-wide {
+  animation-name: thumb-xsp-wide;
+}
+@keyframes thumb-xsp-wide {
+  0% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

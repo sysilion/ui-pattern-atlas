@@ -216,6 +216,18 @@ export const PATTERN_CATEGORIES = [
     description: "사람을 속여 원하지 않는 선택을 하게 만드는 화면",
   },
   {
+    id: "foundations",
+    label: "Design foundations",
+    labelKo: "디자인 기초",
+    description: "같은 화면에서 크기, 색, 모양을 하나만 달리한 비교",
+  },
+  {
+    id: "spacing",
+    label: "Spacing",
+    labelKo: "여백과 간격",
+    description: "같은 화면을 간격만 달리한 비교",
+  },
+  {
     id: "design-style",
     label: "Design style",
     labelKo: "디자인 스타일",
