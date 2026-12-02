@@ -1175,7 +1175,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "되돌리기",
         name: "Undo",
-        description: "삭제 등 작업을 되돌리는 스낵바 사용 예",
+        description: "삭제 등 작업을 되돌리는 알림",
         priority: "완료",
         group: "",
       },

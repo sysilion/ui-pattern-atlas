@@ -64,7 +64,7 @@
     "description": "An error summary gathers everything to fix above a form that failed to submit. People see how many things went wrong, and each item jumps to its field."
   },
   "undo": {
-    "summary": "A snackbar that reverses an action such as delete.",
+    "summary": "A notice that reverses an action such as delete.",
     "description": "Undo applies an easy-to-regret action such as delete on screen first and gives a short window to take it back; only then is it final. It interrupts the flow less than asking for confirmation every time."
   },
   "callout": {
