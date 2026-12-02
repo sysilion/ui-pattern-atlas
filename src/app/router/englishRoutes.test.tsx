@@ -116,9 +116,9 @@ describe("English pages", () => {
     await userEvent.click(screen.getByRole("searchbox", { name: "Search UI patterns" }));
     await userEvent.paste("snackbar");
     const results = within(await screen.findByRole("list", { name: "Pattern demos" }));
-    expect(results.getByRole("link", { name: /^Toast/ })).toHaveAttribute(
+    expect(results.getByRole("link", { name: /^Snackbar/ })).toHaveAttribute(
       "href",
-      "/en/patterns/toast",
+      "/en/patterns/snackbar",
     );
     // Renders the whole catalog twice; CI runners are several times slower than a laptop.
   }, 15_000);

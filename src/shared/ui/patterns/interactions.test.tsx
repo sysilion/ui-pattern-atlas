@@ -225,18 +225,10 @@ describe("Tooltip", () => {
 });
 
 describe("Toast", () => {
-  function Trigger({ withAction }: { readonly withAction?: () => void }) {
+  function Trigger() {
     const showToast = useToast();
     return (
-      <button
-        type="button"
-        onClick={() =>
-          showToast(
-            "저장했어요",
-            withAction ? { action: { label: "되돌리기", onAction: withAction } } : undefined,
-          )
-        }
-      >
+      <button type="button" onClick={() => showToast("저장했어요")}>
         save
       </button>
     );
@@ -256,19 +248,6 @@ describe("Toast", () => {
 
     act(() => vi.advanceTimersByTime(4000));
     expect(region).not.toHaveTextContent("저장했어요");
-  });
-
-  it("runs the action and dismisses the toast", async () => {
-    const onUndo = vi.fn();
-    render(
-      <ToastProvider>
-        <Trigger withAction={onUndo} />
-      </ToastProvider>,
-    );
-    await userEvent.click(screen.getByRole("button", { name: "save" }));
-    await userEvent.click(screen.getByRole("button", { name: "되돌리기" }));
-    expect(onUndo).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText("저장했어요")).not.toBeInTheDocument();
   });
 
   it("throws a helpful error outside the provider", () => {

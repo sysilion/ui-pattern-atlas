@@ -1,6 +1,6 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same flow as ToastDemo: ♡ 찜하기 → toast "찜 목록에 저장했어요" with 되돌리기. */
+/** Same flow as ToastDemo: ♡ 찜하기 → toast "찜 목록에 저장했어요". */
 export function ToastThumbnail() {
   return (
     <ThumbStage>
@@ -11,9 +11,8 @@ export function ToastThumbnail() {
         </div>
       </div>
 
-      <div className="thumb-anim thumb-toast-message absolute bottom-[8px] left-[12px] flex h-[22px] w-[152px] items-center justify-between rounded-lg bg-emerald-700 px-[9px] text-white shadow-lg">
+      <div className="thumb-anim thumb-toast-message absolute bottom-[8px] left-[12px] flex h-[22px] w-[152px] items-center rounded-lg bg-emerald-700 px-[9px] text-white shadow-lg">
         <span>찜 목록에 저장했어요</span>
-        <span className="font-semibold">되돌리기</span>
       </div>
       <ThumbCursor motion="thumb-toast-cursor" />
     </ThumbStage>

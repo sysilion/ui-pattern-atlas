@@ -44,20 +44,20 @@ describe("catalog page", () => {
     expect(screen.getByRole("button", { name: "전체" })).toHaveAttribute("aria-pressed", "true");
     // Every catalog pattern plus every comparison guide that ships a demo.
     const demoCount = PATTERNS.length + Object.keys(COMPARISON_GUIDES).length;
-    expect(screen.getByRole("status")).toHaveTextContent(`572개 항목 · 데모 ${demoCount}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`573개 항목 · 데모 ${demoCount}개`);
     const itemLinks = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
-    expect(itemLinks).toHaveLength(572);
-    expect(new Set(itemLinks).size).toBe(572);
+    expect(itemLinks).toHaveLength(573);
+    expect(new Set(itemLinks).size).toBe(573);
   });
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     const count = (name: string) => tabs.getByRole("button", { name }).lastChild?.textContent;
-    expect(count("전체")).toBe("572");
+    expect(count("전체")).toBe("573");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
     expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
@@ -692,6 +692,10 @@ describe("roadmap and comparison", () => {
       "href",
       "/patterns/toast",
     );
+    expect(screen.getByRole("link", { name: "스낵바 패턴" })).toHaveAttribute(
+      "href",
+      "/patterns/snackbar",
+    );
     const breadcrumb = within(screen.getByRole("navigation", { name: "현재 위치" }));
     expect(breadcrumb.getByText("토스트 · 스낵바")).toHaveAttribute("aria-current", "page");
     await userEvent.click(breadcrumb.getByRole("link", { name: "헷갈리는 UI" }));
@@ -719,7 +723,7 @@ describe("roadmap and comparison", () => {
     await userEvent.clear(search);
     await userEvent.type(search, "toast snackbar");
     const toastCard = screen.getByRole("link", { name: /토스트 · 스낵바/ });
-    expect(toastCard).not.toHaveTextContent("이 카탈로그에서는 짧은 결과 안내와");
+    expect(toastCard).not.toHaveTextContent("결과만 짧게 알릴 때와");
 
     await userEvent.clear(search);
     await userEvent.type(search, "없는비교항목");

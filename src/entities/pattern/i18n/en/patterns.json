@@ -49,7 +49,7 @@
   },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
-    "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task, and can carry a short action such as undo (a snackbar)."
+    "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task."
   },
   "alert-banner": {
     "summary": "A message at the top of the page that stays until dismissed.",
@@ -2202,5 +2202,9 @@
   "download-button": {
     "summary": "Taking a file to the device.",
     "description": "A download button takes a file to the device and writes the format and size on it. People know what they get before pressing, and it is told apart from saving inside the app."
+  },
+  "snackbar": {
+    "summary": "A result with one action to go on with.",
+    "description": "A snackbar briefly shows a result at the bottom of the screen with one action to go on with. It suits optional actions, like viewing the item just added or undoing what was just done."
   }
 }

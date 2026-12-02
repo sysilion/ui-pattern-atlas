@@ -23,7 +23,7 @@ export const guide: PatternGuide = {
       slug: "alert-dialog",
       reason: "사용자가 아니라 시스템이 먼저 띄우는 경고",
     },
-    { name: "토스트", slug: "toast", reason: "먼저 실행하고 되돌리기를 제공할 때" },
+    { name: "되돌리기", slug: "undo", reason: "먼저 실행하고 되돌리기를 제공할 때" },
   ],
   accessibility: [
     "네이티브 <dialog>의 showModal()로 열어 포커스를 가두고 배경을 inert 상태로 만듭니다.",

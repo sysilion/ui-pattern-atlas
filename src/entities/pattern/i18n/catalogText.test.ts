@@ -125,7 +125,7 @@ describe("localized catalog", () => {
     if (!toast) throw new Error("Missing pattern: toast");
     const english = localizePattern(toast, "en");
     expect(english.summary).toBe(CATALOG_TEXT_EN.patterns.toast?.summary);
-    expect(english.aliases).toContain("snackbar");
+    expect(english.aliases).toContain("notification");
     expect(english.loadThumbnail).toBe(toast.loadThumbnail);
     expect(english.loadGuide).toBe(englishGuideLoader("toast"));
     expect(english.loadPreview).toBe(toast.loadPreview);

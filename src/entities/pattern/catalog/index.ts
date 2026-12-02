@@ -46,6 +46,7 @@ import { skeletonPattern } from "@/entities/pattern/catalog/skeleton/skeleton";
 import { switchPattern } from "@/entities/pattern/catalog/switch/switch";
 import { tabsPattern } from "@/entities/pattern/catalog/tabs/tabs";
 import { toastPattern } from "@/entities/pattern/catalog/toast/toast";
+import { snackbarPattern } from "@/entities/pattern/catalog/snackbar/pattern";
 import { tooltipPattern } from "@/entities/pattern/catalog/tooltip/tooltip";
 import { spinnerPattern } from "@/entities/pattern/catalog/spinner/pattern";
 import { progressBarPattern } from "@/entities/pattern/catalog/progress-bar/pattern";
@@ -547,6 +548,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   popoverPattern,
   tooltipPattern,
   toastPattern,
+  snackbarPattern,
   alertBannerPattern,
   inlineValidationPattern,
   breadcrumbPattern,

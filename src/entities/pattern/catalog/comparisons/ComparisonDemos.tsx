@@ -14,6 +14,7 @@ import { Checkbox } from "@/shared/ui/patterns/checkbox/Checkbox";
 import { ModalDialog } from "@/shared/ui/patterns/modal-dialog/ModalDialog";
 import { Popover } from "@/shared/ui/patterns/popover/Popover";
 import { SegmentedControl } from "@/shared/ui/patterns/segmented-control/SegmentedControl";
+import { Snackbar } from "@/shared/ui/patterns/snackbar/Snackbar";
 import { Skeleton, SkeletonRegion } from "@/shared/ui/patterns/skeleton/Skeleton";
 import { Spinner } from "@/shared/ui/patterns/spinner/Spinner";
 import { Switch } from "@/shared/ui/patterns/switch/Switch";
@@ -177,24 +178,58 @@ function ModalAndSheet() {
   );
 }
 
-function ToastAction({ undo }: { readonly undo: boolean }) {
-  const toast = useToast();
-  const [archived, setArchived] = useState(false);
-  function archive() {
-    setArchived(true);
-    toast(
-      "배송 알림을 보관했어요",
-      undo ? { action: { label: "되돌리기", onAction: () => setArchived(false) } } : undefined,
-    );
-  }
+function ArchiveNotice({
+  archived,
+  onArchive,
+}: {
+  readonly archived: boolean;
+  readonly onArchive: () => void;
+}) {
   return (
     <>
       <p role="status" className="text-sm">
         {archived ? "보관함 · 배송 일정 안내" : "받은 알림 · 배송 일정 안내"}
       </p>
-      <button type="button" className={action} disabled={archived} onClick={archive}>
+      <button type="button" className={action} disabled={archived} onClick={onArchive}>
         알림 보관
       </button>
+    </>
+  );
+}
+
+function ArchiveWithToast() {
+  const toast = useToast();
+  const [archived, setArchived] = useState(false);
+  return (
+    <ArchiveNotice
+      archived={archived}
+      onArchive={() => {
+        setArchived(true);
+        toast("배송 알림을 보관했어요");
+      }}
+    />
+  );
+}
+
+function ArchiveWithSnackbar() {
+  const [archived, setArchived] = useState(false);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <ArchiveNotice
+        archived={archived}
+        onArchive={() => {
+          setArchived(true);
+          setOpen(true);
+        }}
+      />
+      <Snackbar
+        open={open}
+        message="배송 알림을 보관했어요"
+        actionLabel="되돌리기"
+        onAction={() => setArchived(false)}
+        onClose={() => setOpen(false)}
+      />
     </>
   );
 }
@@ -204,10 +239,10 @@ function ToastAndSnackbar() {
     <ToastProvider>
       <Panels>
         <Panel name="토스트">
-          <ToastAction undo={false} />
+          <ArchiveWithToast />
         </Panel>
         <Panel name="스낵바">
-          <ToastAction undo />
+          <ArchiveWithSnackbar />
         </Panel>
       </Panels>
     </ToastProvider>

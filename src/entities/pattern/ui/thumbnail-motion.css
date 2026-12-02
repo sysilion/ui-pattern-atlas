@@ -56342,3 +56342,114 @@
     opacity: 0;
   }
 }
+
+/* Snackbar: 장바구니에 담기, then 보러 가기 opens the cart. */
+.thumb-ysn-cursor {
+  animation-name: thumb-ysn-cursor;
+}
+@keyframes thumb-ysn-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 43px) scale(1);
+  }
+  22% {
+    transform: translate(88px, 43px) scale(0.75);
+  }
+  24%,
+  42% {
+    opacity: 1;
+    transform: translate(88px, 43px) scale(1);
+  }
+  54% {
+    transform: translate(144px, 93px) scale(1);
+  }
+  56% {
+    transform: translate(144px, 93px) scale(0.75);
+  }
+  58%,
+  88% {
+    opacity: 1;
+    transform: translate(144px, 93px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(144px, 93px);
+  }
+}
+.thumb-ysn-product {
+  animation-name: thumb-ysn-product;
+}
+@keyframes thumb-ysn-product {
+  0% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ysn-cart {
+  animation-name: thumb-ysn-cart;
+}
+@keyframes thumb-ysn-cart {
+  0% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ysn-bar {
+  animation-name: thumb-ysn-bar;
+}
+@keyframes thumb-ysn-bar {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

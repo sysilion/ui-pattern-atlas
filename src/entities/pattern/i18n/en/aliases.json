@@ -42,13 +42,7 @@
     "discard changes",
     "delete confirmation"
   ],
-  "toast": [
-    "snackbar",
-    "notification",
-    "status message",
-    "success message",
-    "show a message that disappears"
-  ],
+  "toast": ["notification", "status message", "success message", "show a message that disappears"],
   "alert-banner": ["banner", "notice", "announcement", "callout", "alert"],
   "inline-validation": [
     "form validation",
@@ -732,5 +726,6 @@
   "close-button": ["dismiss button", "X button", "close icon"],
   "refresh-button": ["reload", "sync button", "update button"],
   "zoom-controls": ["zoom in", "zoom out", "magnify", "scale buttons"],
-  "download-button": ["download link", "save file", "get file"]
+  "download-button": ["download link", "save file", "get file"],
+  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"]
 }

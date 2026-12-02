@@ -89,7 +89,6 @@ const comparisonNames: Readonly<Record<string, string>> = {
   "Search Suggestion": "검색어 추천",
   Share: "공유 시트",
   "Show Password": "비밀번호 입력",
-  Snackbar: "토스트",
   Sort: "검색 결과 정렬",
   "Step Indicator": "스테퍼",
   "Subscribe to Notifications": "알림 설정",

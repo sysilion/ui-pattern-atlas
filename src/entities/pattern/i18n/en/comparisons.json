@@ -42,7 +42,7 @@
     "Required / Optional": "Information needed to submit versus information people can skip.",
     "Alert / Confirmation Dialog": "Making sure people notice and acknowledge something versus asking them to proceed or cancel.",
     "Non-modal Popup / Modal Dialog": "A small window that lets people keep using the page versus one that blocks the background until they respond. What \"popup\" covers depends on context.",
-    "Toast / Snackbar": "In this catalog: a short result message versus the variant with an action such as undo.",
+    "Toast / Snackbar": "Telling only the result, versus giving an action to go on with.",
     "Tooltip / Popover": "A short supporting hint versus a panel that can hold links and buttons.",
     "Bottom Sheet / Drawer": "A task panel at the bottom of the screen versus a navigation or task panel opened from the side.",
     "Alert Banner / Push Notification": "Informing people while they use the site or app versus reaching them through the system notification area.",

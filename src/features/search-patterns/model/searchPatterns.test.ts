@@ -37,7 +37,7 @@ describe("searchPatterns", () => {
 
   it("matches aliases people actually type", () => {
     expect(slugsFor("확인 창")).toContain("modal-dialog");
-    expect(slugsFor("스낵바")).toContain("toast");
+    expect(slugsFor("스낵바")[0]).toBe("snackbar");
     expect(slugsFor("토글").slice(0, 2)).toEqual(
       expect.arrayContaining(["switch", "toggle-button"]),
     );
@@ -138,7 +138,7 @@ describe("searchPatterns", () => {
     ["카루셀", "carousel"],
     ["케러셀", "carousel"],
     ["스켈레턴", "skeleton"],
-    ["스넥바", "toast"],
+    ["스넥바", "snackbar"],
     ["바텀쉬트", "bottom-sheet"],
     ["알럿", "alert-dialog"],
     ["컨펌창", "confirmation-dialog"],

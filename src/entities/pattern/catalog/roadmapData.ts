@@ -1140,7 +1140,14 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "토스트",
         name: "Toast",
-        description: "잠깐 나타났다 사라지는 결과 메시지. 현재 카탈로그에 스낵바 동작도 포함",
+        description: "잠깐 나타났다 사라지는 결과 메시지",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "스낵바",
+        name: "Snackbar",
+        description: "결과와 이어서 할 동작 하나를 함께 알림",
         priority: "완료",
         group: "",
       },
@@ -4201,7 +4208,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "토스트 / 스낵바",
         name: "Toast / Snackbar",
-        description: "이 카탈로그에서는 짧은 결과 안내와 되돌리기 등 액션이 붙은 변형을 비교",
+        description: "결과만 짧게 알릴 때와 이어서 할 동작을 함께 둘 때",
         priority: "완료",
         group: "알림과 오버레이",
       },
