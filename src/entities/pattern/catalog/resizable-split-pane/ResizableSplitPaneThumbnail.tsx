@@ -21,7 +21,8 @@ export function ResizableSplitPaneThumbnail() {
           </div>
           <div className="w-[92px] shrink-0 p-[6px]">
             <p className="text-[5.5px] font-semibold text-slate-900">본문</p>
-            <p className="mt-[4px] text-[5px] leading-[7.5px] text-slate-600">
+            {/* Wraps for the narrowest pane (divider dragged 30px right), so no state cuts the text. */}
+            <p className="mt-[4px] w-[54px] text-[5px] leading-[7.5px] text-slate-600">
               가운데 구분선을 끌거나 방향키로 좌우 폭을 조절해 보세요.
             </p>
           </div>

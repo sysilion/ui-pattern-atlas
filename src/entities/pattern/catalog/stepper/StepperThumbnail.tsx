@@ -19,7 +19,8 @@ function Steps({ current, motion }: { readonly current: number; readonly motion:
             {index > 0 ? (
               <span
                 className={`absolute top-[27.5px] h-[1.5px] w-[24px] ${index <= current ? "bg-blue-600" : "bg-slate-200"}`}
-                style={{ left: 24 + index * 36 - 30 }}
+                // From the previous circle's right edge (24 + 36(i-1) + 12) to this one's left.
+                style={{ left: index * 36 }}
               />
             ) : null}
             <span

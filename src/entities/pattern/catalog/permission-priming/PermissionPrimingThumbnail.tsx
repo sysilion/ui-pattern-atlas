@@ -1,6 +1,6 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same screen as PermissionPrimingDemo: after 주문 완료, the reasons come first → 알림 켜기. */
+/** Same screen as PermissionPrimingDemo: after 주문 완료, the reasons come first → 알림 켜기 → 다시 보기. */
 export function PermissionPrimingThumbnail() {
   return (
     <ThumbStage>
