@@ -91,6 +91,10 @@ component in `src/shared/ui/patterns/<slug>/`.
   keyframes in `src/entities/pattern/ui/thumbnail-motion.css` in the same change.
 - `src/entities/pattern/catalog/catalog.test.ts` fails when a thumbnail shows Korean
   text that is not in its demo source. Do not weaken that check to make a change pass.
+- `src/entities/pattern/catalog/thumbnailLayout.browser.test.tsx` (`mise run test:layout`)
+  renders every thumbnail in Chrome and fails when a label leaves its box or a short label
+  wraps. Fix the thumbnail, and the demo when it has the same problem; add to `INTENDED` only
+  for an overflow that is the point of the pattern, with the reason.
 - Thumbnail coordinates are px on the unscaled 176×112 stage (`ThumbStage`); keep element
   positions and cursor targets in the keyframes in sync, and check click targets in a
   browser after changing either.

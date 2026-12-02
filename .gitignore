@@ -5,6 +5,8 @@ storybook-static/
 *.local
 .DS_Store
 .vite/
+# Vitest browser-mode failure screenshots
+.vitest/
 *.tsbuildinfo
 
 # Local design references and planning notes
