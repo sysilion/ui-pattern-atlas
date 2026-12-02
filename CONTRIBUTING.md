@@ -112,8 +112,8 @@ Several tests guard these rules, so a failing check usually points at the step t
 missed. `catalog.test.ts` fails when a thumbnail shows Korean text the demo does not, and
 `catalogText.test.ts` when English text is missing, still Korean, or out of step with the
 Korean guide. `thumbnailLayout.browser.test.tsx` renders every thumbnail in Chrome and fails
-when a label leaves its box or a short label wraps. Fix the pattern rather than loosening the
-check.
+when text leaves its box, a resting label is cut off, or a short label wraps. Fix the pattern
+rather than loosening the check.
 
 ## Changing site text
 

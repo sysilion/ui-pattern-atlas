@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
 
-type Kind = "overflow-x" | "overflow-y" | "wrap";
+type Kind = "overflow-x" | "overflow-y" | "wrap" | "clipped";
 
 interface Finding {
   readonly slug: string;
@@ -33,6 +33,12 @@ const INTENDED: readonly (Omit<Finding, "text"> & {
     kind: "overflow-y",
     textStart: "마켓",
     reason: "The red band is meant to run over the word; that is the style.",
+  },
+  {
+    slug: "magazine-layout",
+    kind: "wrap",
+    textStart: "작은 방을",
+    reason: "A magazine headline beside its photo runs onto a second line, as in the demo.",
   },
 ];
 
@@ -70,12 +76,88 @@ function isDecorated(style: CSSStyleDeclaration) {
   );
 }
 
+/** Draws a box around its content. A single border is a divider or an axis, not a box. */
+function isBox(style: CSSStyleDeclaration) {
+  return (
+    style.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+    style.backgroundImage !== "none" ||
+    (Number.parseFloat(style.borderTopWidth) > 0 && Number.parseFloat(style.borderBottomWidth) > 0)
+  );
+}
+
+function clips(style: CSSStyleDeclaration) {
+  return style.overflowX !== "visible" || style.overflowY !== "visible";
+}
+
+/** The nearest box a nested label sits in, unless something in between clips the label first. */
+function enclosingBox(element: Element, root: Element) {
+  for (let parent = element.parentElement; parent && parent !== root;) {
+    const style = getComputedStyle(parent);
+    if (clips(style)) return null;
+    if (isBox(style)) return parent.getBoundingClientRect();
+    parent = parent.parentElement;
+  }
+  return null;
+}
+
+/** Elements an animation moves. Collected once per scan; asking each element is slow. */
+function movingElements() {
+  const moving = new Set<Element>();
+  for (const { effect } of document.getAnimations()) {
+    if (
+      effect instanceof KeyframeEffect &&
+      effect.target &&
+      effect.getKeyframes().some((frame) => "transform" in frame || "translate" in frame)
+    ) {
+      moving.add(effect.target);
+    }
+  }
+  return moving;
+}
+
+/** Cut off by an ancestor while at rest. Text that slides past an edge is scrolling or leaving. */
+function isClipped(
+  element: Element,
+  root: Element,
+  bounds: ReturnType<typeof textBounds>,
+  scale: number,
+  moving: ReadonlySet<Element>,
+) {
+  if (moving.has(element) || !element.checkVisibility({ opacityProperty: true })) return false;
+  for (let parent = element.parentElement; parent && parent !== root;) {
+    const style = getComputedStyle(parent);
+    if (clips(style)) {
+      const box = parent.getBoundingClientRect();
+      const outside =
+        bounds.left >= box.right ||
+        bounds.right <= box.left ||
+        bounds.top >= box.bottom ||
+        bounds.bottom <= box.top;
+      if (outside) return false;
+      if (
+        bounds.left < box.left - scale ||
+        bounds.right > box.right + scale ||
+        bounds.top < box.top - 2 * scale ||
+        bounds.bottom > box.bottom + 2 * scale
+      ) {
+        return true;
+      }
+    }
+    if (moving.has(parent)) return false;
+    parent = parent.parentElement;
+  }
+  return false;
+}
+
 /**
- * Text that leaves its own box: past the sides of any element, past the top or bottom of a
- * filled or bordered one (buttons, chips, bars), or a short label wrapping inside one.
- * Tolerances are one unscaled stage px (two vertically, for line-height slack).
+ * Text that leaves its box: past the sides of its own element, past any side of the filled or
+ * bordered box it sits in (buttons, chips, bars), cut off by an ancestor at rest, or a short
+ * label that wraps. Tolerances are one unscaled stage px (two vertically, for line-height slack).
  */
-function findTextOverflow(root: Element): Omit<Finding, "slug">[] {
+function findTextOverflow(
+  root: Element,
+  moving: ReadonlySet<Element> = movingElements(),
+): Omit<Finding, "slug">[] {
   const findings: Omit<Finding, "slug">[] = [];
   for (const element of root.querySelectorAll("*")) {
     const nodes = ownText(element);
@@ -95,14 +177,21 @@ function findTextOverflow(root: Element): Omit<Finding, "slug">[] {
       .join("")
       .replace(/\s+/g, " ");
     const decorated = isDecorated(style);
+    const outer = decorated ? null : enclosingBox(element, root);
 
     if (bounds.right > box.right + scale || bounds.left < box.left - scale) {
       findings.push({ text, kind: "overflow-x" });
+    } else if (outer && (bounds.right > outer.right + scale || bounds.left < outer.left - scale)) {
+      findings.push({ text, kind: "overflow-x" });
     }
-    if (decorated && (bounds.bottom > box.bottom + 2 * scale || bounds.top < box.top - 2 * scale)) {
+    const tall = decorated ? box : outer;
+    if (tall && (bounds.bottom > tall.bottom + 2 * scale || bounds.top < tall.top - 2 * scale)) {
       findings.push({ text, kind: "overflow-y" });
     }
-    if (decorated && text.length <= SHORT_LABEL && bounds.lines > 1) {
+    if (isClipped(element, root, bounds, scale, moving)) {
+      findings.push({ text, kind: "clipped" });
+    }
+    if (text.length <= SHORT_LABEL && bounds.lines > 1) {
       findings.push({ text, kind: "wrap" });
     }
   }
@@ -137,12 +226,32 @@ function mount(element: Parameters<Root["render"]>[0]) {
 }
 
 describe("findTextOverflow", () => {
-  it("flags a label wider than its button and a short label that wraps", async () => {
+  it("flags labels that overflow, wrap or are cut off, and leaves the rest alone", async () => {
     const host = mount(
       <div className="text-[12px]">
         <span className="inline-block w-[20px] bg-blue-600 whitespace-nowrap">보내기</span>
         <span className="block w-[30px] rounded-full bg-slate-100">메시지 입력</span>
         <span className="inline-block bg-slate-100 px-[4px]">빨라요</span>
+        <span className="block w-[20px] bg-blue-600">
+          <span className="whitespace-nowrap">겹친 넘침</span>
+        </span>
+        <span className="block h-[8px] bg-blue-600 leading-[40px]">
+          <span>위아래</span>
+        </span>
+        <p className="w-[30px]">
+          <span>제목 줄바꿈</span>
+        </p>
+        <p className="h-[6px] overflow-hidden">
+          <span>가려짐</span>
+        </p>
+        <p className="w-[30px] overflow-hidden">
+          <span className="thumb-anim thumb-mq-track inline-block whitespace-nowrap">
+            흘러가는 글자
+          </span>
+        </p>
+        <p className="border-t border-slate-200">
+          <span className="absolute">구분선 아래</span>
+        </p>
       </div>,
     );
     await nextFrame();
@@ -150,6 +259,10 @@ describe("findTextOverflow", () => {
     expect(findTextOverflow(host)).toEqual([
       { text: "보내기", kind: "overflow-x" },
       { text: "메시지 입력", kind: "wrap" },
+      { text: "겹친 넘침", kind: "overflow-x" },
+      { text: "위아래", kind: "overflow-y" },
+      { text: "제목 줄바꿈", kind: "wrap" },
+      { text: "가려짐", kind: "clipped" },
     ]);
   });
 });
@@ -174,14 +287,22 @@ describe("catalog thumbnails", () => {
       // fallback face, which would shift every width.
       await Promise.all([...document.fonts].map((face) => face.load()));
       await nextFrame();
-      expect(document.fonts.check('8px "Pretendard Variable"', "가나다 ABC 123")).toBe(true);
-      expect(hosts.filter(({ host }) => !host.textContent).map(({ slug }) => slug)).toEqual([]);
+      // Not document.fonts.check(): it is also true when no such face is registered.
+      const pretendard = [...document.fonts].filter((face) =>
+        face.family.includes("Pretendard Variable"),
+      );
+      expect(pretendard.length).toBeGreaterThan(0);
+      expect(pretendard.filter((face) => face.status !== "loaded")).toEqual([]);
+      expect(
+        hosts.filter(({ host }) => host.childElementCount === 0).map(({ slug }) => slug),
+      ).toEqual([]);
 
+      const moving = movingElements();
       const seen = new Map<string, Finding>();
       for (const fraction of LOOP_POINTS) {
         seekAnimations(document.body, fraction);
         for (const { slug, host } of hosts) {
-          for (const finding of findTextOverflow(host)) {
+          for (const finding of findTextOverflow(host, moving)) {
             seen.set(`${slug}|${finding.kind}|${finding.text}`, { slug, ...finding });
           }
         }
