@@ -108,4 +108,88 @@ describe("rest of the comparison demos", () => {
       "뼈대를 먼저 보여 주며 대기해요.",
     );
   });
+
+  it("a select keeps the chosen value while a menu runs a command", async () => {
+    const side = renderDemo("select-dropdown-menu");
+    await userEvent.selectOptions(side("셀렉트").getByRole("combobox"), "새벽 배송");
+    expect(side("셀렉트").getByRole("status")).toHaveTextContent("제출할 값: 새벽 배송");
+    await userEvent.click(side("드롭다운 메뉴").getByRole("button", { name: /주문 관리/ }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "주문 취소" }));
+    expect(side("드롭다운 메뉴").getByRole("status")).toHaveTextContent("실행: 주문 취소");
+  });
+
+  it("a combobox narrows the list as you type", async () => {
+    const side = renderDemo("select-combobox");
+    await userEvent.type(side("콤보박스").getByRole("combobox"), "대");
+    const options = side("콤보박스").getAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual(["대구", "대전"]);
+    await userEvent.click(options[1]!);
+    expect(side("콤보박스").getByRole("status")).toHaveTextContent("선택: 대전");
+  });
+
+  it("a switch turns a setting on; a toggle button stays pressed", async () => {
+    const side = renderDemo("switch-toggle-button");
+    await userEvent.click(side("스위치").getByRole("switch", { name: "와이파이" }));
+    expect(side("스위치").getByRole("status")).toHaveTextContent("와이파이 켜짐");
+    await userEvent.click(side("토글 버튼").getByRole("button", { name: "굵게" }));
+    expect(side("토글 버튼").getByRole("button", { name: "굵게" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("chips pick conditions while tags lead to a category", async () => {
+    const side = renderDemo("chip-tag");
+    await userEvent.click(side("칩").getByRole("button", { name: "무료배송" }));
+    expect(side("칩").getByRole("status")).toHaveTextContent("적용한 조건: 무료배송");
+    await userEvent.click(side("태그").getByRole("link", { name: "#여름" }));
+    expect(side("태그").getByRole("status")).toHaveTextContent("'여름' 태그 글 모아 보기");
+  });
+
+  it("tabs show one panel while an accordion opens several", async () => {
+    const side = renderDemo("tabs-accordion");
+    await userEvent.click(side("탭").getByRole("tab", { name: "리뷰" }));
+    expect(side("탭").getByRole("tabpanel")).toHaveTextContent("후기 128개");
+    await userEvent.click(side("아코디언").getByRole("button", { name: /배송은/ }));
+    await userEvent.click(side("아코디언").getByRole("button", { name: /교환할/ }));
+    expect(side("아코디언").getByText("2~3일 걸려요")).toBeInTheDocument();
+    expect(side("아코디언").getByText("7일 안에 할 수 있어요")).toBeInTheDocument();
+  });
+
+  it("a modal stays on the screen while a full page replaces it", async () => {
+    const side = renderDemo("modal-dialog-full-screen-page");
+    await userEvent.click(side("모달").getByRole("button", { name: "주소 삭제" }));
+    await userEvent.click(side("모달").getByRole("button", { name: "삭제" }));
+    expect(side("모달").getByRole("status")).toHaveTextContent("주소를 삭제했어요");
+    await userEvent.click(side("전체 화면 페이지").getByRole("button", { name: "새 주소 추가" }));
+    expect(side("전체 화면 페이지").getByRole("status")).toHaveTextContent(
+      "지금 화면: 새 주소 추가",
+    );
+  });
+
+  it("archive keeps the mail for later while delete sends it to the trash", async () => {
+    const side = renderDemo("archive-delete");
+    await userEvent.click(side("보관").getAllByRole("button", { name: "보관" })[0]!);
+    expect(side("보관").getByRole("status")).toHaveTextContent("언제든 꺼낼 수 있어요");
+    await userEvent.click(side("삭제").getAllByRole("button", { name: "삭제" })[0]!);
+    expect(side("삭제").getByRole("status")).toHaveTextContent("30일 뒤 지워져요");
+  });
+
+  it("a draft stays private while publishing shows it to everyone", async () => {
+    const side = renderDemo("save-draft-publish");
+    await userEvent.click(side("임시 저장").getByRole("button", { name: "임시 저장" }));
+    expect(side("임시 저장").getByRole("status")).toHaveTextContent("나만 볼 수 있게");
+    await userEvent.click(side("게시").getByRole("button", { name: "게시" }));
+    expect(side("게시").getByRole("status")).toHaveTextContent("모두에게 공개됐어요");
+  });
+
+  it("a lightbox pages through photos while a modal waits for an answer", async () => {
+    const side = renderDemo("lightbox-modal-dialog");
+    await userEvent.click(side("라이트박스").getByRole("button", { name: "사진 1 크게 보기" }));
+    await userEvent.click(side("라이트박스").getByRole("button", { name: "다음" }));
+    expect(side("라이트박스").getByText("2 / 3")).toBeInTheDocument();
+    await userEvent.click(side("모달").getByRole("button", { name: "후기 신고" }));
+    await userEvent.click(side("모달").getByRole("button", { name: "광고" }));
+    expect(side("모달").getByRole("status")).toHaveTextContent("'광고'(으)로 신고했어요");
+  });
 });
