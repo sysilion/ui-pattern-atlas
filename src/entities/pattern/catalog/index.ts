@@ -517,6 +517,16 @@ import { lineHeightPattern } from "@/entities/pattern/catalog/line-height/patter
 import { letterSpacingPattern } from "@/entities/pattern/catalog/letter-spacing/pattern";
 import { sectionSpacingPattern } from "@/entities/pattern/catalog/section-spacing/pattern";
 import { containerWidthPattern } from "@/entities/pattern/catalog/container-width/pattern";
+import { dividerPattern } from "@/entities/pattern/catalog/divider/pattern";
+import { kbdPattern } from "@/entities/pattern/catalog/kbd/pattern";
+import { relativeTimePattern } from "@/entities/pattern/catalog/relative-time/pattern";
+import { meterPattern } from "@/entities/pattern/catalog/meter/pattern";
+import { radioCardPattern } from "@/entities/pattern/catalog/radio-card/pattern";
+import { cascaderPattern } from "@/entities/pattern/catalog/cascader/pattern";
+import { inputGroupPattern } from "@/entities/pattern/catalog/input-group/pattern";
+import { buttonGroupPattern } from "@/entities/pattern/catalog/button-group/pattern";
+import { footerPattern } from "@/entities/pattern/catalog/footer/pattern";
+import { expandableRowPattern } from "@/entities/pattern/catalog/expandable-row/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1036,6 +1046,16 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   letterSpacingPattern,
   sectionSpacingPattern,
   containerWidthPattern,
+  dividerPattern,
+  kbdPattern,
+  relativeTimePattern,
+  meterPattern,
+  radioCardPattern,
+  cascaderPattern,
+  inputGroupPattern,
+  buttonGroupPattern,
+  footerPattern,
+  expandableRowPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

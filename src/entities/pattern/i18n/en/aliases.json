@@ -727,5 +727,33 @@
   "refresh-button": ["reload", "sync button", "update button"],
   "zoom-controls": ["zoom in", "zoom out", "magnify", "scale buttons"],
   "download-button": ["download link", "save file", "get file"],
-  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"]
+  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"],
+  "divider": ["separator", "hr", "horizontal rule", "rule"],
+  "kbd": ["keyboard shortcut", "keycap", "hotkey", "shortcut hint"],
+  "relative-time": ["time ago", "timeago", "relative timestamp", "minutes ago", "just now"],
+  "meter": ["usage bar", "quota bar", "gauge", "storage meter", "capacity bar"],
+  "radio-card": ["choice card", "selectable card", "tile radio", "radio tile", "option card"],
+  "cascader": [
+    "cascading select",
+    "nested select",
+    "region picker",
+    "hierarchical select",
+    "drill-down select"
+  ],
+  "input-group": [
+    "input addon",
+    "input adornment",
+    "affix input",
+    "unit input",
+    "prefix suffix input"
+  ],
+  "button-group": ["button set", "button bar", "joined buttons", "grouped buttons"],
+  "footer": ["site footer", "page footer", "bottom links", "business information"],
+  "expandable-row": [
+    "row expansion",
+    "expandable table",
+    "nested row",
+    "detail row",
+    "collapsible row"
+  ]
 }

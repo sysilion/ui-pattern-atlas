@@ -56453,3 +56453,903 @@
     opacity: 0;
   }
 }
+
+/* Divider: 구분선 보기 turns the lines between groups off, then on again. */
+.thumb-divider-cursor {
+  animation-name: thumb-divider-cursor;
+}
+@keyframes thumb-divider-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(16px, 11px) scale(1);
+  }
+  24% {
+    transform: translate(16px, 11px) scale(0.75);
+  }
+  26% {
+    transform: translate(16px, 11px) scale(1);
+  }
+  44% {
+    transform: translate(16px, 11px) scale(1);
+  }
+  58% {
+    transform: translate(16px, 11px) scale(1);
+  }
+  60% {
+    transform: translate(16px, 11px) scale(0.75);
+  }
+  62% {
+    transform: translate(16px, 11px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(16px, 11px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(16px, 11px);
+  }
+}
+.thumb-divider-line {
+  animation-name: thumb-divider-line;
+}
+@keyframes thumb-divider-line {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Kbd: pressing ⌘ B makes the note bold, pressing it again undoes it. */
+.thumb-kbd-key {
+  animation-name: thumb-kbd-key;
+}
+@keyframes thumb-kbd-key {
+  0%,
+  22% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+  24%,
+  28% {
+    transform: translateY(1px);
+    background-color: #f1f5f9;
+    border-bottom-width: 1px;
+  }
+  30%,
+  58% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+  60%,
+  64% {
+    transform: translateY(1px);
+    background-color: #f1f5f9;
+    border-bottom-width: 1px;
+  }
+  66%,
+  100% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+}
+.thumb-kbd-button {
+  animation-name: thumb-kbd-button;
+}
+@keyframes thumb-kbd-button {
+  0%,
+  24% {
+    background-color: #fff;
+  }
+  26%,
+  60% {
+    background-color: #f1f5f9;
+  }
+  62%,
+  100% {
+    background-color: #fff;
+  }
+}
+.thumb-kbd-bold {
+  animation-name: thumb-kbd-bold;
+}
+@keyframes thumb-kbd-bold {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Relative time: tapping 5분 전 shows the exact time, tapping again goes back. */
+.thumb-reltime-cursor {
+  animation-name: thumb-reltime-cursor;
+}
+@keyframes thumb-reltime-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  24% {
+    transform: translate(153px, 53px) scale(0.75);
+  }
+  26% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  44% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  58% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  60% {
+    transform: translate(153px, 53px) scale(0.75);
+  }
+  62% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(153px, 53px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(153px, 53px);
+  }
+}
+.thumb-reltime-relative {
+  animation-name: thumb-reltime-relative;
+}
+@keyframes thumb-reltime-relative {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-reltime-exact {
+  animation-name: thumb-reltime-exact;
+}
+@keyframes thumb-reltime-exact {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Meter: 사진 올리기 fills the storage to 18GB and turns it red, 휴지통 비우기 frees it. */
+.thumb-meter-cursor {
+  animation-name: thumb-meter-cursor;
+}
+@keyframes thumb-meter-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  24% {
+    transform: translate(41px, 70px) scale(0.75);
+  }
+  26% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  44% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  58% {
+    transform: translate(101px, 70px) scale(1);
+  }
+  60% {
+    transform: translate(101px, 70px) scale(0.75);
+  }
+  62% {
+    transform: translate(101px, 70px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(101px, 70px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(101px, 70px);
+  }
+}
+.thumb-meter-fill {
+  animation-name: thumb-meter-fill;
+}
+@keyframes thumb-meter-fill {
+  0%,
+  24% {
+    width: 101px;
+    background-color: #2563eb;
+  }
+  26%,
+  60% {
+    width: 130px;
+    background-color: #e11d48;
+  }
+  62%,
+  100% {
+    width: 101px;
+    background-color: #2563eb;
+  }
+}
+.thumb-meter-low {
+  animation-name: thumb-meter-low;
+}
+@keyframes thumb-meter-low {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-meter-high {
+  animation-name: thumb-meter-high;
+}
+@keyframes thumb-meter-high {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Radio card: picking 연간 moves the selection and the next charge, then 월간 again. */
+.thumb-radiocard-cursor {
+  animation-name: thumb-radiocard-cursor;
+}
+@keyframes thumb-radiocard-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(126px, 49px) scale(1);
+  }
+  24% {
+    transform: translate(126px, 49px) scale(0.75);
+  }
+  26% {
+    transform: translate(126px, 49px) scale(1);
+  }
+  44% {
+    transform: translate(126px, 49px) scale(1);
+  }
+  58% {
+    transform: translate(50px, 49px) scale(1);
+  }
+  60% {
+    transform: translate(50px, 49px) scale(0.75);
+  }
+  62% {
+    transform: translate(50px, 49px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(50px, 49px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(50px, 49px);
+  }
+}
+.thumb-radiocard-a {
+  animation-name: thumb-radiocard-a;
+}
+@keyframes thumb-radiocard-a {
+  0%,
+  24% {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+  }
+  26%,
+  60% {
+    border-color: #e2e8f0;
+    background-color: #fff;
+  }
+  62%,
+  100% {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+  }
+}
+.thumb-radiocard-b {
+  animation-name: thumb-radiocard-b;
+}
+@keyframes thumb-radiocard-b {
+  0%,
+  24% {
+    border-color: #e2e8f0;
+    background-color: #fff;
+  }
+  26%,
+  60% {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+  }
+  62%,
+  100% {
+    border-color: #e2e8f0;
+    background-color: #fff;
+  }
+}
+.thumb-radiocard-monthly {
+  animation-name: thumb-radiocard-monthly;
+}
+@keyframes thumb-radiocard-monthly {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-radiocard-yearly {
+  animation-name: thumb-radiocard-yearly;
+}
+@keyframes thumb-radiocard-yearly {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Cascader: open the field, pick 서울, then 마포구, and the field reads 서울 마포구. */
+.thumb-cascader-cursor {
+  animation-name: thumb-cascader-cursor;
+}
+@keyframes thumb-cascader-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(88px, 26px) scale(1);
+  }
+  18% {
+    transform: translate(88px, 26px) scale(0.75);
+  }
+  20% {
+    transform: translate(88px, 26px) scale(1);
+  }
+  24% {
+    transform: translate(88px, 26px) scale(1);
+  }
+  38% {
+    transform: translate(45px, 49px) scale(1);
+  }
+  40% {
+    transform: translate(45px, 49px) scale(0.75);
+  }
+  42% {
+    transform: translate(45px, 49px) scale(1);
+  }
+  46% {
+    transform: translate(45px, 49px) scale(1);
+  }
+  60% {
+    transform: translate(120px, 66px) scale(1);
+  }
+  62% {
+    transform: translate(120px, 66px) scale(0.75);
+  }
+  64% {
+    transform: translate(120px, 66px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(120px, 66px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(120px, 66px);
+  }
+}
+.thumb-cascader-panel {
+  animation-name: thumb-cascader-panel;
+}
+@keyframes thumb-cascader-panel {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  62% {
+    opacity: 1;
+  }
+  64%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cascader-districts {
+  animation-name: thumb-cascader-districts;
+}
+@keyframes thumb-cascader-districts {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  66% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cascader-seoul {
+  animation-name: thumb-cascader-seoul;
+}
+@keyframes thumb-cascader-seoul {
+  0%,
+  40% {
+    background-color: transparent;
+    color: #0f172a;
+  }
+  42%,
+  66% {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+  }
+  68%,
+  100% {
+    background-color: transparent;
+    color: #0f172a;
+  }
+}
+.thumb-cascader-placeholder {
+  animation-name: thumb-cascader-placeholder;
+}
+@keyframes thumb-cascader-placeholder {
+  0%,
+  62% {
+    opacity: 1;
+  }
+  64%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cascader-value {
+  animation-name: thumb-cascader-value;
+}
+@keyframes thumb-cascader-value {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  64%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Input group: typing a price fills the field while 원 stays in place. */
+.thumb-inputgroup-cursor {
+  animation-name: thumb-inputgroup-cursor;
+}
+@keyframes thumb-inputgroup-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(70px, 24px) scale(1);
+  }
+  20% {
+    transform: translate(70px, 24px) scale(0.75);
+  }
+  22% {
+    transform: translate(70px, 24px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(70px, 24px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(70px, 24px);
+  }
+}
+.thumb-inputgroup-zero {
+  animation-name: thumb-inputgroup-zero;
+}
+@keyframes thumb-inputgroup-zero {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-inputgroup-typed {
+  animation-name: thumb-inputgroup-typed;
+}
+@keyframes thumb-inputgroup-typed {
+  0%,
+  24% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: steps(6, end);
+  }
+  46%,
+  92% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Button group: › moves to 2027년 1월, 오늘 brings back 2026년 12월. */
+.thumb-buttongroup-cursor {
+  animation-name: thumb-buttongroup-cursor;
+}
+@keyframes thumb-buttongroup-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(149px, 52px) scale(1);
+  }
+  24% {
+    transform: translate(149px, 52px) scale(0.75);
+  }
+  26% {
+    transform: translate(149px, 52px) scale(1);
+  }
+  44% {
+    transform: translate(149px, 52px) scale(1);
+  }
+  58% {
+    transform: translate(124px, 52px) scale(1);
+  }
+  60% {
+    transform: translate(124px, 52px) scale(0.75);
+  }
+  62% {
+    transform: translate(124px, 52px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(124px, 52px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(124px, 52px);
+  }
+}
+.thumb-buttongroup-today {
+  animation-name: thumb-buttongroup-today;
+}
+@keyframes thumb-buttongroup-today {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-buttongroup-next {
+  animation-name: thumb-buttongroup-next;
+}
+@keyframes thumb-buttongroup-next {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Footer: 사업자 정보 opens the company details, then closes them again. */
+.thumb-footer-cursor {
+  animation-name: thumb-footer-cursor;
+}
+@keyframes thumb-footer-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(32px, 55px) scale(1);
+  }
+  24% {
+    transform: translate(32px, 55px) scale(0.75);
+  }
+  26% {
+    transform: translate(32px, 55px) scale(1);
+  }
+  44% {
+    transform: translate(32px, 55px) scale(1);
+  }
+  58% {
+    transform: translate(32px, 55px) scale(1);
+  }
+  60% {
+    transform: translate(32px, 55px) scale(0.75);
+  }
+  62% {
+    transform: translate(32px, 55px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(32px, 55px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(32px, 55px);
+  }
+}
+.thumb-footer-info {
+  animation-name: thumb-footer-info;
+}
+@keyframes thumb-footer-info {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-footer-copyright {
+  animation-name: thumb-footer-copyright;
+}
+@keyframes thumb-footer-copyright {
+  0%,
+  24% {
+    transform: translateY(0);
+  }
+  26%,
+  60% {
+    transform: translateY(22px);
+  }
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Expandable row: the first order opens its items and status, then closes. */
+.thumb-exprow-cursor {
+  animation-name: thumb-exprow-cursor;
+}
+@keyframes thumb-exprow-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(18px, 40px) scale(1);
+  }
+  24% {
+    transform: translate(18px, 40px) scale(0.75);
+  }
+  26% {
+    transform: translate(18px, 40px) scale(1);
+  }
+  44% {
+    transform: translate(18px, 40px) scale(1);
+  }
+  58% {
+    transform: translate(18px, 40px) scale(1);
+  }
+  60% {
+    transform: translate(18px, 40px) scale(0.75);
+  }
+  62% {
+    transform: translate(18px, 40px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(18px, 40px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(18px, 40px);
+  }
+}
+.thumb-exprow-detail {
+  animation-name: thumb-exprow-detail;
+}
+@keyframes thumb-exprow-detail {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-exprow-below {
+  animation-name: thumb-exprow-below;
+}
+@keyframes thumb-exprow-below {
+  0%,
+  24% {
+    transform: translateY(0);
+  }
+  26%,
+  60% {
+    transform: translateY(17px);
+  }
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.thumb-exprow-chevron {
+  animation-name: thumb-exprow-chevron;
+}
+@keyframes thumb-exprow-chevron {
+  0%,
+  24% {
+    transform: rotate(0deg);
+  }
+  26%,
+  60% {
+    transform: rotate(90deg);
+  }
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+}

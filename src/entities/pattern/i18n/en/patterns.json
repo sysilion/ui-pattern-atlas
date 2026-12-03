@@ -2206,5 +2206,45 @@
   "snackbar": {
     "summary": "A result with one action to go on with.",
     "description": "A snackbar briefly shows a result at the bottom of the screen with one action to go on with. It suits optional actions, like viewing the item just added or undoing what was just done."
+  },
+  "divider": {
+    "summary": "A line between groups of content.",
+    "description": "A divider draws a thin line between groups of content that differ, so people see where one group ends. It goes between groups, not between every row."
+  },
+  "kbd": {
+    "summary": "Keys to press, drawn as key caps.",
+    "description": "Kbd draws the keys to press, such as ⌘ B, as key caps. Placed next to a button, it tells people the same action works from the keyboard."
+  },
+  "relative-time": {
+    "summary": "A time written relative to now, such as \"3 minutes ago\".",
+    "description": "Relative time writes a recorded time as \"just now\", \"5 minutes ago\" or \"yesterday\". People see at once how recent it is, and the exact time is a tap or a hover away."
+  },
+  "meter": {
+    "summary": "How much of a fixed range is used, such as storage.",
+    "description": "A meter shows as a bar how full a fixed amount is, such as storage or a monthly quota. As it nears the limit, the colour and a message warn ahead of time."
+  },
+  "radio-card": {
+    "summary": "Pick one of a few cards that each carry details.",
+    "description": "Radio cards lay out a few cards with prices or perks side by side and let people pick one. The whole card is the target, and the picked card shows a border and a check."
+  },
+  "cascader": {
+    "summary": "Picking a parent opens its children, such as region then district.",
+    "description": "A cascader opens the options under each pick in the next column. Picking the last level closes the panel and shows the chosen path on one line."
+  },
+  "input-group": {
+    "summary": "An input with a unit or a button attached, such as won or kg.",
+    "description": "An input group attaches a unit, fixed text or a button before or after the field and shows them as one block. People type only the number, and the attached part is not part of the value."
+  },
+  "button-group": {
+    "summary": "Related buttons joined into one block.",
+    "description": "A button group joins buttons used together, such as previous, today and next, inside one border. Each button keeps its own action, and none stays pressed."
+  },
+  "footer": {
+    "summary": "Site links and company details at the end of the page.",
+    "description": "A footer gathers terms and help links, the company's business details and the copyright at the very bottom of the page. Long business details stay folded until someone opens them."
+  },
+  "expandable-row": {
+    "summary": "Open a table row to show its details below it.",
+    "description": "An expandable row puts a toggle before each row and opens that row's details right below it. The table keeps its columns, and only the rows people need get the extra detail."
   }
 }
