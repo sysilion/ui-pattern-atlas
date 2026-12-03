@@ -1,7 +1,14 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { AudioPlayerDemo } from "@/entities/pattern/catalog/audio-player/AudioPlayerDemo";
+import { AutoplayNextDemo } from "@/entities/pattern/catalog/autoplay-next/AutoplayNextDemo";
+import { CaptionSettingsDemo } from "@/entities/pattern/catalog/caption-settings/CaptionSettingsDemo";
+import { MiniPlayerDemo } from "@/entities/pattern/catalog/mini-player/MiniPlayerDemo";
+import { PlaybackSpeedDemo } from "@/entities/pattern/catalog/playback-speed/PlaybackSpeedDemo";
+import { SeekPreviewDemo } from "@/entities/pattern/catalog/seek-preview/SeekPreviewDemo";
+import { VideoControlsDemo } from "@/entities/pattern/catalog/video-controls/VideoControlsDemo";
 import { PhoneVerificationDemo } from "@/entities/pattern/catalog/phone-verification/PhoneVerificationDemo";
 import { PinPadDemo } from "@/entities/pattern/catalog/pin-pad/PinPadDemo";
 import { RecipientAccountDemo } from "@/entities/pattern/catalog/recipient-account/RecipientAccountDemo";
@@ -425,5 +432,109 @@ describe("money and verification", () => {
     await user.click(screen.getByRole("button", { name: "출금" }));
     expect(screen.getByText("-6,500원")).toBeInTheDocument();
     expect(screen.queryByText("급여")).not.toBeInTheDocument();
+  });
+});
+
+describe("media playback", () => {
+  it("video controls play, seek, mute and take shortcuts", async () => {
+    const user = userEvent.setup();
+    render(<VideoControlsDemo />);
+    await user.click(screen.getByRole("button", { name: "재생" }));
+    expect(screen.getByRole("button", { name: "일시정지" })).toBeInTheDocument();
+    const seek = screen.getByRole("slider", { name: "재생 위치" });
+    fireEvent.change(seek, { target: { value: "12" } });
+    expect(seek).toHaveAttribute("aria-valuetext", "0:12 / 0:24");
+    await user.click(screen.getByRole("button", { name: "음소거" }));
+    expect(screen.getByRole("button", { name: "음소거 해제" })).toBeInTheDocument();
+    fireEvent.keyDown(seek, { key: "k" });
+    expect(screen.getByRole("button", { name: "재생" })).toBeInTheDocument();
+  });
+
+  it("seek preview names the chapter of the position", () => {
+    render(<SeekPreviewDemo />);
+    const seek = screen.getByRole("slider", { name: "재생 위치" });
+    expect(seek).toHaveAttribute("aria-valuetext", "0:00, 도입");
+    fireEvent.change(seek, { target: { value: "175" } });
+    expect(seek).toHaveAttribute("aria-valuetext", "2:55, 볶기");
+    expect(screen.queryByText("볶기")).not.toBeInTheDocument();
+    fireEvent.focus(seek);
+    expect(screen.getByText("볶기")).toBeInTheDocument();
+  });
+
+  it("mini player docks after scrolling and can be closed", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<MiniPlayerDemo />);
+    const scroller = container.querySelector(".overflow-y-auto")!;
+    expect(screen.queryByRole("region", { name: "성수동 골목 산책" })).not.toBeInTheDocument();
+    fireEvent.scroll(scroller, { target: { scrollTop: 300 } });
+    expect(screen.getByRole("region", { name: "성수동 골목 산책" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "일시정지" }));
+    expect(screen.getByText("일시정지됨")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("region", { name: "성수동 골목 산책" })).not.toBeInTheDocument();
+  });
+
+  it("playback speed picks a menu item and updates the time left", async () => {
+    const user = userEvent.setup();
+    render(<PlaybackSpeedDemo />);
+    expect(screen.getByRole("status")).toHaveTextContent("보통 속도로 8분 남음");
+    const trigger = screen.getByRole("button", { name: /속도/ });
+    await user.click(trigger);
+    expect(screen.getByRole("menuitemradio", { name: "보통" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    expect(screen.getByRole("menuitemradio", { name: "보통" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    expect(screen.getByRole("status")).toHaveTextContent("1.5배 속도로 5분 20초 남음");
+    expect(trigger).toHaveFocus();
+  });
+
+  it("caption settings show the caption in the chosen language and size", async () => {
+    const user = userEvent.setup();
+    render(<CaptionSettingsDemo />);
+    expect(screen.getByRole("combobox", { name: "언어" })).toBeDisabled();
+    await user.click(screen.getByRole("switch", { name: "자막" }));
+    expect(screen.getByText("오늘은 성수동 골목을 걸어 볼게요")).toHaveClass("text-sm");
+    await user.click(screen.getByRole("radio", { name: "크게" }));
+    expect(screen.getByText("오늘은 성수동 골목을 걸어 볼게요")).toHaveClass("text-lg");
+    await user.selectOptions(screen.getByRole("combobox", { name: "언어" }), "en");
+    expect(screen.getByText("Today we're walking the alleys of Seongsu")).toBeInTheDocument();
+  });
+
+  it("autoplay next plays after the countdown or on request", async () => {
+    vi.useFakeTimers();
+    render(<AutoplayNextDemo />);
+    expect(screen.getByText("5초 후 재생")).toBeInTheDocument();
+    for (let second = 0; second < 5; second++) {
+      act(() => vi.advanceTimersByTime(1000));
+    }
+    expect(screen.getByText("재생 중: 망원 한강공원 산책")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it("autoplay next can be cancelled and turned off", async () => {
+    const user = userEvent.setup();
+    render(<AutoplayNextDemo />);
+    await user.click(screen.getByRole("button", { name: "취소" }));
+    expect(screen.queryByRole("heading", { name: "망원 한강공원 산책" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "자동 재생" }));
+    await user.click(screen.getByRole("button", { name: "처음 영상 끝으로" }));
+    expect(screen.queryByText(/초 후 재생/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "지금 재생" }));
+    expect(screen.getByText("재생 중: 망원 한강공원 산책")).toBeInTheDocument();
+  });
+
+  it("audio player skips back and forward", async () => {
+    const user = userEvent.setup();
+    render(<AudioPlayerDemo />);
+    const seek = screen.getByRole("slider", { name: "재생 위치" });
+    expect(seek).toHaveAttribute("aria-valuetext", "12:40 / 25:20");
+    await user.click(screen.getByRole("button", { name: "30초 앞으로" }));
+    expect(seek).toHaveAttribute("aria-valuetext", "13:10 / 25:20");
+    await user.click(screen.getByRole("button", { name: "15초 뒤로" }));
+    expect(seek).toHaveAttribute("aria-valuetext", "12:55 / 25:20");
+    await user.click(screen.getByRole("button", { name: "재생" }));
+    expect(screen.getByRole("button", { name: "일시정지" })).toBeInTheDocument();
   });
 });

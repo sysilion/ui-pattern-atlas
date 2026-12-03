@@ -2302,5 +2302,33 @@
   "transaction-history": {
     "summary": "Money in and out, grouped by date.",
     "description": "A list of money coming in and going out, grouped by date. Money in and money out are told apart by sign and colour, and either can be shown on its own."
+  },
+  "video-controls": {
+    "summary": "The bar under a video for play, position, sound and full screen.",
+    "description": "A control bar laid over a video. Play and pause, the position and time, mute and full screen sit on one line, and shortcuts work too."
+  },
+  "seek-preview": {
+    "summary": "Preview the scene and chapter before jumping on the timeline.",
+    "description": "Hovering over or dragging along the timeline shows that point's frame, chapter name and time in a bubble. People see where they will land before they click."
+  },
+  "mini-player": {
+    "summary": "Keep playing in a small corner player once the full one scrolls away.",
+    "description": "When the player scrolls off screen, a small player docks in the corner and playback carries on. Tapping it goes back to the full player, and closing it stops playback."
+  },
+  "playback-speed": {
+    "summary": "A menu to pick a playback speed from 0.5× to 2×.",
+    "description": "A menu that picks a playback speed from 0.5× to 2×. The current speed is checked, and changing it updates the time left as well."
+  },
+  "caption-settings": {
+    "summary": "Turn captions on and pick their language and text size.",
+    "description": "Settings that turn a video's captions on and off and pick their language and text size. Each change shows at once in the caption over the video."
+  },
+  "autoplay-next": {
+    "summary": "Play the next video after a few seconds, with a way to cancel.",
+    "description": "When a video ends, the next one is shown and plays after a short countdown. Cancel and Play now are the same size, and autoplay can be turned off in the settings."
+  },
+  "audio-player": {
+    "summary": "Resume and skip through spoken audio such as podcasts.",
+    "description": "A player for long audio such as podcasts or lectures. It resumes where people stopped, and the back 15 seconds and forward 30 seconds buttons replay or skip ahead."
   }
 }

@@ -541,6 +541,13 @@ import { phoneVerificationPattern } from "@/entities/pattern/catalog/phone-verif
 import { transferAmountPattern } from "@/entities/pattern/catalog/transfer-amount/pattern";
 import { recipientAccountPattern } from "@/entities/pattern/catalog/recipient-account/pattern";
 import { transactionHistoryPattern } from "@/entities/pattern/catalog/transaction-history/pattern";
+import { videoControlsPattern } from "@/entities/pattern/catalog/video-controls/pattern";
+import { seekPreviewPattern } from "@/entities/pattern/catalog/seek-preview/pattern";
+import { miniPlayerPattern } from "@/entities/pattern/catalog/mini-player/pattern";
+import { playbackSpeedPattern } from "@/entities/pattern/catalog/playback-speed/pattern";
+import { captionSettingsPattern } from "@/entities/pattern/catalog/caption-settings/pattern";
+import { autoplayNextPattern } from "@/entities/pattern/catalog/autoplay-next/pattern";
+import { audioPlayerPattern } from "@/entities/pattern/catalog/audio-player/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1084,6 +1091,13 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   transferAmountPattern,
   recipientAccountPattern,
   transactionHistoryPattern,
+  videoControlsPattern,
+  seekPreviewPattern,
+  miniPlayerPattern,
+  playbackSpeedPattern,
+  captionSettingsPattern,
+  autoplayNextPattern,
+  audioPlayerPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

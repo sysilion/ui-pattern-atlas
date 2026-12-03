@@ -817,5 +817,36 @@
     "transactions",
     "payment history",
     "bank history"
+  ],
+  "video-controls": [
+    "video player",
+    "player controls",
+    "playback bar",
+    "media controls",
+    "video toolbar"
+  ],
+  "seek-preview": [
+    "scrubbing preview",
+    "timeline preview",
+    "thumbnail preview",
+    "chapter preview",
+    "hover preview"
+  ],
+  "mini-player": ["floating player", "sticky player", "picture in picture", "docked player", "PiP"],
+  "playback-speed": [
+    "playback rate",
+    "speed control",
+    "playback speed menu",
+    "1.5x speed",
+    "speed selector"
+  ],
+  "caption-settings": ["subtitles", "closed captions", "CC", "caption size", "subtitle settings"],
+  "autoplay-next": ["up next", "autoplay", "next video", "continuous play", "play next"],
+  "audio-player": [
+    "podcast player",
+    "audio controls",
+    "audio playback",
+    "skip back 15",
+    "voice player"
   ]
 }
