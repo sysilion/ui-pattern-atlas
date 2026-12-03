@@ -181,8 +181,11 @@ function useBreakdowns(): BreakdownsState & { readonly retry: () => void } {
   const [state, setState] = useState<BreakdownsState>(() =>
     loadedBreakdowns ? { status: "ready", breakdowns: loadedBreakdowns } : { status: "loading" },
   );
+  const ready = state.status === "ready";
   useEffect(() => {
-    if (loadedBreakdowns) return;
+    // Check this page's state, not the cache: another page may fill the cache after this one
+    // read it. Importing a module that already loaded resolves at once.
+    if (ready) return;
     let live = true;
     import("@/entities/pattern/catalog/comparisons/comparisonBreakdowns").then(
       (module) => {
@@ -196,7 +199,7 @@ function useBreakdowns(): BreakdownsState & { readonly retry: () => void } {
     return () => {
       live = false;
     };
-  }, [attempt]);
+  }, [attempt, ready]);
   return {
     ...state,
     retry: () => {
