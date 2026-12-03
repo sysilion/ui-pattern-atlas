@@ -281,6 +281,7 @@ describe("catalog page", () => {
     expect(screen.getByRole("status")).toHaveTextContent(`21개 항목 · 데모 ${navigation.length}개`);
   });
 
+  // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.
   it("shows six category controls and switches between their topic groups", async () => {
     const router = renderAt("/");
     const categories = within(screen.getByRole("group", { name: "카테고리" }));
@@ -349,7 +350,7 @@ describe("catalog page", () => {
     await userEvent.click(crumbs.getByRole("link", { name: "가격의 심리" }));
     expect(router.state.location.search).toBe("?category=pricing-psychology");
     expect(screen.getByRole("button", { name: "UX 심리" })).toHaveAttribute("aria-pressed", "true");
-  });
+  }, 15_000);
 
   it("shows an empty state and resets the search", async () => {
     renderAt("/?q=zzzz");
