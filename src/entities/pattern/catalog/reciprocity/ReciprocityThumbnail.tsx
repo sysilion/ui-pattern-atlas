@@ -1,51 +1,52 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as ReciprocityDemo: 먼저 요구 → 먼저 주기. */
+/** Replays the 듀오링고 example in ReciprocityDemo: 가입부터 → 레슨 먼저. */
 export function ReciprocityThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-reciprocity-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">먼저 요구</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-reciprocity-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">먼저 주기</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">듀오링고</span>
+        <span>레슨 먼저</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-reciprocity-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">된장찌개 레시피</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <p className="text-xs text-slate-700">가입하면 레시피를 볼 수 있어요</p>
-              <span className="inline-block rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full">
-                가입하기
-              </span>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">가입부터</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">레슨 먼저</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-1.5">
+                <p className="text-base font-bold text-slate-900">계정을 만들어 주세요</p>
+                <p className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">이메일</p>
+                <p className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">비밀번호</p>
+                <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
+                  가입하기
+                </p>
+              </div>
+            </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-1.5">
+                <p className="text-base font-bold text-slate-900">첫 레슨 완료!</p>
+                <p className="text-[11px] text-slate-600">단어 5개를 익혔어요</p>
+                <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
+                  진도 저장하려면 프로필 만들기
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        <div className="thumb-anim thumb-cc-reciprocity-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">된장찌개 레시피</p>
-            <p className="text-xs text-slate-500">재료 7가지 · 20분</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <p className="text-xs text-slate-700">마음에 들었다면 저장해 두세요</p>
-              <span className="inline-block rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full">
-                가입하고 저장
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
-      <ThumbCursor motion="thumb-cc-reciprocity-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

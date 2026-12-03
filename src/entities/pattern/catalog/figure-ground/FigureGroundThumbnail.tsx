@@ -1,68 +1,58 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as FigureGroundDemo: 같은 밝기 → 배경 어둡게. */
+/** Replays the 애플 iOS example in FigureGroundDemo: 배경 그대로 → 뒤를 어둡게. */
 export function FigureGroundThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-figure-ground-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">같은 밝기</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-figure-ground-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">배경 어둡게</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">애플 iOS</span>
+        <span>뒤를 어둡게</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-figure-ground-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <div className="rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <div className="space-y-1 text-xs text-slate-500">
-                <p>이번 주 일정 · 회의 3건</p>
-                <div className="rounded-lg border border-slate-200 bg-white p-2 text-xs">
-                  <p className="font-semibold text-slate-900">변경 내용을 저장할까요?</p>
-                  <div className="mt-2 flex justify-end gap-1.5">
-                    <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700 px-3">
-                      취소
-                    </span>
-                    <span className="inline-block rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white px-3">
-                      저장
-                    </span>
-                  </div>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">배경 그대로</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">뒤를 어둡게</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="relative h-32 overflow-hidden rounded-lg bg-white ring-1 ring-slate-200">
+                <div className="space-y-1 p-2">
+                  <div className="h-12 rounded bg-linear-to-br from-amber-200 to-rose-300" />
+                  <p className="text-[11px] text-slate-700">성수 카페 사진</p>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 rounded-t-xl bg-white p-2 shadow-[0_-2px_8px_rgba(0,0,0,0.08)]">
+                  <p className="font-semibold text-slate-900">공유</p>
+                  <p className="text-[11px] text-slate-600">메시지 · 메일 · 링크 복사</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="thumb-anim thumb-cc-figure-ground-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <div className="rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <div className="space-y-1 rounded-lg bg-slate-900/50 p-2 text-xs text-slate-300">
-                <p>이번 주 일정 · 회의 3건</p>
-                <div className="rounded-lg bg-white p-2 text-xs shadow-lg">
-                  <p className="font-semibold text-slate-900">변경 내용을 저장할까요?</p>
-                  <div className="mt-2 flex justify-end gap-1.5">
-                    <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700 px-3">
-                      취소
-                    </span>
-                    <span className="inline-block rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white px-3">
-                      저장
-                    </span>
-                  </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="relative h-32 overflow-hidden rounded-lg bg-white ring-1 ring-slate-200">
+                <div className="space-y-1 p-2">
+                  <div className="h-12 rounded bg-linear-to-br from-amber-200 to-rose-300" />
+                  <p className="text-[11px] text-slate-700">성수 카페 사진</p>
+                </div>
+                <div className="absolute inset-0 bg-slate-900/45" />
+                <div className="absolute inset-x-0 bottom-0 rounded-t-xl bg-white p-2 shadow-[0_-2px_8px_rgba(0,0,0,0.08)]">
+                  <p className="font-semibold text-slate-900">공유</p>
+                  <p className="text-[11px] text-slate-600">메시지 · 메일 · 링크 복사</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-figure-ground-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

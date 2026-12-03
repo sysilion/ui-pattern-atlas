@@ -1,51 +1,77 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as LawOfClosureDemo: 딱 맞게 자름 → 조금 걸침. */
+/** Replays the 애플 피트니스 example in LawOfClosureDemo: 숫자만 → 열린 링. */
 export function LawOfClosureThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-law-of-closure-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">딱 맞게 자름</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-law-of-closure-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">조금 걸침</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">애플 피트니스</span>
+        <span>열린 링</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-law-of-closure-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">오늘의 추천</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <div className="flex w-[200px] gap-2 overflow-hidden">
-                <div className="h-16 w-24 shrink-0 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
-                <div className="h-16 w-24 shrink-0 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">숫자만</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">열린 링</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">오늘의 활동</p>
+                <p className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">
+                  움직이기 320 / 500kcal
+                </p>
+                <p className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">
+                  운동하기 18 / 30분
+                </p>
+              </div>
+            </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="flex items-center gap-3">
+                <svg viewBox="0 0 36 36" className="size-24 -rotate-90" aria-hidden="true">
+                  <circle cx="18" cy="18" r="15" fill="none" stroke="#fecdd3" strokeWidth="4" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15"
+                    fill="none"
+                    stroke="#e11d48"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeDasharray="60 94"
+                  />
+                  <circle cx="18" cy="18" r="9" fill="none" stroke="#d9f99d" strokeWidth="4" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="9"
+                    fill="none"
+                    stroke="#65a30d"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeDasharray="34 57"
+                  />
+                </svg>
+                <div className="space-y-1 text-[11px]">
+                  <p className="font-semibold text-slate-900">오늘의 활동</p>
+                  <p className="text-rose-600">움직이기 320 / 500kcal</p>
+                  <p className="text-lime-700">운동하기 18 / 30분</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div className="thumb-anim thumb-cc-law-of-closure-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">오늘의 추천</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <div className="flex w-[220px] gap-2 overflow-hidden">
-                <div className="h-16 w-24 shrink-0 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
-                <div className="h-16 w-24 shrink-0 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
-                <div className="h-16 w-24 shrink-0 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-      <ThumbCursor motion="thumb-cc-law-of-closure-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

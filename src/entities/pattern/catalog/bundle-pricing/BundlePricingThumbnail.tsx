@@ -1,65 +1,63 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as BundlePricingDemo: 따로 사기 → 묶음 할인. */
+/** Replays the 맥도날드 example in BundlePricingDemo: 단품만 → 세트 묶음. */
 export function BundlePricingThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-bundle-pricing-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">따로 사기</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-bundle-pricing-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">묶음 할인</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">맥도날드</span>
+        <span>세트 묶음</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-bundle-pricing-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <ul className="space-y-1 text-xs text-slate-700">
-              <li className="flex justify-between">
-                <span>스탠드 조명</span>
-                <span>39,000원</span>
-              </li>
-              <li className="flex justify-between">
-                <span>전구 2개</span>
-                <span>8,000원</span>
-              </li>
-            </ul>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <p className="text-sm font-bold">합계 47,000원</p>
-            </div>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">단품만</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">세트 묶음</span>
+            </span>
           </div>
-        </div>
-        <div className="thumb-anim thumb-cc-bundle-pricing-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <ul className="space-y-1 text-xs text-slate-700">
-              <li className="flex justify-between">
-                <span>스탠드 조명</span>
-                <span>39,000원</span>
-              </li>
-              <li className="flex justify-between">
-                <span>전구 2개</span>
-                <span>8,000원</span>
-              </li>
-            </ul>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <p className="text-sm font-bold">
-                함께 사면 42,000원{" "}
-                <span className="text-xs font-medium text-blue-700">5,000원 아껴요</span>
-              </p>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-1">
+                <p className="flex justify-between">
+                  <span>버거</span>
+                  <span>5,500원</span>
+                </p>
+                <p className="flex justify-between">
+                  <span>감자튀김</span>
+                  <span>2,500원</span>
+                </p>
+                <p className="flex justify-between">
+                  <span>콜라</span>
+                  <span>2,000원</span>
+                </p>
+                <p className="flex justify-between border-t border-slate-200 pt-1 font-semibold">
+                  <span>합계</span>
+                  <span>10,000원</span>
+                </p>
+              </div>
+            </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">버거 세트</p>
+                <p className="text-[11px] text-slate-500">버거 + 감자튀김 + 콜라</p>
+                <p className="flex items-baseline gap-1.5">
+                  <span className="text-base font-bold text-slate-900">7,900원</span>
+                  <span className="text-[11px] text-slate-400 line-through">10,000원</span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-bundle-pricing-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

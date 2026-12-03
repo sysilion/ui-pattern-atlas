@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "로버트 치알디니(Robert Cialdini)가 1984년 책 『설득의 심리학(Influence)』에서 설득의 여섯 원칙 중 하나로 정리했어요. 작은 선물을 받은 사람이 부탁을 더 잘 들어준다는 1971년 데니스 리건(Dennis Regan)의 실험이 자주 인용돼요.",
+  example: {
+    commentary:
+      "계정부터 만들라고 하지 않고 첫 레슨을 먼저 풀게 한 뒤, 진도를 저장하려면 프로필을 만들라고 권해요. 먼저 받은 가치가 있으니 요청에 응하기가 한결 쉬워요.",
+    sourceLabel: "Duolingo 공식 고객센터",
+    sourceUrl: "https://support.duolingo.com/hc/",
+  },
   whenToUse: [
     "가입이나 결제를 부탁하기 전에 쓸모를 먼저 보여 줄 때",
     "무료 도구, 샘플, 체험으로 신뢰를 쌓을 때",

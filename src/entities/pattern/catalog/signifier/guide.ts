@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "돈 노먼(Don Norman)이 2008년 글과 2013년 『디자인과 인간 심리』 개정판에서 어포던스와 구분해 쓰기 시작했어요. 어포던스가 할 수 있는 일 자체라면, 시그니파이어는 그것을 알려 주는 표시예요.",
+  example: {
+    commentary:
+      "여러 장을 올린 게시물 아래에 점과 장수를 표시해 옆으로 넘길 사진이 더 있다는 걸 알려 줘요. 사진만 봐서는 알 수 없는 동작을 표시로 드러낸 시그니파이어예요.",
+    sourceLabel: "Instagram 공식 고객센터",
+    sourceUrl: "https://help.instagram.com",
+  },
   whenToUse: [
     "끌기, 밀기, 길게 누르기처럼 보이지 않는 조작이 있을 때",
     "누를 수 있는 위치를 알려야 할 때",

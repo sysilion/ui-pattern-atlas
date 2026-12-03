@@ -1,5 +1,10 @@
 {
   "origin": "It's one of the perception principles of gestalt psychology, led in the 1920s by Max Wertheimer, Kurt Koffka and Wolfgang Köhler.",
+  "example": {
+    "commentary": "People read an unfinished activity ring as a whole circle, filling in the gap themselves. The gap then reads as the amount still to do, and they want to close it.",
+    "sourceLabel": "Apple Support",
+    "sourceUrl": "https://support.apple.com"
+  },
   "whenToUse": [
     "Showing that a horizontal list has more items.",
     "Making icons or logos without drawing every line.",

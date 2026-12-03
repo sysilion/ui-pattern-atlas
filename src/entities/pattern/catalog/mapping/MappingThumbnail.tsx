@@ -1,70 +1,66 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as MappingDemo: 번호 순서 → 실제 위치대로. */
+/** Replays the 스포티파이 example in MappingDemo: 단계 숫자 → 가로 막대. */
 export function MappingThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-mapping-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">번호 순서</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-mapping-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">실제 위치대로</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">스포티파이</span>
+        <span>가로 막대</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-mapping-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">거실 조명</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <div className="grid grid-cols-4 gap-1.5">
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  조명 1
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  조명 2
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  조명 3
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  조명 4
-                </span>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">단계 숫자</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">가로 막대</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="size-10 rounded bg-linear-to-br from-emerald-300 to-teal-500" />
+                  <div>
+                    <p className="font-semibold text-slate-900">출근길 플레이리스트</p>
+                    <p className="text-[11px] text-slate-500">재생 중</p>
+                  </div>
+                </div>
+                <p className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">
+                  음량 단계: 3 ▾
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="thumb-anim thumb-cc-mapping-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">거실 조명</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-dashed border-slate-300 p-1.5">
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  창가
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  소파
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  주방
-                </span>
-                <span className="inline-block rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
-                  현관
-                </span>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="size-10 rounded bg-linear-to-br from-emerald-300 to-teal-500" />
+                  <div>
+                    <p className="font-semibold text-slate-900">출근길 플레이리스트</p>
+                    <p className="text-[11px] text-slate-500">재생 중</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                  <span>작게</span>
+                  <span className="relative h-1 flex-1 rounded-full bg-slate-300">
+                    <span className="absolute inset-y-0 left-0 w-3/5 rounded-full bg-emerald-600" />
+                    <span className="absolute top-1/2 left-3/5 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow ring-1 ring-slate-300" />
+                  </span>
+                  <span>크게</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-mapping-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1988년 교육심리학자 존 스웰러(John Sweller)가 문제 풀이 연구에서 인지 부하 이론을 세웠어요. 작업 기억이 한 번에 다룰 수 있는 양이 정해져 있다는 생각에서 출발해요.",
+  example: {
+    commentary:
+      "송금에 필요한 정보를 한 화면에 늘어놓지 않고 한 번에 하나씩 물어요. 지금 답할 것 하나만 보이니 기억하고 비교할 것이 줄어 부담이 가벼워져요.",
+    sourceLabel: "토스 공식 사이트",
+    sourceUrl: "https://toss.im",
+  },
   whenToUse: [
     "조건이 많은 선택지를 보여 줄 때",
     "긴 폼이나 설정 화면을 정리할 때",

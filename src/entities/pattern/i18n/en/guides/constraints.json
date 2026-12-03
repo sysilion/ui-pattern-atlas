@@ -1,5 +1,10 @@
 {
   "origin": "Don Norman sorted them into physical, cultural, semantic and logical constraints in his 1988 book The Design of Everyday Things. Making a mistake impossible, like a plug that fits only one way, is the strongest kind.",
+  "example": {
+    "commentary": "Dates that are already booked are greyed out and cannot be picked, so guests never choose an impossible stay and hit an error later.",
+    "sourceLabel": "Airbnb Help Center",
+    "sourceUrl": "https://www.airbnb.co.kr/help"
+  },
   "whenToUse": [
     "A wrong value can be blocked before it is entered.",
     "Taking values with a set range, such as dates, quantities or formats.",

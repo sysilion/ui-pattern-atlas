@@ -1,79 +1,54 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as LawOfContinuityDemo: 흩어진 단계 → 한 줄로 이음. */
+/** Replays the 넷플릭스 example in LawOfContinuityDemo: 딱 맞게 자름 → 반쯤 걸침. */
 export function LawOfContinuityThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-law-of-continuity-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">흩어진 단계</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-law-of-continuity-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">한 줄로 이음</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">넷플릭스</span>
+        <span>반쯤 걸침</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-law-of-continuity-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">배송 단계</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-[11px] text-slate-700">
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  주문 확인
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  상품 준비
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  배송 중
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-slate-300" />
-                  도착
-                </span>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">딱 맞게 자름</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">반쯤 걸침</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <span className="h-24 rounded bg-linear-to-b from-rose-400 to-rose-700" />
+                  <span className="h-24 rounded bg-linear-to-b from-sky-400 to-indigo-700" />
+                  <span className="h-24 rounded bg-linear-to-b from-amber-300 to-orange-600" />
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="thumb-anim thumb-cc-law-of-continuity-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">배송 단계</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <div className="relative flex justify-between text-[11px] text-slate-700">
-                <div className="absolute top-1 right-5 left-5 h-0.5 bg-blue-200" />
-                <div className="relative flex flex-col items-center gap-1">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  <span>주문 확인</span>
-                </div>
-                <div className="relative flex flex-col items-center gap-1">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  <span>상품 준비</span>
-                </div>
-                <div className="relative flex flex-col items-center gap-1">
-                  <span className="size-2.5 rounded-full bg-blue-600" />
-                  <span>배송 중</span>
-                </div>
-                <div className="relative flex flex-col items-center gap-1">
-                  <span className="size-2.5 rounded-full bg-slate-300" />
-                  <span>도착</span>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
+                <div className="flex gap-1.5 overflow-hidden">
+                  <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-rose-400 to-rose-700" />
+                  <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-sky-400 to-indigo-700" />
+                  <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-amber-300 to-orange-600" />
+                  <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-emerald-300 to-teal-700" />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-law-of-continuity-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

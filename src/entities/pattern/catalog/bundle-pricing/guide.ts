@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1976년 경제학자 윌리엄 애덤스(William Adams)와 재닛 옐런(Janet Yellen)의 논문 'Commodity Bundling and the Burden of Monopoly'가 묶음 판매를 가격 전략으로 정리했어요.",
+  example: {
+    commentary:
+      "버거와 사이드, 음료를 세트 하나의 가격으로 묶어, 하나하나 따져 보지 않아도 따로 살 때보다 이득이라는 게 바로 보이게 해요. 사이드와 음료를 함께 사는 것도 자연스러워져요.",
+    sourceLabel: "맥도날드 공식 사이트",
+    sourceUrl: "https://www.mcdonalds.co.kr",
+  },
   whenToUse: [
     "함께 쓰는 상품이나 기능을 한 번에 고르게 할 때",
     "덜 알려진 상품을 인기 상품과 묶어 알릴 때",

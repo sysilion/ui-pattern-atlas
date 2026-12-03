@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1915년 덴마크 심리학자 에드가 루빈(Edgar Rubin)이 꽃병으로도, 마주 본 두 얼굴로도 보이는 '루빈의 꽃병'으로 소개했고, 게슈탈트 심리학의 원리로 자리 잡았어요.",
+  example: {
+    commentary:
+      "공유 시트를 띄울 때 뒤 화면을 어둡게 눌러 시트는 전경, 원래 화면은 배경으로 나눠요. 지금 다룰 것이 무엇인지 설명 없이 분명해져요.",
+    sourceLabel: "Apple 공식 지원",
+    sourceUrl: "https://support.apple.com",
+  },
   whenToUse: [
     "모달, 바텀시트, 팝오버처럼 위에 뜨는 화면을 만들 때",
     "사진 위에 글자를 올릴 때",

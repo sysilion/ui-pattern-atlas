@@ -1,6 +1,80 @@
-import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptCompare";
+import { useState } from "react";
 
-export function NielsenHeuristicsDemo() {
+import {
+  ConceptCompare,
+  DiffMark,
+  ExampleCompareTabs,
+} from "@/entities/pattern/catalog/ConceptCompare";
+
+const TILE = "rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200";
+
+function NielsenHeuristicsServiceExample() {
+  const [on, setOn] = useState(false);
+
+  return (
+    <div className="grid w-full gap-2.5">
+      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span className="font-semibold text-slate-800">지메일</span>
+          <span>공식 동작을 바탕으로 재구성한 예시</span>
+        </div>
+        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <button
+              type="button"
+              aria-pressed={!on}
+              onClick={() => setOn(false)}
+              className={`cursor-pointer rounded-md py-1 font-medium ${
+                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+              }`}
+            >
+              바로 전송
+            </button>
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => setOn(true)}
+              className={`cursor-pointer rounded-md py-1 font-medium ${
+                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+              }`}
+            >
+              실행취소 제공
+            </button>
+          </div>
+          {on ? (
+            <div className="space-y-2">
+              <div className={TILE}>
+                <p className="text-[11px] text-slate-500">받는 사람: 팀 전체</p>
+                <p className="font-semibold text-slate-900">제목: 회의 자료</p>
+              </div>
+              <p className="flex justify-between rounded-md bg-slate-800 px-2.5 py-2 text-[11px] text-white">
+                메일을 보냈어요
+                <span className="font-semibold text-sky-300">실행취소</span>
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div className={TILE}>
+                <p className="text-[11px] text-slate-500">받는 사람: 팀 전체</p>
+                <p className="font-semibold text-slate-900">제목: 회의 자료</p>
+              </div>
+              <p className="rounded-md bg-slate-800 px-2.5 py-2 text-[11px] text-white">
+                메일을 보냈어요
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+      <p role="status" className="text-xs text-slate-600">
+        {on
+          ? "몇 초 동안 되돌릴 수 있어 실수해도 통제권이 남아요"
+          : "잘못 보내도 되돌릴 방법이 없어요"}
+      </p>
+    </div>
+  );
+}
+
+function NielsenHeuristicsCompare() {
   return (
     <ConceptCompare
       tone="compare"
@@ -36,6 +110,17 @@ export function NielsenHeuristicsDemo() {
           </>
         ),
       }}
+    />
+  );
+}
+
+export function NielsenHeuristicsDemo() {
+  return (
+    <ExampleCompareTabs
+      name="nielsen-heuristics"
+      serviceLabel="지메일 예시"
+      serviceDemo={<NielsenHeuristicsServiceExample />}
+      compareDemo={<NielsenHeuristicsCompare />}
     />
   );
 }

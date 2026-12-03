@@ -7,6 +7,8 @@ export const lawOfCommonFatePattern: Pattern = {
   name: "Law of Common Fate",
   nameKo: "공동 운명의 법칙",
   aliases: [
+    "애플 iOS",
+    "Apple iOS",
     "게슈탈트 공동 운명",
     "함께 움직이는 것",
     "공통 운명",
@@ -15,6 +17,10 @@ export const lawOfCommonFatePattern: Pattern = {
     "move together",
   ],
   category: "ux-laws",
+  example: {
+    service: "애플 iOS",
+    title: "편집할 때 함께 흔들리는 홈 화면 아이콘",
+  },
   summary: "함께 움직이는 것은 한 묶음으로 보인다",
   description:
     "같은 방향, 같은 속도로 함께 움직이는 요소들을 한 묶음으로 보는 게슈탈트 원리입니다. 여러 장을 골라 옮길 때 고른 것이 모두 함께 떠올라 움직이면 무엇이 함께 옮겨지는지 바로 압니다.",

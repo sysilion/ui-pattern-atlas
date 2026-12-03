@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1990년 야콥 닐슨(Jakob Nielsen)과 롤프 몰리치(Rolf Molich)가 함께 만들고, 1994년 닐슨이 실제 사용성 문제 249개를 분석해 지금의 10가지로 다듬었어요.",
+  example: {
+    commentary:
+      "메일을 보낸 직후 몇 초 동안 실행취소를 띄워, 받는 사람을 잘못 골랐을 때 되돌릴 길을 남겨요. 닐슨의 휴리스틱 중 '사용자 통제와 자유'를 그대로 보여 주는 장면이에요.",
+    sourceLabel: "Gmail 고객센터",
+    sourceUrl: "https://support.google.com/mail",
+  },
   whenToUse: [
     "출시 전에 화면을 빠르게 점검할 때",
     "디자인 리뷰에서 문제를 같은 기준으로 말할 때",

@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1920년대 막스 베르트하이머(Max Wertheimer), 쿠르트 코프카(Kurt Koffka), 볼프강 쾰러(Wolfgang Köhler)가 이끈 게슈탈트 심리학의 지각 원리 중 하나예요.",
+  example: {
+    commentary:
+      "활동 링은 다 채우지 않아도 사람들이 끊긴 부분을 이어 하나의 원으로 읽어요. 그래서 남은 빈 구간이 곧 '채워야 할 양'으로 보이고 링을 닫고 싶어져요.",
+    sourceLabel: "Apple 공식 지원",
+    sourceUrl: "https://support.apple.com",
+  },
   whenToUse: [
     "가로로 넘기는 목록에 뒤에 더 있다는 것을 알릴 때",
     "선을 다 긋지 않은 아이콘이나 로고를 만들 때",

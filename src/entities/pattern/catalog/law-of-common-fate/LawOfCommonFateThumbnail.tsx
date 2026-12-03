@@ -1,56 +1,129 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as LawOfCommonFateDemo: 하나만 움직임 → 함께 움직임. */
+/** Replays the 애플 iOS example in LawOfCommonFateDemo: 그대로 → 함께 흔들림. */
 export function LawOfCommonFateThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-law-of-common-fate-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">하나만 움직임</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-law-of-common-fate-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">함께 움직임</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">애플 iOS</span>
+        <span>함께 흔들림</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-law-of-common-fate-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-xs text-slate-500">사진 2장 선택</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <div className="grid grid-cols-4 gap-1.5 pt-2.5">
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 ring-2 ring-blue-600 -translate-y-2 scale-105 shadow-lg" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 ring-2 ring-blue-600" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">그대로</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">함께 흔들림</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="grid grid-cols-4 gap-2">
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-amber-300" />
+                  메모
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-rose-400" />
+                  사진
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-emerald-400" />
+                  지도
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-sky-400" />
+                  날씨
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-pink-500" />
+                  음악
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-red-400" />
+                  캘린더
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-slate-500" />
+                  카메라
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600">
+                  <span className="size-8 rounded-lg bg-slate-400" />
+                  설정
+                </span>
               </div>
             </div>
-            <p className="text-xs mt-2 text-slate-500">1장만 따라 움직여요</p>
-          </div>
-        </div>
-        <div className="thumb-anim thumb-cc-law-of-common-fate-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-xs text-slate-500">사진 2장 선택</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <div className="grid grid-cols-4 gap-1.5 pt-2.5">
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 ring-2 ring-blue-600 -translate-y-2 scale-105 shadow-lg" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 ring-2 ring-blue-600 -translate-y-2 scale-105 shadow-lg" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="grid grid-cols-4 gap-2">
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-amber-300" />
+                  메모
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle-b">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-rose-400" />
+                  사진
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-emerald-400" />
+                  지도
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle-b">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-sky-400" />
+                  날씨
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-pink-500" />
+                  음악
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle-b">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-red-400" />
+                  캘린더
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-slate-500" />
+                  카메라
+                </span>
+                <span className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 thumb-anim thumb-svc-wiggle-b">
+                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
+                    −
+                  </span>
+                  <span className="size-8 rounded-lg bg-slate-400" />
+                  설정
+                </span>
               </div>
             </div>
-            <p className="text-xs mt-2 text-slate-500">2장을 함께 옮기는 중</p>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-law-of-common-fate-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

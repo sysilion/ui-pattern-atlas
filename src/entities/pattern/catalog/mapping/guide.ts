@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "돈 노먼(Don Norman)이 1988년 『디자인과 인간 심리』에서 가스레인지 손잡이 배치를 예로 '자연스러운 매핑'을 설명했어요. 화구 배치와 손잡이 배치가 같으면 설명 없이도 맞는 손잡이를 돌려요.",
+  example: {
+    commentary:
+      "음량을 가로 막대로 두고 오른쪽으로 갈수록 커지게 하면, 손을 움직이는 방향과 소리가 커지는 방향이 같아 따로 배우지 않아도 조절할 수 있어요.",
+    sourceLabel: "Spotify 공식 지원",
+    sourceUrl: "https://support.spotify.com",
+  },
   whenToUse: [
     "조작하는 대상이 화면이나 공간에 흩어져 있을 때",
     "방향, 크기, 순서처럼 공간과 이어진 값을 바꿀 때",

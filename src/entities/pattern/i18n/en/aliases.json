@@ -939,6 +939,7 @@
     "catch up"
   ],
   "zero-price-effect": [
+    "Amazon",
     "zero price effect",
     "free shipping",
     "power of free",
@@ -946,6 +947,7 @@
     "price of zero"
   ],
   "bundle-pricing": [
+    "McDonald's",
     "bundle discount",
     "product bundle",
     "set price",
@@ -953,6 +955,7 @@
     "buy together"
   ],
   "reciprocity": [
+    "Duolingo",
     "reciprocity principle",
     "give first",
     "reciprocation",
@@ -960,6 +963,7 @@
     "free value first"
   ],
   "commitment-consistency": [
+    "KakaoBank",
     "foot in the door",
     "commitment",
     "consistency principle",
@@ -994,9 +998,24 @@
     "misdirection",
     "small print"
   ],
-  "affordance": ["perceived affordance", "affordances", "clickable look", "Gibson", "Norman"],
-  "signifier": ["visual cue", "signifiers", "affordance cue", "drag handle hint", "Norman"],
+  "affordance": [
+    "YouTube",
+    "perceived affordance",
+    "affordances",
+    "clickable look",
+    "Gibson",
+    "Norman"
+  ],
+  "signifier": [
+    "Instagram",
+    "visual cue",
+    "signifiers",
+    "affordance cue",
+    "drag handle hint",
+    "Norman"
+  ],
   "mapping": [
+    "Spotify",
     "natural mapping",
     "control layout",
     "spatial mapping",
@@ -1004,6 +1023,7 @@
     "control-display mapping"
   ],
   "constraints": [
+    "Airbnb",
     "error prevention",
     "forcing function",
     "input constraints",
@@ -1011,6 +1031,7 @@
     "constraint"
   ],
   "nielsen-heuristics": [
+    "Gmail",
     "usability heuristics",
     "Jakob Nielsen",
     "10 heuristics",
@@ -1018,14 +1039,23 @@
     "heuristics"
   ],
   "cognitive-load": [
+    "Toss",
     "mental effort",
     "cognitive load theory",
     "working memory",
     "mental load",
     "reduce thinking"
   ],
-  "law-of-closure": ["gestalt closure", "closure", "peek", "partial card", "fill in the gaps"],
+  "law-of-closure": [
+    "Apple Fitness",
+    "gestalt closure",
+    "closure",
+    "peek",
+    "partial card",
+    "fill in the gaps"
+  ],
   "law-of-continuity": [
+    "Netflix",
     "gestalt continuity",
     "good continuation",
     "continuation",
@@ -1033,6 +1063,7 @@
     "line of sight"
   ],
   "figure-ground": [
+    "Apple iOS",
     "figure ground",
     "gestalt figure-ground",
     "Rubin's vase",
@@ -1040,6 +1071,7 @@
     "depth"
   ],
   "law-of-common-fate": [
+    "Apple iOS",
     "gestalt common fate",
     "common fate",
     "move together",

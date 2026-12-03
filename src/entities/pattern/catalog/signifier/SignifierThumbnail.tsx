@@ -1,65 +1,58 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as SignifierDemo: 표시 없음 → 손잡이 표시. */
+/** Replays the 인스타그램 example in SignifierDemo: 표시 없음 → 점 표시. */
 export function SignifierThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-signifier-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">표시 없음</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-signifier-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">손잡이 표시</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">인스타그램</span>
+        <span>점 표시</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-signifier-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">즐겨찾기 순서</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <ul className="space-y-1.5 text-xs text-slate-800">
-                <li className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1">
-                  <span>회사</span>
-                </li>
-                <li className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1">
-                  <span>집</span>
-                </li>
-              </ul>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">표시 없음</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">점 표시</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-2">
+                <p className="font-semibold text-slate-900">seongsu.cafe</p>
+                <div className="h-20 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
+                <p className="text-[11px] text-slate-500">좋아요 128개</p>
+              </div>
+            </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-2">
+                <p className="font-semibold text-slate-900">seongsu.cafe</p>
+                <div className="relative h-20 rounded-lg bg-linear-to-br from-amber-200 to-rose-300">
+                  <span className="absolute top-1.5 right-1.5 rounded-full bg-slate-900/60 px-1.5 text-[10px] text-white">
+                    1/3
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>좋아요 128개</span>
+                  <span className="flex gap-1">
+                    <span className="size-1.5 rounded-full bg-blue-500" />
+                    <span className="size-1.5 rounded-full bg-slate-300" />
+                    <span className="size-1.5 rounded-full bg-slate-300" />
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div className="thumb-anim thumb-cc-signifier-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">즐겨찾기 순서</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <ul className="space-y-1.5 text-xs text-slate-800">
-                <li className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1">
-                  <span aria-hidden="true" className="text-slate-400">
-                    ⠿
-                  </span>
-                  <span>회사</span>
-                </li>
-                <li className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1">
-                  <span aria-hidden="true" className="text-slate-400">
-                    ⠿
-                  </span>
-                  <span>집</span>
-                </li>
-              </ul>
-            </div>
-            <p className="text-xs mt-1.5 text-slate-500">손잡이를 끌어 순서를 바꿔요</p>
-          </div>
-        </div>
       </div>
-      <ThumbCursor motion="thumb-cc-signifier-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

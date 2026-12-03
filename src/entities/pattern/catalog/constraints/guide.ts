@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "돈 노먼(Don Norman)이 1988년 『디자인과 인간 심리』에서 물리적, 문화적, 의미적, 논리적 제약의 네 가지로 정리했어요. 맞는 방향으로만 들어가는 USB 단자처럼 실수를 할 수 없게 만드는 것이 가장 강한 제약이에요.",
+  example: {
+    commentary:
+      "이미 예약이 찬 날짜를 달력에서 흐리게 하고 고를 수 없게 막아, 사용자가 안 되는 날짜를 골랐다가 나중에 오류를 만나는 일을 처음부터 없애요.",
+    sourceLabel: "Airbnb 공식 고객센터",
+    sourceUrl: "https://www.airbnb.co.kr/help",
+  },
   whenToUse: [
     "틀릴 수 있는 값을 입력하기 전에 막을 수 있을 때",
     "날짜, 수량, 형식처럼 범위가 정해진 값을 받을 때",

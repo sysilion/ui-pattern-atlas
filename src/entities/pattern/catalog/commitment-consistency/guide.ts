@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1966년 조너선 프리드먼(Jonathan Freedman)과 스콧 프레이저(Scott Fraser)의 '문간에 발 들여놓기' 실험에서 작은 부탁을 들어준 사람이 큰 부탁도 더 잘 들어줬어요. 치알디니가 『설득의 심리학』에서 설득의 원칙으로 정리했어요.",
+  example: {
+    commentary:
+      "첫 주에는 작은 금액으로 시작해 매주 조금씩 늘려 가는 적금이에요. 지켜 온 기록이 쌓일수록 이번 주에도 이어 가야 일관된다고 느껴 중간에 멈추기 어려워져요.",
+    sourceLabel: "카카오뱅크 공식 사이트",
+    sourceUrl: "https://www.kakaobank.com",
+  },
   whenToUse: [
     "습관 앱, 학습 앱에서 첫 목표를 정하게 할 때",
     "온보딩에서 작은 설정부터 하나씩 받을 때",

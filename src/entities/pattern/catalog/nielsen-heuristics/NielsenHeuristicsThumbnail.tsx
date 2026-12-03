@@ -1,49 +1,56 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as NielsenHeuristicsDemo: 상태 안 보임 → 상태 보임. */
+/** Replays the 지메일 example in NielsenHeuristicsDemo: 바로 전송 → 실행취소 제공. */
 export function NielsenHeuristicsThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-nielsen-heuristics-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">상태 안 보임</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-nielsen-heuristics-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">상태 보임</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">지메일</span>
+        <span>실행취소 제공</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-nielsen-heuristics-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">사진 3장 올리기</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <span className="inline-block rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white w-full">
-                올리기
-              </span>
-            </div>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">바로 전송</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">실행취소 제공</span>
+            </span>
           </div>
-        </div>
-        <div className="thumb-anim thumb-cc-nielsen-heuristics-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">사진 3장 올리기</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <p className="text-xs text-slate-700">3장 중 2장 올리는 중</p>
-              <div className="mt-1.5 h-1.5 rounded-full bg-slate-200">
-                <div className="h-1.5 w-2/3 rounded-full bg-blue-600" />
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-2">
+                <div className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">
+                  <p className="text-[11px] text-slate-500">받는 사람: 팀 전체</p>
+                  <p className="font-semibold text-slate-900">제목: 회의 자료</p>
+                </div>
+                <p className="rounded-md bg-slate-800 px-2.5 py-2 text-[11px] text-white">
+                  메일을 보냈어요
+                </p>
+              </div>
+            </div>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-2">
+                <div className="rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200">
+                  <p className="text-[11px] text-slate-500">받는 사람: 팀 전체</p>
+                  <p className="font-semibold text-slate-900">제목: 회의 자료</p>
+                </div>
+                <p className="flex justify-between rounded-md bg-slate-800 px-2.5 py-2 text-[11px] text-white">
+                  메일을 보냈어요
+                  <span className="font-semibold text-sky-300">실행취소</span>
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ThumbCursor motion="thumb-cc-nielsen-heuristics-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

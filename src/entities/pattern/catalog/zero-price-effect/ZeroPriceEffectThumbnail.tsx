@@ -1,46 +1,58 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as ZeroPriceEffectDemo: 배송비 500원 → 배송비 무료. */
+/** Replays the 아마존 example in ZeroPriceEffectDemo: 배송비 표시 → 무료까지 안내. */
 export function ZeroPriceEffectThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-cc-zero-price-effect-sa absolute inset-0 rounded bg-white shadow-xs ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative whitespace-nowrap text-slate-700">배송비 500원</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-cc-zero-price-effect-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative whitespace-nowrap text-blue-800">배송비 무료</span>
-        </span>
+      <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
+        <span className="font-semibold text-slate-800">아마존</span>
+        <span>무료까지 안내</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200">
-        <div
-          className="thumb-anim thumb-cc-zero-price-effect-a absolute inset-0 bg-white p-[6px]"
-          style={{ opacity: 0 }}
-        >
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">핸드크림 12,000원</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-slate-100/80 ring-1 ring-slate-300">
-              <p className="text-xs font-medium text-slate-700">배송비 500원</p>
+      <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
+        <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <span className="relative grid place-items-center py-1">
+              <span className="thumb-anim thumb-svc-off absolute inset-0 rounded-md bg-white shadow-xs" />
+              <span className="relative text-slate-700">배송비 표시</span>
+            </span>
+            <span className="relative grid place-items-center py-1">
+              <span
+                className="thumb-anim thumb-svc-on absolute inset-0 rounded-md bg-white shadow-xs"
+                style={{ opacity: 0 }}
+              />
+              <span className="relative text-slate-700">무료까지 안내</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid">
+            <div className="thumb-anim thumb-svc-off col-start-1 row-start-1">
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">장바구니</p>
+                <p className="flex justify-between">
+                  <span>주문 합계</span>
+                  <span>$29.00</span>
+                </p>
+                <p className="flex justify-between text-slate-600">
+                  <span>배송비</span>
+                  <span>$5.99</span>
+                </p>
+              </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500">결제 금액 12,500원</p>
+            <div className="thumb-anim thumb-svc-on col-start-1 row-start-1" style={{ opacity: 0 }}>
+              <div className="space-y-1.5">
+                <p className="font-semibold text-slate-900">장바구니</p>
+                <p className="flex justify-between">
+                  <span>주문 합계</span>
+                  <span>$29.00</span>
+                </p>
+                <p className="rounded-md bg-emerald-50 px-2 py-1.5 text-emerald-800">
+                  $6.00 더 담으면 배송비 무료
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="thumb-anim thumb-cc-zero-price-effect-b absolute inset-0 bg-white p-[6px]">
-          <div style={{ zoom: 0.6 }} className="w-[233px]">
-            <p className="text-sm font-bold">핸드크림 12,500원</p>
-            <div className="mt-2.5 rounded-lg p-1.5 bg-blue-50/80 ring-1 ring-blue-300">
-              <p className="text-xs font-medium text-blue-700">배송비 무료</p>
-            </div>
-            <p className="mt-2 text-xs text-slate-500">결제 금액 12,500원</p>
-          </div>
-        </div>
       </div>
-      <ThumbCursor motion="thumb-cc-zero-price-effect-cursor" />
+      <ThumbCursor motion="thumb-svc-cursor" />
     </ThumbStage>
   );
 }

@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "2007년 크리스티나 샴파니에(Kristina Shampanier), 니나 마자르(Nina Mazar), 댄 애리얼리(Dan Ariely)가 초콜릿 실험으로 보였어요. 두 초콜릿 값을 똑같이 1센트씩 내려 한쪽이 0원이 되자 고르는 비율이 크게 뒤집혔어요.",
+  example: {
+    commentary:
+      "배송비를 그냥 보여 주지 않고 무료 배송까지 남은 금액을 알려 줘요. 0원이 되는 순간의 끌림이 커서, 배송비보다 큰 금액을 더 담는 쪽을 택하기도 해요.",
+    sourceLabel: "Amazon 고객센터",
+    sourceUrl: "https://www.amazon.com/gp/help/customer/display.html",
+  },
   whenToUse: [
     "배송비, 첫 달 요금처럼 작은 비용을 상품가에 넣어 없앨 수 있을 때",
     "무료 체험, 무료 샘플로 첫 사용의 문턱을 낮출 때",

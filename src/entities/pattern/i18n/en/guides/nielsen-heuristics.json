@@ -1,5 +1,10 @@
 {
   "origin": "Jakob Nielsen and Rolf Molich created them in 1990, and in 1994 Nielsen refined them into today's ten by analysing 249 real usability problems.",
+  "example": {
+    "commentary": "For a few seconds after sending, Gmail offers Undo, leaving a way back when the wrong recipient was picked. It is the 'user control and freedom' heuristic in one screen.",
+    "sourceLabel": "Gmail Help",
+    "sourceUrl": "https://support.google.com/mail"
+  },
   "whenToUse": [
     "Checking screens quickly before launch.",
     "Talking about problems with shared criteria in design reviews.",

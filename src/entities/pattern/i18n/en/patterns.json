@@ -2401,19 +2401,35 @@
   },
   "zero-price-effect": {
     "summary": "Zero pulls far harder than a few won.",
-    "description": "Once a price hits zero, people decide much more easily than when a small amount is left. Even with the same total, folding the shipping fee into the price and saying \"free shipping\" gets chosen more often."
+    "description": "Once a price hits zero, people decide much more easily than when a small amount is left. Even with the same total, folding the shipping fee into the price and saying \"free shipping\" gets chosen more often.",
+    "example": {
+      "service": "Amazon",
+      "title": "Showing how much more until free shipping"
+    }
   },
   "bundle-pricing": {
     "summary": "Selling things used together at one price makes them easier to choose than one by one.",
-    "description": "A pricing approach that groups products or features used together under one price. People don't have to add things up one by one and see the saving at once, so they decide faster than when buying separately."
+    "description": "A pricing approach that groups products or features used together under one price. People don't have to add things up one by one and see the saving at once, so they decide faster than when buying separately.",
+    "example": {
+      "service": "McDonald's",
+      "title": "A burger, side and drink sold as one meal"
+    }
   },
   "reciprocity": {
     "summary": "People who receive something first want to give back.",
-    "description": "The tendency to want to return what we've been given. Showing something useful before asking people to sign up or pay makes them more likely to say yes."
+    "description": "The tendency to want to return what we've been given. Showing something useful before asking people to sign up or pay makes them more likely to say yes.",
+    "example": {
+      "service": "Duolingo",
+      "title": "Letting people try a lesson before signing up"
+    }
   },
   "commitment-consistency": {
     "summary": "People who keep a small promise try to keep the next one too.",
-    "description": "The tendency to stick with what we've promised or decided for ourselves. Asking for a small commitment first and growing it once kept lasts longer than offering a big goal all at once."
+    "description": "The tendency to stick with what we've promised or decided for ourselves. Asking for a small commitment first and growing it once kept lasts longer than offering a big goal all at once.",
+    "example": {
+      "service": "KakaoBank",
+      "title": "A 26-week savings plan that starts small and grows weekly"
+    }
   },
   "bait-and-switch": {
     "summary": "Offering something other than what was advertised.",
@@ -2433,43 +2449,83 @@
   },
   "affordance": {
     "summary": "The shape of a thing tells you what you can do with it.",
-    "description": "The quality of an object or screen element whose shape suggests what it can do. A raised button invites a press and a handle invites a grip, so they can be used without explanation."
+    "description": "The quality of an object or screen element whose shape suggests what it can do. A raised button invites a press and a handle invites a grip, so they can be used without explanation.",
+    "example": {
+      "service": "YouTube",
+      "title": "A round handle that looks draggable on the progress bar"
+    }
   },
   "signifier": {
     "summary": "A mark that tells you what you can do and where.",
-    "description": "A cue that shows what can be done and where. Like a \"push\" sign on a door or a handle icon beside a list, it lets people notice an action they couldn't otherwise see."
+    "description": "A cue that shows what can be done and where. Like a \"push\" sign on a door or a handle icon beside a list, it lets people notice an action they couldn't otherwise see.",
+    "example": {
+      "service": "Instagram",
+      "title": "Dots under a multi-photo post"
+    }
   },
   "mapping": {
     "summary": "Lay controls out the same way as the things they control.",
-    "description": "The principle of matching the layout of controls to the layout of what they affect. When switches sit where the lights are, nobody has to memorise which button turns on what."
+    "description": "The principle of matching the layout of controls to the layout of what they affect. When switches sit where the lights are, nobody has to memorise which button turns on what.",
+    "example": {
+      "service": "Spotify",
+      "title": "A volume bar that gets louder to the right"
+    }
   },
   "constraints": {
     "summary": "Ruling out wrong choices from the start cuts mistakes.",
-    "description": "The principle of narrowing what can be done to prevent mistakes up front. Rather than accepting a wrong value and asking people to fix it, values that can't be chosen are simply unavailable."
+    "description": "The principle of narrowing what can be done to prevent mistakes up front. Rather than accepting a wrong value and asking people to fix it, values that can't be chosen are simply unavailable.",
+    "example": {
+      "service": "Airbnb",
+      "title": "Blocking unavailable dates in the calendar"
+    }
   },
   "nielsen-heuristics": {
     "summary": "Ten usability principles for checking a screen.",
-    "description": "Ten usability principles set out by Jakob Nielsen. Criteria such as visibility of system status, match with the real world, user control, consistency and error prevention help find problems on a screen quickly."
+    "description": "Ten usability principles set out by Jakob Nielsen. Criteria such as visibility of system status, match with the real world, user control, consistency and error prevention help find problems on a screen quickly.",
+    "example": {
+      "service": "Gmail",
+      "title": "Undo right after sending"
+    }
   },
   "cognitive-load": {
     "summary": "The more there is to process at once, the more people slip and tire.",
-    "description": "The amount of mental effort it takes to understand and use a screen. Packing conditions into one paragraph or adding things to remember raises the load, so split information up and keep only what's needed."
+    "description": "The amount of mental effort it takes to understand and use a screen. Packing conditions into one paragraph or adding things to remember raises the load, so split information up and keep only what's needed.",
+    "example": {
+      "service": "Toss",
+      "title": "Transfers that ask one thing per screen"
+    }
   },
   "law-of-closure": {
     "summary": "People see an incomplete shape as a complete one.",
-    "description": "A gestalt principle: people fill in the gaps of an incomplete shape and see one whole. Letting a card peek in at the end of a horizontal list makes people read it as a full card and notice there's more."
+    "description": "A gestalt principle: people fill in the gaps of an incomplete shape and see one whole. Letting a card peek in at the end of a horizontal list makes people read it as a full card and notice there's more.",
+    "example": {
+      "service": "Apple Fitness",
+      "title": "Unfinished activity rings still read as circles"
+    }
   },
   "law-of-continuity": {
     "summary": "Things placed on one line are seen as one continuous flow.",
-    "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told."
+    "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told.",
+    "example": {
+      "service": "Netflix",
+      "title": "A half-visible poster that carries the row on"
+    }
   },
   "figure-ground": {
     "summary": "People split a view into what's in front and the ground behind it.",
-    "description": "A gestalt principle: people divide what they see into a figure in front and the ground behind it. Dimming the page behind a modal lifts the dialog forward and makes clear where to look."
+    "description": "A gestalt principle: people divide what they see into a figure in front and the ground behind it. Dimming the page behind a modal lifts the dialog forward and makes clear where to look.",
+    "example": {
+      "service": "Apple iOS",
+      "title": "Dimming the screen behind the share sheet"
+    }
   },
   "law-of-common-fate": {
     "summary": "Things that move together are seen as one group.",
-    "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved."
+    "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved.",
+    "example": {
+      "service": "Apple iOS",
+      "title": "Home Screen icons that jiggle together while editing"
+    }
   },
   "persona": {
     "summary": "A document that turns the goals and frustrations found in research into one person.",

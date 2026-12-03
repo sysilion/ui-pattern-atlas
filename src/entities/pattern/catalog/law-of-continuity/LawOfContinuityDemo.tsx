@@ -1,6 +1,76 @@
-import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptCompare";
+import { useState } from "react";
 
-export function LawOfContinuityDemo() {
+import {
+  ConceptCompare,
+  DiffMark,
+  ExampleCompareTabs,
+} from "@/entities/pattern/catalog/ConceptCompare";
+
+function LawOfContinuityServiceExample() {
+  const [on, setOn] = useState(false);
+
+  return (
+    <div className="grid w-full gap-2.5">
+      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span className="font-semibold text-slate-800">넷플릭스</span>
+          <span>공식 동작을 바탕으로 재구성한 예시</span>
+        </div>
+        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            <button
+              type="button"
+              aria-pressed={!on}
+              onClick={() => setOn(false)}
+              className={`cursor-pointer rounded-md py-1 font-medium ${
+                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+              }`}
+            >
+              딱 맞게 자름
+            </button>
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => setOn(true)}
+              className={`cursor-pointer rounded-md py-1 font-medium ${
+                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+              }`}
+            >
+              반쯤 걸침
+            </button>
+          </div>
+          {on ? (
+            <div className="space-y-1.5">
+              <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
+              <div className="flex gap-1.5 overflow-hidden">
+                <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-rose-400 to-rose-700" />
+                <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-sky-400 to-indigo-700" />
+                <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-amber-300 to-orange-600" />
+                <span className="h-24 w-[29%] shrink-0 rounded bg-linear-to-b from-emerald-300 to-teal-700" />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
+              <div className="grid grid-cols-3 gap-1.5">
+                <span className="h-24 rounded bg-linear-to-b from-rose-400 to-rose-700" />
+                <span className="h-24 rounded bg-linear-to-b from-sky-400 to-indigo-700" />
+                <span className="h-24 rounded bg-linear-to-b from-amber-300 to-orange-600" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <p role="status" className="text-xs text-slate-600">
+        {on
+          ? "잘린 포스터를 따라 시선이 옆으로 이어져 넘겨 보게 돼요"
+          : "줄이 화면 끝에서 딱 끝나 더 있는지 몰라요"}
+      </p>
+    </div>
+  );
+}
+
+function LawOfContinuityCompare() {
   return (
     <ConceptCompare
       tone="compare"
@@ -63,6 +133,17 @@ export function LawOfContinuityDemo() {
           </>
         ),
       }}
+    />
+  );
+}
+
+export function LawOfContinuityDemo() {
+  return (
+    <ExampleCompareTabs
+      name="law-of-continuity"
+      serviceLabel="넷플릭스 예시"
+      serviceDemo={<LawOfContinuityServiceExample />}
+      compareDemo={<LawOfContinuityCompare />}
     />
   );
 }

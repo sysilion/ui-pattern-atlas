@@ -1,5 +1,10 @@
 {
   "origin": "Economists William Adams and Janet Yellen set out bundling as a pricing strategy in their 1976 paper \"Commodity Bundling and the Burden of Monopoly\".",
+  "example": {
+    "commentary": "A burger, side and drink sold at one meal price makes the saving obvious without adding things up, and makes buying the side and drink feel natural.",
+    "sourceLabel": "McDonald's Korea",
+    "sourceUrl": "https://www.mcdonalds.co.kr"
+  },
   "whenToUse": [
     "Letting people pick products or features used together in one go.",
     "Introducing a lesser-known product alongside a popular one.",

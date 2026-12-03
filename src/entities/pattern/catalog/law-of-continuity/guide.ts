@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "막스 베르트하이머(Max Wertheimer)가 1923년 지각의 원리를 다룬 논문에서 '좋은 연속'으로 설명했어요. 게슈탈트 심리학의 핵심 원리 중 하나예요.",
+  example: {
+    commentary:
+      "가로 줄의 마지막 포스터를 화면 끝에 반쯤 걸쳐 두면 시선이 줄을 따라 화면 밖까지 이어져요. 줄이 계속된다는 걸 설명 없이 알려 줘 옆으로 넘겨 보게 돼요.",
+    sourceLabel: "Netflix 고객센터",
+    sourceUrl: "https://help.netflix.com",
+  },
   whenToUse: [
     "단계, 일정, 배송 상태처럼 순서가 있는 정보를 보여 줄 때",
     "가로 목록에서 시선을 다음 항목으로 이끌 때",

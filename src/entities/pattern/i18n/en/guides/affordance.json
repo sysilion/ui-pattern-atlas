@@ -1,5 +1,10 @@
 {
   "origin": "Psychologist James J. Gibson coined it in 1977 for the possibilities for action an environment offers an animal. Don Norman brought it into design in his 1988 book The Design of Everyday Things.",
+  "example": {
+    "commentary": "Adding a round handle to the progress bar tells viewers, without any instructions, that they can grab it and drag to any point. The shape itself shows what the control can do.",
+    "sourceLabel": "YouTube Help",
+    "sourceUrl": "https://support.google.com/youtube"
+  },
   "whenToUse": [
     "Making things that can be pressed or moved, such as buttons, links and drag handles.",
     "Telling what can be pressed from what can't in a flat design.",

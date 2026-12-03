@@ -1,5 +1,10 @@
 {
   "origin": "Robert Cialdini set it out as one of six principles of persuasion in his 1984 book Influence. Dennis Regan's 1971 study, where a small gift made people more willing to help, is often cited.",
+  "example": {
+    "commentary": "Instead of asking for an account first, Duolingo lets people finish a lesson and then suggests a profile to save their progress. Having received something first, they are readier to give back.",
+    "sourceLabel": "Duolingo Help Center",
+    "sourceUrl": "https://support.duolingo.com/hc/"
+  },
   "whenToUse": [
     "Showing value before asking people to sign up or pay.",
     "Building trust with free tools, samples or trials.",
