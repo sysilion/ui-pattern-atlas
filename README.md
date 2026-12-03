@@ -26,16 +26,16 @@ From basic components to complex interaction patterns, it helps developers disco
 
 - **UI Pattern Catalog**: search by name, Korean name, or what the UI looks like ("확인 창", "토글"), or browse by category. Every card loops a preview of the pattern in use.
 - **Interactive Previews**: each pattern page has a live demo you can click, type into, and use with the keyboard, followed by when to use it, when not to, alternatives, and accessibility notes.
-- **Reusable Implementations**: every pattern is one self-contained React + TypeScript + Tailwind CSS file. Copy it into your project; no UI library needed.
+- **Reusable Implementations**: every component pattern is one self-contained React + TypeScript + Tailwind CSS file. Copy it into your project; no UI library needed.
 
 ## Using a pattern
 
-Open a pattern, go to **Implementation**, and copy the component file. It needs only:
+Open a pattern, go to the **Code** tab, and copy the component file. It needs only:
 
 - React 19
 - Tailwind CSS v4 (default palette)
 
-The usage tab next to it shows the demo's source as an example.
+The `Usage` file next to it shows the demo's source as an example.
 
 ## Running locally
 
