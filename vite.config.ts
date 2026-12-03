@@ -5,12 +5,14 @@ import { fileURLToPath, URL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import type { Plugin } from "vite";
+import { runnerImport, type Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 
 // The `@` alias is defined by this file, so it cannot resolve while the config itself loads.
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { localizeIndexHtmlForEnglish } from "./src/app/englishIndexHtml";
+// Types only: the module itself loads at build time through Vite's module runner.
+import type * as SitemapModule from "@/app/sitemap";
 
 /**
  * Emits `en/index.html`, the built page with an English <head>, so link previews of English
@@ -32,6 +34,25 @@ function englishIndexHtml(): Plugin {
         fileName: "en/index.html",
         source: localizeIndexHtmlForEnglish(page.source),
       });
+    },
+  };
+}
+
+/**
+ * Emits `sitemap.xml` with every page in both languages. The list comes from the catalog, which
+ * imports through the `@` alias, so it loads through Vite's module runner with that alias.
+ */
+function sitemap(): Plugin {
+  const src = fileURLToPath(new URL("./src", import.meta.url));
+  return {
+    name: "sitemap",
+    apply: "build",
+    async generateBundle() {
+      const { module } = await runnerImport<typeof SitemapModule>(join(src, "app/sitemap.ts"), {
+        configFile: false,
+        resolve: { alias: { "@": src } },
+      });
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: module.renderSitemap() });
     },
   };
 }
@@ -68,7 +89,7 @@ function thumbnailChunkName(moduleId: string): string | null {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), englishIndexHtml()],
+  plugins: [react(), tailwindcss(), englishIndexHtml(), sitemap()],
   build: {
     rolldownOptions: {
       output: {

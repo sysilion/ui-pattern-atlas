@@ -6,7 +6,7 @@
  * (scripts, styles, theme bootstrap) stays identical.
  */
 
-const SITE_URL = "https://ui-pattern-atlas.pages.dev";
+export const SITE_URL = "https://ui-pattern-atlas.pages.dev";
 
 export const ENGLISH_TITLE = "UI Pattern Atlas · UI pattern dictionary";
 export const ENGLISH_DESCRIPTION =
