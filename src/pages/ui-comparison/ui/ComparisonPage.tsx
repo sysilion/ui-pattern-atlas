@@ -27,6 +27,7 @@ import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { Highlight } from "@/shared/ui/Highlight";
+import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 import { PatternPreview } from "@/widgets/pattern-detail/ui/PatternPreview";
 
@@ -165,23 +166,44 @@ function ComparisonIndex() {
 
 type Breakdowns = Readonly<Record<string, ComparisonBreakdown>>;
 
+type BreakdownsState =
+  | { readonly status: "ready"; readonly breakdowns: Breakdowns }
+  | { readonly status: "loading" | "failed"; readonly breakdowns?: never };
+
 let loadedBreakdowns: Breakdowns | undefined;
 
-/** The Korean breakdowns, loaded once on the first comparison page so the catalog stays small. */
-function useBreakdowns(): Breakdowns | undefined {
-  const [breakdowns, setBreakdowns] = useState(loadedBreakdowns);
+/**
+ * The Korean breakdowns, loaded once on the first comparison page so the catalog stays small.
+ * A failed load is not cached; `retry` starts a new attempt.
+ */
+function useBreakdowns(): BreakdownsState & { readonly retry: () => void } {
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<BreakdownsState>(() =>
+    loadedBreakdowns ? { status: "ready", breakdowns: loadedBreakdowns } : { status: "loading" },
+  );
   useEffect(() => {
-    if (breakdowns) return;
+    if (loadedBreakdowns) return;
     let live = true;
-    void import("@/entities/pattern/catalog/comparisons/comparisonBreakdowns").then((module) => {
-      loadedBreakdowns = module.COMPARISON_BREAKDOWNS;
-      if (live) setBreakdowns(loadedBreakdowns);
-    });
+    import("@/entities/pattern/catalog/comparisons/comparisonBreakdowns").then(
+      (module) => {
+        loadedBreakdowns = module.COMPARISON_BREAKDOWNS;
+        if (live) setState({ status: "ready", breakdowns: loadedBreakdowns });
+      },
+      () => {
+        if (live) setState({ status: "failed" });
+      },
+    );
     return () => {
       live = false;
     };
-  }, [breakdowns]);
-  return breakdowns;
+  }, [attempt]);
+  return {
+    ...state,
+    retry: () => {
+      setState({ status: "loading" });
+      setAttempt((count) => count + 1);
+    },
+  };
 }
 
 const CHECK_PATH =
@@ -311,7 +333,7 @@ function Breakdown({
 function ComparisonDetail({ slug }: { readonly slug: string }) {
   const locale = useLocale();
   const messages = useMessages();
-  const breakdowns = useBreakdowns();
+  const { status, breakdowns, retry } = useBreakdowns();
   const pair = comparisons.find((entry) => comparisonSlug(entry) === slug);
   if (!pair) return <NotFoundView />;
   const demo = COMPARISON_GUIDES[slug];
@@ -341,7 +363,19 @@ function ComparisonDetail({ slug }: { readonly slug: string }) {
           <PatternPreview key={slug} loadPreview={demo.loadPreview} />
         </section>
       ) : null}
-      {breakdown ? <Breakdown pair={pair} breakdown={breakdown} /> : null}
+      {breakdown ? (
+        <Breakdown pair={pair} breakdown={breakdown} />
+      ) : status === "failed" ? (
+        <div
+          role="alert"
+          className="mt-10 flex flex-wrap items-center gap-3 text-body text-graphite"
+        >
+          {messages.detail.guideFailed}
+          <Button onClick={retry}>{messages.detail.retry}</Button>
+        </div>
+      ) : status === "loading" ? (
+        <div aria-busy="true" aria-label={messages.detail.guideLoading} />
+      ) : null}
     </div>
   );
 }
