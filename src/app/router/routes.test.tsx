@@ -668,6 +668,16 @@ describe("roadmap and comparison", () => {
     expect(screen.getByRole("region", { name: "미리보기" })).toBeInTheDocument();
   });
 
+  it("keeps comparison thumbnail cards when searching within comparisons", async () => {
+    renderAt("/?category=ui-comparison&q=토스트");
+    const cards = within(screen.getByRole("list", { name: "비교 가이드" }));
+    expect(cards.getByRole("link", { name: /토스트 \/ 스낵바/ })).toHaveAttribute(
+      "href",
+      "/compare/toast-snackbar",
+    );
+    expect(screen.queryByRole("list", { name: "로드맵과 비교 항목" })).not.toBeInTheDocument();
+  });
+
   it("includes comparison guides and index-only topics in the full index", async () => {
     renderAt("/roadmap");
     const topics = screen.getByRole("combobox", { name: "주제" });
