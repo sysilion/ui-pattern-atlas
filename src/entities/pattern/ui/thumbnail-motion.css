@@ -62642,3 +62642,811 @@
     opacity: 0;
   }
 }
+
+/* Zero-Price Effect: 배송비 500원 → 배송비 무료. */
+.thumb-cc-zero-price-effect-cursor {
+  animation-name: thumb-cc-zero-price-effect-cursor;
+}
+@keyframes thumb-cc-zero-price-effect-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-zero-price-effect-a {
+  animation-name: thumb-cc-zero-price-effect-a;
+}
+@keyframes thumb-cc-zero-price-effect-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-zero-price-effect-sa {
+  animation-name: thumb-cc-zero-price-effect-sa;
+}
+@keyframes thumb-cc-zero-price-effect-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-zero-price-effect-b {
+  animation-name: thumb-cc-zero-price-effect-b;
+}
+@keyframes thumb-cc-zero-price-effect-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-zero-price-effect-sb {
+  animation-name: thumb-cc-zero-price-effect-sb;
+}
+@keyframes thumb-cc-zero-price-effect-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Bundle Pricing: 따로 사기 → 묶음 할인. */
+.thumb-cc-bundle-pricing-cursor {
+  animation-name: thumb-cc-bundle-pricing-cursor;
+}
+@keyframes thumb-cc-bundle-pricing-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-bundle-pricing-a {
+  animation-name: thumb-cc-bundle-pricing-a;
+}
+@keyframes thumb-cc-bundle-pricing-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-bundle-pricing-sa {
+  animation-name: thumb-cc-bundle-pricing-sa;
+}
+@keyframes thumb-cc-bundle-pricing-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-bundle-pricing-b {
+  animation-name: thumb-cc-bundle-pricing-b;
+}
+@keyframes thumb-cc-bundle-pricing-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-bundle-pricing-sb {
+  animation-name: thumb-cc-bundle-pricing-sb;
+}
+@keyframes thumb-cc-bundle-pricing-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Reciprocity: 먼저 요구 → 먼저 주기. */
+.thumb-cc-reciprocity-cursor {
+  animation-name: thumb-cc-reciprocity-cursor;
+}
+@keyframes thumb-cc-reciprocity-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-reciprocity-a {
+  animation-name: thumb-cc-reciprocity-a;
+}
+@keyframes thumb-cc-reciprocity-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-reciprocity-sa {
+  animation-name: thumb-cc-reciprocity-sa;
+}
+@keyframes thumb-cc-reciprocity-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-reciprocity-b {
+  animation-name: thumb-cc-reciprocity-b;
+}
+@keyframes thumb-cc-reciprocity-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-reciprocity-sb {
+  animation-name: thumb-cc-reciprocity-sb;
+}
+@keyframes thumb-cc-reciprocity-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Commitment and Consistency: 큰 목표부터 → 작은 약속부터. */
+.thumb-cc-commitment-consistency-cursor {
+  animation-name: thumb-cc-commitment-consistency-cursor;
+}
+@keyframes thumb-cc-commitment-consistency-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-commitment-consistency-a {
+  animation-name: thumb-cc-commitment-consistency-a;
+}
+@keyframes thumb-cc-commitment-consistency-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-commitment-consistency-sa {
+  animation-name: thumb-cc-commitment-consistency-sa;
+}
+@keyframes thumb-cc-commitment-consistency-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-commitment-consistency-b {
+  animation-name: thumb-cc-commitment-consistency-b;
+}
+@keyframes thumb-cc-commitment-consistency-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-commitment-consistency-sb {
+  animation-name: thumb-cc-commitment-consistency-sb;
+}
+@keyframes thumb-cc-commitment-consistency-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Bait and Switch: 다크 패턴 → 바른 방법. */
+.thumb-dk-bait-and-switch-cursor {
+  animation-name: thumb-dk-bait-and-switch-cursor;
+}
+@keyframes thumb-dk-bait-and-switch-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-dk-bait-and-switch-a {
+  animation-name: thumb-dk-bait-and-switch-a;
+}
+@keyframes thumb-dk-bait-and-switch-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-bait-and-switch-sa {
+  animation-name: thumb-dk-bait-and-switch-sa;
+}
+@keyframes thumb-dk-bait-and-switch-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-bait-and-switch-b {
+  animation-name: thumb-dk-bait-and-switch-b;
+}
+@keyframes thumb-dk-bait-and-switch-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-bait-and-switch-sb {
+  animation-name: thumb-dk-bait-and-switch-sb;
+}
+@keyframes thumb-dk-bait-and-switch-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Trick Question: 다크 패턴 → 바른 방법. */
+.thumb-dk-trick-question-cursor {
+  animation-name: thumb-dk-trick-question-cursor;
+}
+@keyframes thumb-dk-trick-question-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-dk-trick-question-a {
+  animation-name: thumb-dk-trick-question-a;
+}
+@keyframes thumb-dk-trick-question-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-trick-question-sa {
+  animation-name: thumb-dk-trick-question-sa;
+}
+@keyframes thumb-dk-trick-question-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-trick-question-b {
+  animation-name: thumb-dk-trick-question-b;
+}
+@keyframes thumb-dk-trick-question-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-trick-question-sb {
+  animation-name: thumb-dk-trick-question-sb;
+}
+@keyframes thumb-dk-trick-question-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Forced Action: 다크 패턴 → 바른 방법. */
+.thumb-dk-forced-action-cursor {
+  animation-name: thumb-dk-forced-action-cursor;
+}
+@keyframes thumb-dk-forced-action-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-dk-forced-action-a {
+  animation-name: thumb-dk-forced-action-a;
+}
+@keyframes thumb-dk-forced-action-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-forced-action-sa {
+  animation-name: thumb-dk-forced-action-sa;
+}
+@keyframes thumb-dk-forced-action-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-forced-action-b {
+  animation-name: thumb-dk-forced-action-b;
+}
+@keyframes thumb-dk-forced-action-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-forced-action-sb {
+  animation-name: thumb-dk-forced-action-sb;
+}
+@keyframes thumb-dk-forced-action-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Visual Interference: 다크 패턴 → 바른 방법. */
+.thumb-dk-visual-interference-cursor {
+  animation-name: thumb-dk-visual-interference-cursor;
+}
+@keyframes thumb-dk-visual-interference-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-dk-visual-interference-a {
+  animation-name: thumb-dk-visual-interference-a;
+}
+@keyframes thumb-dk-visual-interference-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-visual-interference-sa {
+  animation-name: thumb-dk-visual-interference-sa;
+}
+@keyframes thumb-dk-visual-interference-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-dk-visual-interference-b {
+  animation-name: thumb-dk-visual-interference-b;
+}
+@keyframes thumb-dk-visual-interference-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-visual-interference-sb {
+  animation-name: thumb-dk-visual-interference-sb;
+}
+@keyframes thumb-dk-visual-interference-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}

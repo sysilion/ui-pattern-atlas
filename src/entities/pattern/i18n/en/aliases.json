@@ -937,5 +937,61 @@
     "what you missed",
     "welcome back card",
     "catch up"
+  ],
+  "zero-price-effect": [
+    "zero price effect",
+    "free shipping",
+    "power of free",
+    "free offer",
+    "price of zero"
+  ],
+  "bundle-pricing": [
+    "bundle discount",
+    "product bundle",
+    "set price",
+    "package pricing",
+    "buy together"
+  ],
+  "reciprocity": [
+    "reciprocity principle",
+    "give first",
+    "reciprocation",
+    "return the favour",
+    "free value first"
+  ],
+  "commitment-consistency": [
+    "foot in the door",
+    "commitment",
+    "consistency principle",
+    "small commitments",
+    "incremental asks"
+  ],
+  "bait-and-switch": [
+    "bait advertising",
+    "bait and switch",
+    "switch tactic",
+    "lure pricing",
+    "misleading offer"
+  ],
+  "trick-question": [
+    "double negative",
+    "confusing opt-out",
+    "trick question",
+    "misleading checkbox",
+    "tricky wording"
+  ],
+  "forced-action": [
+    "forced registration",
+    "app install wall",
+    "forced action",
+    "registration wall",
+    "permission wall"
+  ],
+  "visual-interference": [
+    "interface interference",
+    "hidden decline",
+    "faint opt-out",
+    "misdirection",
+    "small print"
   ]
 }

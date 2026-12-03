@@ -2398,5 +2398,37 @@
   "welcome-back": {
     "summary": "Shows someone back after a while what changed and what they were in the middle of.",
     "description": "A card for someone returning after some time away. It lists in two or three lines what changed for them meanwhile, with a button to pick up the one thing they left unfinished and a button to close the card."
+  },
+  "zero-price-effect": {
+    "summary": "Zero pulls far harder than a few won.",
+    "description": "Once a price hits zero, people decide much more easily than when a small amount is left. Even with the same total, folding the shipping fee into the price and saying \"free shipping\" gets chosen more often."
+  },
+  "bundle-pricing": {
+    "summary": "Selling things used together at one price makes them easier to choose than one by one.",
+    "description": "A pricing approach that groups products or features used together under one price. People don't have to add things up one by one and see the saving at once, so they decide faster than when buying separately."
+  },
+  "reciprocity": {
+    "summary": "People who receive something first want to give back.",
+    "description": "The tendency to want to return what we've been given. Showing something useful before asking people to sign up or pay makes them more likely to say yes."
+  },
+  "commitment-consistency": {
+    "summary": "People who keep a small promise try to keep the next one too.",
+    "description": "The tendency to stick with what we've promised or decided for ourselves. Asking for a small commitment first and growing it once kept lasts longer than offering a big goal all at once."
+  },
+  "bait-and-switch": {
+    "summary": "Offering something other than what was advertised.",
+    "description": "A dark pattern that draws people in with a low price or a promised result and then pushes a different product or action. The fair way is to say plainly that an item is sold out or a condition changed, and let people choose an alternative themselves."
+  },
+  "trick-question": {
+    "summary": "Wording that confuses people into a choice they didn't want.",
+    "description": "A dark pattern that stacks negatives or changes what a tick means from item to item, so a quick read leads to the unwanted option. The fair way is to describe what happens when the box is ticked in one plain, positive sentence and leave it off by default."
+  },
+  "forced-action": {
+    "summary": "Making people do something unrelated before they can do what they came for.",
+    "description": "A dark pattern that blocks the content or feature people wanted and only opens it after an unrelated step such as signing up, installing an app or granting a permission. The fair way is to let people do what they came for first and offer extra steps as a choice."
+  },
+  "visual-interference": {
+    "summary": "Hiding the way to decline, or key terms, in faint small print.",
+    "description": "A dark pattern that makes the wanted choice big and bright and the way to decline, or an unfavourable term, faint and small so it's easy to miss. The fair way is to highlight a recommendation if you like but keep the other choice clearly visible as a button of the same shape."
   }
 }

@@ -565,6 +565,14 @@ import { staySearchBarPattern } from "@/entities/pattern/catalog/stay-search-bar
 import { bookingConfirmationPattern } from "@/entities/pattern/catalog/booking-confirmation/pattern";
 import { pauseSubscriptionPattern } from "@/entities/pattern/catalog/pause-subscription/pattern";
 import { welcomeBackPattern } from "@/entities/pattern/catalog/welcome-back/pattern";
+import { zeroPriceEffectPattern } from "@/entities/pattern/catalog/zero-price-effect/pattern";
+import { bundlePricingPattern } from "@/entities/pattern/catalog/bundle-pricing/pattern";
+import { reciprocityPattern } from "@/entities/pattern/catalog/reciprocity/pattern";
+import { commitmentConsistencyPattern } from "@/entities/pattern/catalog/commitment-consistency/pattern";
+import { baitAndSwitchPattern } from "@/entities/pattern/catalog/bait-and-switch/pattern";
+import { trickQuestionPattern } from "@/entities/pattern/catalog/trick-question/pattern";
+import { forcedActionPattern } from "@/entities/pattern/catalog/forced-action/pattern";
+import { visualInterferencePattern } from "@/entities/pattern/catalog/visual-interference/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1132,6 +1140,14 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   bookingConfirmationPattern,
   pauseSubscriptionPattern,
   welcomeBackPattern,
+  zeroPriceEffectPattern,
+  bundlePricingPattern,
+  reciprocityPattern,
+  commitmentConsistencyPattern,
+  baitAndSwitchPattern,
+  trickQuestionPattern,
+  forcedActionPattern,
+  visualInterferencePattern,
 ];
 
 const categoryOrder = new Map<string, number>(
