@@ -7,7 +7,7 @@ const RATIOS = { tight: 1.1, fit: 1.25, wide: 1.6 };
 /** Same three lines as TypeScaleDemo: the sizes move together, then apart. */
 export function TypeScaleThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-type-scale" labels={LABELS} note={NOTE}>
       {(size) => (
         <div className="grid w-[120px] gap-[3px] whitespace-nowrap">
           <p className="font-bold" style={{ fontSize: 7 * RATIOS[size] ** 2, lineHeight: 1.3 }}>

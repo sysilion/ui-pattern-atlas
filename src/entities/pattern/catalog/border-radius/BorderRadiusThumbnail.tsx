@@ -11,7 +11,7 @@ const RADII = { tight: [0, 0], fit: [6, 3], wide: [15, 12] } as const;
 /** Same card as BorderRadiusDemo: square corners, then very round ones. */
 export function BorderRadiusThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-border-radius" labels={LABELS} note={NOTE}>
       {(size) => (
         <div
           className="grid w-[84px] gap-[3px] border border-slate-200 bg-white p-[3px]"

@@ -6,7 +6,7 @@ const SIZES = { tight: -0.12, fit: -0.02, wide: 0.4 };
 /** Same heading as LetterSpacingDemo: the letters move together, then apart. */
 export function LetterSpacingThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-letter-spacing" note={NOTE}>
       {(size) => (
         <div className="text-center whitespace-nowrap">
           <p className="text-[18px] font-bold" style={{ letterSpacing: `${SIZES[size]}em` }}>

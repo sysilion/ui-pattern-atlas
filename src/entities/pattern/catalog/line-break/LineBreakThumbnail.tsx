@@ -15,7 +15,7 @@ const BREAKS = {
 /** Same heading as LineBreakDemo: broken mid-word, then at words in even lines. */
 export function LineBreakThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-line-break" labels={LABELS} note={NOTE}>
       {(size) => (
         <p
           className="w-[111.6px] rounded-[6px] bg-white p-[7.2px] text-[9px] leading-[14.4px] font-bold"

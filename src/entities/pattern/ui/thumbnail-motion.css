@@ -67039,3 +67039,241 @@
   --thumb-loop: 6.3s;
   --thumb-delay: 0.5s;
 }
+
+/* Design style tab thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
+.thumb-t-brutalism {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-claymorphism {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-flat-design {
+  --thumb-loop: 5.96s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-glassmorphism {
+  --thumb-loop: 7.24s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-liquid-glass {
+  --thumb-loop: 6.12s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-material-design {
+  --thumb-loop: 7.08s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-minimalism {
+  --thumb-loop: 6.28s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-neo-brutalism {
+  --thumb-loop: 6.92s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-neumorphism {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-skeuomorphism {
+  --thumb-loop: 6.76s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-three-d-icon {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-aspect-ratio {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-border-radius {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-breakpoints {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-color-contrast {
+  --thumb-loop: 5s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-elevation {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-focus-indicator {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-font-weight {
+  --thumb-loop: 5.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-icon-size-stroke {
+  --thumb-loop: 6.12s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-interaction-states {
+  --thumb-loop: 7.08s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-line-break {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-motion-duration {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-semantic-color {
+  --thumb-loop: 6.76s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-text-alignment {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-type-scale {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-container-width {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-gutter {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-letter-spacing {
+  --thumb-loop: 5.03s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-line-height {
+  --thumb-loop: 5.97s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-margin {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-padding {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-section-spacing {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-acid-graphic {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-art-deco {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-bauhaus {
+  --thumb-loop: 5.86s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-blackletter {
+  --thumb-loop: 7.34s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-brutalist-typography {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-chrome-typography {
+  --thumb-loop: 7.28s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-chunky {
+  --thumb-loop: 5.98s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-comic-pop-art {
+  --thumb-loop: 7.22s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-cutout-collage {
+  --thumb-loop: 6.05s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-editorial-typography {
+  --thumb-loop: 7.15s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-emboss {
+  --thumb-loop: 6.11s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-glitch {
+  --thumb-loop: 7.09s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-gradient-typography {
+  --thumb-loop: 6.17s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-graffiti {
+  --thumb-loop: 7.03s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-hand-lettering {
+  --thumb-loop: 6.23s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-inflated-three-d {
+  --thumb-loop: 6.97s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-kinetic-typography {
+  --thumb-loop: 6.29s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-minimal-typography {
+  --thumb-loop: 6.91s;
+  --thumb-delay: 0.65s;
+}
+.thumb-t-monospace {
+  --thumb-loop: 6.35s;
+  --thumb-delay: 0s;
+}
+.thumb-t-neo-brutalist-typography {
+  --thumb-loop: 6.85s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-neon-sign {
+  --thumb-loop: 6.42s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-outline {
+  --thumb-loop: 6.78s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-pixel-typography {
+  --thumb-loop: 6.48s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-retro-groovy {
+  --thumb-loop: 6.72s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-stencil {
+  --thumb-loop: 6.54s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-swiss-style {
+  --thumb-loop: 6.66s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-three-d-extrude {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.15s;
+}

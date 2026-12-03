@@ -7,7 +7,7 @@ const WEIGHTS = { tight: [400, 400], fit: [700, 400], wide: [700, 700] } as cons
 /** Same notice as FontWeightDemo: nothing bold, then everything bold. */
 export function FontWeightThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-font-weight" labels={LABELS} note={NOTE}>
       {(size) => (
         <div className="grid w-[132px] gap-[4px] rounded-[6px] bg-white p-[9px] whitespace-nowrap">
           <p className="text-[10px]" style={{ fontWeight: WEIGHTS[size][0] }}>

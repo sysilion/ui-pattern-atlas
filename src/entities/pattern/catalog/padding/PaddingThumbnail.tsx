@@ -6,7 +6,7 @@ const SIZES = { tight: 2, fit: 7, wide: 14 };
 /** Same notice as PaddingDemo: the blue band between the edge and the text grows. */
 export function PaddingThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-padding" note={NOTE}>
       {(size) => (
         <div className="rounded-[6px] bg-blue-200" style={{ padding: SIZES[size] }}>
           <div className="rounded-[2px] bg-white">

@@ -11,7 +11,7 @@ const RATIOS = { tight: "3 / 4", fit: "1", wide: "16 / 9" };
 /** Same photo as AspectRatioDemo: cropped tall, then shown wide. */
 export function AspectRatioThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-aspect-ratio" labels={LABELS} note={NOTE}>
       {(size) => (
         <div
           className="h-[60px] overflow-hidden rounded-[5px] bg-sky-100"
