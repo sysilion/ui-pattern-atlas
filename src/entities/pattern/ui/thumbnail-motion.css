@@ -11,6 +11,7 @@
 
 .thumb-anim {
   animation-duration: var(--thumb-loop, 5.2s);
+  animation-delay: var(--thumb-delay, 0s);
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -44269,67 +44270,6 @@
   }
 }
 
-.thumb-ux-millers-cursor {
-  animation-name: thumb-ux-millers-cursor;
-}
-.thumb-ux-millers-a {
-  animation-name: thumb-ux-millers-a;
-}
-.thumb-ux-millers-b {
-  animation-name: thumb-ux-millers-b;
-}
-@keyframes thumb-ux-millers-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  14%,
-  20% {
-    transform: translate(122px, 92px);
-  }
-  34% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  40%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-@keyframes thumb-ux-millers-a {
-  0%,
-  19% {
-    opacity: 1;
-  }
-  21%,
-  96% {
-    opacity: 0;
-  }
-  98%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-ux-millers-b {
-  0%,
-  19% {
-    opacity: 0;
-  }
-  21%,
-  96% {
-    opacity: 1;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-
 .thumb-ux-doherty-cursor {
   animation-name: thumb-ux-doherty-cursor;
 }
@@ -44377,67 +44317,6 @@
   }
 }
 @keyframes thumb-ux-doherty-b {
-  0%,
-  19% {
-    opacity: 0;
-  }
-  21%,
-  96% {
-    opacity: 1;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.thumb-ux-teslers-cursor {
-  animation-name: thumb-ux-teslers-cursor;
-}
-.thumb-ux-teslers-a {
-  animation-name: thumb-ux-teslers-a;
-}
-.thumb-ux-teslers-b {
-  animation-name: thumb-ux-teslers-b;
-}
-@keyframes thumb-ux-teslers-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  14%,
-  20% {
-    transform: translate(122px, 92px);
-  }
-  34% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  40%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-@keyframes thumb-ux-teslers-a {
-  0%,
-  19% {
-    opacity: 1;
-  }
-  21%,
-  96% {
-    opacity: 0;
-  }
-  98%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-ux-teslers-b {
   0%,
   19% {
     opacity: 0;
@@ -64677,6 +64556,7 @@
 /* 유튜브 example for affordance: switch, then the key action (6.4s loop). */
 .thumb-sx-aff {
   --thumb-loop: 6.4s;
+  --thumb-delay: 0.45s;
 }
 .thumb-sx-aff-off {
   animation-name: thumb-sx-aff-off;
@@ -64831,6 +64711,7 @@
 /* 인스타그램 example for signifier: switch, then the key action (7.0s loop). */
 .thumb-sx-sig {
   --thumb-loop: 7s;
+  --thumb-delay: 0.15s;
 }
 .thumb-sx-sig-off {
   animation-name: thumb-sx-sig-off;
@@ -64953,6 +64834,7 @@
 /* 스포티파이 example for mapping: switch, then the key action (6.8s loop). */
 .thumb-sx-map {
   --thumb-loop: 6.8s;
+  --thumb-delay: 0s;
 }
 .thumb-sx-map-off {
   animation-name: thumb-sx-map-off;
@@ -65081,6 +64963,7 @@
 /* 에어비앤비 example for constraints: switch, then the key action (7.6s loop). */
 .thumb-sx-con {
   --thumb-loop: 7.6s;
+  --thumb-delay: 0.1s;
 }
 .thumb-sx-con-off {
   animation-name: thumb-sx-con-off;
@@ -65218,6 +65101,7 @@
 /* 지메일 example for nielsen-heuristics: switch, then the key action (6.0s loop). */
 .thumb-sx-nie {
   --thumb-loop: 6s;
+  --thumb-delay: 0.2s;
 }
 .thumb-sx-nie-off {
   animation-name: thumb-sx-nie-off;
@@ -65340,6 +65224,7 @@
 /* 토스 example for cognitive-load: switch, then the key action (7.8s loop). */
 .thumb-sx-cog {
   --thumb-loop: 7.8s;
+  --thumb-delay: 0.7s;
 }
 .thumb-sx-cog-off {
   animation-name: thumb-sx-cog-off;
@@ -65459,6 +65344,7 @@
 /* 애플 피트니스 example for law-of-closure: switch, then the key action (6.6s loop). */
 .thumb-sx-clo {
   --thumb-loop: 6.6s;
+  --thumb-delay: 0.35s;
 }
 .thumb-sx-clo-off {
   animation-name: thumb-sx-clo-off;
@@ -65581,6 +65467,7 @@
 /* 넷플릭스 example for law-of-continuity: switch, then the key action (7.2s loop). */
 .thumb-sx-cnt {
   --thumb-loop: 7.2s;
+  --thumb-delay: 0.5s;
 }
 .thumb-sx-cnt-off {
   animation-name: thumb-sx-cnt-off;
@@ -65699,6 +65586,7 @@
 /* 애플 iOS example for figure-ground: switch, then the key action (8.2s loop). */
 .thumb-sx-fig {
   --thumb-loop: 8.2s;
+  --thumb-delay: 0.3s;
 }
 .thumb-sx-fig-off {
   animation-name: thumb-sx-fig-off;
@@ -65840,6 +65728,7 @@
 /* 애플 iOS example for law-of-common-fate: switch, then the key action (6.2s loop). */
 .thumb-sx-fat {
   --thumb-loop: 6.2s;
+  --thumb-delay: 0.9s;
 }
 .thumb-sx-fat-off {
   animation-name: thumb-sx-fat-off;
@@ -65962,6 +65851,7 @@
 /* 듀오링고 example for reciprocity: switch, then the key action (7.4s loop). */
 .thumb-sx-rec {
   --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
 }
 .thumb-sx-rec-off {
   animation-name: thumb-sx-rec-off;
@@ -66081,6 +65971,7 @@
 /* 카카오뱅크 example for commitment-consistency: switch, then the key action (6.9s loop). */
 .thumb-sx-com {
   --thumb-loop: 6.9s;
+  --thumb-delay: 0s;
 }
 .thumb-sx-com-off {
   animation-name: thumb-sx-com-off;
@@ -66203,6 +66094,7 @@
 /* 아마존 example for zero-price-effect: switch, then the key action (7.0s loop). */
 .thumb-sx-zer {
   --thumb-loop: 7s;
+  --thumb-delay: 0.55s;
 }
 .thumb-sx-zer-off {
   animation-name: thumb-sx-zer-off;
@@ -66325,6 +66217,7 @@
 /* 맥도날드 example for bundle-pricing: switch, then the key action (6.5s loop). */
 .thumb-sx-bun {
   --thumb-loop: 6.5s;
+  --thumb-delay: 0.45s;
 }
 .thumb-sx-bun-off {
   animation-name: thumb-sx-bun-off;
@@ -66442,4 +66335,707 @@
     opacity: 0;
     transform: translate(90px, 85px);
   }
+}
+
+/* 스트라이프 example for millers-law: switch, then the key action. */
+.thumb-sx-mil {
+  --thumb-loop: 7.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-sx-mil-off {
+  animation-name: thumb-sx-mil-off;
+}
+@keyframes thumb-sx-mil-off {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  18%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-mil-on {
+  animation-name: thumb-sx-mil-on;
+}
+@keyframes thumb-sx-mil-on {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-a {
+  animation-name: thumb-sx-mil-a;
+}
+@keyframes thumb-sx-mil-a {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  38% {
+    opacity: 1;
+  }
+  39%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-s1 {
+  animation-name: thumb-sx-mil-s1;
+}
+@keyframes thumb-sx-mil-s1 {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  39%,
+  46% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-s2 {
+  animation-name: thumb-sx-mil-s2;
+}
+@keyframes thumb-sx-mil-s2 {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  47%,
+  54% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-s3 {
+  animation-name: thumb-sx-mil-s3;
+}
+@keyframes thumb-sx-mil-s3 {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  55%,
+  62% {
+    opacity: 1;
+  }
+  63%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-s4 {
+  animation-name: thumb-sx-mil-s4;
+}
+@keyframes thumb-sx-mil-s4 {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  63%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-mil-cursor {
+  animation-name: thumb-sx-mil-cursor;
+}
+@keyframes thumb-sx-mil-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  30% {
+    transform: translate(62px, 62px) scale(1);
+  }
+  32% {
+    transform: translate(62px, 62px) scale(1);
+  }
+  34% {
+    transform: translate(62px, 62px) scale(0.75);
+  }
+  36% {
+    transform: translate(62px, 62px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(62px, 62px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(62px, 62px);
+  }
+}
+/* 우버 example for teslers-law: switch, then the key action. */
+.thumb-sx-tes {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.6s;
+}
+.thumb-sx-tes-off {
+  animation-name: thumb-sx-tes-off;
+}
+@keyframes thumb-sx-tes-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-tes-on {
+  animation-name: thumb-sx-tes-on;
+}
+@keyframes thumb-sx-tes-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-tes-a {
+  animation-name: thumb-sx-tes-a;
+}
+@keyframes thumb-sx-tes-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  52% {
+    opacity: 1;
+  }
+  53%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-tes-s1 {
+  animation-name: thumb-sx-tes-s1;
+}
+@keyframes thumb-sx-tes-s1 {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  53%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-tes-cursor {
+  animation-name: thumb-sx-tes-cursor;
+}
+@keyframes thumb-sx-tes-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  42% {
+    transform: translate(32px, 79px) scale(1);
+  }
+  48% {
+    transform: translate(32px, 79px) scale(1);
+  }
+  50% {
+    transform: translate(32px, 79px) scale(0.75);
+  }
+  52% {
+    transform: translate(32px, 79px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(32px, 79px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(32px, 79px);
+  }
+}
+/* 당근 example for parkinsons-law: switch, then the key action. */
+.thumb-sx-par {
+  --thumb-loop: 7.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-sx-par-off {
+  animation-name: thumb-sx-par-off;
+}
+@keyframes thumb-sx-par-off {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  16%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-par-on {
+  animation-name: thumb-sx-par-on;
+}
+@keyframes thumb-sx-par-on {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  16%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-par-a {
+  animation-name: thumb-sx-par-a;
+}
+@keyframes thumb-sx-par-a {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  16%,
+  36% {
+    opacity: 1;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-par-s1 {
+  animation-name: thumb-sx-par-s1;
+}
+@keyframes thumb-sx-par-s1 {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  37%,
+  42% {
+    opacity: 1;
+  }
+  43%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-par-s2 {
+  animation-name: thumb-sx-par-s2;
+}
+@keyframes thumb-sx-par-s2 {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  43%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-par-s3 {
+  animation-name: thumb-sx-par-s3;
+}
+@keyframes thumb-sx-par-s3 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  61%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-par-cursor {
+  animation-name: thumb-sx-par-cursor;
+}
+@keyframes thumb-sx-par-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  12% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  26% {
+    transform: translate(65px, 77px) scale(1);
+  }
+  28% {
+    transform: translate(65px, 77px) scale(1);
+  }
+  30% {
+    transform: translate(65px, 77px) scale(0.75);
+  }
+  32% {
+    transform: translate(65px, 77px) scale(1);
+  }
+  44% {
+    transform: translate(65px, 77px) scale(1);
+  }
+  52% {
+    transform: translate(140px, 77px) scale(1);
+  }
+  56% {
+    transform: translate(140px, 77px) scale(1);
+  }
+  58% {
+    transform: translate(140px, 77px) scale(0.75);
+  }
+  60% {
+    transform: translate(140px, 77px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(140px, 77px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(140px, 77px);
+  }
+}
+
+/* UX psychology thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
+.thumb-t-bandwagon-effect {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-default-effect {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-framing-effect {
+  --thumb-loop: 5.3s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-halo-effect {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-loss-aversion {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-scarcity {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-social-proof {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-status-quo-bias {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-bait-and-switch {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0s;
+}
+.thumb-t-confirmshaming {
+  --thumb-loop: 5.9s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-disguised-ads {
+  --thumb-loop: 6.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-fake-scarcity {
+  --thumb-loop: 6.1s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-fake-urgency {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-forced-action {
+  --thumb-loop: 6.3s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-forced-continuity {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-hidden-costs {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-nagging {
+  --thumb-loop: 7.2s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-pre-checked-opt-in {
+  --thumb-loop: 6.5s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-roach-motel {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-sneak-into-basket {
+  --thumb-loop: 6.9s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-trick-question {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-visual-interference {
+  --thumb-loop: 6.7s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-endowment-effect {
+  --thumb-loop: 5s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-goal-gradient-effect {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-ikea-effect {
+  --thumb-loop: 5.3s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-sunk-cost-effect {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-variable-reward {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-anchoring {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-compromise-effect {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-decoy-effect {
+  --thumb-loop: 5.9s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-left-digit-effect {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-aesthetic-usability-effect {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-choice-overload {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-doherty-threshold {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-fitts-law {
+  --thumb-loop: 5.9s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-hicks-law {
+  --thumb-loop: 6.8s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-jakobs-law {
+  --thumb-loop: 5.3s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-law-of-common-region {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-law-of-proximity {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-law-of-similarity {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-peak-end-rule {
+  --thumb-loop: 6.1s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-postels-law {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-progressive-disclosure {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-serial-position-effect {
+  --thumb-loop: 5.1s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-von-restorff-effect {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-zeigarnik-effect {
+  --thumb-loop: 6.3s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-ab-test {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-behavioral-heatmap {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-card-sorting {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-diary-study {
+  --thumb-loop: 5.3s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-first-click-test {
+  --thumb-loop: 5.9s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-funnel-analysis {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-heuristic-evaluation {
+  --thumb-loop: 6.8s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-jobs-to-be-done {
+  --thumb-loop: 6.1s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-persona {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-survey {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-tree-testing {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-usability-test {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-user-interview {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-user-journey-map {
+  --thumb-loop: 6.3s;
+  --thumb-delay: 0.5s;
 }

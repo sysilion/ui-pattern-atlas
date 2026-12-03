@@ -11,9 +11,12 @@ import { FigureGroundDemo } from "@/entities/pattern/catalog/figure-ground/Figur
 import { LawOfClosureDemo } from "@/entities/pattern/catalog/law-of-closure/LawOfClosureDemo";
 import { LawOfCommonFateDemo } from "@/entities/pattern/catalog/law-of-common-fate/LawOfCommonFateDemo";
 import { MappingDemo } from "@/entities/pattern/catalog/mapping/MappingDemo";
+import { MillersLawDemo } from "@/entities/pattern/catalog/millers-law/MillersLawDemo";
 import { NielsenHeuristicsDemo } from "@/entities/pattern/catalog/nielsen-heuristics/NielsenHeuristicsDemo";
+import { ParkinsonsLawDemo } from "@/entities/pattern/catalog/parkinsons-law/ParkinsonsLawDemo";
 import { ReciprocityDemo } from "@/entities/pattern/catalog/reciprocity/ReciprocityDemo";
 import { SignifierDemo } from "@/entities/pattern/catalog/signifier/SignifierDemo";
+import { TeslersLawDemo } from "@/entities/pattern/catalog/teslers-law/TeslersLawDemo";
 import { ZeroPriceEffectDemo } from "@/entities/pattern/catalog/zero-price-effect/ZeroPriceEffectDemo";
 
 async function switchTo(label: string) {
@@ -114,5 +117,31 @@ describe("concept service examples", () => {
     await switchTo("세트 묶음");
     await userEvent.click(screen.getByRole("button", { name: "세트로 담기" }));
     expect(screen.getByText("단품보다 2,100원 아꼈어요")).toBeInTheDocument();
+  });
+
+  it("groups a Stripe card number in fours as it is typed", async () => {
+    render(<MillersLawDemo />);
+    await switchTo("4자리씩 묶기");
+    const field = screen.getByRole("textbox", { name: "카드 번호" });
+    await userEvent.type(field, "42424242");
+    expect(field).toHaveValue("4242 4242");
+    expect(screen.getByRole("status")).toHaveTextContent("입력하는 대로 4자리마다 띄어 써 줘요");
+  });
+
+  it("calls an Uber by picking only the destination", async () => {
+    render(<TeslersLawDemo />);
+    await switchTo("자동 감지");
+    await userEvent.click(screen.getByRole("button", { name: "성수역" }));
+    expect(screen.getByText("우버 X 호출 중 · 4분 뒤 도착")).toBeInTheDocument();
+  });
+
+  it("posts a Karrot listing with only a title", async () => {
+    render(<ParkinsonsLawDemo />);
+    await switchTo("기본값 자동 채움");
+    const post = screen.getByRole("button", { name: "등록하기" });
+    expect(post).toBeDisabled();
+    await userEvent.type(screen.getByRole("textbox", { name: "제목" }), "원목 의자 팝니다");
+    await userEvent.click(post);
+    expect(screen.getByText("원목 의자 팝니다 · 등록 완료")).toBeInTheDocument();
   });
 });

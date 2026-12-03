@@ -19,42 +19,44 @@ const VERSIONS = [
 export function SurveyThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
-          <span className="thumb-anim thumb-ux-survey-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
-          <span className="relative h-[11px] flex-1 leading-[11px]">한 문항</span>
-          <span className="relative h-[11px] flex-1 leading-[11px]">나눈 문항</span>
-        </p>
-        <p className="mt-[3px] text-[5px] text-slate-500">응답 320명</p>
-        {VERSIONS.map(([questions, note], index) => (
-          <div
-            key={note}
-            className={`thumb-anim thumb-ux-survey-${index === 0 ? "a" : "b"} absolute inset-x-[8px] top-[30px]`}
-            style={index === 0 ? undefined : { opacity: 0 }}
-          >
-            {questions.map(([text, shares]) => (
-              <div key={text} className="mt-[3px]">
-                <p>{text}</p>
-                <p className="mt-[2px] flex h-[5px] gap-[1px]">
-                  {shares.map((share, tone) => (
-                    <span
-                      key={tone}
-                      className={`first:rounded-l-[2px] last:rounded-r-[2px] ${TONES[tone]}`}
-                      style={{ flexGrow: share, flexBasis: 0 }}
-                    />
-                  ))}
-                </p>
-                <p className="mt-[1px] flex justify-between text-[5px] text-slate-500">
-                  <span>아니다 {shares[0] + shares[1]}%</span>
-                  <span>그렇다 {shares[3] + shares[4]}%</span>
-                </p>
-              </div>
-            ))}
-            <p className="mt-[3px] text-[5px] text-slate-600">{note}</p>
-          </div>
-        ))}
+      <div className="thumb-t-survey contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
+            <span className="thumb-anim thumb-ux-survey-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
+            <span className="relative h-[11px] flex-1 leading-[11px]">한 문항</span>
+            <span className="relative h-[11px] flex-1 leading-[11px]">나눈 문항</span>
+          </p>
+          <p className="mt-[3px] text-[5px] text-slate-500">응답 320명</p>
+          {VERSIONS.map(([questions, note], index) => (
+            <div
+              key={note}
+              className={`thumb-anim thumb-ux-survey-${index === 0 ? "a" : "b"} absolute inset-x-[8px] top-[30px]`}
+              style={index === 0 ? undefined : { opacity: 0 }}
+            >
+              {questions.map(([text, shares]) => (
+                <div key={text} className="mt-[3px]">
+                  <p>{text}</p>
+                  <p className="mt-[2px] flex h-[5px] gap-[1px]">
+                    {shares.map((share, tone) => (
+                      <span
+                        key={tone}
+                        className={`first:rounded-l-[2px] last:rounded-r-[2px] ${TONES[tone]}`}
+                        style={{ flexGrow: share, flexBasis: 0 }}
+                      />
+                    ))}
+                  </p>
+                  <p className="mt-[1px] flex justify-between text-[5px] text-slate-500">
+                    <span>아니다 {shares[0] + shares[1]}%</span>
+                    <span>그렇다 {shares[3] + shares[4]}%</span>
+                  </p>
+                </div>
+              ))}
+              <p className="mt-[3px] text-[5px] text-slate-600">{note}</p>
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-ux-survey-cursor" />
       </div>
-      <ThumbCursor motion="thumb-ux-survey-cursor" />
     </ThumbStage>
   );
 }
