@@ -583,6 +583,17 @@ import { lawOfClosurePattern } from "@/entities/pattern/catalog/law-of-closure/p
 import { lawOfContinuityPattern } from "@/entities/pattern/catalog/law-of-continuity/pattern";
 import { figureGroundPattern } from "@/entities/pattern/catalog/figure-ground/pattern";
 import { lawOfCommonFatePattern } from "@/entities/pattern/catalog/law-of-common-fate/pattern";
+import { personaPattern } from "@/entities/pattern/catalog/persona/pattern";
+import { userJourneyMapPattern } from "@/entities/pattern/catalog/user-journey-map/pattern";
+import { jobsToBeDonePattern } from "@/entities/pattern/catalog/jobs-to-be-done/pattern";
+import { heuristicEvaluationPattern } from "@/entities/pattern/catalog/heuristic-evaluation/pattern";
+import { firstClickTestPattern } from "@/entities/pattern/catalog/first-click-test/pattern";
+import { interactionStatesPattern } from "@/entities/pattern/catalog/interaction-states/pattern";
+import { focusIndicatorPattern } from "@/entities/pattern/catalog/focus-indicator/pattern";
+import { semanticColorPattern } from "@/entities/pattern/catalog/semantic-color/pattern";
+import { iconSizeStrokePattern } from "@/entities/pattern/catalog/icon-size-stroke/pattern";
+import { breakpointsPattern } from "@/entities/pattern/catalog/breakpoints/pattern";
+import { motionDurationPattern } from "@/entities/pattern/catalog/motion-duration/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1168,6 +1179,17 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   lawOfContinuityPattern,
   figureGroundPattern,
   lawOfCommonFatePattern,
+  personaPattern,
+  userJourneyMapPattern,
+  jobsToBeDonePattern,
+  heuristicEvaluationPattern,
+  firstClickTestPattern,
+  interactionStatesPattern,
+  focusIndicatorPattern,
+  semanticColorPattern,
+  iconSizeStrokePattern,
+  breakpointsPattern,
+  motionDurationPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

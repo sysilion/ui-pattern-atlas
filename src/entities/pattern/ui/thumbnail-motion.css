@@ -64460,3 +64460,1114 @@
     opacity: 0;
   }
 }
+
+/* Persona: 인구통계만 → 목표와 불편. */
+.thumb-cc-persona-cursor {
+  animation-name: thumb-cc-persona-cursor;
+}
+@keyframes thumb-cc-persona-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-persona-a {
+  animation-name: thumb-cc-persona-a;
+}
+@keyframes thumb-cc-persona-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-persona-sa {
+  animation-name: thumb-cc-persona-sa;
+}
+@keyframes thumb-cc-persona-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-persona-b {
+  animation-name: thumb-cc-persona-b;
+}
+@keyframes thumb-cc-persona-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-persona-sb {
+  animation-name: thumb-cc-persona-sb;
+}
+@keyframes thumb-cc-persona-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* User Journey Map: 화면 순서만 → 느낌과 불편. */
+.thumb-cc-user-journey-map-cursor {
+  animation-name: thumb-cc-user-journey-map-cursor;
+}
+@keyframes thumb-cc-user-journey-map-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-user-journey-map-a {
+  animation-name: thumb-cc-user-journey-map-a;
+}
+@keyframes thumb-cc-user-journey-map-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-user-journey-map-sa {
+  animation-name: thumb-cc-user-journey-map-sa;
+}
+@keyframes thumb-cc-user-journey-map-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-user-journey-map-b {
+  animation-name: thumb-cc-user-journey-map-b;
+}
+@keyframes thumb-cc-user-journey-map-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-user-journey-map-sb {
+  animation-name: thumb-cc-user-journey-map-sb;
+}
+@keyframes thumb-cc-user-journey-map-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Jobs to Be Done: 기능 요청 → 해결할 일. */
+.thumb-cc-jobs-to-be-done-cursor {
+  animation-name: thumb-cc-jobs-to-be-done-cursor;
+}
+@keyframes thumb-cc-jobs-to-be-done-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-jobs-to-be-done-a {
+  animation-name: thumb-cc-jobs-to-be-done-a;
+}
+@keyframes thumb-cc-jobs-to-be-done-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-jobs-to-be-done-sa {
+  animation-name: thumb-cc-jobs-to-be-done-sa;
+}
+@keyframes thumb-cc-jobs-to-be-done-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-jobs-to-be-done-b {
+  animation-name: thumb-cc-jobs-to-be-done-b;
+}
+@keyframes thumb-cc-jobs-to-be-done-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-jobs-to-be-done-sb {
+  animation-name: thumb-cc-jobs-to-be-done-sb;
+}
+@keyframes thumb-cc-jobs-to-be-done-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Heuristic Evaluation: 느낌으로 → 원칙과 심각도. */
+.thumb-cc-heuristic-evaluation-cursor {
+  animation-name: thumb-cc-heuristic-evaluation-cursor;
+}
+@keyframes thumb-cc-heuristic-evaluation-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-heuristic-evaluation-a {
+  animation-name: thumb-cc-heuristic-evaluation-a;
+}
+@keyframes thumb-cc-heuristic-evaluation-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-heuristic-evaluation-sa {
+  animation-name: thumb-cc-heuristic-evaluation-sa;
+}
+@keyframes thumb-cc-heuristic-evaluation-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-heuristic-evaluation-b {
+  animation-name: thumb-cc-heuristic-evaluation-b;
+}
+@keyframes thumb-cc-heuristic-evaluation-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-heuristic-evaluation-sb {
+  animation-name: thumb-cc-heuristic-evaluation-sb;
+}
+@keyframes thumb-cc-heuristic-evaluation-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* First-Click Test: 성공률만 → 첫 클릭 위치. */
+.thumb-cc-first-click-test-cursor {
+  animation-name: thumb-cc-first-click-test-cursor;
+}
+@keyframes thumb-cc-first-click-test-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-first-click-test-a {
+  animation-name: thumb-cc-first-click-test-a;
+}
+@keyframes thumb-cc-first-click-test-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-first-click-test-sa {
+  animation-name: thumb-cc-first-click-test-sa;
+}
+@keyframes thumb-cc-first-click-test-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-first-click-test-b {
+  animation-name: thumb-cc-first-click-test-b;
+}
+@keyframes thumb-cc-first-click-test-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-first-click-test-sb {
+  animation-name: thumb-cc-first-click-test-sb;
+}
+@keyframes thumb-cc-first-click-test-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Interaction States: 한 가지 모양 → 상태마다 다르게. */
+.thumb-cc-interaction-states-cursor {
+  animation-name: thumb-cc-interaction-states-cursor;
+}
+@keyframes thumb-cc-interaction-states-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-interaction-states-a {
+  animation-name: thumb-cc-interaction-states-a;
+}
+@keyframes thumb-cc-interaction-states-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-interaction-states-sa {
+  animation-name: thumb-cc-interaction-states-sa;
+}
+@keyframes thumb-cc-interaction-states-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-interaction-states-b {
+  animation-name: thumb-cc-interaction-states-b;
+}
+@keyframes thumb-cc-interaction-states-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-interaction-states-sb {
+  animation-name: thumb-cc-interaction-states-sb;
+}
+@keyframes thumb-cc-interaction-states-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Focus Indicator: 표시 없음 → 두꺼운 테두리. */
+.thumb-cc-focus-indicator-cursor {
+  animation-name: thumb-cc-focus-indicator-cursor;
+}
+@keyframes thumb-cc-focus-indicator-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-focus-indicator-a {
+  animation-name: thumb-cc-focus-indicator-a;
+}
+@keyframes thumb-cc-focus-indicator-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-focus-indicator-sa {
+  animation-name: thumb-cc-focus-indicator-sa;
+}
+@keyframes thumb-cc-focus-indicator-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-focus-indicator-b {
+  animation-name: thumb-cc-focus-indicator-b;
+}
+@keyframes thumb-cc-focus-indicator-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-focus-indicator-sb {
+  animation-name: thumb-cc-focus-indicator-sb;
+}
+@keyframes thumb-cc-focus-indicator-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Semantic Color: 브랜드 색 하나 → 역할마다 색. */
+.thumb-cc-semantic-color-cursor {
+  animation-name: thumb-cc-semantic-color-cursor;
+}
+@keyframes thumb-cc-semantic-color-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-semantic-color-a {
+  animation-name: thumb-cc-semantic-color-a;
+}
+@keyframes thumb-cc-semantic-color-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-semantic-color-sa {
+  animation-name: thumb-cc-semantic-color-sa;
+}
+@keyframes thumb-cc-semantic-color-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-semantic-color-b {
+  animation-name: thumb-cc-semantic-color-b;
+}
+@keyframes thumb-cc-semantic-color-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-semantic-color-sb {
+  animation-name: thumb-cc-semantic-color-sb;
+}
+@keyframes thumb-cc-semantic-color-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Icon Size and Stroke: 제각각 → 한 격자로. */
+.thumb-cc-icon-size-stroke-cursor {
+  animation-name: thumb-cc-icon-size-stroke-cursor;
+}
+@keyframes thumb-cc-icon-size-stroke-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-icon-size-stroke-a {
+  animation-name: thumb-cc-icon-size-stroke-a;
+}
+@keyframes thumb-cc-icon-size-stroke-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-icon-size-stroke-sa {
+  animation-name: thumb-cc-icon-size-stroke-sa;
+}
+@keyframes thumb-cc-icon-size-stroke-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-icon-size-stroke-b {
+  animation-name: thumb-cc-icon-size-stroke-b;
+}
+@keyframes thumb-cc-icon-size-stroke-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-icon-size-stroke-sb {
+  animation-name: thumb-cc-icon-size-stroke-sb;
+}
+@keyframes thumb-cc-icon-size-stroke-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Breakpoints: 기기마다 → 내용 기준. */
+.thumb-cc-breakpoints-cursor {
+  animation-name: thumb-cc-breakpoints-cursor;
+}
+@keyframes thumb-cc-breakpoints-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-breakpoints-a {
+  animation-name: thumb-cc-breakpoints-a;
+}
+@keyframes thumb-cc-breakpoints-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-breakpoints-sa {
+  animation-name: thumb-cc-breakpoints-sa;
+}
+@keyframes thumb-cc-breakpoints-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-breakpoints-b {
+  animation-name: thumb-cc-breakpoints-b;
+}
+@keyframes thumb-cc-breakpoints-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-breakpoints-sb {
+  animation-name: thumb-cc-breakpoints-sb;
+}
+@keyframes thumb-cc-breakpoints-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Motion Duration: 모두 600ms → 크기에 맞춤. */
+.thumb-cc-motion-duration-cursor {
+  animation-name: thumb-cc-motion-duration-cursor;
+}
+@keyframes thumb-cc-motion-duration-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  17% {
+    transform: translate(126px, 10px) scale(0.75);
+  }
+  20% {
+    transform: translate(126px, 10px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+.thumb-cc-motion-duration-a {
+  animation-name: thumb-cc-motion-duration-a;
+}
+@keyframes thumb-cc-motion-duration-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-motion-duration-sa {
+  animation-name: thumb-cc-motion-duration-sa;
+}
+@keyframes thumb-cc-motion-duration-sa {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-cc-motion-duration-b {
+  animation-name: thumb-cc-motion-duration-b;
+}
+@keyframes thumb-cc-motion-duration-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-cc-motion-duration-sb {
+  animation-name: thumb-cc-motion-duration-sb;
+}
+@keyframes thumb-cc-motion-duration-sb {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}

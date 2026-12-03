@@ -2470,5 +2470,49 @@
   "law-of-common-fate": {
     "summary": "Things that move together are seen as one group.",
     "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved."
+  },
+  "persona": {
+    "summary": "A document that turns the goals and frustrations found in research into one person.",
+    "description": "A document that gathers the goals, situations and frustrations found in interviews and observation into one fictional person. It's useful for design decisions only when it says what people are trying to do and where they get stuck, more than their age or hobbies."
+  },
+  "user-journey-map": {
+    "summary": "A map of what people do, feel and struggle with at each stage.",
+    "description": "A map that lays out the stages people go through to reach a goal, noting at each stage what they did, how they felt and what got in the way. Unlike a flow chart of screens, it shows where and why people get stuck."
+  },
+  "jobs-to-be-done": {
+    "summary": "Framing needs as the jobs people \"hire\" a product to do.",
+    "description": "The view that people don't buy a product for itself but \"hire\" it to get a job done. Writing a request as the situation, motivation and desired outcome instead of the feature asked for leads to better solutions."
+  },
+  "heuristic-evaluation": {
+    "summary": "Experts check screens against usability principles to find problems.",
+    "description": "A few evaluators check screens separately against principles such as Nielsen's 10 heuristics, then pool the problems they found with the principle, location and severity. Big problems can be caught quickly without recruiting users."
+  },
+  "first-click-test": {
+    "summary": "Give a task and record where people click first.",
+    "description": "Research that gives a task such as \"cancel your order\" and records where participants click first. People who click right first are far more likely to finish, so it's a quick way to check menu names and layout."
+  },
+  "interaction-states": {
+    "summary": "Give default, hover, pressed and disabled their own look.",
+    "description": "The basics of making a pressable or selectable element look different by default, on hover, while pressed and when unavailable. Telling states apart shows at once whether something was pressed and whether it can be."
+  },
+  "focus-indicator": {
+    "summary": "An outline that shows where keyboard focus is now.",
+    "description": "The mark around the element currently chosen while moving with a keyboard. Removing the default outline without a replacement leaves keyboard users unable to tell where they are."
+  },
+  "semantic-color": {
+    "summary": "Name colours by role, such as success or danger, instead of \"blue-600\".",
+    "description": "Defining colours by role names such as success, danger and warning rather than by value. The same meaning gets the same colour everywhere, and changing a theme only means changing the value behind each role."
+  },
+  "icon-size-stroke": {
+    "summary": "Draw icons on one grid with one stroke width.",
+    "description": "The basics of drawing icons on a single grid, such as 24px, with the same stroke width so they read as one set. Mixed sizes and weights make a screen look messy and suggest the wrong icon is more important."
+  },
+  "breakpoints": {
+    "summary": "The screen widths where the layout changes.",
+    "description": "The points where the number of columns or the menu style changes with screen width. Changing only where content gets cramped or lines get too long, rather than adding one per device width, keeps the list short and long-lived."
+  },
+  "motion-duration": {
+    "summary": "Set animation length by how far and how much things move.",
+    "description": "The basics of deciding how many milliseconds an animation runs. Keeping small changes such as a colour shift short and big transitions across the screen a little longer feels fast while letting people follow what changed."
   }
 }

@@ -1045,5 +1045,70 @@
     "move together",
     "grouped motion",
     "shared movement"
+  ],
+  "persona": [
+    "user persona",
+    "archetype",
+    "customer persona",
+    "representative user",
+    "proto-persona"
+  ],
+  "user-journey-map": [
+    "customer journey map",
+    "journey map",
+    "experience map",
+    "journey mapping",
+    "CJM"
+  ],
+  "jobs-to-be-done": [
+    "JTBD",
+    "job story",
+    "jobs theory",
+    "jobs to be done",
+    "outcome-driven innovation"
+  ],
+  "heuristic-evaluation": [
+    "heuristic review",
+    "UX audit",
+    "expert review",
+    "usability inspection",
+    "usability audit"
+  ],
+  "first-click-test": [
+    "first click testing",
+    "click test",
+    "first-click analysis",
+    "navigation test",
+    "findability test"
+  ],
+  "interaction-states": [
+    "hover pressed disabled",
+    "UI states",
+    "button states",
+    "hover state",
+    "disabled state"
+  ],
+  "focus-indicator": ["focus ring", "focus-visible", "outline", "keyboard focus", "focus style"],
+  "semantic-color": [
+    "color tokens",
+    "semantic tokens",
+    "role colors",
+    "status colors",
+    "design tokens"
+  ],
+  "icon-size-stroke": ["icon grid", "stroke width", "icon size", "icon set", "icon weight"],
+  "breakpoints": [
+    "media query",
+    "responsive breakpoints",
+    "breakpoint",
+    "responsive widths",
+    "viewport widths"
+  ],
+  "motion-duration": [
+    "animation duration",
+    "duration",
+    "motion tokens",
+    "transition time",
+    "easing"
   ]
 }
