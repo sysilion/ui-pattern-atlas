@@ -1,0 +1,28 @@
+{
+  "origin": "Psychologist James J. Gibson coined it in 1977 for the possibilities for action an environment offers an animal. Don Norman brought it into design in his 1988 book The Design of Everyday Things.",
+  "whenToUse": [
+    "Making things that can be pressed or moved, such as buttons, links and drag handles.",
+    "Telling what can be pressed from what can't in a flat design.",
+    "Introducing a new way of interacting for the first time."
+  ],
+  "whenNotToUse": [
+    "Dressing up something that can't be pressed as a button.",
+    "Giving something a shape that doesn't match what it does, for decoration."
+  ],
+  "alternatives": [
+    {
+      "name": "Signifier",
+      "slug": "signifier",
+      "reason": "Telling people what they can do with a mark or text."
+    },
+    {
+      "name": "Fitts's Law",
+      "slug": "fitts-law",
+      "reason": "Deciding the size and distance of what to press."
+    }
+  ],
+  "accessibility": [
+    "Give the same role as the look with elements such as button and a.",
+    "Make everything pressable take keyboard focus with a visible focus indicator."
+  ]
+}

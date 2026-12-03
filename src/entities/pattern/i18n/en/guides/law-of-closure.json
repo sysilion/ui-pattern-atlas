@@ -1,0 +1,28 @@
+{
+  "origin": "It's one of the perception principles of gestalt psychology, led in the 1920s by Max Wertheimer, Kurt Koffka and Wolfgang Köhler.",
+  "whenToUse": [
+    "Showing that a horizontal list has more items.",
+    "Making icons or logos without drawing every line.",
+    "Previewing a shape that will be completed, like a progress ring."
+  ],
+  "whenNotToUse": [
+    "Important text falls in the cut-off part.",
+    "The gap is so big the shape no longer reads as one."
+  ],
+  "alternatives": [
+    {
+      "name": "Law of Continuity",
+      "slug": "law-of-continuity",
+      "reason": "Leading the eye along a line or row."
+    },
+    {
+      "name": "Carousel",
+      "slug": "carousel",
+      "reason": "Making a list that scrolls sideways."
+    }
+  ],
+  "accessibility": [
+    "Add buttons to move through a sideways list.",
+    "Announce the count and position, such as \"1 of 3\"."
+  ]
+}

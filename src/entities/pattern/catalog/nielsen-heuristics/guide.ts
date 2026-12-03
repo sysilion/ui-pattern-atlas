@@ -1,0 +1,28 @@
+import type { PatternGuide } from "@/entities/pattern/model/pattern";
+
+/** Detail-page guidance, loaded only when the entry's page opens. */
+export const guide: PatternGuide = {
+  origin:
+    "1990년 야콥 닐슨(Jakob Nielsen)과 롤프 몰리치(Rolf Molich)가 함께 만들고, 1994년 닐슨이 실제 사용성 문제 249개를 분석해 지금의 10가지로 다듬었어요.",
+  whenToUse: [
+    "출시 전에 화면을 빠르게 점검할 때",
+    "디자인 리뷰에서 문제를 같은 기준으로 말할 때",
+    "사용성 테스트 전에 큰 문제를 먼저 거를 때",
+  ],
+  whenNotToUse: [
+    "실제 사용자 조사 대신 이것만으로 끝낼 때",
+    "원칙 이름만 붙이고 어느 화면의 무슨 문제인지 적지 않을 때",
+  ],
+  alternatives: [
+    { name: "사용성 테스트", slug: "usability-test", reason: "실제 사용자가 써 보게 할 때" },
+    {
+      name: "제이콥의 법칙",
+      slug: "jakobs-law",
+      reason: "일관성과 표준 원칙을 익숙한 관례로 지킬 때",
+    },
+  ],
+  accessibility: [
+    "진행 상황은 progressbar 역할과 값으로 읽히게 합니다.",
+    "상태가 바뀌면 상태 메시지로 알립니다(WCAG 4.1.3).",
+  ],
+};

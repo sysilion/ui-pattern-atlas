@@ -2430,5 +2430,45 @@
   "visual-interference": {
     "summary": "Hiding the way to decline, or key terms, in faint small print.",
     "description": "A dark pattern that makes the wanted choice big and bright and the way to decline, or an unfavourable term, faint and small so it's easy to miss. The fair way is to highlight a recommendation if you like but keep the other choice clearly visible as a button of the same shape."
+  },
+  "affordance": {
+    "summary": "The shape of a thing tells you what you can do with it.",
+    "description": "The quality of an object or screen element whose shape suggests what it can do. A raised button invites a press and a handle invites a grip, so they can be used without explanation."
+  },
+  "signifier": {
+    "summary": "A mark that tells you what you can do and where.",
+    "description": "A cue that shows what can be done and where. Like a \"push\" sign on a door or a handle icon beside a list, it lets people notice an action they couldn't otherwise see."
+  },
+  "mapping": {
+    "summary": "Lay controls out the same way as the things they control.",
+    "description": "The principle of matching the layout of controls to the layout of what they affect. When switches sit where the lights are, nobody has to memorise which button turns on what."
+  },
+  "constraints": {
+    "summary": "Ruling out wrong choices from the start cuts mistakes.",
+    "description": "The principle of narrowing what can be done to prevent mistakes up front. Rather than accepting a wrong value and asking people to fix it, values that can't be chosen are simply unavailable."
+  },
+  "nielsen-heuristics": {
+    "summary": "Ten usability principles for checking a screen.",
+    "description": "Ten usability principles set out by Jakob Nielsen. Criteria such as visibility of system status, match with the real world, user control, consistency and error prevention help find problems on a screen quickly."
+  },
+  "cognitive-load": {
+    "summary": "The more there is to process at once, the more people slip and tire.",
+    "description": "The amount of mental effort it takes to understand and use a screen. Packing conditions into one paragraph or adding things to remember raises the load, so split information up and keep only what's needed."
+  },
+  "law-of-closure": {
+    "summary": "People see an incomplete shape as a complete one.",
+    "description": "A gestalt principle: people fill in the gaps of an incomplete shape and see one whole. Letting a card peek in at the end of a horizontal list makes people read it as a full card and notice there's more."
+  },
+  "law-of-continuity": {
+    "summary": "Things placed on one line are seen as one continuous flow.",
+    "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told."
+  },
+  "figure-ground": {
+    "summary": "People split a view into what's in front and the ground behind it.",
+    "description": "A gestalt principle: people divide what they see into a figure in front and the ground behind it. Dimming the page behind a modal lifts the dialog forward and makes clear where to look."
+  },
+  "law-of-common-fate": {
+    "summary": "Things that move together are seen as one group.",
+    "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved."
   }
 }

@@ -993,5 +993,57 @@
     "faint opt-out",
     "misdirection",
     "small print"
+  ],
+  "affordance": ["perceived affordance", "affordances", "clickable look", "Gibson", "Norman"],
+  "signifier": ["visual cue", "signifiers", "affordance cue", "drag handle hint", "Norman"],
+  "mapping": [
+    "natural mapping",
+    "control layout",
+    "spatial mapping",
+    "Norman",
+    "control-display mapping"
+  ],
+  "constraints": [
+    "error prevention",
+    "forcing function",
+    "input constraints",
+    "Norman",
+    "constraint"
+  ],
+  "nielsen-heuristics": [
+    "usability heuristics",
+    "Jakob Nielsen",
+    "10 heuristics",
+    "visibility of system status",
+    "heuristics"
+  ],
+  "cognitive-load": [
+    "mental effort",
+    "cognitive load theory",
+    "working memory",
+    "mental load",
+    "reduce thinking"
+  ],
+  "law-of-closure": ["gestalt closure", "closure", "peek", "partial card", "fill in the gaps"],
+  "law-of-continuity": [
+    "gestalt continuity",
+    "good continuation",
+    "continuation",
+    "visual flow",
+    "line of sight"
+  ],
+  "figure-ground": [
+    "figure ground",
+    "gestalt figure-ground",
+    "Rubin's vase",
+    "foreground and background",
+    "depth"
+  ],
+  "law-of-common-fate": [
+    "gestalt common fate",
+    "common fate",
+    "move together",
+    "grouped motion",
+    "shared movement"
   ]
 }

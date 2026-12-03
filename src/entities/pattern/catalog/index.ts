@@ -573,6 +573,16 @@ import { baitAndSwitchPattern } from "@/entities/pattern/catalog/bait-and-switch
 import { trickQuestionPattern } from "@/entities/pattern/catalog/trick-question/pattern";
 import { forcedActionPattern } from "@/entities/pattern/catalog/forced-action/pattern";
 import { visualInterferencePattern } from "@/entities/pattern/catalog/visual-interference/pattern";
+import { affordancePattern } from "@/entities/pattern/catalog/affordance/pattern";
+import { signifierPattern } from "@/entities/pattern/catalog/signifier/pattern";
+import { mappingPattern } from "@/entities/pattern/catalog/mapping/pattern";
+import { constraintsPattern } from "@/entities/pattern/catalog/constraints/pattern";
+import { nielsenHeuristicsPattern } from "@/entities/pattern/catalog/nielsen-heuristics/pattern";
+import { cognitiveLoadPattern } from "@/entities/pattern/catalog/cognitive-load/pattern";
+import { lawOfClosurePattern } from "@/entities/pattern/catalog/law-of-closure/pattern";
+import { lawOfContinuityPattern } from "@/entities/pattern/catalog/law-of-continuity/pattern";
+import { figureGroundPattern } from "@/entities/pattern/catalog/figure-ground/pattern";
+import { lawOfCommonFatePattern } from "@/entities/pattern/catalog/law-of-common-fate/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1148,6 +1158,16 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   trickQuestionPattern,
   forcedActionPattern,
   visualInterferencePattern,
+  affordancePattern,
+  signifierPattern,
+  mappingPattern,
+  constraintsPattern,
+  nielsenHeuristicsPattern,
+  cognitiveLoadPattern,
+  lawOfClosurePattern,
+  lawOfContinuityPattern,
+  figureGroundPattern,
+  lawOfCommonFatePattern,
 ];
 
 const categoryOrder = new Map<string, number>(
