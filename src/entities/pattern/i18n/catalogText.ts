@@ -1,6 +1,7 @@
 import type { Locale } from "@/shared/i18n/locale";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import type { ComparisonBreakdown } from "@/entities/pattern/catalog/comparisons/comparisonBreakdowns";
 import type { RoadmapEntry, RoadmapTopic } from "@/entities/pattern/catalog/roadmap";
 import { patternForRoadmapEntry } from "@/entities/pattern/catalog/roadmapLinks";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
@@ -35,6 +36,8 @@ export interface CatalogText {
     readonly questions: Readonly<Record<string, string>>;
     /** What each comparison demo asks the reader to try, keyed by comparison slug. */
     readonly scenarios: Readonly<Record<string, string>>;
+    /** What each pair shares, how it differs and how to choose, keyed by comparison slug. */
+    readonly breakdowns: Readonly<Record<string, ComparisonBreakdown>>;
   };
   /** Detail guidance loaders, keyed by pattern slug; each guide is its own chunk. */
   readonly guides: Readonly<Record<string, GuideLoader>>;
@@ -126,6 +129,15 @@ export function comparisonQuestion(slug: string, question: string, locale: Local
 /** What a comparison demo asks the reader to try, in the page language. */
 export function comparisonScenario(slug: string, scenario: string, locale: Locale): string {
   return catalogText(locale)?.comparisons.scenarios[slug] ?? scenario;
+}
+
+/** What a comparison's two sides share and how they differ, in the page language. */
+export function comparisonBreakdown(
+  slug: string,
+  breakdown: ComparisonBreakdown,
+  locale: Locale,
+): ComparisonBreakdown {
+  return catalogText(locale)?.comparisons.breakdowns[slug] ?? breakdown;
 }
 
 /** A comparison pair's title, "A · B", in the page language. */

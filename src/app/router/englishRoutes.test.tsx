@@ -146,15 +146,23 @@ describe("English pages", () => {
     );
   });
 
-  it("titles a comparison in English", () => {
+  it("titles and explains a comparison in English", async () => {
     renderIn("en", "/compare/switch-checkbox");
     expect(
       screen.getByRole("heading", { level: 1, name: "Switch · Checkbox" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Selection and components")).toBeInTheDocument();
-    expect(
-      screen.getByText("Applying a setting at once versus collecting consent or list choices."),
-    ).toBeInTheDocument();
+    const shared = await screen.findByRole("region", { name: "In common" });
+    expect(shared).toHaveTextContent("Shows one of two states, on or off.");
+    const table = within(screen.getByRole("table", { name: "Differences" }));
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "Aspect",
+      "Switch",
+      "Checkbox",
+    ]);
+    expect(screen.getByRole("region", { name: "In short" })).toHaveTextContent(
+      "Does it take effect as soon as it is pressed?",
+    );
   });
 
   it("gives the guidance sections in English, with English alternatives", async () => {

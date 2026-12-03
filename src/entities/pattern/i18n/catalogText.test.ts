@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { COMPARISON_BREAKDOWNS } from "@/entities/pattern/catalog/comparisons/comparisonBreakdowns";
 import { COMPARISON_GUIDES } from "@/entities/pattern/catalog/comparisons/comparisonGuides";
 import {
   COMPARISON_TOPIC,
@@ -9,6 +10,7 @@ import {
 } from "@/entities/pattern/catalog/roadmap";
 import {
   categoryName,
+  comparisonBreakdown,
   comparisonGroupName,
   comparisonQuestion,
   comparisonScenario,
@@ -66,6 +68,7 @@ describe("English catalog text", () => {
       ...Object.values(CATALOG_TEXT_EN.comparisons.descriptions),
       ...Object.values(CATALOG_TEXT_EN.comparisons.questions),
       ...Object.values(CATALOG_TEXT_EN.comparisons.scenarios),
+      ...Object.values(CATALOG_TEXT_EN.comparisons.breakdowns).flatMap(strings),
     ];
     expect(values.filter((value) => HANGUL.test(value))).toEqual([]);
     expect(values.filter((value) => value.trim() === "")).toEqual([]);
@@ -78,6 +81,30 @@ describe("English catalog text", () => {
       expect(text.aliases.length, slug).toBeGreaterThan(0);
     }
   });
+});
+
+describe("comparison breakdowns", () => {
+  const slugs = new Set((COMPARISON_TOPIC?.entries ?? []).map((pair) => comparisonSlug(pair)));
+
+  it("covers every comparison and nothing else, in both languages", () => {
+    expect(Object.keys(COMPARISON_BREAKDOWNS).toSorted()).toEqual([...slugs].toSorted());
+    expect(Object.keys(CATALOG_TEXT_EN.comparisons.breakdowns).toSorted()).toEqual(
+      [...slugs].toSorted(),
+    );
+  });
+
+  it.each(Object.entries(COMPARISON_BREAKDOWNS))(
+    "%s reads the same in English, item for item",
+    (slug, korean) => {
+      expect(korean.shared.length).toBeGreaterThan(0);
+      expect(korean.differences.length).toBeGreaterThan(0);
+      expect(strings(korean).filter((text) => text.trim() === "")).toEqual([]);
+      const english = CATALOG_TEXT_EN.comparisons.breakdowns[slug];
+      expect(english, `${slug} has no English breakdown`).toBeDefined();
+      expect(english?.shared).toHaveLength(korean.shared.length);
+      expect(english?.differences).toHaveLength(korean.differences.length);
+    },
+  );
 });
 
 describe("English guidance", () => {
@@ -151,6 +178,12 @@ describe("localized catalog", () => {
       CATALOG_TEXT_EN.comparisons.scenarios[comparisonSlug(pair)],
     );
     expect(comparisonScenario(comparisonSlug(pair), "원문", "ko")).toBe("원문");
+    const korean = COMPARISON_BREAKDOWNS["toast-snackbar"];
+    if (!korean) throw new Error("Missing breakdown: toast-snackbar");
+    expect(comparisonBreakdown("toast-snackbar", korean, "ko")).toBe(korean);
+    expect(comparisonBreakdown("toast-snackbar", korean, "en")).toBe(
+      CATALOG_TEXT_EN.comparisons.breakdowns["toast-snackbar"],
+    );
     const text = roadmapEntryText(COMPARISON_TOPIC, pair, "en");
     expect(text).toEqual({
       title: pair.name,

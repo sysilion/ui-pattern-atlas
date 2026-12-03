@@ -167,7 +167,10 @@ const ko = {
     empty: "검색에 맞는 비교쌍이 없어요.",
     pattern: (name: string) => `${name} 패턴`,
     preview: "비교 미리보기",
-    criteria: "선택 기준",
+    shared: "공통점",
+    differences: "차이점",
+    aspect: "기준",
+    summary: "정리",
   },
 };
 
@@ -321,7 +324,10 @@ const en: Messages = {
     empty: "No comparisons match your search.",
     pattern: (name: string) => `${name} pattern`,
     preview: "Comparison preview",
-    criteria: "How to choose",
+    shared: "In common",
+    differences: "Differences",
+    aspect: "Aspect",
+    summary: "In short",
   },
 };
 

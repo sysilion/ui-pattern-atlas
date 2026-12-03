@@ -223,29 +223,44 @@ function ArchiveWithSnackbar() {
           setOpen(true);
         }}
       />
-      <Snackbar
-        open={open}
-        message="배송 알림을 보관했어요"
-        actionLabel="되돌리기"
-        onAction={() => setArchived(false)}
-        onClose={() => setOpen(false)}
-      />
+      <div className="absolute inset-x-0 bottom-4 px-4">
+        <div className="mx-auto max-w-sm">
+          <Snackbar
+            open={open}
+            message="배송 알림을 보관했어요"
+            actionLabel="되돌리기"
+            onAction={() => setArchived(false)}
+            onClose={() => setOpen(false)}
+          />
+        </div>
+      </div>
     </>
   );
 }
 
+/**
+ * The lower part of a panel, standing in for a screen: both bars show at its bottom edge.
+ * Room is kept for one bar, so showing it does not push the panel taller.
+ */
+const panelScreen = "relative -mx-4 -mb-4 grid gap-3 px-4 pb-18";
+
 function ToastAndSnackbar() {
   return (
-    <ToastProvider>
-      <Panels>
-        <Panel name="토스트">
-          <ArchiveWithToast />
-        </Panel>
-        <Panel name="스낵바">
+    <Panels>
+      <Panel name="토스트">
+        {/* The transform makes this box the containing block of the toast's fixed region. */}
+        <div className={`${panelScreen} transform-gpu`}>
+          <ToastProvider>
+            <ArchiveWithToast />
+          </ToastProvider>
+        </div>
+      </Panel>
+      <Panel name="스낵바">
+        <div className={panelScreen}>
           <ArchiveWithSnackbar />
-        </Panel>
-      </Panels>
-    </ToastProvider>
+        </div>
+      </Panel>
+    </Panels>
   );
 }
 

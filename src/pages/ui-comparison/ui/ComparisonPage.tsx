@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { patternPath } from "@/entities/pattern/model/pattern";
 import { Link, useParams } from "react-router";
 
@@ -10,7 +10,9 @@ import {
   type RoadmapEntry,
 } from "@/entities/pattern/catalog/roadmap";
 import { findPatternByTerm } from "@/entities/pattern/catalog/roadmapLinks";
+import type { ComparisonBreakdown } from "@/entities/pattern/catalog/comparisons/comparisonBreakdowns";
 import {
+  comparisonBreakdown,
   comparisonGroupName,
   comparisonQuestion,
   comparisonScenario,
@@ -161,32 +163,161 @@ function ComparisonIndex() {
   );
 }
 
-function RelatedPatterns({ pair }: { readonly pair: RoadmapEntry }) {
+type Breakdowns = Readonly<Record<string, ComparisonBreakdown>>;
+
+let loadedBreakdowns: Breakdowns | undefined;
+
+/** The Korean breakdowns, loaded once on the first comparison page so the catalog stays small. */
+function useBreakdowns(): Breakdowns | undefined {
+  const [breakdowns, setBreakdowns] = useState(loadedBreakdowns);
+  useEffect(() => {
+    if (breakdowns) return;
+    let live = true;
+    void import("@/entities/pattern/catalog/comparisons/comparisonBreakdowns").then((module) => {
+      loadedBreakdowns = module.COMPARISON_BREAKDOWNS;
+      if (live) setBreakdowns(loadedBreakdowns);
+    });
+    return () => {
+      live = false;
+    };
+  }, [breakdowns]);
+  return breakdowns;
+}
+
+const CHECK_PATH =
+  "M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z";
+
+const tableRow = "grid grid-cols-2 sm:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)]";
+const sideCell = "px-4 sm:border-l sm:border-rule sm:px-5";
+
+/** What both sides share, a table of what sets them apart, and the question that decides. */
+function Breakdown({
+  pair,
+  breakdown,
+}: {
+  readonly pair: RoadmapEntry;
+  readonly breakdown: ComparisonBreakdown;
+}) {
   const locale = useLocale();
   const messages = useMessages();
-  const patterns = new Set(pair.name.split(" / ").map(findPatternByTerm));
+  const names = (locale === "en" ? pair.name : pair.nameKo).split(" / ");
+  // Link each pattern once; both sides of "Required / Optional" are the same pattern.
+  const patterns = pair.name
+    .split(" / ")
+    .map(findPatternByTerm)
+    .map((pattern, index, all) => (all.indexOf(pattern) === index ? pattern : undefined));
+  const picks = [breakdown.summary.first, breakdown.summary.second];
   return (
-    <ul className="mt-5 flex flex-wrap gap-4 text-body-sm">
-      {Array.from(patterns, (pattern) =>
-        pattern ? (
-          <li key={pattern.slug}>
-            <Link to={patternPath(pattern)} className={textLinkClassName}>
-              {messages.comparison.pattern(patternHeadword(pattern, locale))}
-            </Link>
-          </li>
-        ) : null,
-      )}
-    </ul>
+    <>
+      <section aria-labelledby="comparison-shared" className="mt-10 border-t border-rule pt-6">
+        <h2 id="comparison-shared" className="text-title font-medium">
+          {messages.comparison.shared}
+        </h2>
+        <ul className="mt-5 space-y-3">
+          {breakdown.shared.map((item) => (
+            <li key={item} className="flex gap-3 text-body">
+              <svg
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+                className="mt-1.5 size-4 shrink-0 text-positive"
+              >
+                <path d={CHECK_PATH} />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="comparison-differences" className="mt-10 border-t border-rule pt-6">
+        <h2 id="comparison-differences" className="text-title font-medium">
+          {messages.comparison.differences}
+        </h2>
+        {/* ARIA roles keep the table semantics while small screens stack each row's label. */}
+        <div
+          role="table"
+          aria-labelledby="comparison-differences"
+          className="mt-5 overflow-hidden rounded-surface border border-rule"
+        >
+          <div role="row" className={`${tableRow} bg-field`}>
+            <span role="columnheader" className="max-sm:sr-only">
+              <span className="sr-only">{messages.comparison.aspect}</span>
+            </span>
+            {names.map((name) => (
+              <span
+                key={name}
+                role="columnheader"
+                className={`${sideCell} py-3 text-headword font-semibold`}
+              >
+                {name}
+              </span>
+            ))}
+          </div>
+          {breakdown.differences.map((row) => (
+            <div key={row.label} role="row" className={`${tableRow} border-t border-rule`}>
+              <span
+                role="rowheader"
+                className="col-span-2 px-4 pt-3 text-caption text-graphite sm:col-span-1 sm:px-5 sm:py-3.5 sm:text-body-sm"
+              >
+                {row.label}
+              </span>
+              {[row.first, row.second].map((value, index) => (
+                <span
+                  key={index}
+                  role="cell"
+                  className={`${sideCell} pt-1 pb-3 text-body-sm sm:py-3.5 sm:text-body`}
+                >
+                  {value}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="comparison-summary" className="mt-10 border-t border-rule pt-6">
+        <h2 id="comparison-summary" className="text-title font-medium">
+          {messages.comparison.summary}
+        </h2>
+        <p className="mt-3 text-lead">{breakdown.summary.question}</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {names.map((name, index) => {
+            const pattern = patterns[index];
+            return (
+              <li
+                key={name}
+                className="flex items-center justify-between gap-4 rounded-surface bg-field px-5 py-4"
+              >
+                <p className="text-body-sm text-graphite">
+                  {picks[index]}
+                  <span className="block text-headword font-semibold text-ink">{name}</span>
+                </p>
+                {pattern ? (
+                  <Link
+                    to={patternPath(pattern)}
+                    className={`${textLinkClassName} shrink-0 text-body-sm`}
+                  >
+                    {messages.comparison.pattern(patternHeadword(pattern, locale))}
+                  </Link>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </>
   );
 }
 
 function ComparisonDetail({ slug }: { readonly slug: string }) {
   const locale = useLocale();
   const messages = useMessages();
+  const breakdowns = useBreakdowns();
   const pair = comparisons.find((entry) => comparisonSlug(entry) === slug);
   if (!pair) return <NotFoundView />;
   const demo = COMPARISON_GUIDES[slug];
   const title = comparisonTitle(pair, locale);
+  const korean = breakdowns?.[slug];
+  const breakdown = korean && comparisonBreakdown(slug, korean, locale);
   return (
     <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
       <title>{`${title} · UI Pattern Atlas`}</title>
@@ -210,13 +341,7 @@ function ComparisonDetail({ slug }: { readonly slug: string }) {
           <PatternPreview key={slug} loadPreview={demo.loadPreview} />
         </section>
       ) : null}
-      <section aria-labelledby="selection-guide" className="mt-10 border-t border-rule pt-6">
-        <h2 id="selection-guide" className="text-title font-medium">
-          {messages.comparison.criteria}
-        </h2>
-        <p className="mt-3 text-lead">{pairDescription(pair, locale)}</p>
-        <RelatedPatterns pair={pair} />
-      </section>
+      {breakdown ? <Breakdown pair={pair} breakdown={breakdown} /> : null}
     </div>
   );
 }
