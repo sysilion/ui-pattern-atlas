@@ -1,47 +1,93 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as ConfirmshamingDemo: 다크 패턴 → 바른 방법. */
+/** Same comparison as ConfirmshamingDemo: the action on the dark pattern side, then on the fair side. */
 export function ConfirmshamingThumbnail() {
   return (
     <ThumbStage>
       <div className="thumb-t-confirmshaming contents">
         <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
           <span className="relative grid place-items-center">
-            <span
-              className="thumb-anim thumb-dk-confirmshaming-sa absolute inset-0 rounded bg-rose-50 ring-1 ring-rose-300"
-              style={{ opacity: 0 }}
-            />
+            <span className="thumb-anim thumb-dp-cfs-sa absolute inset-0 rounded bg-rose-50 ring-1 ring-rose-300" />
             <span className="relative text-rose-800">다크 패턴</span>
           </span>
           <span className="relative grid place-items-center">
-            <span className="thumb-anim thumb-dk-confirmshaming-sb absolute inset-0 rounded bg-emerald-50 ring-1 ring-emerald-300" />
+            <span
+              className="thumb-anim thumb-dp-cfs-sb absolute inset-0 rounded bg-emerald-50 ring-1 ring-emerald-300"
+              style={{ opacity: 0 }}
+            />
             <span className="relative text-emerald-800">바른 방법</span>
           </span>
         </div>
-        <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 text-[6.5px]">
-          <div
-            className="thumb-anim thumb-dk-confirmshaming-a absolute inset-0 bg-white p-[6px]"
-            style={{ opacity: 0 }}
-          >
-            <b className="text-[7px]">첫 구매 10% 할인 쿠폰 받기</b>
-            <span className="mt-[5px] block rounded bg-slate-900 px-[5px] py-[2px] text-center font-semibold text-white">
-              쿠폰 받기
-            </span>
-            <span className="mt-[4px] block rounded bg-rose-50 py-[2px] text-center text-[5.5px] text-rose-700 underline ring-1 ring-rose-300">
-              아니요, 저는 제값 다 낼게요
-            </span>
-          </div>
-          <div className="thumb-anim thumb-dk-confirmshaming-b absolute inset-0 bg-white p-[6px]">
-            <b className="text-[7px]">첫 구매 10% 할인 쿠폰 받기</b>
-            <span className="mt-[5px] block rounded bg-slate-900 px-[5px] py-[2px] text-center font-semibold text-white">
-              쿠폰 받기
-            </span>
-            <span className="mt-[4px] block rounded border border-emerald-400 bg-emerald-50 py-[2px] text-center font-medium text-emerald-900">
-              괜찮아요
-            </span>
+        <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 bg-white">
+          <div style={{ zoom: 0.5 }} className="grid w-[304px] p-3.5 text-slate-900">
+            <div className="thumb-anim thumb-dp-cfs-d0 col-start-1 row-start-1">
+              <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+              <span className="inline-block text-center mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
+                쿠폰 받기
+              </span>
+              <div className="-mx-1.5 rounded-xl p-1.5 bg-rose-50/80 ring-1 ring-rose-300 mt-2">
+                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-rose-600 text-white">
+                  죄책감 유도 문구
+                </span>
+                <span className="inline-block text-center w-full py-1 text-xs text-slate-500 underline">
+                  아니요, 저는 제값 다 낼게요
+                </span>
+              </div>
+            </div>
+            <div
+              className="thumb-anim thumb-dp-cfs-d1 col-start-1 row-start-1"
+              style={{ opacity: 0 }}
+            >
+              <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+              <span className="inline-block text-center mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
+                쿠폰 받기
+              </span>
+              <div className="-mx-1.5 rounded-xl p-1.5 bg-rose-50/80 ring-1 ring-rose-300 mt-2">
+                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-rose-600 text-white">
+                  죄책감 유도 문구
+                </span>
+                <p className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800">
+                  제값 다 내겠다고 답하고 나서야 창이 닫혔어요
+                </p>
+              </div>
+            </div>
+            <div
+              className="thumb-anim thumb-dp-cfs-g0 col-start-1 row-start-1"
+              style={{ opacity: 0 }}
+            >
+              <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+              <span className="inline-block text-center mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
+                쿠폰 받기
+              </span>
+              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2">
+                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+                  중립 문구·같은 비중
+                </span>
+                <span className="inline-block text-center w-full rounded-lg border border-slate-300 bg-white py-1.5 text-sm">
+                  괜찮아요
+                </span>
+              </div>
+            </div>
+            <div
+              className="thumb-anim thumb-dp-cfs-g1 col-start-1 row-start-1"
+              style={{ opacity: 0 }}
+            >
+              <p className="text-sm font-bold">첫 구매 10% 할인 쿠폰 받기</p>
+              <span className="inline-block text-center mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
+                쿠폰 받기
+              </span>
+              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2">
+                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+                  중립 문구·같은 비중
+                </span>
+                <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
+                  쿠폰 없이 계속 둘러봐요
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <ThumbCursor motion="thumb-dk-confirmshaming-cursor" />
+        <ThumbCursor motion="thumb-dp-cfs-cursor" />
       </div>
     </ThumbStage>
   );
