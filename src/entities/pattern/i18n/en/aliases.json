@@ -755,5 +755,31 @@
     "nested row",
     "detail row",
     "collapsible row"
+  ],
+  "transfer-list": ["dual listbox", "list shuttle", "transfer", "dual list", "shuttle list"],
+  "phone-input": [
+    "phone number input",
+    "tel input",
+    "country code",
+    "international phone",
+    "mobile number"
+  ],
+  "emoji-picker": ["emoji keyboard", "emoji panel", "emoticon picker", "emoji selector"],
+  "speed-dial": ["expanding FAB", "FAB menu", "floating menu", "action fan"],
+  "menubar": ["menu bar", "application menu", "file edit view menu", "app menu bar"],
+  "grid-list-toggle": ["view switcher", "layout toggle", "view toggle", "grid view", "list view"],
+  "comparison-table": [
+    "product comparison",
+    "spec comparison",
+    "compare products",
+    "spec sheet",
+    "side-by-side comparison"
+  ],
+  "activity-feed": [
+    "activity stream",
+    "audit log",
+    "change log",
+    "team activity",
+    "recent activity"
   ]
 }

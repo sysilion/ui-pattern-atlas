@@ -2246,5 +2246,37 @@
   "expandable-row": {
     "summary": "Open a table row to show its details below it.",
     "description": "An expandable row puts a toggle before each row and opens that row's details right below it. The table keeps its columns, and only the rows people need get the extra detail."
+  },
+  "transfer-list": {
+    "summary": "Pick items by moving them between two lists.",
+    "description": "A transfer list sets the full list and the chosen list side by side, and moves ticked items across with the buttons in between. Even a long pick stays visible as a list."
+  },
+  "phone-input": {
+    "summary": "Pick a country code, then type the number in its format.",
+    "description": "A phone input asks for the country code first and groups the number in that country's format as people type. When stored, the digits become the international form that starts with +82."
+  },
+  "emoji-picker": {
+    "summary": "A panel for picking emoji by category or search.",
+    "description": "An emoji picker opens a panel from a button beside the input, where people find emoji by category or by name and add them to the text. Picking one closes the panel and returns to the input."
+  },
+  "speed-dial": {
+    "summary": "A floating button that fans out a few actions.",
+    "description": "A speed dial fans out a few related actions above a floating button when it is pressed. The big button turns into a close button, and picking an action folds them back."
+  },
+  "menubar": {
+    "summary": "File, Edit and View menus across the top of a desktop app.",
+    "description": "A menubar lines up menus of grouped commands, such as File, Edit and View, across the top of an app. Once one menu is open, pointing at another switches to it."
+  },
+  "grid-list-toggle": {
+    "summary": "Switch the same items between a grid and a list.",
+    "description": "A grid / list toggle shows the same items either as a grid with large pictures or as a list with one row of details each. Two icon buttons above the list switch between them."
+  },
+  "comparison-table": {
+    "summary": "The specs of chosen products side by side in columns.",
+    "description": "A comparison table puts chosen products in columns and their specs in rows, so the same spec lines up across products. Turning on \"differences only\" hides the rows where every product is the same."
+  },
+  "activity-feed": {
+    "summary": "A record of who did what and when, newest first.",
+    "description": "An activity feed stacks what teammates did as \"who, what, when\" sentences, newest first. New activity does not push the list; a button announces it and adds it on top when pressed."
   }
 }

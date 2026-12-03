@@ -57353,3 +57353,897 @@
     transform: rotate(0deg);
   }
 }
+
+/* Transfer list: tick 이도윤, press › and the name moves to 알림 받을 사람. */
+.thumb-transfer-cursor {
+  animation-name: thumb-transfer-cursor;
+}
+@keyframes thumb-transfer-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(17px, 24px) scale(1);
+  }
+  22% {
+    transform: translate(17px, 24px) scale(0.75);
+  }
+  24% {
+    transform: translate(17px, 24px) scale(1);
+  }
+  26% {
+    transform: translate(17px, 24px) scale(1);
+  }
+  40% {
+    transform: translate(88px, 47px) scale(1);
+  }
+  42% {
+    transform: translate(88px, 47px) scale(0.75);
+  }
+  44% {
+    transform: translate(88px, 47px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 47px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 47px);
+  }
+}
+.thumb-transfer-check {
+  animation-name: thumb-transfer-check;
+}
+@keyframes thumb-transfer-check {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-transfer-leave {
+  animation-name: thumb-transfer-leave;
+}
+@keyframes thumb-transfer-leave {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-transfer-up {
+  animation-name: thumb-transfer-up;
+}
+@keyframes thumb-transfer-up {
+  0%,
+  42% {
+    transform: translateY(0);
+  }
+  44%,
+  94% {
+    transform: translateY(-14px);
+  }
+  96%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.thumb-transfer-arrive {
+  animation-name: thumb-transfer-arrive;
+}
+@keyframes thumb-transfer-arrive {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Phone input: typing 010… groups the number and fills the stored value. */
+.thumb-phone-cursor {
+  animation-name: thumb-phone-cursor;
+}
+@keyframes thumb-phone-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(100px, 45px) scale(1);
+  }
+  20% {
+    transform: translate(100px, 45px) scale(0.75);
+  }
+  22% {
+    transform: translate(100px, 45px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(100px, 45px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(100px, 45px);
+  }
+}
+.thumb-phone-typed {
+  animation-name: thumb-phone-typed;
+}
+@keyframes thumb-phone-typed {
+  0%,
+  22% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: steps(13, end);
+  }
+  44%,
+  92% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.thumb-phone-empty {
+  animation-name: thumb-phone-empty;
+}
+@keyframes thumb-phone-empty {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  46%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-phone-stored {
+  animation-name: thumb-phone-stored;
+}
+@keyframes thumb-phone-stored {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  46%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Emoji picker: open the picker, switch to 날씨, pick ☀️ and it joins the comment. */
+.thumb-emoji-cursor {
+  animation-name: thumb-emoji-cursor;
+}
+@keyframes thumb-emoji-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(153px, 17px) scale(1);
+  }
+  18% {
+    transform: translate(153px, 17px) scale(0.75);
+  }
+  20% {
+    transform: translate(153px, 17px) scale(1);
+  }
+  24% {
+    transform: translate(153px, 17px) scale(1);
+  }
+  38% {
+    transform: translate(115px, 60px) scale(1);
+  }
+  40% {
+    transform: translate(115px, 60px) scale(0.75);
+  }
+  42% {
+    transform: translate(115px, 60px) scale(1);
+  }
+  46% {
+    transform: translate(115px, 60px) scale(1);
+  }
+  60% {
+    transform: translate(69px, 83px) scale(1);
+  }
+  62% {
+    transform: translate(69px, 83px) scale(0.75);
+  }
+  64% {
+    transform: translate(69px, 83px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(69px, 83px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(69px, 83px);
+  }
+}
+.thumb-emoji-panel {
+  animation-name: thumb-emoji-panel;
+}
+@keyframes thumb-emoji-panel {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  62% {
+    opacity: 1;
+  }
+  64%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-emoji-faces {
+  animation-name: thumb-emoji-faces;
+}
+@keyframes thumb-emoji-faces {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  42%,
+  66% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-emoji-weather {
+  animation-name: thumb-emoji-weather;
+}
+@keyframes thumb-emoji-weather {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  66% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-emoji-tab-face {
+  animation-name: thumb-emoji-tab-face;
+}
+@keyframes thumb-emoji-tab-face {
+  0%,
+  40% {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  42%,
+  66% {
+    background-color: transparent;
+    font-weight: 400;
+    color: #475569;
+  }
+  68%,
+  100% {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #0f172a;
+  }
+}
+.thumb-emoji-tab-weather {
+  animation-name: thumb-emoji-tab-weather;
+}
+@keyframes thumb-emoji-tab-weather {
+  0%,
+  40% {
+    background-color: transparent;
+    font-weight: 400;
+    color: #475569;
+  }
+  42%,
+  66% {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  68%,
+  100% {
+    background-color: transparent;
+    font-weight: 400;
+    color: #475569;
+  }
+}
+.thumb-emoji-added {
+  animation-name: thumb-emoji-added;
+}
+@keyframes thumb-emoji-added {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  64%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Speed dial: + fans out three actions, × folds them back. */
+.thumb-speeddial-cursor {
+  animation-name: thumb-speeddial-cursor;
+}
+@keyframes thumb-speeddial-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(151px, 91px) scale(1);
+  }
+  24% {
+    transform: translate(151px, 91px) scale(0.75);
+  }
+  26% {
+    transform: translate(151px, 91px) scale(1);
+  }
+  44% {
+    transform: translate(151px, 91px) scale(1);
+  }
+  58% {
+    transform: translate(151px, 91px) scale(1);
+  }
+  60% {
+    transform: translate(151px, 91px) scale(0.75);
+  }
+  62% {
+    transform: translate(151px, 91px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(151px, 91px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(151px, 91px);
+  }
+}
+.thumb-speeddial-actions {
+  animation-name: thumb-speeddial-actions;
+}
+@keyframes thumb-speeddial-actions {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-speeddial-plus {
+  animation-name: thumb-speeddial-plus;
+}
+@keyframes thumb-speeddial-plus {
+  0%,
+  24% {
+    transform: rotate(0deg);
+  }
+  26%,
+  60% {
+    transform: rotate(45deg);
+  }
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Menubar: open 파일, point at 편집 to switch menus, then pick 복사. */
+.thumb-menubar-cursor {
+  animation-name: thumb-menubar-cursor;
+}
+@keyframes thumb-menubar-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(16px, 9px) scale(1);
+  }
+  22% {
+    transform: translate(16px, 9px) scale(0.75);
+  }
+  24% {
+    transform: translate(16px, 9px) scale(1);
+  }
+  38% {
+    transform: translate(42px, 9px) scale(1);
+  }
+  44% {
+    transform: translate(42px, 9px) scale(1);
+  }
+  58% {
+    transform: translate(50px, 43px) scale(1);
+  }
+  60% {
+    transform: translate(50px, 43px) scale(0.75);
+  }
+  62% {
+    transform: translate(50px, 43px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(50px, 43px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(50px, 43px);
+  }
+}
+.thumb-menubar-file {
+  animation-name: thumb-menubar-file;
+}
+@keyframes thumb-menubar-file {
+  0%,
+  20% {
+    background-color: transparent;
+  }
+  22%,
+  38% {
+    background-color: #f1f5f9;
+  }
+  40%,
+  100% {
+    background-color: transparent;
+  }
+}
+.thumb-menubar-filemenu {
+  animation-name: thumb-menubar-filemenu;
+}
+@keyframes thumb-menubar-filemenu {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  38% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-menubar-edit {
+  animation-name: thumb-menubar-edit;
+}
+@keyframes thumb-menubar-edit {
+  0%,
+  38% {
+    background-color: transparent;
+  }
+  40%,
+  58% {
+    background-color: #f1f5f9;
+  }
+  60%,
+  100% {
+    background-color: transparent;
+  }
+}
+.thumb-menubar-editmenu {
+  animation-name: thumb-menubar-editmenu;
+}
+@keyframes thumb-menubar-editmenu {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-menubar-copy {
+  animation-name: thumb-menubar-copy;
+}
+@keyframes thumb-menubar-copy {
+  0%,
+  52% {
+    background-color: transparent;
+  }
+  54%,
+  58% {
+    background-color: #f1f5f9;
+  }
+  60%,
+  100% {
+    background-color: transparent;
+  }
+}
+.thumb-menubar-status {
+  animation-name: thumb-menubar-status;
+}
+@keyframes thumb-menubar-status {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Grid / list toggle: the list button lines the products up as rows, the grid button tiles them again. */
+.thumb-gridlist-cursor {
+  animation-name: thumb-gridlist-cursor;
+}
+@keyframes thumb-gridlist-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(156px, 12px) scale(1);
+  }
+  24% {
+    transform: translate(156px, 12px) scale(0.75);
+  }
+  26% {
+    transform: translate(156px, 12px) scale(1);
+  }
+  44% {
+    transform: translate(156px, 12px) scale(1);
+  }
+  58% {
+    transform: translate(139px, 12px) scale(1);
+  }
+  60% {
+    transform: translate(139px, 12px) scale(0.75);
+  }
+  62% {
+    transform: translate(139px, 12px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(139px, 12px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(139px, 12px);
+  }
+}
+.thumb-gridlist-pill {
+  animation-name: thumb-gridlist-pill;
+}
+@keyframes thumb-gridlist-pill {
+  0%,
+  24% {
+    transform: translateX(0);
+  }
+  26%,
+  60% {
+    transform: translateX(17px);
+  }
+  62%,
+  100% {
+    transform: translateX(0);
+  }
+}
+.thumb-gridlist-grid {
+  animation-name: thumb-gridlist-grid;
+}
+@keyframes thumb-gridlist-grid {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-gridlist-list {
+  animation-name: thumb-gridlist-list;
+}
+@keyframes thumb-gridlist-list {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Comparison table: 차이점만 보기 hides the rows where every product matches. */
+.thumb-comptable-cursor {
+  animation-name: thumb-comptable-cursor;
+}
+@keyframes thumb-comptable-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(12px, 9px) scale(1);
+  }
+  24% {
+    transform: translate(12px, 9px) scale(0.75);
+  }
+  26% {
+    transform: translate(12px, 9px) scale(1);
+  }
+  44% {
+    transform: translate(12px, 9px) scale(1);
+  }
+  58% {
+    transform: translate(12px, 9px) scale(1);
+  }
+  60% {
+    transform: translate(12px, 9px) scale(0.75);
+  }
+  62% {
+    transform: translate(12px, 9px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(12px, 9px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(12px, 9px);
+  }
+}
+.thumb-comptable-check {
+  animation-name: thumb-comptable-check;
+}
+@keyframes thumb-comptable-check {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-comptable-same {
+  animation-name: thumb-comptable-same;
+}
+@keyframes thumb-comptable-same {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-comptable-up1 {
+  animation-name: thumb-comptable-up1;
+}
+@keyframes thumb-comptable-up1 {
+  0%,
+  24% {
+    transform: translateY(0);
+  }
+  26%,
+  60% {
+    transform: translateY(-13px);
+  }
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.thumb-comptable-up2 {
+  animation-name: thumb-comptable-up2;
+}
+@keyframes thumb-comptable-up2 {
+  0%,
+  24% {
+    transform: translateY(0);
+  }
+  26%,
+  60% {
+    transform: translateY(-26px);
+  }
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Activity feed: 새 활동 1개 adds the new share on top and the rest move down. */
+.thumb-feed-cursor {
+  animation-name: thumb-feed-cursor;
+}
+@keyframes thumb-feed-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  24% {
+    transform: translate(89px, 11px) scale(1);
+  }
+  26% {
+    transform: translate(89px, 11px) scale(0.75);
+  }
+  28% {
+    transform: translate(89px, 11px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(89px, 11px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(89px, 11px);
+  }
+}
+.thumb-feed-pill {
+  animation-name: thumb-feed-pill;
+}
+@keyframes thumb-feed-pill {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  28%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-feed-new {
+  animation-name: thumb-feed-new;
+}
+@keyframes thumb-feed-new {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  28%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-feed-down {
+  animation-name: thumb-feed-down;
+}
+@keyframes thumb-feed-down {
+  0%,
+  26% {
+    transform: translateY(0);
+  }
+  28%,
+  94% {
+    transform: translateY(22px);
+  }
+  96%,
+  100% {
+    transform: translateY(0);
+  }
+}

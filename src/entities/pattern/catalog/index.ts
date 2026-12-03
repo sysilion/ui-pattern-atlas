@@ -527,6 +527,14 @@ import { inputGroupPattern } from "@/entities/pattern/catalog/input-group/patter
 import { buttonGroupPattern } from "@/entities/pattern/catalog/button-group/pattern";
 import { footerPattern } from "@/entities/pattern/catalog/footer/pattern";
 import { expandableRowPattern } from "@/entities/pattern/catalog/expandable-row/pattern";
+import { transferListPattern } from "@/entities/pattern/catalog/transfer-list/pattern";
+import { phoneInputPattern } from "@/entities/pattern/catalog/phone-input/pattern";
+import { emojiPickerPattern } from "@/entities/pattern/catalog/emoji-picker/pattern";
+import { speedDialPattern } from "@/entities/pattern/catalog/speed-dial/pattern";
+import { menubarPattern } from "@/entities/pattern/catalog/menubar/pattern";
+import { gridListTogglePattern } from "@/entities/pattern/catalog/grid-list-toggle/pattern";
+import { comparisonTablePattern } from "@/entities/pattern/catalog/comparison-table/pattern";
+import { activityFeedPattern } from "@/entities/pattern/catalog/activity-feed/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1056,6 +1064,14 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   buttonGroupPattern,
   footerPattern,
   expandableRowPattern,
+  transferListPattern,
+  phoneInputPattern,
+  emojiPickerPattern,
+  speedDialPattern,
+  menubarPattern,
+  gridListTogglePattern,
+  comparisonTablePattern,
+  activityFeedPattern,
 ];
 
 const categoryOrder = new Map<string, number>(
