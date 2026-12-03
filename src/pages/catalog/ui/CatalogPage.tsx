@@ -300,14 +300,17 @@ export function CatalogPage() {
       count,
       href: isBrowsing ? undefined : catalogCategoryHref(topic.id, returnSearch),
     }));
-  const overview = isBrowsing
-    ? undefined
-    : {
-        id: scope,
-        name: messages.sections.all,
-        count: groups.reduce((sum, group) => sum + group.count, 0),
-        href: catalogCategoryHref(scope, returnSearch),
-      };
+  // A tab that is a single topic (헷갈리는 UI) already lists itself; a second "all" entry would
+  // repeat it with the same link and count.
+  const overview =
+    isBrowsing || topicLinks.some(({ id }) => id === scope)
+      ? undefined
+      : {
+          id: scope,
+          name: messages.sections.all,
+          count: groups.reduce((sum, group) => sum + group.count, 0),
+          href: catalogCategoryHref(scope, returnSearch),
+        };
   const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {

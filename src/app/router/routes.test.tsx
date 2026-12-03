@@ -678,6 +678,18 @@ describe("roadmap and comparison", () => {
     expect(screen.queryByRole("list", { name: "로드맵과 비교 항목" })).not.toBeInTheDocument();
   });
 
+  it("lists a single-topic tab once in the topic navigation while searching", () => {
+    renderAt("/?category=ui-comparison&q=토스트");
+    const index = within(screen.getByRole("navigation", { name: "주제 목차" }));
+    expect(index.getAllByRole("link", { name: /헷갈리는 UI/ })).toHaveLength(1);
+    expect(index.queryByRole("link", { name: /^전체 \d/ })).not.toBeInTheDocument();
+    const picker = within(screen.getByRole("combobox", { name: "주제 선택" }));
+    expect(picker.getAllByRole("option").map((option) => option.getAttribute("value"))).toEqual([
+      "ui-comparison",
+      "__roadmap",
+    ]);
+  });
+
   it("includes comparison guides and index-only topics in the full index", async () => {
     renderAt("/roadmap");
     const topics = screen.getByRole("combobox", { name: "주제" });
