@@ -4,73 +4,58 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 function ZeroPriceEffectServiceExample() {
   const [on, setOn] = useState(false);
+  const [socks, setSocks] = useState(false);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">아마존</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
-        </div>
-        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+    <ServiceExampleFrame
+      service="아마존"
+      labels={["배송비 표시", "무료까지 안내"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setSocks(false);
+      }}
+      status={
+        !on
+          ? "배송비 $5.99는 작은 비용처럼 그냥 넘겨요"
+          : socks
+            ? "‘무료’를 맞추려고 배송비보다 큰 $7.00를 더 썼어요"
+            : "‘무료’라는 말에 끌려 더 담을 물건을 찾게 돼요"
+      }
+    >
+      <div className="space-y-1.5">
+        <p className="font-semibold text-slate-900">장바구니</p>
+        <p className="flex justify-between">
+          <span>주문 합계</span>
+          <span>{socks ? "$36.00" : "$29.00"}</span>
+        </p>
+        {!on ? (
+          <p className="flex justify-between text-slate-600">
+            <span>배송비</span>
+            <span>$5.99</span>
+          </p>
+        ) : (
+          <>
+            <p className="rounded-md bg-emerald-50 px-2 py-1.5 text-emerald-800">
+              {socks ? "무료 배송이 적용됐어요" : "$6.00 더 담으면 배송비 무료"}
+            </p>
             <button
               type="button"
-              aria-pressed={!on}
-              onClick={() => setOn(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
+              disabled={socks}
+              onClick={() => setSocks(true)}
+              className="w-full cursor-pointer rounded-md bg-amber-400 py-1.5 font-semibold text-slate-900 disabled:cursor-default disabled:opacity-50"
             >
-              배송비 표시
+              양말 $7.00 담기
             </button>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => setOn(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              무료까지 안내
-            </button>
-          </div>
-          {on ? (
-            <div className="space-y-1.5">
-              <p className="font-semibold text-slate-900">장바구니</p>
-              <p className="flex justify-between">
-                <span>주문 합계</span>
-                <span>$29.00</span>
-              </p>
-              <p className="rounded-md bg-emerald-50 px-2 py-1.5 text-emerald-800">
-                $6.00 더 담으면 배송비 무료
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              <p className="font-semibold text-slate-900">장바구니</p>
-              <p className="flex justify-between">
-                <span>주문 합계</span>
-                <span>$29.00</span>
-              </p>
-              <p className="flex justify-between text-slate-600">
-                <span>배송비</span>
-                <span>$5.99</span>
-              </p>
-            </div>
-          )}
-        </div>
+          </>
+        )}
       </div>
-      <p role="status" className="text-xs text-slate-600">
-        {on
-          ? "‘무료’라는 말에 끌려 $6.00어치를 더 담게 돼요"
-          : "배송비 $5.99는 작은 비용처럼 그냥 넘겨요"}
-      </p>
-    </div>
+    </ServiceExampleFrame>
   );
 }
 

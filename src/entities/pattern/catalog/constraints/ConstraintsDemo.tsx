@@ -4,90 +4,62 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
+
+const DAYS = Array.from({ length: 14 }, (_, index) => index + 1);
+const BOOKED = [5, 6, 7, 12, 13];
 
 function ConstraintsServiceExample() {
   const [on, setOn] = useState(false);
+  const [day, setDay] = useState<number | null>(null);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">에어비앤비</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
-        </div>
-        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
-            <button
-              type="button"
-              aria-pressed={!on}
-              onClick={() => setOn(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              모두 열림
-            </button>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => setOn(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              불가 날짜 막기
-            </button>
-          </div>
-          {on ? (
-            <div className="space-y-1.5">
-              <p className="font-semibold text-slate-900">12월 · 성수 스테이</p>
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
-                <span className="rounded py-1 ring-1 ring-slate-200">1</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">2</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">3</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">4</span>
-                <span className="rounded bg-slate-100 py-1 text-slate-400 line-through">5</span>
-                <span className="rounded bg-slate-100 py-1 text-slate-400 line-through">6</span>
-                <span className="rounded bg-slate-100 py-1 text-slate-400 line-through">7</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">8</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">9</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">10</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">11</span>
-                <span className="rounded bg-slate-100 py-1 text-slate-400 line-through">12</span>
-                <span className="rounded bg-slate-100 py-1 text-slate-400 line-through">13</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">14</span>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              <p className="font-semibold text-slate-900">12월 · 성수 스테이</p>
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
-                <span className="rounded py-1 ring-1 ring-slate-200">1</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">2</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">3</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">4</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">5</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">6</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">7</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">8</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">9</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">10</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">11</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">12</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">13</span>
-                <span className="rounded py-1 ring-1 ring-slate-200">14</span>
-              </div>
-            </div>
-          )}
+    <ServiceExampleFrame
+      service="에어비앤비"
+      labels={["모두 열림", "불가 날짜 막기"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setDay(null);
+      }}
+      status={
+        day === null
+          ? on
+            ? "이미 찬 날짜는 처음부터 고를 수 없어 실수가 생기지 않아요"
+            : "다 고를 수 있어 보여 결제 직전에야 예약 불가를 알게 돼요"
+          : BOOKED.includes(day)
+            ? `12월 ${day}일을 골랐지만 이미 예약이 찬 날이에요`
+            : `12월 ${day}일 체크인을 골랐어요`
+      }
+    >
+      <div className="space-y-1.5">
+        <p className="font-semibold text-slate-900">12월 · 성수 스테이</p>
+        <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
+          {DAYS.map((date) => {
+            const blocked = on && BOOKED.includes(date);
+            return (
+              <button
+                key={date}
+                type="button"
+                disabled={blocked}
+                aria-pressed={day === date}
+                onClick={() => setDay(date)}
+                className={`rounded py-1 ${
+                  blocked
+                    ? "bg-slate-100 text-slate-400 line-through"
+                    : day === date
+                      ? "bg-slate-900 text-white"
+                      : "cursor-pointer ring-1 ring-slate-200"
+                }`}
+              >
+                {date}
+              </button>
+            );
+          })}
         </div>
       </div>
-      <p role="status" className="text-xs text-slate-600">
-        {on
-          ? "이미 찬 날짜는 처음부터 고를 수 없어 실수가 생기지 않아요"
-          : "다 고를 수 있어 보여 결제 직전에야 예약 불가를 알게 돼요"}
-      </p>
-    </div>
+    </ServiceExampleFrame>
   );
 }
 

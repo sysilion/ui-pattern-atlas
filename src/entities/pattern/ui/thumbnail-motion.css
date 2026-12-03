@@ -64643,97 +64643,1803 @@
   }
 }
 
-/* Concept service examples: the cursor picks the second segment and the example switches. */
-.thumb-svc-off {
-  animation-name: thumb-svc-off;
+/* Home Screen jiggle shared by the common-fate thumbnail. */
+.thumb-sx-wiggle,
+.thumb-sx-wiggle-b {
+  animation-duration: 0.36s;
+  animation-timing-function: ease-in-out;
 }
-@keyframes thumb-svc-off {
+.thumb-sx-wiggle {
+  animation-name: thumb-sx-wiggle;
+}
+.thumb-sx-wiggle-b {
+  animation-name: thumb-sx-wiggle-b;
+}
+@keyframes thumb-sx-wiggle {
   0%,
-  30% {
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes thumb-sx-wiggle-b {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* 유튜브 example for affordance: switch, then the key action (6.4s loop). */
+.thumb-sx-aff {
+  --thumb-loop: 6.4s;
+}
+.thumb-sx-aff-off {
+  animation-name: thumb-sx-aff-off;
+}
+@keyframes thumb-sx-aff-off {
+  0%,
+  18% {
     opacity: 1;
   }
-  32%,
-  90% {
+  20%,
+  92% {
     opacity: 0;
   }
-  92%,
+  94%,
   100% {
     opacity: 1;
   }
 }
-.thumb-svc-on {
-  animation-name: thumb-svc-on;
+.thumb-sx-aff-on {
+  animation-name: thumb-sx-aff-on;
 }
-@keyframes thumb-svc-on {
+@keyframes thumb-sx-aff-on {
   0%,
-  30% {
+  18% {
     opacity: 0;
   }
-  32%,
-  90% {
+  20%,
+  92% {
     opacity: 1;
   }
-  92%,
+  94%,
   100% {
     opacity: 0;
   }
 }
-.thumb-svc-cursor {
-  animation-name: thumb-svc-cursor;
+.thumb-sx-aff-a {
+  animation-name: thumb-sx-aff-a;
 }
-@keyframes thumb-svc-cursor {
+@keyframes thumb-sx-aff-a {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-aff-fill {
+  animation-name: thumb-sx-aff-fill;
+}
+@keyframes thumb-sx-aff-fill {
+  0%,
+  36% {
+    width: 38%;
+  }
+  52%,
+  100% {
+    width: 75%;
+  }
+}
+.thumb-sx-aff-knob {
+  animation-name: thumb-sx-aff-knob;
+}
+@keyframes thumb-sx-aff-knob {
+  0%,
+  36% {
+    left: 38%;
+  }
+  52%,
+  100% {
+    left: 75%;
+  }
+}
+.thumb-sx-aff-t1 {
+  animation-name: thumb-sx-aff-t1;
+}
+@keyframes thumb-sx-aff-t1 {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-aff-t2 {
+  animation-name: thumb-sx-aff-t2;
+}
+@keyframes thumb-sx-aff-t2 {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-aff-cursor {
+  animation-name: thumb-sx-aff-cursor;
+}
+@keyframes thumb-sx-aff-cursor {
   0% {
     opacity: 0;
     transform: translate(150px, 104px);
   }
-  8% {
+  6% {
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  24% {
+  14% {
     transform: translate(123px, 29px) scale(1);
   }
-  27% {
+  16% {
     transform: translate(123px, 29px) scale(0.75);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  26% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(73px, 87px) scale(1);
+  }
+  36% {
+    transform: translate(73px, 87px) scale(0.75);
+  }
+  52% {
+    transform: translate(125px, 87px) scale(0.75);
+  }
+  54% {
+    transform: translate(125px, 87px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(125px, 87px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(125px, 87px);
+  }
+}
+
+/* 인스타그램 example for signifier: switch, then the key action (7.0s loop). */
+.thumb-sx-sig {
+  --thumb-loop: 7s;
+}
+.thumb-sx-sig-off {
+  animation-name: thumb-sx-sig-off;
+}
+@keyframes thumb-sx-sig-off {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-sig-on {
+  animation-name: thumb-sx-sig-on;
+}
+@keyframes thumb-sx-sig-on {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-sig-a {
+  animation-name: thumb-sx-sig-a;
+}
+@keyframes thumb-sx-sig-a {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  50% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-sig-b {
+  animation-name: thumb-sx-sig-b;
+}
+@keyframes thumb-sx-sig-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-sig-cursor {
+  animation-name: thumb-sx-sig-cursor;
+}
+@keyframes thumb-sx-sig-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
   }
   30% {
     transform: translate(123px, 29px) scale(1);
   }
-  64% {
-    opacity: 1;
-    transform: translate(123px, 29px);
+  38% {
+    transform: translate(138px, 72px) scale(1);
   }
-  70%,
+  40% {
+    transform: translate(138px, 72px) scale(0.75);
+  }
+  48% {
+    transform: translate(62px, 72px) scale(0.75);
+  }
+  50% {
+    transform: translate(62px, 72px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(62px, 72px);
+  }
+  80%,
   100% {
     opacity: 0;
-    transform: translate(123px, 29px);
+    transform: translate(62px, 72px);
   }
 }
-.thumb-svc-wiggle {
-  animation-name: thumb-svc-wiggle;
-  animation-duration: 0.36s;
-  animation-timing-function: ease-in-out;
+
+/* 스포티파이 example for mapping: switch, then the key action (6.8s loop). */
+.thumb-sx-map {
+  --thumb-loop: 6.8s;
 }
-@keyframes thumb-svc-wiggle {
+.thumb-sx-map-off {
+  animation-name: thumb-sx-map-off;
+}
+@keyframes thumb-sx-map-off {
   0%,
+  16% {
+    opacity: 1;
+  }
+  18%,
+  92% {
+    opacity: 0;
+  }
+  94%,
   100% {
-    transform: rotate(-2deg);
+    opacity: 1;
+  }
+}
+.thumb-sx-map-on {
+  animation-name: thumb-sx-map-on;
+}
+@keyframes thumb-sx-map-on {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-map-a {
+  animation-name: thumb-sx-map-a;
+}
+@keyframes thumb-sx-map-a {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-map-fill {
+  animation-name: thumb-sx-map-fill;
+}
+@keyframes thumb-sx-map-fill {
+  0%,
+  34% {
+    width: 60%;
+  }
+  50%,
+  100% {
+    width: 92%;
+  }
+}
+.thumb-sx-map-knob {
+  animation-name: thumb-sx-map-knob;
+}
+@keyframes thumb-sx-map-knob {
+  0%,
+  34% {
+    left: 60%;
+  }
+  50%,
+  100% {
+    left: 92%;
+  }
+}
+.thumb-sx-map-cursor {
+  animation-name: thumb-sx-map-cursor;
+}
+@keyframes thumb-sx-map-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  24% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  32% {
+    transform: translate(101px, 71px) scale(1);
+  }
+  34% {
+    transform: translate(101px, 71px) scale(0.75);
   }
   50% {
-    transform: rotate(2deg);
+    transform: translate(137px, 71px) scale(0.75);
+  }
+  52% {
+    transform: translate(137px, 71px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(137px, 71px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(137px, 71px);
   }
 }
-.thumb-svc-wiggle-b {
-  animation-name: thumb-svc-wiggle-b;
-  animation-duration: 0.36s;
-  animation-timing-function: ease-in-out;
+
+/* 에어비앤비 example for constraints: switch, then the key action (7.6s loop). */
+.thumb-sx-con {
+  --thumb-loop: 7.6s;
 }
-@keyframes thumb-svc-wiggle-b {
+.thumb-sx-con-off {
+  animation-name: thumb-sx-con-off;
+}
+@keyframes thumb-sx-con-off {
   0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
   100% {
-    transform: rotate(2deg);
+    opacity: 1;
+  }
+}
+.thumb-sx-con-on {
+  animation-name: thumb-sx-con-on;
+}
+@keyframes thumb-sx-con-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-con-a {
+  animation-name: thumb-sx-con-a;
+}
+@keyframes thumb-sx-con-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  56% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-con-b {
+  animation-name: thumb-sx-con-b;
+}
+@keyframes thumb-sx-con-b {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  58%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-con-cursor {
+  animation-name: thumb-sx-con-cursor;
+}
+@keyframes thumb-sx-con-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  26% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(130px, 59px) scale(1);
+  }
+  36% {
+    transform: translate(130px, 59px) scale(1);
+  }
+  38% {
+    transform: translate(130px, 59px) scale(0.75);
+  }
+  40% {
+    transform: translate(130px, 59px) scale(1);
+  }
+  42% {
+    transform: translate(130px, 59px) scale(1);
   }
   50% {
-    transform: rotate(-2deg);
+    transform: translate(49px, 72px) scale(1);
+  }
+  52% {
+    transform: translate(49px, 72px) scale(1);
+  }
+  54% {
+    transform: translate(49px, 72px) scale(0.75);
+  }
+  56% {
+    transform: translate(49px, 72px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(49px, 72px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(49px, 72px);
+  }
+}
+
+/* 지메일 example for nielsen-heuristics: switch, then the key action (6.0s loop). */
+.thumb-sx-nie {
+  --thumb-loop: 6s;
+}
+.thumb-sx-nie-off {
+  animation-name: thumb-sx-nie-off;
+}
+@keyframes thumb-sx-nie-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-nie-on {
+  animation-name: thumb-sx-nie-on;
+}
+@keyframes thumb-sx-nie-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-nie-a {
+  animation-name: thumb-sx-nie-a;
+}
+@keyframes thumb-sx-nie-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  48% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-nie-b {
+  animation-name: thumb-sx-nie-b;
+}
+@keyframes thumb-sx-nie-b {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-nie-cursor {
+  animation-name: thumb-sx-nie-cursor;
+}
+@keyframes thumb-sx-nie-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  32% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  40% {
+    transform: translate(145px, 75px) scale(1);
+  }
+  44% {
+    transform: translate(145px, 75px) scale(1);
+  }
+  46% {
+    transform: translate(145px, 75px) scale(0.75);
+  }
+  48% {
+    transform: translate(145px, 75px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(145px, 75px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(145px, 75px);
+  }
+}
+
+/* 토스 example for cognitive-load: switch, then the key action (7.8s loop). */
+.thumb-sx-cog {
+  --thumb-loop: 7.8s;
+}
+.thumb-sx-cog-off {
+  animation-name: thumb-sx-cog-off;
+}
+@keyframes thumb-sx-cog-off {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-cog-on {
+  animation-name: thumb-sx-cog-on;
+}
+@keyframes thumb-sx-cog-on {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-cog-a {
+  animation-name: thumb-sx-cog-a;
+}
+@keyframes thumb-sx-cog-a {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  52% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-cog-b {
+  animation-name: thumb-sx-cog-b;
+}
+@keyframes thumb-sx-cog-b {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  54%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-cog-cursor {
+  animation-name: thumb-sx-cog-cursor;
+}
+@keyframes thumb-sx-cog-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  36% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  44% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  48% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  50% {
+    transform: translate(90px, 94px) scale(0.75);
+  }
+  52% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 94px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 94px);
+  }
+}
+
+/* 애플 피트니스 example for law-of-closure: switch, then the key action (6.6s loop). */
+.thumb-sx-clo {
+  --thumb-loop: 6.6s;
+}
+.thumb-sx-clo-off {
+  animation-name: thumb-sx-clo-off;
+}
+@keyframes thumb-sx-clo-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-clo-on {
+  animation-name: thumb-sx-clo-on;
+}
+@keyframes thumb-sx-clo-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-clo-a {
+  animation-name: thumb-sx-clo-a;
+}
+@keyframes thumb-sx-clo-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  50% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-clo-b {
+  animation-name: thumb-sx-clo-b;
+}
+@keyframes thumb-sx-clo-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-clo-cursor {
+  animation-name: thumb-sx-clo-cursor;
+}
+@keyframes thumb-sx-clo-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  42% {
+    transform: translate(97px, 80px) scale(1);
+  }
+  46% {
+    transform: translate(97px, 80px) scale(1);
+  }
+  48% {
+    transform: translate(97px, 80px) scale(0.75);
+  }
+  50% {
+    transform: translate(97px, 80px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(97px, 80px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(97px, 80px);
+  }
+}
+
+/* 넷플릭스 example for law-of-continuity: switch, then the key action (7.2s loop). */
+.thumb-sx-cnt {
+  --thumb-loop: 7.2s;
+}
+.thumb-sx-cnt-off {
+  animation-name: thumb-sx-cnt-off;
+}
+@keyframes thumb-sx-cnt-off {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-cnt-on {
+  animation-name: thumb-sx-cnt-on;
+}
+@keyframes thumb-sx-cnt-on {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-cnt-a {
+  animation-name: thumb-sx-cnt-a;
+}
+@keyframes thumb-sx-cnt-a {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-cnt-row {
+  animation-name: thumb-sx-cnt-row;
+}
+@keyframes thumb-sx-cnt-row {
+  0%,
+  42% {
+    transform: translateX(0);
+  }
+  58%,
+  100% {
+    transform: translateX(-174px);
+  }
+}
+.thumb-sx-cnt-cursor {
+  animation-name: thumb-sx-cnt-cursor;
+}
+@keyframes thumb-sx-cnt-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  32% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  40% {
+    transform: translate(140px, 76px) scale(1);
+  }
+  42% {
+    transform: translate(140px, 76px) scale(0.75);
+  }
+  58% {
+    transform: translate(53px, 76px) scale(0.75);
+  }
+  60% {
+    transform: translate(53px, 76px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(53px, 76px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(53px, 76px);
+  }
+}
+
+/* 애플 iOS example for figure-ground: switch, then the key action (8.2s loop). */
+.thumb-sx-fig {
+  --thumb-loop: 8.2s;
+}
+.thumb-sx-fig-off {
+  animation-name: thumb-sx-fig-off;
+}
+@keyframes thumb-sx-fig-off {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-fig-on {
+  animation-name: thumb-sx-fig-on;
+}
+@keyframes thumb-sx-fig-on {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fig-a {
+  animation-name: thumb-sx-fig-a;
+}
+@keyframes thumb-sx-fig-a {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fig-dim {
+  animation-name: thumb-sx-fig-dim;
+}
+@keyframes thumb-sx-fig-dim {
+  0%,
+  47% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fig-sheet {
+  animation-name: thumb-sx-fig-sheet;
+}
+@keyframes thumb-sx-fig-sheet {
+  0%,
+  47% {
+    transform: translateY(0);
+  }
+  52%,
+  100% {
+    transform: translateY(110%);
+  }
+}
+.thumb-sx-fig-share {
+  animation-name: thumb-sx-fig-share;
+}
+@keyframes thumb-sx-fig-share {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  55%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-fig-cursor {
+  animation-name: thumb-sx-fig-cursor;
+}
+@keyframes thumb-sx-fig-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  32% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  40% {
+    transform: translate(92px, 52px) scale(1);
+  }
+  44% {
+    transform: translate(92px, 52px) scale(1);
+  }
+  46% {
+    transform: translate(92px, 52px) scale(0.75);
+  }
+  48% {
+    transform: translate(92px, 52px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(92px, 52px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(92px, 52px);
+  }
+}
+
+/* 애플 iOS example for law-of-common-fate: switch, then the key action (6.2s loop). */
+.thumb-sx-fat {
+  --thumb-loop: 6.2s;
+}
+.thumb-sx-fat-off {
+  animation-name: thumb-sx-fat-off;
+}
+@keyframes thumb-sx-fat-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-fat-on {
+  animation-name: thumb-sx-fat-on;
+}
+@keyframes thumb-sx-fat-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fat-a {
+  animation-name: thumb-sx-fat-a;
+}
+@keyframes thumb-sx-fat-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fat-b {
+  animation-name: thumb-sx-fat-b;
+}
+@keyframes thumb-sx-fat-b {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  56%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-fat-cursor {
+  animation-name: thumb-sx-fat-cursor;
+}
+@keyframes thumb-sx-fat-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  38% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  46% {
+    transform: translate(132px, 43px) scale(1);
+  }
+  50% {
+    transform: translate(132px, 43px) scale(1);
+  }
+  52% {
+    transform: translate(132px, 43px) scale(0.75);
+  }
+  54% {
+    transform: translate(132px, 43px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(132px, 43px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(132px, 43px);
+  }
+}
+
+/* 듀오링고 example for reciprocity: switch, then the key action (7.4s loop). */
+.thumb-sx-rec {
+  --thumb-loop: 7.4s;
+}
+.thumb-sx-rec-off {
+  animation-name: thumb-sx-rec-off;
+}
+@keyframes thumb-sx-rec-off {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-rec-on {
+  animation-name: thumb-sx-rec-on;
+}
+@keyframes thumb-sx-rec-on {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-rec-a {
+  animation-name: thumb-sx-rec-a;
+}
+@keyframes thumb-sx-rec-a {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  50% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-rec-b {
+  animation-name: thumb-sx-rec-b;
+}
+@keyframes thumb-sx-rec-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-rec-cursor {
+  animation-name: thumb-sx-rec-cursor;
+}
+@keyframes thumb-sx-rec-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  42% {
+    transform: translate(54px, 74px) scale(1);
+  }
+  46% {
+    transform: translate(54px, 74px) scale(1);
+  }
+  48% {
+    transform: translate(54px, 74px) scale(0.75);
+  }
+  50% {
+    transform: translate(54px, 74px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(54px, 74px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(54px, 74px);
+  }
+}
+
+/* 카카오뱅크 example for commitment-consistency: switch, then the key action (6.9s loop). */
+.thumb-sx-com {
+  --thumb-loop: 6.9s;
+}
+.thumb-sx-com-off {
+  animation-name: thumb-sx-com-off;
+}
+@keyframes thumb-sx-com-off {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-com-on {
+  animation-name: thumb-sx-com-on;
+}
+@keyframes thumb-sx-com-on {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-com-a {
+  animation-name: thumb-sx-com-a;
+}
+@keyframes thumb-sx-com-a {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  52% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-com-b {
+  animation-name: thumb-sx-com-b;
+}
+@keyframes thumb-sx-com-b {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  54%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-com-cursor {
+  animation-name: thumb-sx-com-cursor;
+}
+@keyframes thumb-sx-com-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  36% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  44% {
+    transform: translate(90px, 74px) scale(1);
+  }
+  48% {
+    transform: translate(90px, 74px) scale(1);
+  }
+  50% {
+    transform: translate(90px, 74px) scale(0.75);
+  }
+  52% {
+    transform: translate(90px, 74px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 74px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 74px);
+  }
+}
+
+/* 아마존 example for zero-price-effect: switch, then the key action (7.0s loop). */
+.thumb-sx-zer {
+  --thumb-loop: 7s;
+}
+.thumb-sx-zer-off {
+  animation-name: thumb-sx-zer-off;
+}
+@keyframes thumb-sx-zer-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-zer-on {
+  animation-name: thumb-sx-zer-on;
+}
+@keyframes thumb-sx-zer-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-a {
+  animation-name: thumb-sx-zer-a;
+}
+@keyframes thumb-sx-zer-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-b {
+  animation-name: thumb-sx-zer-b;
+}
+@keyframes thumb-sx-zer-b {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  56%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-cursor {
+  animation-name: thumb-sx-zer-cursor;
+}
+@keyframes thumb-sx-zer-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  38% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  46% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  50% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  52% {
+    transform: translate(90px, 88px) scale(0.75);
+  }
+  54% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 88px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 88px);
+  }
+}
+
+/* 맥도날드 example for bundle-pricing: switch, then the key action (6.5s loop). */
+.thumb-sx-bun {
+  --thumb-loop: 6.5s;
+}
+.thumb-sx-bun-off {
+  animation-name: thumb-sx-bun-off;
+}
+@keyframes thumb-sx-bun-off {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-bun-on {
+  animation-name: thumb-sx-bun-on;
+}
+@keyframes thumb-sx-bun-on {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-a {
+  animation-name: thumb-sx-bun-a;
+}
+@keyframes thumb-sx-bun-a {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  50% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-b {
+  animation-name: thumb-sx-bun-b;
+}
+@keyframes thumb-sx-bun-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-cursor {
+  animation-name: thumb-sx-bun-cursor;
+}
+@keyframes thumb-sx-bun-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  42% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  46% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  48% {
+    transform: translate(90px, 85px) scale(0.75);
+  }
+  50% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 85px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 85px);
   }
 }
