@@ -281,6 +281,7 @@ describe("catalog page", () => {
     expect(screen.getByRole("status")).toHaveTextContent(`21개 항목 · 데모 ${navigation.length}개`);
   });
 
+  // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.
   it("shows six category controls and switches between their topic groups", async () => {
     const router = renderAt("/");
     const categories = within(screen.getByRole("group", { name: "카테고리" }));
@@ -349,7 +350,7 @@ describe("catalog page", () => {
     await userEvent.click(crumbs.getByRole("link", { name: "가격의 심리" }));
     expect(router.state.location.search).toBe("?category=pricing-psychology");
     expect(screen.getByRole("button", { name: "UX 심리" })).toHaveAttribute("aria-pressed", "true");
-  });
+  }, 15_000);
 
   it("shows an empty state and resets the search", async () => {
     renderAt("/?q=zzzz");
@@ -668,6 +669,28 @@ describe("roadmap and comparison", () => {
     expect(screen.getByRole("region", { name: "미리보기" })).toBeInTheDocument();
   });
 
+  it("keeps comparison thumbnail cards when searching within comparisons", async () => {
+    renderAt("/?category=ui-comparison&q=토스트");
+    const cards = within(screen.getByRole("list", { name: "비교 가이드" }));
+    expect(cards.getByRole("link", { name: /토스트 \/ 스낵바/ })).toHaveAttribute(
+      "href",
+      "/compare/toast-snackbar",
+    );
+    expect(screen.queryByRole("list", { name: "로드맵과 비교 항목" })).not.toBeInTheDocument();
+  });
+
+  it("lists a single-topic tab once in the topic navigation while searching", () => {
+    renderAt("/?category=ui-comparison&q=토스트");
+    const index = within(screen.getByRole("navigation", { name: "주제 목차" }));
+    expect(index.getAllByRole("link", { name: /헷갈리는 UI/ })).toHaveLength(1);
+    expect(index.queryByRole("link", { name: /^전체 \d/ })).not.toBeInTheDocument();
+    const picker = within(screen.getByRole("combobox", { name: "주제 선택" }));
+    expect(picker.getAllByRole("option").map((option) => option.getAttribute("value"))).toEqual([
+      "ui-comparison",
+      "__roadmap",
+    ]);
+  });
+
   it("includes comparison guides and index-only topics in the full index", async () => {
     renderAt("/roadmap");
     const topics = screen.getByRole("combobox", { name: "주제" });
@@ -687,12 +710,31 @@ describe("roadmap and comparison", () => {
     await userEvent.click(screen.getByRole("link", { name: /토스트 · 스낵바/ }));
     expect(router.state.location.pathname).toBe("/compare/toast-snackbar");
     expect(screen.getByRole("region", { name: "비교 미리보기" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "선택 기준" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "토스트 패턴" })).toHaveAttribute(
+    expect(await screen.findByRole("heading", { name: "정리" })).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(["비교 미리보기", "공통점", "차이점", "정리"]);
+    const shared = within(screen.getByRole("region", { name: "공통점" }));
+    expect(shared.getAllByRole("listitem")).toHaveLength(5);
+    const table = within(screen.getByRole("table", { name: "차이점" }));
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "기준",
+      "토스트",
+      "스낵바",
+    ]);
+    const action = table.getByRole("row", { name: /누를 것/ });
+    expect(
+      within(action)
+        .getAllByRole("cell")
+        .map((cell) => cell.textContent),
+    ).toEqual(["없음", "하나 (되돌리기, 다시 시도 등)"]);
+    const summary = within(screen.getByRole("region", { name: "정리" }));
+    expect(summary.getByText("알린 뒤 사용자가 누를 것이 있나요?")).toBeInTheDocument();
+    expect(summary.getByRole("link", { name: "토스트 패턴" })).toHaveAttribute(
       "href",
       "/patterns/toast",
     );
-    expect(screen.getByRole("link", { name: "스낵바 패턴" })).toHaveAttribute(
+    expect(summary.getByRole("link", { name: "스낵바 패턴" })).toHaveAttribute(
       "href",
       "/patterns/snackbar",
     );
@@ -735,7 +777,9 @@ describe("roadmap and comparison", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "페이지네이션 · 무한 스크롤" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "선택 기준" })).toBeInTheDocument();
+    const summary = within(await screen.findByRole("region", { name: "정리" }));
+    expect(summary.getByText("특정 위치를 다시 찾아가야 하나요?")).toBeInTheDocument();
+    expect(summary.getByRole("link", { name: "페이지네이션 패턴" })).toBeInTheDocument();
     await act(() => router.navigate("/compare/unknown"));
     expect(screen.getByRole("heading", { name: "페이지를 찾을 수 없어요" })).toBeInTheDocument();
   });

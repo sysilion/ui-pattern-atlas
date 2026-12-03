@@ -157,9 +157,11 @@ function ReferenceList({
 /** Comparison guides as dictionary-style cards: a looping miniature of both sides, then the pair. */
 function ComparisonGrid({
   references,
+  query,
   returnSearch,
 }: {
   readonly references: readonly CatalogReference[];
+  readonly query: string;
   readonly returnSearch: string;
 }) {
   const locale = useLocale();
@@ -175,17 +177,21 @@ function ComparisonGrid({
               <ThumbnailFrame load={loadThumbnail} />
               <div className={catalogCardBodyClassName}>
                 <h3 className="flex flex-wrap items-baseline gap-x-2">
-                  <span className={catalogCardHeadwordClassName}>{text.title}</span>
+                  <span className={catalogCardHeadwordClassName}>
+                    <Highlight text={text.title} query={query} />
+                  </span>
                   {text.secondaryName ? (
                     <>
                       {" "}
                       <span className="text-caption font-normal text-graphite">
-                        {text.secondaryName}
+                        <Highlight text={text.secondaryName} query={query} />
                       </span>
                     </>
                   ) : null}
                 </h3>
-                <p className="mt-1 text-body-sm text-ink/80">{text.description}</p>
+                <p className="mt-1 text-body-sm text-ink/80">
+                  <Highlight text={text.description} query={query} />
+                </p>
                 <p className="mt-1 text-micro text-graphite">{messages.entryStatus[status]}</p>
               </div>
             </Link>
@@ -263,6 +269,9 @@ export function CatalogPage() {
   const visibleIds = new Set(resultGroups.map(({ topic }) => topic.id));
   const results = patternMatches.filter((pattern) => visibleIds.has(pattern.category));
   const related = resultGroups.flatMap(({ references }) => references);
+  // Comparison guides keep their thumbnail cards in search results, as when browsing.
+  const comparisons = related.filter(({ topic }) => topic.kind === "비교");
+  const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
   const total = results.length + related.length;
   const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
 
@@ -291,14 +300,17 @@ export function CatalogPage() {
       count,
       href: isBrowsing ? undefined : catalogCategoryHref(topic.id, returnSearch),
     }));
-  const overview = isBrowsing
-    ? undefined
-    : {
-        id: scope,
-        name: messages.sections.all,
-        count: groups.reduce((sum, group) => sum + group.count, 0),
-        href: catalogCategoryHref(scope, returnSearch),
-      };
+  // A tab that is a single topic (헷갈리는 UI) already lists itself; a second "all" entry would
+  // repeat it with the same link and count.
+  const overview =
+    isBrowsing || topicLinks.some(({ id }) => id === scope)
+      ? undefined
+      : {
+          id: scope,
+          name: messages.sections.all,
+          count: groups.reduce((sum, group) => sum + group.count, 0),
+          href: catalogCategoryHref(scope, returnSearch),
+        };
   const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -498,7 +510,11 @@ export function CatalogPage() {
                     ) : null}
                     {references.length > 0 ? (
                       topic.kind === "비교" ? (
-                        <ComparisonGrid references={references} returnSearch={returnSearch} />
+                        <ComparisonGrid
+                          references={references}
+                          query=""
+                          returnSearch={returnSearch}
+                        />
                       ) : (
                         <ReferenceList
                           references={references}
@@ -524,8 +540,15 @@ export function CatalogPage() {
                   returnSearch={returnSearch}
                 />
               ) : null}
-              {related.length > 0 ? (
-                <ReferenceList references={related} query={text} returnSearch={returnSearch} />
+              {comparisons.length > 0 ? (
+                <ComparisonGrid references={comparisons} query={text} returnSearch={returnSearch} />
+              ) : null}
+              {otherReferences.length > 0 ? (
+                <ReferenceList
+                  references={otherReferences}
+                  query={text}
+                  returnSearch={returnSearch}
+                />
               ) : null}
             </section>
           )}
