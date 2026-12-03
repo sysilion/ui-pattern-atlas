@@ -848,5 +848,35 @@
     "audio playback",
     "skip back 15",
     "voice player"
+  ],
+  "message-grouping": [
+    "chat bubbles",
+    "message clustering",
+    "date divider",
+    "consecutive messages",
+    "bubble grouping"
+  ],
+  "unread-count": ["read receipts", "unread counter", "read count", "seen by", "read status"],
+  "typing-indicator": [
+    "is typing",
+    "typing dots",
+    "typing status",
+    "composing indicator",
+    "three dots"
+  ],
+  "message-reply": [
+    "quote reply",
+    "reply to message",
+    "quoted message",
+    "swipe to reply",
+    "inline reply"
+  ],
+  "message-retry": ["failed message", "resend", "retry send", "message not sent", "send failed"],
+  "pinned-message": [
+    "pin message",
+    "announcement",
+    "pinned notice",
+    "sticky message",
+    "pinned post"
   ]
 }

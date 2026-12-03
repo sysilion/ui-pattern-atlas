@@ -2330,5 +2330,29 @@
   "audio-player": {
     "summary": "Resume and skip through spoken audio such as podcasts.",
     "description": "A player for long audio such as podcasts or lectures. It resumes where people stopped, and the back 15 seconds and forward 30 seconds buttons replay or skip ahead."
+  },
+  "message-grouping": {
+    "summary": "Group one person's bubbles sent in the same minute, split by day.",
+    "description": "Messages one person sends in the same minute become one group, with the name shown once above it and the time once beside the last bubble. A divider marks each new day."
+  },
+  "unread-count": {
+    "summary": "How many people in a group chat have not read your message yet.",
+    "description": "A small number beside a message in a group chat showing how many people have not read it yet. It goes down as people come in and read, and disappears once everyone has."
+  },
+  "typing-indicator": {
+    "summary": "Three dots in a bubble while the other person writes a reply.",
+    "description": "Three dots move in a bubble while the other person writes a reply. It tells people an answer is coming so they do not ask again or close the window, and it goes away as soon as the reply arrives."
+  },
+  "message-reply": {
+    "summary": "Quote a message in your reply, and jump back to it from the quote.",
+    "description": "Pick a message in a chat and answer it with a quote. A strip above the field shows what you are replying to, and the quote in the sent bubble jumps back to the original message."
+  },
+  "message-retry": {
+    "summary": "Mark a message that failed to send and send it again as is.",
+    "description": "A message that could not be sent because the connection dropped is marked in red with \"Not sent\", and can be resent or deleted right there. What people wrote never disappears without a word."
+  },
+  "pinned-message": {
+    "summary": "Keep an important message above the chat, and jump to it on tap.",
+    "description": "An important message, such as a meeting time, hangs at the top of the chat as a notice. It stays in sight as the chat grows, pressing it moves to the original message, and it can be unpinned when no longer needed."
   }
 }

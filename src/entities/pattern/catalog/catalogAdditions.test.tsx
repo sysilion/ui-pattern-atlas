@@ -5,6 +5,12 @@ import { describe, expect, it, vi } from "vitest";
 import { AudioPlayerDemo } from "@/entities/pattern/catalog/audio-player/AudioPlayerDemo";
 import { AutoplayNextDemo } from "@/entities/pattern/catalog/autoplay-next/AutoplayNextDemo";
 import { CaptionSettingsDemo } from "@/entities/pattern/catalog/caption-settings/CaptionSettingsDemo";
+import { MessageGroupingDemo } from "@/entities/pattern/catalog/message-grouping/MessageGroupingDemo";
+import { MessageReplyDemo } from "@/entities/pattern/catalog/message-reply/MessageReplyDemo";
+import { MessageRetryDemo } from "@/entities/pattern/catalog/message-retry/MessageRetryDemo";
+import { PinnedMessageDemo } from "@/entities/pattern/catalog/pinned-message/PinnedMessageDemo";
+import { TypingIndicatorDemo } from "@/entities/pattern/catalog/typing-indicator/TypingIndicatorDemo";
+import { UnreadCountDemo } from "@/entities/pattern/catalog/unread-count/UnreadCountDemo";
 import { MiniPlayerDemo } from "@/entities/pattern/catalog/mini-player/MiniPlayerDemo";
 import { PlaybackSpeedDemo } from "@/entities/pattern/catalog/playback-speed/PlaybackSpeedDemo";
 import { SeekPreviewDemo } from "@/entities/pattern/catalog/seek-preview/SeekPreviewDemo";
@@ -536,5 +542,94 @@ describe("media playback", () => {
     expect(seek).toHaveAttribute("aria-valuetext", "12:55 / 25:20");
     await user.click(screen.getByRole("button", { name: "재생" }));
     expect(screen.getByRole("button", { name: "일시정지" })).toBeInTheDocument();
+  });
+});
+
+describe("messaging", () => {
+  it("message grouping moves the time to the newest bubble of a group", async () => {
+    const user = userEvent.setup();
+    render(<MessageGroupingDemo />);
+    expect(screen.getAllByText("김하늘", { selector: "p" })).toHaveLength(1);
+    expect(screen.getAllByText("오후 12:03", { selector: "span[aria-hidden]" })).toHaveLength(1);
+    await user.click(screen.getByRole("button", { name: "보내기" }));
+    const mine = screen.getByText("그럼 1시에 봬요").closest("li")!;
+    expect(within(mine).getByText("오후 12:03")).toBeInTheDocument();
+    expect(screen.getByText("좋아요").closest("li")).not.toHaveTextContent(/오후 12:03$/);
+    expect(screen.getAllByText("오후 12:03", { selector: "span[aria-hidden]" })).toHaveLength(1);
+  });
+
+  it("unread count goes down as people read and then disappears", async () => {
+    const user = userEvent.setup();
+    render(<UnreadCountDemo />);
+    expect(screen.getAllByText("3명 안 읽음")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "김하늘" }));
+    expect(screen.getAllByText("2명 안 읽음")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "박서준" }));
+    await user.click(screen.getByRole("button", { name: "이도윤" }));
+    expect(screen.queryByText(/안 읽음/)).not.toBeInTheDocument();
+  });
+
+  it("typing indicator shows while the reply is being written", () => {
+    vi.useFakeTimers();
+    render(<TypingIndicatorDemo />);
+    fireEvent.click(screen.getByRole("button", { name: "보내기" }));
+    expect(screen.getByText("6시 어때요?")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("status")).toHaveTextContent("김하늘 님이 입력 중");
+    act(() => vi.advanceTimersByTime(2000));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    expect(screen.getByText("좋아요, 거기서 봬요")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it("message reply quotes the chosen message and jumps back to it", async () => {
+    const user = userEvent.setup();
+    render(<MessageReplyDemo />);
+    await user.click(screen.getAllByRole("button", { name: "김하늘의 메시지에 답장" })[0]!);
+    expect(screen.getByText("김하늘 님에게 답장")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "메시지" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "보내기" }));
+    expect(screen.queryByText("김하늘 님에게 답장")).not.toBeInTheDocument();
+    const quote = screen.getByRole("button", {
+      name: "원래 메시지로 이동: 김하늘, 토요일에 망원 한강공원 갈래요?",
+    });
+    await user.click(quote);
+    expect(screen.getAllByText("토요일에 망원 한강공원 갈래요?")[0]!.closest("div")).toHaveClass(
+      "ring-2",
+    );
+  });
+
+  it("message retry fails offline and delivers after reconnecting", () => {
+    vi.useFakeTimers();
+    render(<MessageRetryDemo />);
+    fireEvent.click(screen.getByRole("button", { name: "보내기" }));
+    expect(screen.getByRole("img", { name: "보내는 중" })).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(600));
+    expect(screen.getByRole("img", { name: "전송 실패" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "인터넷 연결" }));
+    fireEvent.click(screen.getByRole("button", { name: "재전송" }));
+    act(() => vi.advanceTimersByTime(600));
+    expect(screen.queryByRole("img", { name: "전송 실패" })).not.toBeInTheDocument();
+    expect(screen.getByText("오후 3:20")).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it("pinned message shows the notice and unpins it", async () => {
+    const user = userEvent.setup();
+    render(<PinnedMessageDemo />);
+    const pin = screen.getByRole("button", { name: "이도윤의 메시지 고정" });
+    await user.click(pin);
+    expect(pin).toHaveAttribute("aria-pressed", "true");
+    await user.click(
+      screen.getByRole("button", {
+        name: "고정된 메시지로 이동: 공지, 이도윤, 토요일 10시 망원 한강공원 집합이에요",
+      }),
+    );
+    expect(screen.getAllByText("토요일 10시 망원 한강공원 집합이에요").at(-1)).toHaveClass(
+      "ring-2",
+    );
+    await user.click(screen.getByRole("button", { name: "고정 해제" }));
+    expect(screen.queryByRole("button", { name: /고정된 메시지로 이동/ })).not.toBeInTheDocument();
   });
 });

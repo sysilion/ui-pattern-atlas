@@ -548,6 +548,12 @@ import { playbackSpeedPattern } from "@/entities/pattern/catalog/playback-speed/
 import { captionSettingsPattern } from "@/entities/pattern/catalog/caption-settings/pattern";
 import { autoplayNextPattern } from "@/entities/pattern/catalog/autoplay-next/pattern";
 import { audioPlayerPattern } from "@/entities/pattern/catalog/audio-player/pattern";
+import { messageGroupingPattern } from "@/entities/pattern/catalog/message-grouping/pattern";
+import { unreadCountPattern } from "@/entities/pattern/catalog/unread-count/pattern";
+import { typingIndicatorPattern } from "@/entities/pattern/catalog/typing-indicator/pattern";
+import { messageReplyPattern } from "@/entities/pattern/catalog/message-reply/pattern";
+import { messageRetryPattern } from "@/entities/pattern/catalog/message-retry/pattern";
+import { pinnedMessagePattern } from "@/entities/pattern/catalog/pinned-message/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1098,6 +1104,12 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   captionSettingsPattern,
   autoplayNextPattern,
   audioPlayerPattern,
+  messageGroupingPattern,
+  unreadCountPattern,
+  typingIndicatorPattern,
+  messageReplyPattern,
+  messageRetryPattern,
+  pinnedMessagePattern,
 ];
 
 const categoryOrder = new Map<string, number>(
