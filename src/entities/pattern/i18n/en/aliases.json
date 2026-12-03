@@ -878,5 +878,29 @@
     "pinned notice",
     "sticky message",
     "pinned post"
+  ],
+  "attendance-check": [
+    "daily check-in",
+    "login bonus",
+    "attendance stamp",
+    "daily reward",
+    "check-in calendar"
+  ],
+  "prize-wheel": ["spin the wheel", "wheel of fortune", "lucky wheel", "roulette", "spin to win"],
+  "scratch-card": [
+    "scratch off",
+    "scratch to reveal",
+    "instant win",
+    "scratch coupon",
+    "scratch ticket"
+  ],
+  "leaderboard": ["ranking", "high scores", "rankings", "challenge ranking", "top players"],
+  "level-progress": ["experience bar", "XP bar", "tier progress", "level bar", "rank progress"],
+  "referral-reward": [
+    "referral program",
+    "invite code",
+    "refer a friend",
+    "referral code",
+    "invite reward"
   ]
 }

@@ -554,6 +554,12 @@ import { typingIndicatorPattern } from "@/entities/pattern/catalog/typing-indica
 import { messageReplyPattern } from "@/entities/pattern/catalog/message-reply/pattern";
 import { messageRetryPattern } from "@/entities/pattern/catalog/message-retry/pattern";
 import { pinnedMessagePattern } from "@/entities/pattern/catalog/pinned-message/pattern";
+import { attendanceCheckPattern } from "@/entities/pattern/catalog/attendance-check/pattern";
+import { prizeWheelPattern } from "@/entities/pattern/catalog/prize-wheel/pattern";
+import { scratchCardPattern } from "@/entities/pattern/catalog/scratch-card/pattern";
+import { leaderboardPattern } from "@/entities/pattern/catalog/leaderboard/pattern";
+import { levelProgressPattern } from "@/entities/pattern/catalog/level-progress/pattern";
+import { referralRewardPattern } from "@/entities/pattern/catalog/referral-reward/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1110,6 +1116,12 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   messageReplyPattern,
   messageRetryPattern,
   pinnedMessagePattern,
+  attendanceCheckPattern,
+  prizeWheelPattern,
+  scratchCardPattern,
+  leaderboardPattern,
+  levelProgressPattern,
+  referralRewardPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

@@ -2354,5 +2354,29 @@
   "pinned-message": {
     "summary": "Keep an important message above the chat, and jump to it on tap.",
     "description": "An important message, such as a meeting time, hangs at the top of the chat as a notice. It stays in sight as the chat grows, pressing it moves to the original message, and it can be unpinned when no longer needed."
+  },
+  "attendance-check": {
+    "summary": "Stamp a board daily and collect a bigger reward on the last day.",
+    "description": "An event board where people stamp a week of days and collect the reward written in each. Today is highlighted, and a bigger reward on the last day keeps people coming back all week."
+  },
+  "prize-wheel": {
+    "summary": "A prize wheel that slows to a stop on a result set in advance.",
+    "description": "Pressing the button spins a wheel that slows to a stop on a prize. The result is set before it spins and announced only once it stops, with the spins left shown alongside."
+  },
+  "scratch-card": {
+    "summary": "Scratch off a cover to see the result, or open it in one go.",
+    "description": "An event where people scratch a silver cover with a finger or pointer to see the result beneath. Past about half, the rest comes off on its own, and a button opens it in one go for anyone who finds scratching hard."
+  },
+  "leaderboard": {
+    "summary": "The top few, plus your own rank.",
+    "description": "A ranking that adds your own row under the top few. Even far down the list, people see where they stand without scrolling, and they can switch the period."
+  },
+  "level-progress": {
+    "summary": "Your level now and the XP left to the next one.",
+    "description": "The current level and the XP filled toward the next, shown as a bar and numbers. Each activity fills the bar; when it fills, the level goes up and the leftover XP carries over."
+  },
+  "referral-reward": {
+    "summary": "Your invite code and how many friends are left to the reward.",
+    "description": "One card with your invite code and a copy button, a share link button, and how many more friends earn the reward. It shows at a glance what to do and what it earns."
   }
 }

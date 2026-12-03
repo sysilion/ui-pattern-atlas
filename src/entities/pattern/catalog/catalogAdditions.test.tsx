@@ -2,6 +2,12 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { AttendanceCheckDemo } from "@/entities/pattern/catalog/attendance-check/AttendanceCheckDemo";
+import { LeaderboardDemo } from "@/entities/pattern/catalog/leaderboard/LeaderboardDemo";
+import { LevelProgressDemo } from "@/entities/pattern/catalog/level-progress/LevelProgressDemo";
+import { PrizeWheelDemo } from "@/entities/pattern/catalog/prize-wheel/PrizeWheelDemo";
+import { ReferralRewardDemo } from "@/entities/pattern/catalog/referral-reward/ReferralRewardDemo";
+import { ScratchCardDemo } from "@/entities/pattern/catalog/scratch-card/ScratchCardDemo";
 import { AudioPlayerDemo } from "@/entities/pattern/catalog/audio-player/AudioPlayerDemo";
 import { AutoplayNextDemo } from "@/entities/pattern/catalog/autoplay-next/AutoplayNextDemo";
 import { CaptionSettingsDemo } from "@/entities/pattern/catalog/caption-settings/CaptionSettingsDemo";
@@ -631,5 +637,81 @@ describe("messaging", () => {
     );
     await user.click(screen.getByRole("button", { name: "고정 해제" }));
     expect(screen.queryByRole("button", { name: /고정된 메시지로 이동/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("events and rewards", () => {
+  it("attendance check stamps today once", async () => {
+    const user = userEvent.setup();
+    render(<AttendanceCheckDemo />);
+    expect(screen.getByText("2일째 출석")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "출석하기" }));
+    expect(screen.getByText("3일째 출석")).toBeInTheDocument();
+    expect(screen.getAllByText("출석함")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "내일 또 만나요" })).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent("20P를 받았어요");
+  });
+
+  it("prize wheel announces the result only after it stops", () => {
+    vi.useFakeTimers();
+    render(<PrizeWheelDemo />);
+    expect(screen.getByText("오늘 남은 기회 2번")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "돌리기" }));
+    expect(screen.getByRole("button", { name: "돌리기" })).toBeDisabled();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.getByRole("status")).toHaveTextContent("100P 당첨!");
+    fireEvent.click(screen.getByRole("button", { name: "돌리기" }));
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.getByRole("status")).toHaveTextContent("500P 당첨!");
+    expect(screen.getByText("오늘 남은 기회 0번")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "돌리기" })).toBeDisabled();
+    vi.useRealTimers();
+  });
+
+  it("scratch card opens past half or all at once", async () => {
+    const user = userEvent.setup();
+    render(<ScratchCardDemo />);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await user.click(screen.getByRole("button", { name: "한 번에 열기" }));
+    expect(screen.getByRole("status")).toHaveTextContent("500P 당첨! 포인트함에 넣었어요");
+    expect(screen.getByRole("button", { name: "한 번에 열기" })).toBeDisabled();
+  });
+
+  it("leaderboard keeps your row under the top three", async () => {
+    const user = userEvent.setup();
+    render(<LeaderboardDemo />);
+    const rows = () => screen.getAllByRole("listitem").map((row) => row.textContent);
+    expect(rows()).toEqual([
+      "1위박서준68,200걸음",
+      "2위김하늘61,950걸음",
+      "3위이도윤58,400걸음",
+      "12위정민호(나)42,100걸음",
+    ]);
+    expect(screen.getAllByRole("listitem")[3]).toHaveAttribute("value", "12");
+    await user.click(screen.getByRole("button", { name: "이번 달" }));
+    expect(screen.getByRole("list", { name: "이번 달 걸음 수 순위" })).toBeInTheDocument();
+    expect(rows()[3]).toBe("7위정민호(나)198,600걸음");
+  });
+
+  it("level progress carries leftover XP into the next level", async () => {
+    const user = userEvent.setup();
+    render(<LevelProgressDemo />);
+    const bar = screen.getByRole("progressbar", { name: "다음 레벨까지 진행" });
+    expect(bar).toHaveAttribute("aria-valuetext", "320 / 500 XP, 다음 Lv.4 나무 · 180 XP 남음");
+    await user.click(screen.getByRole("button", { name: "사진 올리기 +100 XP" }));
+    await user.click(screen.getByRole("button", { name: "사진 올리기 +100 XP" }));
+    expect(screen.getByText("Lv.4 나무")).toBeInTheDocument();
+    expect(bar).toHaveAttribute("aria-valuenow", "20");
+    expect(screen.getByRole("status")).toHaveTextContent("레벨이 올랐어요: Lv.4 나무");
+  });
+
+  it("referral reward copies the invite code", async () => {
+    const user = userEvent.setup();
+    render(<ReferralRewardDemo />);
+    expect(screen.getByText("초대한 친구 2/3명")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "복사" }));
+    expect(screen.getByRole("button", { name: "복사했어요" })).toBeInTheDocument();
+    await expect(navigator.clipboard.readText()).resolves.toBe("SEOUL24");
   });
 });
