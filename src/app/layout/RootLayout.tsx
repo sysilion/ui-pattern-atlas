@@ -7,11 +7,13 @@ import { useTheme } from "@/features/switch-theme/model/useTheme";
 import { PatternCommandPalette } from "@/features/search-patterns/ui/PatternCommandPalette";
 import { LanguageSwitcher } from "@/features/switch-language/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/features/switch-theme/ui/ThemeToggle";
+import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { buttonClassName } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { MobileNavigation } from "@/app/layout/MobileNavigation";
+import { canonicalUrl } from "@/app/sitemap";
 
 const REPOSITORY_URL = "https://github.com/ydj515/ui-pattern-atlas";
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
@@ -80,9 +82,13 @@ export function RootLayout() {
   const patternMatch = useMatch("/patterns/:slug");
   const conceptMatch = useMatch("/concepts/:slug");
   const detail = findPatternBySlug((patternMatch ?? conceptMatch)?.params.slug ?? "");
+  // Search engines run this page's script, so each page names its own address here; the static
+  // index.html has no canonical link, or every page would claim to be the home page.
+  const canonical = canonicalUrl(pathname, useLocale());
 
   return (
     <div className="site-layout flex min-h-dvh flex-col" data-header-hidden={headerHidden}>
+      {canonical ? <link rel="canonical" href={canonical} /> : null}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-paper focus:px-4 focus:py-2 focus:shadow-overlay"

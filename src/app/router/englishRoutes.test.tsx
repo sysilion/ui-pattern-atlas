@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -23,6 +23,32 @@ function renderIn(locale: Locale, path: string) {
 }
 
 const HANGUL = /[가-힣]/;
+
+const canonicalHref = () =>
+  document.head.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
+
+describe("canonical link", () => {
+  it.each([
+    ["ko", "/patterns/toast?q=toast#usage", "https://ui-pattern-atlas.pages.dev/patterns/toast"],
+    ["en", "/patterns/toast", "https://ui-pattern-atlas.pages.dev/en/patterns/toast"],
+    ["ko", "/?category=overlay", "https://ui-pattern-atlas.pages.dev/"],
+    ["en", "/", "https://ui-pattern-atlas.pages.dev/en/"],
+    [
+      "en",
+      "/compare/toast-snackbar",
+      "https://ui-pattern-atlas.pages.dev/en/compare/toast-snackbar",
+    ],
+  ] as const)("names the %s page %s by its own address", async (locale, path, expected) => {
+    renderIn(locale, path);
+    await waitFor(() => expect(canonicalHref()).toBe(expected));
+  });
+
+  it("is left out on a page that does not exist", async () => {
+    renderIn("ko", "/patterns/no-such-pattern");
+    await screen.findByRole("heading", { name: "페이지를 찾을 수 없어요" });
+    expect(canonicalHref()).toBeNull();
+  });
+});
 
 describe("English pages", () => {
   beforeAll(() => {

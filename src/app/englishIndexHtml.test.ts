@@ -28,7 +28,8 @@ describe("English index.html", () => {
 
     expect(doc.documentElement.lang).toBe("en");
     expect(doc.title).toBe(ENGLISH_TITLE);
-    expect(doc.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(ENGLISH_URL);
+    // Each page names its own canonical address when it renders (see RootLayout).
+    expect(doc.head.querySelector('link[rel="canonical"]')).toBeNull();
     expect(meta(doc, "name", "description")).toBe(ENGLISH_DESCRIPTION);
     expect(meta(doc, "property", "og:locale")).toBe("en_US");
     expect(meta(doc, "property", "og:title")).toBe(ENGLISH_TITLE);

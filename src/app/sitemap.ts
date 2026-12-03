@@ -1,6 +1,7 @@
 /**
  * Builds `sitemap.xml` from the catalog, so a new pattern or comparison is listed without
- * editing anything here. `vite.config.ts` runs this at build time and emits the file.
+ * editing anything here. `vite.config.ts` runs this at build time and emits the file. Pages use
+ * the same list for their canonical link, so the two never disagree.
  */
 import { SITE_URL } from "@/app/englishIndexHtml";
 import { PATTERNS } from "@/entities/pattern/catalog";
@@ -17,6 +18,17 @@ export function sitemapPaths(): readonly string[] {
     ...PATTERNS.map(patternPath),
     ...(COMPARISON_TOPIC?.entries ?? []).map((entry) => `/compare/${comparisonSlug(entry)}`),
   ];
+}
+
+let knownPaths: ReadonlySet<string> | undefined;
+
+/**
+ * The page's own address for `<link rel="canonical">`, without search or hash, or `undefined`
+ * for an address that is not a page (a missing pattern, a mistyped path).
+ */
+export function canonicalUrl(pathname: string, locale: Locale): string | undefined {
+  knownPaths ??= new Set(sitemapPaths());
+  return knownPaths.has(pathname) ? pageUrl(pathname, locale) : undefined;
 }
 
 function pageUrl(path: string, locale: Locale): string {

@@ -49,12 +49,6 @@ export function localizeIndexHtmlForEnglish(html: string): string {
     `<title>${ENGLISH_TITLE}</title>`,
     "<title>",
   );
-  result = replaceOnce(
-    result,
-    /(<link\s+rel="canonical"\s+href=")[^"]*(")/,
-    `$1${ENGLISH_URL}$2`,
-    "canonical link",
-  );
   for (const [attribute, key, value] of META_CONTENT) {
     result = replaceOnce(
       result,
