@@ -2378,5 +2378,25 @@
   "referral-reward": {
     "summary": "Your invite code and how many friends are left to the reward.",
     "description": "One card with your invite code and a copy button, a share link button, and how many more friends earn the reward. It shows at a glance what to do and what it earns."
+  },
+  "guest-selector": {
+    "summary": "Counts adults, children and infants separately and stops at the room's limit.",
+    "description": "A picker that counts guests by age group with minus and plus buttons. Adults never drop below one, and once the party reaches the room's limit it shows why it can't add more."
+  },
+  "stay-search-bar": {
+    "summary": "One bar that takes the place, dates and guests in turn.",
+    "description": "A single-line search bar split into place, dates and guests. Pressing a segment opens its panel below, and each choice moves on to the next empty segment so the bar fills in one pass."
+  },
+  "booking-confirmation": {
+    "summary": "The booking number, what was booked, the cancellation deadline and add to calendar.",
+    "description": "The screen shown once a booking goes through. The booking number to quote can be copied, it shows what was booked and when along with the free cancellation deadline, and the stay downloads as a calendar file."
+  },
+  "pause-subscription": {
+    "summary": "Pauses for one to three months instead of cancelling, with the restart date shown up front.",
+    "description": "An option to pause a subscription for a set time instead of ending it. Each length shows the day billing starts again, and once paused the card keeps that date and a button to restart now."
+  },
+  "welcome-back": {
+    "summary": "Shows someone back after a while what changed and what they were in the middle of.",
+    "description": "A card for someone returning after some time away. It lists in two or three lines what changed for them meanwhile, with a button to pick up the one thing they left unfinished and a button to close the card."
   }
 }

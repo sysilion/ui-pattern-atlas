@@ -902,5 +902,40 @@
     "refer a friend",
     "referral code",
     "invite reward"
+  ],
+  "guest-selector": [
+    "guest picker",
+    "travelers",
+    "number of guests",
+    "adults and children",
+    "occupancy picker"
+  ],
+  "stay-search-bar": [
+    "travel search",
+    "booking search bar",
+    "hotel search",
+    "where when who",
+    "search form"
+  ],
+  "booking-confirmation": [
+    "reservation confirmation",
+    "add to calendar",
+    "booking number",
+    "booking complete",
+    "reservation details"
+  ],
+  "pause-subscription": [
+    "pause membership",
+    "skip a month",
+    "hold subscription",
+    "suspend billing",
+    "take a break"
+  ],
+  "welcome-back": [
+    "returning user",
+    "since you've been away",
+    "what you missed",
+    "welcome back card",
+    "catch up"
   ]
 }

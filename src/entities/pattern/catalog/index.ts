@@ -560,6 +560,11 @@ import { scratchCardPattern } from "@/entities/pattern/catalog/scratch-card/patt
 import { leaderboardPattern } from "@/entities/pattern/catalog/leaderboard/pattern";
 import { levelProgressPattern } from "@/entities/pattern/catalog/level-progress/pattern";
 import { referralRewardPattern } from "@/entities/pattern/catalog/referral-reward/pattern";
+import { guestSelectorPattern } from "@/entities/pattern/catalog/guest-selector/pattern";
+import { staySearchBarPattern } from "@/entities/pattern/catalog/stay-search-bar/pattern";
+import { bookingConfirmationPattern } from "@/entities/pattern/catalog/booking-confirmation/pattern";
+import { pauseSubscriptionPattern } from "@/entities/pattern/catalog/pause-subscription/pattern";
+import { welcomeBackPattern } from "@/entities/pattern/catalog/welcome-back/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1122,6 +1127,11 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   leaderboardPattern,
   levelProgressPattern,
   referralRewardPattern,
+  guestSelectorPattern,
+  staySearchBarPattern,
+  bookingConfirmationPattern,
+  pauseSubscriptionPattern,
+  welcomeBackPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

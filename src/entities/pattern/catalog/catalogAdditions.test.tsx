@@ -7,6 +7,11 @@ import { LeaderboardDemo } from "@/entities/pattern/catalog/leaderboard/Leaderbo
 import { LevelProgressDemo } from "@/entities/pattern/catalog/level-progress/LevelProgressDemo";
 import { PrizeWheelDemo } from "@/entities/pattern/catalog/prize-wheel/PrizeWheelDemo";
 import { ReferralRewardDemo } from "@/entities/pattern/catalog/referral-reward/ReferralRewardDemo";
+import { BookingConfirmationDemo } from "@/entities/pattern/catalog/booking-confirmation/BookingConfirmationDemo";
+import { GuestSelectorDemo } from "@/entities/pattern/catalog/guest-selector/GuestSelectorDemo";
+import { PauseSubscriptionDemo } from "@/entities/pattern/catalog/pause-subscription/PauseSubscriptionDemo";
+import { StaySearchBarDemo } from "@/entities/pattern/catalog/stay-search-bar/StaySearchBarDemo";
+import { WelcomeBackDemo } from "@/entities/pattern/catalog/welcome-back/WelcomeBackDemo";
 import { ScratchCardDemo } from "@/entities/pattern/catalog/scratch-card/ScratchCardDemo";
 import { AudioPlayerDemo } from "@/entities/pattern/catalog/audio-player/AudioPlayerDemo";
 import { AutoplayNextDemo } from "@/entities/pattern/catalog/autoplay-next/AutoplayNextDemo";
@@ -713,5 +718,71 @@ describe("events and rewards", () => {
     await user.click(screen.getByRole("button", { name: "복사" }));
     expect(screen.getByRole("button", { name: "복사했어요" })).toBeInTheDocument();
     await expect(navigator.clipboard.readText()).resolves.toBe("SEOUL24");
+  });
+});
+
+describe("booking and returning", () => {
+  it("guest selector keeps one adult and stops at the room's limit", async () => {
+    const user = userEvent.setup();
+    render(<GuestSelectorDemo />);
+    await user.click(screen.getByRole("button", { name: /인원/ }));
+    await user.click(screen.getByRole("button", { name: "성인 줄이기" }));
+    expect(screen.getByRole("button", { name: "성인 줄이기" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "어린이 늘리기" }));
+    await user.click(screen.getByRole("button", { name: "어린이 늘리기" }));
+    await user.click(screen.getByRole("button", { name: "유아 늘리기" }));
+    expect(screen.getByRole("button", { name: "유아 늘리기" })).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent("이 숙소는 최대 4명까지 묵을 수 있어요");
+    expect(screen.getByRole("button", { name: /인원/ })).toHaveTextContent(
+      "성인 1, 어린이 2, 유아 1",
+    );
+  });
+
+  it("stay search bar moves to the next empty segment and searches once filled", async () => {
+    const user = userEvent.setup();
+    render(<StaySearchBarDemo />);
+    await user.click(screen.getByRole("button", { name: "검색" }));
+    expect(screen.getByRole("button", { name: /여행지/ })).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("button", { name: "성수" }));
+    expect(screen.getByRole("button", { name: /날짜/ })).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("button", { name: "12월 20일–22일" }));
+    await user.click(screen.getByRole("button", { name: "2명" }));
+    expect(screen.getByRole("button", { name: /인원/ })).toHaveAttribute("aria-expanded", "false");
+    await user.click(screen.getByRole("button", { name: "검색" }));
+    expect(screen.getByRole("status")).toHaveTextContent("숙소 12곳을 찾았어요");
+  });
+
+  it("booking confirmation copies the number and offers a calendar file", async () => {
+    const user = userEvent.setup();
+    render(<BookingConfirmationDemo />);
+    expect(screen.getByRole("region", { name: "예약이 확정됐어요" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "복사" }));
+    expect(screen.getByRole("button", { name: "복사했어요" })).toBeInTheDocument();
+    await expect(navigator.clipboard.readText()).resolves.toBe("HS-4827");
+    await user.click(screen.getByRole("button", { name: "캘린더에 추가" }));
+    expect(screen.getByRole("status")).toHaveTextContent("캘린더 파일을 내려받았어요");
+  });
+
+  it("pause subscription shows the restart date and restarts", async () => {
+    const user = userEvent.setup();
+    render(<PauseSubscriptionDemo />);
+    await user.click(screen.getByRole("radio", { name: /2개월/ }));
+    await user.click(screen.getByRole("button", { name: "2개월 멈추기" }));
+    expect(screen.getByText("구독을 멈췄어요")).toBeInTheDocument();
+    expect(screen.getByText("2월 10일에 다시 시작")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "지금 다시 시작" }));
+    expect(screen.getByRole("status")).toHaveTextContent("구독을 다시 시작했어요");
+  });
+
+  it("welcome back resumes the lesson or closes the card", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<WelcomeBackDemo />);
+    expect(screen.getByRole("region", { name: "다시 오셨네요, 김하늘 님" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "이어 보기" }));
+    expect(screen.getByText("4:12부터 재생 중")).toBeInTheDocument();
+    unmount();
+    render(<WelcomeBackDemo />);
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
   });
 });
