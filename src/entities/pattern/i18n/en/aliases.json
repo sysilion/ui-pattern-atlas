@@ -781,5 +781,41 @@
     "change log",
     "team activity",
     "recent activity"
+  ],
+  "pin-pad": ["PIN entry", "passcode", "PIN keypad", "quick password", "six-digit PIN"],
+  "secure-keypad": [
+    "randomized keypad",
+    "scrambled keypad",
+    "shuffled keypad",
+    "virtual keypad",
+    "random keypad"
+  ],
+  "phone-verification": [
+    "identity verification",
+    "mobile verification",
+    "carrier verification",
+    "phone check",
+    "SMS verification"
+  ],
+  "transfer-amount": [
+    "amount input",
+    "money input",
+    "quick amount",
+    "amount in words",
+    "send amount"
+  ],
+  "recipient-account": [
+    "payee",
+    "account lookup",
+    "recipient",
+    "account holder check",
+    "recent accounts"
+  ],
+  "transaction-history": [
+    "statement",
+    "account activity",
+    "transactions",
+    "payment history",
+    "bank history"
   ]
 }

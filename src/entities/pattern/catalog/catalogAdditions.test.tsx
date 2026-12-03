@@ -2,6 +2,12 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
+import { PhoneVerificationDemo } from "@/entities/pattern/catalog/phone-verification/PhoneVerificationDemo";
+import { PinPadDemo } from "@/entities/pattern/catalog/pin-pad/PinPadDemo";
+import { RecipientAccountDemo } from "@/entities/pattern/catalog/recipient-account/RecipientAccountDemo";
+import { SecureKeypadDemo } from "@/entities/pattern/catalog/secure-keypad/SecureKeypadDemo";
+import { TransactionHistoryDemo } from "@/entities/pattern/catalog/transaction-history/TransactionHistoryDemo";
+import { TransferAmountDemo } from "@/entities/pattern/catalog/transfer-amount/TransferAmountDemo";
 import { ActivityFeedDemo } from "@/entities/pattern/catalog/activity-feed/ActivityFeedDemo";
 import { ComparisonTableDemo } from "@/entities/pattern/catalog/comparison-table/ComparisonTableDemo";
 import { EmojiPickerDemo } from "@/entities/pattern/catalog/emoji-picker/EmojiPickerDemo";
@@ -313,5 +319,111 @@ describe("more basic components added after v1", () => {
     expect(items[0]).toHaveTextContent("김하늘님이 '3분기 보고서'를 공유했어요");
     expect(items[0]).toHaveFocus();
     expect(screen.queryByRole("button", { name: /새 활동/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("money and verification", () => {
+  it("pin pad fills six digits, deletes one and confirms", async () => {
+    const user = userEvent.setup();
+    render(<PinPadDemo />);
+    for (const digit of ["1", "2", "3"])
+      await user.click(screen.getByRole("button", { name: digit }));
+    expect(screen.getByText("6자리 중 3자리 입력")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "지우기" }));
+    expect(screen.getByText("6자리 중 2자리 입력")).toBeInTheDocument();
+    for (const digit of ["3", "4", "5", "6"])
+      await user.click(screen.getByRole("button", { name: digit }));
+    expect(screen.getByRole("status")).toHaveTextContent("확인됐어요");
+    expect(screen.getByRole("button", { name: "1" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "다시 입력" }));
+    expect(screen.getByText("6자리 중 0자리 입력")).toBeInTheDocument();
+  });
+
+  it("secure keypad reshuffles the digits and takes four", async () => {
+    const user = userEvent.setup();
+    render(<SecureKeypadDemo />);
+    const order = () =>
+      screen
+        .getAllByRole("button")
+        .map((button) => button.textContent)
+        .filter((text) => /^\d$/.test(text ?? ""));
+    const first = order();
+    expect(first).toHaveLength(10);
+    await user.click(screen.getByRole("button", { name: "재배열" }));
+    expect(order()).not.toEqual(first);
+    expect(order().toSorted()).toEqual(first.toSorted());
+    for (const digit of ["1", "5", "0", "9"])
+      await user.click(screen.getByRole("button", { name: digit }));
+    expect(screen.getByRole("status")).toHaveTextContent("입력됐어요");
+  });
+
+  it("phone verification sends a code and checks it", async () => {
+    const user = userEvent.setup();
+    render(<PhoneVerificationDemo />);
+    const send = screen.getByRole("button", { name: "인증번호 받기" });
+    expect(send).toBeDisabled();
+    await user.click(screen.getByRole("radio", { name: "KT" }));
+    await user.type(screen.getByRole("textbox", { name: "휴대폰 번호" }), "01012345678");
+    expect(screen.getByRole("textbox", { name: "휴대폰 번호" })).toHaveValue("010-1234-5678");
+    await user.click(send);
+    expect(screen.getByText("남은 시간 3:00")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "다시 받기" })).toBeInTheDocument();
+    const code = screen.getByRole("textbox", { name: "인증번호" });
+    await user.type(code, "111111");
+    await user.click(screen.getByRole("button", { name: "확인" }));
+    expect(screen.getByRole("status")).toHaveTextContent("인증번호가 맞지 않아요");
+    await user.clear(code);
+    await user.type(code, "123456");
+    await user.click(screen.getByRole("button", { name: "확인" }));
+    expect(screen.getByRole("status")).toHaveTextContent("본인인증이 끝났어요");
+  });
+
+  it("transfer amount adds quick amounts, reads them and warns past the balance", async () => {
+    const user = userEvent.setup();
+    render(<TransferAmountDemo />);
+    const field = screen.getByRole("textbox", { name: "보낼 금액" });
+    await user.click(screen.getByRole("button", { name: "+10만" }));
+    await user.click(screen.getByRole("button", { name: "+5만" }));
+    expect(field).toHaveValue("150,000");
+    expect(field).toHaveAccessibleDescription("15만 원");
+    await user.click(screen.getByRole("button", { name: "보내기" }));
+    expect(screen.getAllByRole("status")[1]).toHaveTextContent("보낼 금액 15만 원");
+    await user.click(screen.getByRole("button", { name: "+10만" }));
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("잔액보다 많아요")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "보내기" })).toBeDisabled();
+    await user.clear(field);
+    await user.type(field, "1234567");
+    expect(field).toHaveAccessibleDescription(/123만 4,567원/);
+  });
+
+  it("recipient account shows the holder before going on", async () => {
+    const user = userEvent.setup();
+    render(<RecipientAccountDemo />);
+    const next = screen.getByRole("button", { name: "다음" });
+    await user.type(screen.getByRole("textbox", { name: "계좌번호" }), "0001112222");
+    await user.click(screen.getByRole("radio", { name: "누리은행" }));
+    expect(screen.getByText("계좌를 찾을 수 없어요")).toBeInTheDocument();
+    expect(next).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: /박서준/ }));
+    expect(screen.getByText("받는 분 박서준")).toBeInTheDocument();
+    await user.click(next);
+    expect(screen.getByText("보낼 계좌: 가람은행 3021178845")).toBeInTheDocument();
+  });
+
+  it("transaction history filters money in and keeps the date groups", async () => {
+    const user = userEvent.setup();
+    render(<TransactionHistoryDemo />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    await user.click(screen.getByRole("button", { name: "입금" }));
+    expect(screen.getByRole("button", { name: "입금" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("listitem").map((item) => item.firstChild?.textContent)).toEqual([
+      "급여",
+      "김하늘",
+    ]);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "출금" }));
+    expect(screen.getByText("-6,500원")).toBeInTheDocument();
+    expect(screen.queryByText("급여")).not.toBeInTheDocument();
   });
 });

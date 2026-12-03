@@ -12,6 +12,12 @@ export const PATTERN_CATEGORIES = [
     description: "이미지와 내용을 묶어 보여 주는 화면",
   },
   {
+    id: "media",
+    label: "Media playback",
+    labelKo: "미디어 재생",
+    description: "동영상과 오디오를 재생하고 다루는 컨트롤",
+  },
+  {
     id: "layout",
     label: "Layout",
     labelKo: "화면 배치",
@@ -120,6 +126,12 @@ export const PATTERN_CATEGORIES = [
     description: "끝냈다는 감각을 주는 화면",
   },
   {
+    id: "rewards",
+    label: "Events and rewards",
+    labelKo: "이벤트와 보상",
+    description: "출석, 뽑기, 순위처럼 참여를 이끄는 이벤트 화면",
+  },
+  {
     id: "pricing-display",
     label: "Pricing and discounts",
     labelKo: "가격과 할인 표시",
@@ -132,6 +144,12 @@ export const PATTERN_CATEGORIES = [
     description: "담고, 결제하고, 받고, 되돌리는 화면",
   },
   {
+    id: "finance",
+    label: "Money and verification",
+    labelKo: "금융과 본인인증",
+    description: "송금, 거래 내역, 본인인증처럼 돈과 신원을 다루는 화면",
+  },
+  {
     id: "booking",
     label: "Booking",
     labelKo: "예약",
@@ -142,6 +160,12 @@ export const PATTERN_CATEGORIES = [
     label: "Reaction and share",
     labelKo: "반응과 공유",
     description: "평가하고 퍼뜨리고 함께 쓰는 화면",
+  },
+  {
+    id: "messaging",
+    label: "Messaging",
+    labelKo: "메신저",
+    description: "말풍선, 읽음 표시, 답장처럼 대화를 주고받는 화면",
   },
   {
     id: "search-discovery",

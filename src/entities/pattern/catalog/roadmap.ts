@@ -38,10 +38,13 @@ export function comparisonSlug(entry: RoadmapEntry): string {
 const SITUATION_TOPICS: readonly string[] = [
   "ai",
   "completion",
+  "rewards",
   "pricing-display",
   "checkout",
+  "finance",
   "booking",
   "reaction-share",
+  "messaging",
   "search-discovery",
   "onboarding",
   "auth",

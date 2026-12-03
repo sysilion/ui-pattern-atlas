@@ -535,6 +535,12 @@ import { menubarPattern } from "@/entities/pattern/catalog/menubar/pattern";
 import { gridListTogglePattern } from "@/entities/pattern/catalog/grid-list-toggle/pattern";
 import { comparisonTablePattern } from "@/entities/pattern/catalog/comparison-table/pattern";
 import { activityFeedPattern } from "@/entities/pattern/catalog/activity-feed/pattern";
+import { pinPadPattern } from "@/entities/pattern/catalog/pin-pad/pattern";
+import { secureKeypadPattern } from "@/entities/pattern/catalog/secure-keypad/pattern";
+import { phoneVerificationPattern } from "@/entities/pattern/catalog/phone-verification/pattern";
+import { transferAmountPattern } from "@/entities/pattern/catalog/transfer-amount/pattern";
+import { recipientAccountPattern } from "@/entities/pattern/catalog/recipient-account/pattern";
+import { transactionHistoryPattern } from "@/entities/pattern/catalog/transaction-history/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1072,6 +1078,12 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   gridListTogglePattern,
   comparisonTablePattern,
   activityFeedPattern,
+  pinPadPattern,
+  secureKeypadPattern,
+  phoneVerificationPattern,
+  transferAmountPattern,
+  recipientAccountPattern,
+  transactionHistoryPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

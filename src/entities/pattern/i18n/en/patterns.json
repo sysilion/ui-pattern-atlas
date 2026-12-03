@@ -2278,5 +2278,29 @@
   "activity-feed": {
     "summary": "A record of who did what and when, newest first.",
     "description": "An activity feed stacks what teammates did as \"who, what, when\" sentences, newest first. New activity does not push the list; a button announces it and adds it on top when pressed."
+  },
+  "pin-pad": {
+    "summary": "Confirm who you are quickly with a few digits.",
+    "description": "A check where tapping six digits on an on-screen keypad fills a row of dots. It asks for a short code instead of a long password for frequent checks such as transfers and payments."
+  },
+  "secure-keypad": {
+    "summary": "Shuffle the digits so the spots tapped give the password away.",
+    "description": "A keypad with its digits and blank keys in a shuffled order. The spots someone taps say nothing about the password, and a shuffle button lays the digits out again."
+  },
+  "phone-verification": {
+    "summary": "Confirm a code sent to your phone number before the timer runs out.",
+    "description": "An identity check where someone picks their carrier, gets a code sent to their phone number and types it back before time runs out. The code field appears only after the code is sent, and an expired code has to be sent again."
+  },
+  "transfer-amount": {
+    "summary": "Read a large amount back in words and add to it with buttons.",
+    "description": "An amount field that shows the sum large and reads it back below in words, such as \"150 thousand won\". Buttons add common amounts such as 10,000 or 50,000 won, and going past the balance is flagged at once."
+  },
+  "recipient-account": {
+    "summary": "Take an account number and bank, and confirm by the holder's name.",
+    "description": "A screen that takes the account number and bank for a transfer, or a recent account. It shows the holder's name before going on, so a mistyped number is caught."
+  },
+  "transaction-history": {
+    "summary": "Money in and out, grouped by date.",
+    "description": "A list of money coming in and going out, grouped by date. Money in and money out are told apart by sign and colour, and either can be shown on its own."
   }
 }
