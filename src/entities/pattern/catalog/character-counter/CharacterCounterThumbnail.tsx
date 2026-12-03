@@ -8,26 +8,32 @@ const count = "absolute top-[50px] right-[10px] text-[7.5px] tabular-nums";
 export function CharacterCounterThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[18px] left-[10px] h-[74px] w-[156px] rounded-[8px] border border-slate-200">
-        <p className="absolute top-[9px] left-[10px] text-[8.5px] font-medium">한 줄 후기</p>
-        <span className={`${box} border-slate-300`} />
-        <span className={`thumb-anim thumb-ycc-focus ${box} border-blue-600 opacity-0`} />
-        <span className={`thumb-anim thumb-ycc-over ${box} border-rose-500`} />
-        <span className={`thumb-anim thumb-ycc-empty ${typed} text-slate-500 opacity-0`}>
-          예: 배송이 빠르고 포장도 좋아요
-        </span>
-        <span className={`thumb-anim thumb-ycc-some ${typed} opacity-0`}>배송이 빠르고</span>
-        <span className={`thumb-anim thumb-ycc-over ${typed}`}>배송이 빠르고 포장도 좋아요</span>
-        <span className={`thumb-anim thumb-ycc-empty ${count} text-slate-600 opacity-0`}>0/12</span>
-        <span className={`thumb-anim thumb-ycc-some ${count} text-slate-600 opacity-0`}>7/12</span>
-        <span className={`thumb-anim thumb-ycc-over ${count} font-semibold text-rose-700`}>
-          15/12
-        </span>
-        <p className="thumb-anim thumb-ycc-over absolute top-[50px] left-[10px] text-[7.5px] text-rose-700">
-          3자 줄여 주세요
-        </p>
+      <div className="thumb-t-character-counter contents">
+        <div className="absolute top-[18px] left-[10px] h-[74px] w-[156px] rounded-[8px] border border-slate-200">
+          <p className="absolute top-[9px] left-[10px] text-[8.5px] font-medium">한 줄 후기</p>
+          <span className={`${box} border-slate-300`} />
+          <span className={`thumb-anim thumb-ycc-focus ${box} border-blue-600 opacity-0`} />
+          <span className={`thumb-anim thumb-ycc-over ${box} border-rose-500`} />
+          <span className={`thumb-anim thumb-ycc-empty ${typed} text-slate-500 opacity-0`}>
+            예: 배송이 빠르고 포장도 좋아요
+          </span>
+          <span className={`thumb-anim thumb-ycc-some ${typed} opacity-0`}>배송이 빠르고</span>
+          <span className={`thumb-anim thumb-ycc-over ${typed}`}>배송이 빠르고 포장도 좋아요</span>
+          <span className={`thumb-anim thumb-ycc-empty ${count} text-slate-600 opacity-0`}>
+            0/12
+          </span>
+          <span className={`thumb-anim thumb-ycc-some ${count} text-slate-600 opacity-0`}>
+            7/12
+          </span>
+          <span className={`thumb-anim thumb-ycc-over ${count} font-semibold text-rose-700`}>
+            15/12
+          </span>
+          <p className="thumb-anim thumb-ycc-over absolute top-[50px] left-[10px] text-[7.5px] text-rose-700">
+            3자 줄여 주세요
+          </p>
+        </div>
+        <ThumbCursor motion="thumb-ycc-cursor" />
       </div>
-      <ThumbCursor motion="thumb-ycc-cursor" />
     </ThumbStage>
   );
 }

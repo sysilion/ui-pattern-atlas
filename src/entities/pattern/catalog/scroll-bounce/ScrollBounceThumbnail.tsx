@@ -12,23 +12,25 @@ const ALERTS = [
 export function ScrollBounceThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[5px] left-[34px] font-semibold">알림</p>
-      <div className="absolute top-[18px] left-[34px] h-[88px] w-[108px] overflow-hidden rounded-md border border-slate-200 bg-slate-100">
-        <ul
-          className="thumb-anim thumb-sb-list bg-white text-[7px]"
-          style={{ transform: "translateY(13px)" }}
-        >
-          {ALERTS.map((alert) => (
-            <li
-              key={alert}
-              className="flex h-[18px] items-center border-b border-slate-100 px-[6px]"
-            >
-              {alert}
-            </li>
-          ))}
-        </ul>
+      <div className="thumb-t-scroll-bounce contents">
+        <p className="absolute top-[5px] left-[34px] font-semibold">알림</p>
+        <div className="absolute top-[18px] left-[34px] h-[88px] w-[108px] overflow-hidden rounded-md border border-slate-200 bg-slate-100">
+          <ul
+            className="thumb-anim thumb-sb-list bg-white text-[7px]"
+            style={{ transform: "translateY(13px)" }}
+          >
+            {ALERTS.map((alert) => (
+              <li
+                key={alert}
+                className="flex h-[18px] items-center border-b border-slate-100 px-[6px]"
+              >
+                {alert}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ThumbCursor motion="thumb-scroll-bounce-cursor" />
       </div>
-      <ThumbCursor motion="thumb-scroll-bounce-cursor" />
     </ThumbStage>
   );
 }

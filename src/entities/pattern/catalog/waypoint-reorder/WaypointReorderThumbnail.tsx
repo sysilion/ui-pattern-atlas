@@ -77,84 +77,88 @@ function Item({
 export function WaypointReorderThumbnail() {
   return (
     <ThumbStage>
-      <div className="thumb-way absolute inset-0">
-        <p className="absolute top-[3px] left-[8px] text-[6.5px] font-semibold">성수동 하루 일정</p>
-        <span className="absolute top-[14px] left-[8px] h-[69px] w-[60px] rounded-[3px] bg-emerald-50" />
-        <Route order={BEFORE} motion="thumb-way-before" />
-        <Route order={AFTER} motion="thumb-way-after opacity-0" />
-        <span
-          className="absolute size-[14px] -translate-1/2 rounded-full bg-blue-500/25"
-          style={{ left: PIN.cafe.x, top: PIN.cafe.y }}
-        />
-        {(Object.keys(PIN) as Stop[]).map((stop) => (
+      <div className="thumb-t-waypoint-reorder contents">
+        <div className="thumb-way absolute inset-0">
+          <p className="absolute top-[3px] left-[8px] text-[6.5px] font-semibold">
+            성수동 하루 일정
+          </p>
+          <span className="absolute top-[14px] left-[8px] h-[69px] w-[60px] rounded-[3px] bg-emerald-50" />
+          <Route order={BEFORE} motion="thumb-way-before" />
+          <Route order={AFTER} motion="thumb-way-after opacity-0" />
           <span
-            key={stop}
-            className="absolute -translate-1/2"
-            style={{ left: PIN[stop].x, top: PIN[stop].y }}
-          >
-            <span className="relative block size-[8px]">
-              <span className="thumb-anim thumb-way-before absolute inset-0">
-                <Badge number={BEFORE.indexOf(stop) + 1} dark={stop === "stay"} />
-              </span>
-              <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
-                <Badge number={AFTER.indexOf(stop) + 1} dark={stop === "stay"} />
+            className="absolute size-[14px] -translate-1/2 rounded-full bg-blue-500/25"
+            style={{ left: PIN.cafe.x, top: PIN.cafe.y }}
+          />
+          {(Object.keys(PIN) as Stop[]).map((stop) => (
+            <span
+              key={stop}
+              className="absolute -translate-1/2"
+              style={{ left: PIN[stop].x, top: PIN[stop].y }}
+            >
+              <span className="relative block size-[8px]">
+                <span className="thumb-anim thumb-way-before absolute inset-0">
+                  <Badge number={BEFORE.indexOf(stop) + 1} dark={stop === "stay"} />
+                </span>
+                <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
+                  <Badge number={AFTER.indexOf(stop) + 1} dark={stop === "stay"} />
+                </span>
               </span>
             </span>
-          </span>
-        ))}
+          ))}
 
-        {[
-          ["도보 15분", "도보 19분"],
-          ["도보 12분", "도보 12분"],
-          ["도보 12분", "도보 18분"],
-        ].map(([before, after], index) => (
-          <p
-            key={index}
-            className="absolute left-[80px] text-[5px] leading-[7px] text-slate-500"
-            style={{ top: itemY(index) + 13 }}
-          >
+          {[
+            ["도보 15분", "도보 19분"],
+            ["도보 12분", "도보 12분"],
+            ["도보 12분", "도보 18분"],
+          ].map(([before, after], index) => (
+            <p
+              key={index}
+              className="absolute left-[80px] text-[5px] leading-[7px] text-slate-500"
+              style={{ top: itemY(index) + 13 }}
+            >
+              <span className="thumb-anim thumb-way-before absolute whitespace-nowrap">
+                ↓ {before}
+              </span>
+              <span className="thumb-anim thumb-way-after absolute whitespace-nowrap opacity-0">
+                ↓ {after}
+              </span>
+            </p>
+          ))}
+
+          <Item name="숙소" index={0}>
+            <Badge number={1} dark />
+          </Item>
+          <Item name="식당" index={3}>
+            <Badge number={4} />
+          </Item>
+          <Item name="미술관" index={2} motion="thumb-way-up">
+            <span className="thumb-anim thumb-way-before absolute inset-0">
+              <Badge number={3} />
+            </span>
+            <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
+              <Badge number={2} />
+            </span>
+          </Item>
+          <Item name="카페" index={1} selected motion="thumb-way-down">
+            <span className="thumb-anim thumb-way-before absolute inset-0">
+              <Badge number={2} />
+            </span>
+            <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
+              <Badge number={3} />
+            </span>
+          </Item>
+
+          <p className="absolute top-[96px] left-[74px] text-[6px] font-medium text-slate-700">
             <span className="thumb-anim thumb-way-before absolute whitespace-nowrap">
-              ↓ {before}
+              총 도보 39분
             </span>
             <span className="thumb-anim thumb-way-after absolute whitespace-nowrap opacity-0">
-              ↓ {after}
+              총 도보 49분
             </span>
           </p>
-        ))}
 
-        <Item name="숙소" index={0}>
-          <Badge number={1} dark />
-        </Item>
-        <Item name="식당" index={3}>
-          <Badge number={4} />
-        </Item>
-        <Item name="미술관" index={2} motion="thumb-way-up">
-          <span className="thumb-anim thumb-way-before absolute inset-0">
-            <Badge number={3} />
-          </span>
-          <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
-            <Badge number={2} />
-          </span>
-        </Item>
-        <Item name="카페" index={1} selected motion="thumb-way-down">
-          <span className="thumb-anim thumb-way-before absolute inset-0">
-            <Badge number={2} />
-          </span>
-          <span className="thumb-anim thumb-way-after absolute inset-0 opacity-0">
-            <Badge number={3} />
-          </span>
-        </Item>
-
-        <p className="absolute top-[96px] left-[74px] text-[6px] font-medium text-slate-700">
-          <span className="thumb-anim thumb-way-before absolute whitespace-nowrap">
-            총 도보 39분
-          </span>
-          <span className="thumb-anim thumb-way-after absolute whitespace-nowrap opacity-0">
-            총 도보 49분
-          </span>
-        </p>
-
-        <ThumbCursor motion="thumb-way-cursor" />
+          <ThumbCursor motion="thumb-way-cursor" />
+        </div>
       </div>
     </ThumbStage>
   );

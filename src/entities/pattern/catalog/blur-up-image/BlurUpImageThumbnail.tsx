@@ -11,23 +11,25 @@ const PREVIEW = `data:image/svg+xml,${encodeURIComponent(
 export function BlurUpImageThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[6px] left-[28px] h-[75px] w-[120px] overflow-hidden rounded-md bg-slate-200">
-        <img
-          src={PREVIEW}
-          alt=""
-          className="absolute inset-0 size-full scale-110 object-cover blur-[5px]"
-        />
-        <img
-          src={PHOTO}
-          alt=""
-          className="thumb-anim thumb-blur-photo absolute inset-0 size-full object-cover"
-        />
+      <div className="thumb-t-blur-up-image contents">
+        <div className="absolute top-[6px] left-[28px] h-[75px] w-[120px] overflow-hidden rounded-md bg-slate-200">
+          <img
+            src={PREVIEW}
+            alt=""
+            className="absolute inset-0 size-full scale-110 object-cover blur-[5px]"
+          />
+          <img
+            src={PHOTO}
+            alt=""
+            className="thumb-anim thumb-blur-photo absolute inset-0 size-full object-cover"
+          />
+        </div>
+        <p className="absolute top-[89px] left-[28px] text-[7px]">동해 바다</p>
+        <span className="absolute top-[86px] left-[96px] grid h-[14px] w-[52px] place-items-center rounded border border-slate-300 text-[6px] font-medium">
+          다시 불러오기
+        </span>
+        <ThumbCursor motion="thumb-blur-cursor" />
       </div>
-      <p className="absolute top-[89px] left-[28px] text-[7px]">동해 바다</p>
-      <span className="absolute top-[86px] left-[96px] grid h-[14px] w-[52px] place-items-center rounded border border-slate-300 text-[6px] font-medium">
-        다시 불러오기
-      </span>
-      <ThumbCursor motion="thumb-blur-cursor" />
     </ThumbStage>
   );
 }

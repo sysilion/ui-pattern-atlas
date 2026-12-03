@@ -68167,3 +68167,1184 @@
   --thumb-loop: 5.5s;
   --thumb-delay: 0.3s;
 }
+
+/* Component tab thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
+.thumb-t-button {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-button-group {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-close-button {
+  --thumb-loop: 4.97s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-copy-button {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-disabled-button {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-download-button {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-fab {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-hold-to-confirm {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-icon-button {
+  --thumb-loop: 6.12s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-loading-button {
+  --thumb-loop: 7.08s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-refresh-button {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-speed-dial {
+  --thumb-loop: 5.33s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-split-button {
+  --thumb-loop: 5.67s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-toggle-button {
+  --thumb-loop: 6.76s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-zoom-controls {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-before-after-slider {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-card {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-carousel {
+  --thumb-loop: 4.96s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-halftone {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-image-accordion {
+  --thumb-loop: 6.04s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-image-gallery {
+  --thumb-loop: 5.11s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-image-hotspots {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-image-magnifier {
+  --thumb-loop: 5.89s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-ken-burns {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-lightbox {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-masonry-grid {
+  --thumb-loop: 5.42s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-stories {
+  --thumb-loop: 5.58s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-blend-cursor {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-cursor-label {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-cursor-trail {
+  --thumb-loop: 4.97s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-hover-reveal {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-image-trail {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-magnetic-button {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-ripple {
+  --thumb-loop: 5.33s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-spotlight {
+  --thumb-loop: 5.67s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-tilt-card {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-area-chart {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-bar-chart {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-box-plot {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-bubble-chart {
+  --thumb-loop: 4.87s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-bullet-chart {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-calendar-heatmap {
+  --thumb-loop: 6.13s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-chart-brushing {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-column-chart {
+  --thumb-loop: 4.95s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-donut-chart {
+  --thumb-loop: 6.05s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-gauge {
+  --thumb-loop: 5.02s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-heatmap {
+  --thumb-loop: 5.98s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-histogram {
+  --thumb-loop: 5.09s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-kpi-card {
+  --thumb-loop: 5.91s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-line-chart {
+  --thumb-loop: 5.17s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-pie-chart {
+  --thumb-loop: 5.83s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-polar-area-chart {
+  --thumb-loop: 5.24s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-radar-chart {
+  --thumb-loop: 5.76s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-scatter-plot {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.65s;
+}
+.thumb-t-slope-chart {
+  --thumb-loop: 5.32s;
+  --thumb-delay: 0s;
+}
+.thumb-t-sparkline {
+  --thumb-loop: 5.68s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-stacked-bar-chart {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-treemap {
+  --thumb-loop: 5.39s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-venn-diagram {
+  --thumb-loop: 5.61s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-waffle-chart {
+  --thumb-loop: 5.46s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-waterfall-chart {
+  --thumb-loop: 5.54s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-candlestick-chart {
+  --thumb-delay: 0.85s;
+}
+.thumb-t-choropleth-map {
+  --thumb-delay: 0.15s;
+}
+.thumb-t-gantt-chart {
+  --thumb-delay: 0.6s;
+}
+.thumb-t-accordion {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-collapsible-panel {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-disclosure {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-read-more {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-scrollable-tabs {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-tabs {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-tree-view {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-overflow-tabs {
+  --thumb-delay: 0.85s;
+}
+.thumb-t-alert-banner {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-callout {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-confirmation-message {
+  --thumb-loop: 5s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-error-summary {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-inline-validation {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-notification-center {
+  --thumb-loop: 5.2s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-progress-toast {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-push-notification {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-snackbar {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-toast {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-undo {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-double-tap {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-drag-and-drop {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-edge-swipe {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-long-press {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-momentum-scrolling {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-pinch-to-zoom {
+  --thumb-loop: 7.17s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-pull-to-refresh {
+  --thumb-loop: 6.26s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-scroll-bounce {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-slide-to-unlock {
+  --thumb-loop: 6.94s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-swipe-navigation {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-swipe-to-delete {
+  --thumb-loop: 6.49s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-swipe-to-dismiss {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-tap {
+  --thumb-loop: 6.71s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-bento {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-caret {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-chevron {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-doner {
+  --thumb-loop: 4.97s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-grip {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-hamburger {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-kebab {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-meatballs {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-sliders {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-sparkles {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-stairs {
+  --thumb-loop: 5.33s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-veggie-burger {
+  --thumb-loop: 5.67s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-waffle {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-avatar {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-avatar-group {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-badge {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-divider {
+  --thumb-loop: 4.94s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-feature-dot {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-kbd {
+  --thumb-loop: 6.06s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-meter {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-notification-dot {
+  --thumb-loop: 5.08s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-page-indicator {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-password-strength-meter {
+  --thumb-loop: 5.22s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-presence {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-relative-time {
+  --thumb-loop: 5.78s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-scroll-progress {
+  --thumb-loop: 5.36s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-status-dot {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-tag {
+  --thumb-loop: 5.64s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-unread-indicator {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-bento-grid {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-card-grid {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-dashboard-layout {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-f-pattern {
+  --thumb-loop: 4.89s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-fixed-header {
+  --thumb-loop: 6.11s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-full-bleed {
+  --thumb-loop: 4.99s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-hero-section {
+  --thumb-loop: 6.01s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-hybrid-header {
+  --thumb-loop: 5.08s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-magazine-layout {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-resizable-split-pane {
+  --thumb-loop: 5.17s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-responsive-grid {
+  --thumb-loop: 5.83s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-safe-area {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-sidebar-layout {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-split-view {
+  --thumb-loop: 5.36s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-sticky-action-bar {
+  --thumb-loop: 5.64s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-sticky-header {
+  --thumb-loop: 5.45s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-z-pattern {
+  --thumb-loop: 5.55s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-activity-feed {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-column-mapping {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-comparison-table {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-data-table {
+  --thumb-loop: 4.93s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-description-list {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-diff-viewer {
+  --thumb-loop: 5.05s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-expandable-row {
+  --thumb-loop: 5.95s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-grid-list-toggle {
+  --thumb-loop: 5.18s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-grouped-list {
+  --thumb-loop: 5.82s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-kanban-board {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-list {
+  --thumb-loop: 5.31s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-selectable-table {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-sortable-list {
+  --thumb-loop: 5.69s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-timeline {
+  --thumb-loop: 5.44s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-virtualized-list {
+  --thumb-loop: 5.56s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-fill-handle {
+  --thumb-delay: 0.75s;
+}
+.thumb-t-marquee-selection {
+  --thumb-delay: 0.4s;
+}
+.thumb-t-waypoint-reorder {
+  --thumb-delay: 0.65s;
+}
+.thumb-t-blur-up-image {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-delayed-spinner {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-loading-overlay {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-optimistic-ui {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-progress-bar {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-progress-ring {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-spinner {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-top-loading-bar {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-skeleton {
+  --thumb-delay: 0.15s;
+}
+.thumb-t-audio-player {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-autoplay-next {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-caption-settings {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-mini-player {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-playback-speed {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-seek-preview {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-video-controls {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-bounce {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-ease-in-out {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-expand-collapse-motion {
+  --thumb-loop: 4.93s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-fade {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-micro-interaction {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-page-transition {
+  --thumb-loop: 5.05s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-parallax {
+  --thumb-loop: 5.95s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-reduced-motion {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-scroll-reveal {
+  --thumb-loop: 5.18s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-shake-on-error {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-shared-element-transition {
+  --thumb-loop: 5.82s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-slide {
+  --thumb-loop: 5.31s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-spring {
+  --thumb-loop: 5.69s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-stagger {
+  --thumb-loop: 5.44s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-zoom-transition {
+  --thumb-loop: 5.56s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-back-navigation {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-back-to-top {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-bottom-tab-bar {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-breadcrumb {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-footer {
+  --thumb-loop: 4.94s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-hierarchy-back {
+  --thumb-loop: 6.06s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-history-back {
+  --thumb-loop: 5.08s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-horizontal-scroll {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-infinite-scroll {
+  --thumb-loop: 5.98s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-load-more {
+  --thumb-loop: 7.22s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-mega-menu {
+  --thumb-loop: 5.22s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-menubar {
+  --thumb-loop: 6.16s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-mobile-menu {
+  --thumb-loop: 7.04s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-navbar {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-navigation-rail {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-pagination {
+  --thumb-loop: 5.78s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-scroll-shadows {
+  --thumb-loop: 6.51s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-sidebar-navigation {
+  --thumb-loop: 6.69s;
+  --thumb-delay: 0.65s;
+}
+.thumb-t-skip-link {
+  --thumb-loop: 5.36s;
+  --thumb-delay: 0s;
+}
+.thumb-t-stepper {
+  --thumb-loop: 5.64s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-table-of-contents {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-interactive-transcript {
+  --thumb-delay: 0.7s;
+}
+.thumb-t-minimap {
+  --thumb-delay: 0.1s;
+}
+.thumb-t-alert-dialog {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-blur {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-bottom-sheet {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-command-palette {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-confirmation-dialog {
+  --thumb-loop: 7.13s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-context-menu {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-dim {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-drawer {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-dropdown-menu {
+  --thumb-loop: 5s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-hover-card {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-keyboard-shortcuts-modal {
+  --thumb-loop: 5.2s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-modal-dialog {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-popover {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-popup {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-tooltip {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-cascader {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-checkbox {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-combobox {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-filter-chip {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-listbox {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-multi-select {
+  --thumb-loop: 7.13s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-radio-card {
+  --thumb-loop: 5.03s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-radio-group {
+  --thumb-loop: 5.97s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-range-slider {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-segmented-control {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-select {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-slider {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-switch {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-transfer-list {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-calendar {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-color-picker {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-date-input {
+  --thumb-loop: 5.03s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-date-picker {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-date-range-picker {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-file-upload {
+  --thumb-loop: 5.97s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-image-cropper {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-month-picker {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-quick-date-chips {
+  --thumb-loop: 7.13s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-recurrence-picker {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-signature-pad {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-time-picker {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-time-slots {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-wheel-picker {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-fare-calendar {
+  --thumb-delay: 0.25s;
+}
+.thumb-t-seat-map {
+  --thumb-delay: 0.75s;
+}
+.thumb-t-stay-availability {
+  --thumb-delay: 0.4s;
+}
+.thumb-t-time-zone-converter {
+  --thumb-delay: 0.65s;
+}
+.thumb-t-upload-queue {
+  --thumb-delay: 0s;
+}
+.thumb-t-character-counter {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-clear-button {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-emoji-picker {
+  --thumb-loop: 5.95s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-floating-label {
+  --thumb-loop: 7.25s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-formatting-toolbar {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-helper-text {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-inline-edit {
+  --thumb-loop: 6.09s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-input-group {
+  --thumb-loop: 4.94s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-input-mask {
+  --thumb-loop: 6.06s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-label {
+  --thumb-loop: 5.08s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-max-length {
+  --thumb-loop: 7.11s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-multi-step-form {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-number-stepper {
+  --thumb-loop: 6.24s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-numeric-keypad {
+  --thumb-loop: 5.22s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-otp-input {
+  --thumb-loop: 5.78s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-password-field {
+  --thumb-loop: 5.36s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-phone-input {
+  --thumb-loop: 5.64s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-placeholder {
+  --thumb-loop: 6.96s;
+  --thumb-delay: 0.65s;
+}
+.thumb-t-required-mark {
+  --thumb-loop: 6.38s;
+  --thumb-delay: 0s;
+}
+.thumb-t-search-field {
+  --thumb-loop: 6.82s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-tag-input {
+  --thumb-loop: 6.53s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-text-field {
+  --thumb-loop: 6.67s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-textarea {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-repeatable-fields {
+  --thumb-delay: 0.55s;
+}
+.thumb-t-slash-command-menu {
+  --thumb-delay: 0.3s;
+}
+.thumb-t-animated-highlight {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-blur-in {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-count-up {
+  --thumb-loop: 4.93s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-fade-up {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-marquee {
+  --thumb-loop: 5.05s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-mask-reveal {
+  --thumb-loop: 5.95s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-rotating-words {
+  --thumb-loop: 5.18s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-shiny-text {
+  --thumb-loop: 5.82s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-split-flap {
+  --thumb-loop: 5.31s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-staggered-text-reveal {
+  --thumb-loop: 5.69s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-text-scramble {
+  --thumb-loop: 5.44s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-typewriter {
+  --thumb-loop: 5.56s;
+  --thumb-delay: 0.9s;
+}

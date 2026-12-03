@@ -14,32 +14,36 @@ const STORIES = [
 export function StoriesThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[2px] left-[58px] h-[108px] w-[60px] overflow-hidden rounded-[10px] border-2 border-slate-900 text-white">
-        {STORIES.map((story, index) => (
-          <div
-            key={story.label}
-            className={`thumb-anim thumb-sto-s${index} absolute inset-0 bg-gradient-to-br ${story.tone} ${index === 2 ? "" : "opacity-0"}`}
-          >
-            <p className="absolute top-[9px] left-[4px] text-[5px] font-semibold">{story.label}</p>
-            <p className="absolute inset-x-[5px] top-[40px] text-center text-[6.5px] leading-[9px] font-bold">
-              {story.text}
-            </p>
-          </div>
-        ))}
-        <div className="absolute inset-x-[3px] top-[3px] flex gap-[2px]">
+      <div className="thumb-t-stories contents">
+        <div className="absolute top-[2px] left-[58px] h-[108px] w-[60px] overflow-hidden rounded-[10px] border-2 border-slate-900 text-white">
           {STORIES.map((story, index) => (
-            <span
+            <div
               key={story.label}
-              className="h-[1.5px] flex-1 overflow-hidden rounded-full bg-white/30"
+              className={`thumb-anim thumb-sto-s${index} absolute inset-0 bg-gradient-to-br ${story.tone} ${index === 2 ? "" : "opacity-0"}`}
             >
-              <span
-                className={`thumb-anim thumb-sto-b${index} block h-full origin-left bg-white`}
-              />
-            </span>
+              <p className="absolute top-[9px] left-[4px] text-[5px] font-semibold">
+                {story.label}
+              </p>
+              <p className="absolute inset-x-[5px] top-[40px] text-center text-[6.5px] leading-[9px] font-bold">
+                {story.text}
+              </p>
+            </div>
           ))}
+          <div className="absolute inset-x-[3px] top-[3px] flex gap-[2px]">
+            {STORIES.map((story, index) => (
+              <span
+                key={story.label}
+                className="h-[1.5px] flex-1 overflow-hidden rounded-full bg-white/30"
+              >
+                <span
+                  className={`thumb-anim thumb-sto-b${index} block h-full origin-left bg-white`}
+                />
+              </span>
+            ))}
+          </div>
         </div>
+        <ThumbCursor motion="thumb-sto-cursor" />
       </div>
-      <ThumbCursor motion="thumb-sto-cursor" />
     </ThumbStage>
   );
 }

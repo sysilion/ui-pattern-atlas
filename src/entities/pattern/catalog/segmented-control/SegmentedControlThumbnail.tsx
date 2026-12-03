@@ -12,28 +12,30 @@ const VALUES = [
 export function SegmentedControlThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[22px] left-[28px] h-[24px] w-[120px] rounded-lg bg-slate-100" />
-      <div className="thumb-anim thumb-segment-pill absolute top-[25px] left-[31px] h-[18px] w-[38px] rounded-md bg-white shadow-sm" />
-      {SEGMENTS.map((segment, index) => (
-        <span
-          key={segment}
-          className="absolute top-[25px] grid h-[18px] w-[38px] place-items-center font-medium"
-          style={{ left: 31 + index * 38 }}
-        >
-          {segment}
-        </span>
-      ))}
+      <div className="thumb-t-segmented-control contents">
+        <div className="absolute top-[22px] left-[28px] h-[24px] w-[120px] rounded-lg bg-slate-100" />
+        <div className="thumb-anim thumb-segment-pill absolute top-[25px] left-[31px] h-[18px] w-[38px] rounded-md bg-white shadow-sm" />
+        {SEGMENTS.map((segment, index) => (
+          <span
+            key={segment}
+            className="absolute top-[25px] grid h-[18px] w-[38px] place-items-center font-medium"
+            style={{ left: 31 + index * 38 }}
+          >
+            {segment}
+          </span>
+        ))}
 
-      <p className="absolute top-[66px] left-[38px] text-slate-600">지출 합계</p>
-      {VALUES.map(({ value, motion }) => (
-        <strong
-          key={value}
-          className={`thumb-anim ${motion} absolute top-[62px] left-[78px] text-[12px] font-semibold`}
-        >
-          {value}
-        </strong>
-      ))}
-      <ThumbCursor motion="thumb-segment-cursor" />
+        <p className="absolute top-[66px] left-[38px] text-slate-600">지출 합계</p>
+        {VALUES.map(({ value, motion }) => (
+          <strong
+            key={value}
+            className={`thumb-anim ${motion} absolute top-[62px] left-[78px] text-[12px] font-semibold`}
+          >
+            {value}
+          </strong>
+        ))}
+        <ThumbCursor motion="thumb-segment-cursor" />
+      </div>
     </ThumbStage>
   );
 }

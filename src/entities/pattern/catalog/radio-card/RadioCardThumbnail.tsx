@@ -37,20 +37,22 @@ function Card({
 export function RadioCardThumbnail() {
   return (
     <ThumbStage>
-      <span className="absolute top-[8px] left-[14px] text-[7.5px] font-medium">결제 주기</span>
-      <Card left={14} title="월간" price="월 9,900원" motion="thumb-radiocard-a" selected />
-      <Card left={90} title="연간" price="월 8,250원" motion="thumb-radiocard-b">
-        <span className="absolute top-[32px] left-[7px] rounded-full bg-emerald-100 px-[4px] text-[6px] whitespace-nowrap text-emerald-800">
-          2개월 무료
+      <div className="thumb-t-radio-card contents">
+        <span className="absolute top-[8px] left-[14px] text-[7.5px] font-medium">결제 주기</span>
+        <Card left={14} title="월간" price="월 9,900원" motion="thumb-radiocard-a" selected />
+        <Card left={90} title="연간" price="월 8,250원" motion="thumb-radiocard-b">
+          <span className="absolute top-[32px] left-[7px] rounded-full bg-emerald-100 px-[4px] text-[6px] whitespace-nowrap text-emerald-800">
+            2개월 무료
+          </span>
+        </Card>
+        <span className="thumb-anim thumb-radiocard-monthly absolute top-[88px] right-[14px] text-[7.5px] font-semibold whitespace-nowrap">
+          다음 결제 9,900원
         </span>
-      </Card>
-      <span className="thumb-anim thumb-radiocard-monthly absolute top-[88px] right-[14px] text-[7.5px] font-semibold whitespace-nowrap">
-        다음 결제 9,900원
-      </span>
-      <span className="thumb-anim thumb-radiocard-yearly absolute top-[88px] right-[14px] text-[7.5px] font-semibold whitespace-nowrap opacity-0">
-        다음 결제 99,000원
-      </span>
-      <ThumbCursor motion="thumb-radiocard-cursor" />
+        <span className="thumb-anim thumb-radiocard-yearly absolute top-[88px] right-[14px] text-[7.5px] font-semibold whitespace-nowrap opacity-0">
+          다음 결제 99,000원
+        </span>
+        <ThumbCursor motion="thumb-radiocard-cursor" />
+      </div>
     </ThumbStage>
   );
 }

@@ -16,36 +16,40 @@ const STEPS = [
 export function PasswordStrengthMeterThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[14px] left-[24px] text-[7px] font-medium">새 비밀번호</p>
-      <span className="absolute top-[25px] left-[24px] h-[15px] w-[128px] rounded-[3px] border border-slate-300" />
-      {[1, 2, 3, 4].map((bar) => (
-        <span
-          key={bar}
-          className="absolute top-[46px] h-[3px] w-[29px] rounded-full bg-slate-200"
-          style={{ left: 24 + (bar - 1) * 33 }}
-        />
-      ))}
-      <p className="absolute top-[53px] left-[24px] text-[5.5px] text-slate-500">비밀번호 강도</p>
-      {STEPS.map((step, index) => (
-        <div
-          key={step.word}
-          className={`thumb-anim thumb-pwm-s${index} ${index === 3 ? "" : "opacity-0"}`}
-        >
-          <p className="absolute top-[28.5px] left-[30px] text-[6.5px] tracking-wide">
-            {step.dots}
-          </p>
-          {Array.from({ length: index + 1 }, (_, bar) => (
-            <span
-              key={bar}
-              className={`absolute top-[46px] h-[3px] w-[29px] rounded-full ${step.color}`}
-              style={{ left: 24 + bar * 33 }}
-            />
-          ))}
-          <p className="absolute top-[53px] right-[24px] text-[5.5px] font-medium">{step.word}</p>
-          <p className="absolute top-[63px] left-[24px] text-[5.5px] text-slate-500">{step.hint}</p>
-        </div>
-      ))}
-      <ThumbCursor motion="thumb-pwm-cursor" />
+      <div className="thumb-t-password-strength-meter contents">
+        <p className="absolute top-[14px] left-[24px] text-[7px] font-medium">새 비밀번호</p>
+        <span className="absolute top-[25px] left-[24px] h-[15px] w-[128px] rounded-[3px] border border-slate-300" />
+        {[1, 2, 3, 4].map((bar) => (
+          <span
+            key={bar}
+            className="absolute top-[46px] h-[3px] w-[29px] rounded-full bg-slate-200"
+            style={{ left: 24 + (bar - 1) * 33 }}
+          />
+        ))}
+        <p className="absolute top-[53px] left-[24px] text-[5.5px] text-slate-500">비밀번호 강도</p>
+        {STEPS.map((step, index) => (
+          <div
+            key={step.word}
+            className={`thumb-anim thumb-pwm-s${index} ${index === 3 ? "" : "opacity-0"}`}
+          >
+            <p className="absolute top-[28.5px] left-[30px] text-[6.5px] tracking-wide">
+              {step.dots}
+            </p>
+            {Array.from({ length: index + 1 }, (_, bar) => (
+              <span
+                key={bar}
+                className={`absolute top-[46px] h-[3px] w-[29px] rounded-full ${step.color}`}
+                style={{ left: 24 + bar * 33 }}
+              />
+            ))}
+            <p className="absolute top-[53px] right-[24px] text-[5.5px] font-medium">{step.word}</p>
+            <p className="absolute top-[63px] left-[24px] text-[5.5px] text-slate-500">
+              {step.hint}
+            </p>
+          </div>
+        ))}
+        <ThumbCursor motion="thumb-pwm-cursor" />
+      </div>
     </ThumbStage>
   );
 }

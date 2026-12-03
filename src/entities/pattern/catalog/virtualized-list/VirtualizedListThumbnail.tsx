@@ -31,19 +31,21 @@ function Rows({
 export function VirtualizedListThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[40px] h-[84px] w-[96px] overflow-hidden rounded-md border border-slate-200">
-        <Rows numbers={START} motion="thumb-vl-start opacity-0" />
-        <Rows numbers={FAR} motion="thumb-vl-far" />
-        <span className="absolute top-[4px] right-[1px] h-[76px] w-[2px] rounded-full bg-slate-100" />
-        <span
-          className="thumb-anim thumb-vl-thumb absolute top-[4px] right-[1px] h-[6px] w-[2px] rounded-full bg-slate-400"
-          style={{ transform: "translateY(36px)" }}
-        />
+      <div className="thumb-t-virtualized-list contents">
+        <div className="absolute top-[4px] left-[40px] h-[84px] w-[96px] overflow-hidden rounded-md border border-slate-200">
+          <Rows numbers={START} motion="thumb-vl-start opacity-0" />
+          <Rows numbers={FAR} motion="thumb-vl-far" />
+          <span className="absolute top-[4px] right-[1px] h-[76px] w-[2px] rounded-full bg-slate-100" />
+          <span
+            className="thumb-anim thumb-vl-thumb absolute top-[4px] right-[1px] h-[6px] w-[2px] rounded-full bg-slate-400"
+            style={{ transform: "translateY(36px)" }}
+          />
+        </div>
+        <p className="absolute inset-x-0 top-[94px] text-center text-[5.5px] text-slate-500">
+          10,000건 중 화면에 그린 행 15개
+        </p>
+        <ThumbCursor motion="thumb-vl-cursor" />
       </div>
-      <p className="absolute inset-x-0 top-[94px] text-center text-[5.5px] text-slate-500">
-        10,000건 중 화면에 그린 행 15개
-      </p>
-      <ThumbCursor motion="thumb-vl-cursor" />
     </ThumbStage>
   );
 }

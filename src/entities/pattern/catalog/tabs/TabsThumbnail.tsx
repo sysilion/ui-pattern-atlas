@@ -23,27 +23,29 @@ const TABS = [
 export function TabsThumbnail() {
   return (
     <ThumbStage>
-      {TABS.map((tab, index) => (
-        <span
-          key={tab.label}
-          className="absolute top-[8px] grid h-[16px] w-[48px] place-items-center font-medium"
-          style={{ left: 10 + index * 48 }}
-        >
-          {tab.label}
-        </span>
-      ))}
-      <div className="absolute inset-x-[10px] top-[25px] h-px bg-slate-200" />
-      <div className="thumb-anim thumb-tabs-active absolute top-[24px] left-[10px] h-[2px] w-[48px] bg-slate-900" />
+      <div className="thumb-t-tabs contents">
+        {TABS.map((tab, index) => (
+          <span
+            key={tab.label}
+            className="absolute top-[8px] grid h-[16px] w-[48px] place-items-center font-medium"
+            style={{ left: 10 + index * 48 }}
+          >
+            {tab.label}
+          </span>
+        ))}
+        <div className="absolute inset-x-[10px] top-[25px] h-px bg-slate-200" />
+        <div className="thumb-anim thumb-tabs-active absolute top-[24px] left-[10px] h-[2px] w-[48px] bg-slate-900" />
 
-      {TABS.map((tab) => (
-        <p
-          key={tab.label}
-          className={`thumb-anim ${tab.motion} absolute top-[36px] left-[12px] w-[152px] text-slate-600`}
-        >
-          {tab.body}
-        </p>
-      ))}
-      <ThumbCursor motion="thumb-tabs-cursor" />
+        {TABS.map((tab) => (
+          <p
+            key={tab.label}
+            className={`thumb-anim ${tab.motion} absolute top-[36px] left-[12px] w-[152px] text-slate-600`}
+          >
+            {tab.body}
+          </p>
+        ))}
+        <ThumbCursor motion="thumb-tabs-cursor" />
+      </div>
     </ThumbStage>
   );
 }

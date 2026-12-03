@@ -19,24 +19,26 @@ const NOTICES = [
 export function ScrollShadowsThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[3px] left-[8px] text-[7px] font-semibold">이번 주 공지</p>
-      <div className="absolute top-[16px] left-[8px] h-[88px] w-[160px] overflow-hidden rounded-md border border-slate-200">
-        <ul className="thumb-anim thumb-shadow-list absolute top-[-20px] right-0 left-0 divide-y divide-slate-100">
-          {NOTICES.map(([title, date]) => (
-            <li
-              key={title}
-              className="flex h-[16px] items-center justify-between px-[6px] text-[6px]"
-            >
-              <span className="text-slate-800">{title}</span>
-              <span className="text-slate-400">{date}</span>
-            </li>
-          ))}
-        </ul>
-        <span className="thumb-anim thumb-shadow-top absolute inset-x-0 top-0 h-[8px] bg-linear-to-b from-slate-900/20 to-transparent" />
-        <span className="thumb-anim thumb-shadow-bottom absolute inset-x-0 bottom-0 h-[8px] bg-linear-to-t from-slate-900/20 to-transparent" />
-        <span className="thumb-anim thumb-shadow-bar absolute top-[14px] right-[1px] h-[60px] w-[2px] rounded-full bg-slate-300" />
+      <div className="thumb-t-scroll-shadows contents">
+        <p className="absolute top-[3px] left-[8px] text-[7px] font-semibold">이번 주 공지</p>
+        <div className="absolute top-[16px] left-[8px] h-[88px] w-[160px] overflow-hidden rounded-md border border-slate-200">
+          <ul className="thumb-anim thumb-shadow-list absolute top-[-20px] right-0 left-0 divide-y divide-slate-100">
+            {NOTICES.map(([title, date]) => (
+              <li
+                key={title}
+                className="flex h-[16px] items-center justify-between px-[6px] text-[6px]"
+              >
+                <span className="text-slate-800">{title}</span>
+                <span className="text-slate-400">{date}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="thumb-anim thumb-shadow-top absolute inset-x-0 top-0 h-[8px] bg-linear-to-b from-slate-900/20 to-transparent" />
+          <span className="thumb-anim thumb-shadow-bottom absolute inset-x-0 bottom-0 h-[8px] bg-linear-to-t from-slate-900/20 to-transparent" />
+          <span className="thumb-anim thumb-shadow-bar absolute top-[14px] right-[1px] h-[60px] w-[2px] rounded-full bg-slate-300" />
+        </div>
+        <ThumbCursor motion="thumb-shadow-cursor" />
       </div>
-      <ThumbCursor motion="thumb-shadow-cursor" />
     </ThumbStage>
   );
 }

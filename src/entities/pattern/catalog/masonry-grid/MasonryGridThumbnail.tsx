@@ -34,21 +34,23 @@ function Layout({ columns, motion }: { readonly columns: number; readonly motion
 export function MasonryGridThumbnail() {
   return (
     <ThumbStage>
-      <span className="absolute top-[5px] left-[112px] grid h-[10px] w-[18px] place-items-center rounded-[2px] border border-slate-300 text-[5px]">
-        2열
-      </span>
-      <span className="thumb-anim thumb-mas-two absolute top-[5px] left-[112px] grid h-[10px] w-[18px] place-items-center rounded-[2px] bg-slate-900 text-[5px] text-white">
-        2열
-      </span>
-      <span className="absolute top-[5px] left-[134px] grid h-[10px] w-[18px] place-items-center rounded-[2px] border border-slate-300 text-[5px]">
-        3열
-      </span>
-      <span className="thumb-anim thumb-mas-three absolute top-[5px] left-[134px] grid h-[10px] w-[18px] place-items-center rounded-[2px] bg-slate-900 text-[5px] text-white opacity-0">
-        3열
-      </span>
-      <Layout columns={3} motion="thumb-mas-three opacity-0" />
-      <Layout columns={2} motion="thumb-mas-two" />
-      <ThumbCursor motion="thumb-mas-cursor" />
+      <div className="thumb-t-masonry-grid contents">
+        <span className="absolute top-[5px] left-[112px] grid h-[10px] w-[18px] place-items-center rounded-[2px] border border-slate-300 text-[5px]">
+          2열
+        </span>
+        <span className="thumb-anim thumb-mas-two absolute top-[5px] left-[112px] grid h-[10px] w-[18px] place-items-center rounded-[2px] bg-slate-900 text-[5px] text-white">
+          2열
+        </span>
+        <span className="absolute top-[5px] left-[134px] grid h-[10px] w-[18px] place-items-center rounded-[2px] border border-slate-300 text-[5px]">
+          3열
+        </span>
+        <span className="thumb-anim thumb-mas-three absolute top-[5px] left-[134px] grid h-[10px] w-[18px] place-items-center rounded-[2px] bg-slate-900 text-[5px] text-white opacity-0">
+          3열
+        </span>
+        <Layout columns={3} motion="thumb-mas-three opacity-0" />
+        <Layout columns={2} motion="thumb-mas-two" />
+        <ThumbCursor motion="thumb-mas-cursor" />
+      </div>
     </ThumbStage>
   );
 }

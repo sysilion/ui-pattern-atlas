@@ -16,20 +16,22 @@ function Page() {
 export function BlurThumbnail() {
   return (
     <ThumbStage>
-      <Page />
-      <div className="thumb-anim thumb-xbl-open absolute inset-0">
-        <div className="absolute inset-0 bg-white blur-[2.5px]">
-          <Page />
+      <div className="thumb-t-blur contents">
+        <Page />
+        <div className="thumb-anim thumb-xbl-open absolute inset-0">
+          <div className="absolute inset-0 bg-white blur-[2.5px]">
+            <Page />
+          </div>
+          <div className="absolute inset-0 bg-white/30" />
+          <div className="absolute top-[31px] left-[38px] h-[50px] w-[100px] rounded-[8px] bg-white text-center shadow-lg">
+            <p className="mt-[8px] text-[9px] font-semibold">쿠폰을 받았어요</p>
+            <p className="mx-auto mt-[5px] w-[76px] rounded-[4px] border border-slate-300 text-[8px] leading-[15px] font-semibold">
+              닫기
+            </p>
+          </div>
         </div>
-        <div className="absolute inset-0 bg-white/30" />
-        <div className="absolute top-[31px] left-[38px] h-[50px] w-[100px] rounded-[8px] bg-white text-center shadow-lg">
-          <p className="mt-[8px] text-[9px] font-semibold">쿠폰을 받았어요</p>
-          <p className="mx-auto mt-[5px] w-[76px] rounded-[4px] border border-slate-300 text-[8px] leading-[15px] font-semibold">
-            닫기
-          </p>
-        </div>
+        <ThumbCursor motion="thumb-xbl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-xbl-cursor" />
     </ThumbStage>
   );
 }

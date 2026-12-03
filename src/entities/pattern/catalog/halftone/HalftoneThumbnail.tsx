@@ -56,39 +56,44 @@ const DOTS = Array.from({ length: 19 * 38 }, (_, index) => {
 export function HalftoneThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[5px] left-[12px] grid h-[15px] w-[152px] grid-cols-2 gap-[2px] rounded-[4px] bg-slate-100 p-[1px] text-[7.5px]">
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-xht-dots absolute inset-0 rounded-[3px] bg-white shadow-sm" />
-          <span className="relative">하프톤</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-xht-photo absolute inset-0 rounded-[3px] bg-white shadow-sm"
+      <div className="thumb-t-halftone contents">
+        <div className="absolute top-[5px] left-[12px] grid h-[15px] w-[152px] grid-cols-2 gap-[2px] rounded-[4px] bg-slate-100 p-[1px] text-[7.5px]">
+          <span className="relative grid place-items-center">
+            <span className="thumb-anim thumb-xht-dots absolute inset-0 rounded-[3px] bg-white shadow-sm" />
+            <span className="relative">하프톤</span>
+          </span>
+          <span className="relative grid place-items-center">
+            <span
+              className="thumb-anim thumb-xht-photo absolute inset-0 rounded-[3px] bg-white shadow-sm"
+              style={{ opacity: 0 }}
+            />
+            <span className="relative">원본</span>
+          </span>
+        </div>
+        <div className="absolute top-[26px] left-[12px] h-[76px] w-[152px] overflow-hidden rounded-[8px] bg-white">
+          <svg
+            viewBox="0 0 152 76"
+            className="thumb-anim thumb-xht-dots absolute inset-0 fill-black"
+          >
+            {DOTS.map((dot) => (
+              <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r={dot.radius} />
+            ))}
+          </svg>
+          <svg
+            viewBox="0 0 320 180"
+            preserveAspectRatio="none"
+            className="thumb-anim thumb-xht-photo absolute inset-0 size-full"
             style={{ opacity: 0 }}
-          />
-          <span className="relative">원본</span>
-        </span>
+          >
+            <rect width="320" height="180" className="fill-slate-100" />
+            <circle cx="232" cy="56" r="26" className="fill-white" />
+            <path d="M0 110 70 64l60 34 66-52 64 46 60-24v112H0Z" className="fill-slate-400" />
+            <path d="M0 146 84 100l70 36 72-30 94 34v40H0Z" className="fill-slate-500" />
+            <path d="M0 168 110 138l96 22 114-20v40H0Z" className="fill-slate-700" />
+          </svg>
+        </div>
+        <ThumbCursor motion="thumb-xht-cursor" />
       </div>
-      <div className="absolute top-[26px] left-[12px] h-[76px] w-[152px] overflow-hidden rounded-[8px] bg-white">
-        <svg viewBox="0 0 152 76" className="thumb-anim thumb-xht-dots absolute inset-0 fill-black">
-          {DOTS.map((dot) => (
-            <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r={dot.radius} />
-          ))}
-        </svg>
-        <svg
-          viewBox="0 0 320 180"
-          preserveAspectRatio="none"
-          className="thumb-anim thumb-xht-photo absolute inset-0 size-full"
-          style={{ opacity: 0 }}
-        >
-          <rect width="320" height="180" className="fill-slate-100" />
-          <circle cx="232" cy="56" r="26" className="fill-white" />
-          <path d="M0 110 70 64l60 34 66-52 64 46 60-24v112H0Z" className="fill-slate-400" />
-          <path d="M0 146 84 100l70 36 72-30 94 34v40H0Z" className="fill-slate-500" />
-          <path d="M0 168 110 138l96 22 114-20v40H0Z" className="fill-slate-700" />
-        </svg>
-      </div>
-      <ThumbCursor motion="thumb-xht-cursor" />
     </ThumbStage>
   );
 }

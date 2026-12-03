@@ -23,61 +23,63 @@ function slice(start: number, end: number) {
 export function PieChartThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
-          <span className="thumb-anim thumb-dv-pie-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
-          <span className="relative h-[11px] flex-1 leading-[11px]">방문</span>
-          <span className="relative h-[11px] flex-1 leading-[11px]">구매</span>
-        </p>
-        <b className="mt-[4px] block">유입 경로</b>
-        {METRICS.map(({ values, counts }, index) => (
-          <div
-            key={index}
-            className={`thumb-anim thumb-dv-pie-${index === 0 ? "a" : "b"} absolute inset-x-[8px] top-[36px] flex items-center gap-[8px]`}
-            style={index === 0 ? undefined : { opacity: 0 }}
-          >
-            <svg viewBox="0 0 160 160" className="size-[60px] shrink-0">
-              {values.map((value, i) => {
-                const start = values.slice(0, i).reduce((sum, v) => sum + v, 0) / 100;
-                const end = start + value / 100;
-                const mid = ((start + end) / 2) * 2 * Math.PI - Math.PI / 2;
-                return (
-                  <g key={SOURCES[i]?.[0]}>
-                    <path
-                      d={slice(start, end)}
-                      strokeWidth={3}
-                      className={`stroke-white ${SOURCES[i]?.[1]}`}
-                    />
-                    {value >= 15 ? (
-                      <text
-                        x={80 + 44 * Math.cos(mid)}
-                        y={80 + 44 * Math.sin(mid)}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                        className="fill-white text-[18px] font-semibold"
-                      >
-                        {value}%
-                      </text>
-                    ) : null}
-                  </g>
-                );
-              })}
-            </svg>
-            <ul className="grid gap-[3px] text-[5.5px]">
-              {SOURCES.map(([label, , swatch], i) => (
-                <li key={label} className="flex items-center gap-[3px] whitespace-nowrap">
-                  <span className={`size-[5px] rounded-[1px] ${swatch}`} />
-                  {label}{" "}
-                  <b>
-                    {counts[i]} · {values[i]}%
-                  </b>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="thumb-t-pie-chart contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
+            <span className="thumb-anim thumb-dv-pie-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
+            <span className="relative h-[11px] flex-1 leading-[11px]">방문</span>
+            <span className="relative h-[11px] flex-1 leading-[11px]">구매</span>
+          </p>
+          <b className="mt-[4px] block">유입 경로</b>
+          {METRICS.map(({ values, counts }, index) => (
+            <div
+              key={index}
+              className={`thumb-anim thumb-dv-pie-${index === 0 ? "a" : "b"} absolute inset-x-[8px] top-[36px] flex items-center gap-[8px]`}
+              style={index === 0 ? undefined : { opacity: 0 }}
+            >
+              <svg viewBox="0 0 160 160" className="size-[60px] shrink-0">
+                {values.map((value, i) => {
+                  const start = values.slice(0, i).reduce((sum, v) => sum + v, 0) / 100;
+                  const end = start + value / 100;
+                  const mid = ((start + end) / 2) * 2 * Math.PI - Math.PI / 2;
+                  return (
+                    <g key={SOURCES[i]?.[0]}>
+                      <path
+                        d={slice(start, end)}
+                        strokeWidth={3}
+                        className={`stroke-white ${SOURCES[i]?.[1]}`}
+                      />
+                      {value >= 15 ? (
+                        <text
+                          x={80 + 44 * Math.cos(mid)}
+                          y={80 + 44 * Math.sin(mid)}
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          className="fill-white text-[18px] font-semibold"
+                        >
+                          {value}%
+                        </text>
+                      ) : null}
+                    </g>
+                  );
+                })}
+              </svg>
+              <ul className="grid gap-[3px] text-[5.5px]">
+                {SOURCES.map(([label, , swatch], i) => (
+                  <li key={label} className="flex items-center gap-[3px] whitespace-nowrap">
+                    <span className={`size-[5px] rounded-[1px] ${swatch}`} />
+                    {label}{" "}
+                    <b>
+                      {counts[i]} · {values[i]}%
+                    </b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-dv-pie-cursor" />
       </div>
-      <ThumbCursor motion="thumb-dv-pie-cursor" />
     </ThumbStage>
   );
 }

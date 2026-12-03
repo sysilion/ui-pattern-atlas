@@ -37,15 +37,17 @@ const TILES = [
 export function BentoGridThumbnail() {
   return (
     <ThumbStage>
-      {TILES.map((tile) => (
-        <span
-          key={tile.text}
-          className={`thumb-anim ${tile.motion} absolute flex items-end rounded-[6px] p-[4px] text-[5.5px] font-bold ${tile.tone}`}
-          style={tile.style}
-        >
-          {tile.text}
-        </span>
-      ))}
+      <div className="thumb-t-bento-grid contents">
+        {TILES.map((tile) => (
+          <span
+            key={tile.text}
+            className={`thumb-anim ${tile.motion} absolute flex items-end rounded-[6px] p-[4px] text-[5.5px] font-bold ${tile.tone}`}
+            style={tile.style}
+          >
+            {tile.text}
+          </span>
+        ))}
+      </div>
     </ThumbStage>
   );
 }

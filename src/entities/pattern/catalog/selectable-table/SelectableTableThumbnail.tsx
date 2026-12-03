@@ -41,39 +41,41 @@ function Row({ order, top }: { readonly order: (typeof ORDERS)[number]; readonly
 export function SelectableTableThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[6px] left-[14px] h-[86px] w-[148px] overflow-hidden rounded-md border border-slate-200">
-        <div className="thumb-anim thumb-stbl-bar1 absolute inset-x-0 top-0 h-[14px] bg-blue-50 px-[6px] text-[6px] leading-[14px] font-medium text-blue-900 opacity-0">
-          1개 선택
+      <div className="thumb-t-selectable-table contents">
+        <div className="absolute top-[6px] left-[14px] h-[86px] w-[148px] overflow-hidden rounded-md border border-slate-200">
+          <div className="thumb-anim thumb-stbl-bar1 absolute inset-x-0 top-0 h-[14px] bg-blue-50 px-[6px] text-[6px] leading-[14px] font-medium text-blue-900 opacity-0">
+            1개 선택
+          </div>
+          <div className="thumb-anim thumb-stbl-bar2 absolute inset-x-0 top-0 h-[14px] bg-blue-50 px-[6px] text-[6px] leading-[14px] font-medium text-blue-900 opacity-0">
+            2개 선택
+            <span className="absolute top-[2px] right-[6px] grid h-[10px] w-[28px] place-items-center rounded-[2px] bg-slate-900 text-[5px] font-semibold text-white">
+              보관하기
+            </span>
+          </div>
+          <p className="absolute inset-x-0 top-[14px] h-[13px] border-y border-slate-200 bg-slate-50 text-[5.5px] leading-[12px] text-slate-600">
+            <Box />
+            <span className="absolute left-[18px]">주문 번호</span>
+            <span className="absolute left-[56px]">고객</span>
+            <span className="absolute left-[92px]">상태</span>
+          </p>
+          <div className="thumb-anim thumb-stbl-before opacity-0">
+            {ORDERS.map((order, index) => (
+              <Row key={order[0]} order={order} top={27 + index * 13} />
+            ))}
+            <span className="thumb-anim thumb-stbl-c1 absolute inset-x-0 top-[27px] h-[13px] bg-blue-600/10">
+              <Box checked />
+            </span>
+            <span className="thumb-anim thumb-stbl-c3 absolute inset-x-0 top-[53px] h-[13px] bg-blue-600/10">
+              <Box checked />
+            </span>
+          </div>
+          <div className="thumb-anim thumb-stbl-after">
+            <Row order={ORDERS[1]} top={27} />
+            <Row order={ORDERS[3]} top={40} />
+          </div>
         </div>
-        <div className="thumb-anim thumb-stbl-bar2 absolute inset-x-0 top-0 h-[14px] bg-blue-50 px-[6px] text-[6px] leading-[14px] font-medium text-blue-900 opacity-0">
-          2개 선택
-          <span className="absolute top-[2px] right-[6px] grid h-[10px] w-[28px] place-items-center rounded-[2px] bg-slate-900 text-[5px] font-semibold text-white">
-            보관하기
-          </span>
-        </div>
-        <p className="absolute inset-x-0 top-[14px] h-[13px] border-y border-slate-200 bg-slate-50 text-[5.5px] leading-[12px] text-slate-600">
-          <Box />
-          <span className="absolute left-[18px]">주문 번호</span>
-          <span className="absolute left-[56px]">고객</span>
-          <span className="absolute left-[92px]">상태</span>
-        </p>
-        <div className="thumb-anim thumb-stbl-before opacity-0">
-          {ORDERS.map((order, index) => (
-            <Row key={order[0]} order={order} top={27 + index * 13} />
-          ))}
-          <span className="thumb-anim thumb-stbl-c1 absolute inset-x-0 top-[27px] h-[13px] bg-blue-600/10">
-            <Box checked />
-          </span>
-          <span className="thumb-anim thumb-stbl-c3 absolute inset-x-0 top-[53px] h-[13px] bg-blue-600/10">
-            <Box checked />
-          </span>
-        </div>
-        <div className="thumb-anim thumb-stbl-after">
-          <Row order={ORDERS[1]} top={27} />
-          <Row order={ORDERS[3]} top={40} />
-        </div>
+        <ThumbCursor motion="thumb-stbl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-stbl-cursor" />
     </ThumbStage>
   );
 }
