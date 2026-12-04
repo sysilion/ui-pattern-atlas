@@ -9086,8 +9086,8 @@
   }
 }
 /* Split button: open the arrow → PDF로 내보내기. */
-.thumb-split-cursor {
-  animation-name: thumb-split-cursor;
+.thumb-split-button-cursor {
+  animation-name: thumb-split-button-cursor;
 }
 .thumb-split-menu {
   animation-name: thumb-split-menu;
@@ -9098,7 +9098,7 @@
 .thumb-split-done {
   animation-name: thumb-split-done;
 }
-@keyframes thumb-split-cursor {
+@keyframes thumb-split-button-cursor {
   0% {
     opacity: 0;
     transform: translate(150px, 104px);
@@ -60971,10 +60971,10 @@
 }
 
 /* Stay search bar: each choice moves on to the next segment, then 검색 finds stays. */
-.thumb-stay-cursor {
-  animation-name: thumb-stay-cursor;
+.thumb-stay-search-cursor {
+  animation-name: thumb-stay-search-cursor;
 }
-@keyframes thumb-stay-cursor {
+@keyframes thumb-stay-search-cursor {
   0% {
     opacity: 0;
     transform: translate(150px, 104px);

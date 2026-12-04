@@ -1651,7 +1651,14 @@ function SelectVsCombobox() {
   const [city, setCity] = useState("서울");
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState("");
+  const [active, setActive] = useState(-1);
   const matches = query ? CITIES.filter((name) => name.includes(query)) : [];
+
+  function pick(name: string) {
+    setPicked(name);
+    setQuery(name);
+    setActive(-1);
+  }
 
   return (
     <Panels>
@@ -1682,11 +1689,24 @@ function SelectVsCombobox() {
               aria-expanded={matches.length > 0}
               aria-controls={listId}
               aria-autocomplete="list"
+              aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
               value={query}
               placeholder="예: 대"
               onChange={(event) => {
                 setQuery(event.target.value);
                 setPicked("");
+                setActive(-1);
+              }}
+              onKeyDown={(event) => {
+                if (matches.length === 0) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  const step = event.key === "ArrowDown" ? 1 : -1;
+                  setActive((index) => (index + step + matches.length) % matches.length);
+                } else if (event.key === "Enter" && matches[active] !== undefined) {
+                  event.preventDefault();
+                  pick(matches[active]);
+                }
               }}
               className={field}
             />
@@ -1698,23 +1718,14 @@ function SelectVsCombobox() {
               aria-label="도시"
               className="rounded-lg border border-slate-200"
             >
-              {matches.map((name) => (
+              {matches.map((name, index) => (
                 <li
                   key={name}
+                  id={`${listId}-${index}`}
                   role="option"
                   aria-selected={picked === name}
-                  tabIndex={-1}
-                  onClick={() => {
-                    setPicked(name);
-                    setQuery(name);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      setPicked(name);
-                      setQuery(name);
-                    }
-                  }}
-                  className="cursor-pointer px-3 py-1.5 hover:bg-slate-50"
+                  onClick={() => pick(name)}
+                  className={`cursor-pointer px-3 py-1.5 hover:bg-slate-50 ${index === active ? "bg-slate-100" : ""}`}
                 >
                   {name}
                 </li>

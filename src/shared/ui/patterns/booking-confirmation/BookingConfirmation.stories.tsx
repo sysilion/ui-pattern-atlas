@@ -19,6 +19,7 @@ const meta = {
       codeLabel: "예약 번호",
       copy: "복사",
       copied: "복사했어요",
+      copyFailed: "복사하지 못했어요",
       addToCalendar: "캘린더에 추가",
     },
     onAddToCalendar: () => {},

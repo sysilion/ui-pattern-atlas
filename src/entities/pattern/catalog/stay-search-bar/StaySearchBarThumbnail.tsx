@@ -75,7 +75,7 @@ export function StaySearchBarThumbnail() {
         <span className="thumb-anim thumb-stay-found absolute top-[44px] left-[14px] text-[7px] text-slate-700 opacity-0">
           숙소 12곳을 찾았어요
         </span>
-        <ThumbCursor motion="thumb-stay-cursor" />
+        <ThumbCursor motion="thumb-stay-search-cursor" />
       </div>
     </ThumbStage>
   );

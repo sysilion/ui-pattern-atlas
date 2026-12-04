@@ -10,6 +10,8 @@ export interface BookingConfirmationLabels {
   readonly codeLabel: string;
   readonly copy: string;
   readonly copied: string;
+  /** Shown when the clipboard is blocked; the number stays on screen to copy by hand. */
+  readonly copyFailed: string;
   readonly addToCalendar: string;
 }
 
@@ -58,12 +60,16 @@ export function BookingConfirmation({
   onAddToCalendar,
 }: BookingConfirmationProps) {
   const titleId = useId();
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
-  const copy = () => {
-    void navigator.clipboard?.writeText(code).catch(() => {});
-    setCopied(true);
-  };
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
 
   return (
     <section
@@ -80,10 +86,16 @@ export function BookingConfirmation({
         </div>
         <button
           type="button"
-          onClick={copy}
+          onClick={() => void copy()}
           className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm hover:border-slate-900"
         >
-          <span aria-live="polite">{copied ? labels.copied : labels.copy}</span>
+          <span aria-live="polite">
+            {copyState === "copied"
+              ? labels.copied
+              : copyState === "failed"
+                ? labels.copyFailed
+                : labels.copy}
+          </span>
         </button>
       </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">

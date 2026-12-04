@@ -21,7 +21,7 @@ export function SplitButtonThumbnail() {
         <p className="thumb-anim thumb-split-done absolute inset-x-0 top-[76px] text-center text-[6.5px] text-slate-600">
           PDF로 내보냈어요
         </p>
-        <ThumbCursor motion="thumb-split-cursor" />
+        <ThumbCursor motion="thumb-split-button-cursor" />
       </div>
     </ThumbStage>
   );

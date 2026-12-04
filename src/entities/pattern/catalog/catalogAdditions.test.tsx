@@ -279,6 +279,8 @@ describe("more basic components added after v1", () => {
     const edit = screen.getByRole("menuitem", { name: "편집" });
     await user.click(file);
     expect(screen.getByRole("menu", { name: "파일" })).toBeInTheDocument();
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("menuitem", { name: "새 문서" })).toHaveFocus();
     await user.hover(edit);
     expect(screen.getByRole("menu", { name: "편집" })).toBeInTheDocument();
     await user.click(screen.getByRole("menuitem", { name: /복사/ }));
@@ -400,6 +402,21 @@ describe("money and verification", () => {
     await user.type(code, "123456");
     await user.click(screen.getByRole("button", { name: "확인" }));
     expect(screen.getByRole("status")).toHaveTextContent("본인인증이 끝났어요");
+  });
+
+  it("phone verification asks for a new code once the number changes", async () => {
+    const user = userEvent.setup();
+    render(<PhoneVerificationDemo />);
+    await user.click(screen.getByRole("radio", { name: "KT" }));
+    const phone = screen.getByRole("textbox", { name: "휴대폰 번호" });
+    await user.type(phone, "01012345678");
+    await user.click(screen.getByRole("button", { name: "인증번호 받기" }));
+    await user.type(phone, "{Backspace}");
+    expect(screen.queryByRole("textbox", { name: "인증번호" })).toBeNull();
+    await user.type(phone, "9");
+    await user.click(screen.getByRole("radio", { name: "SKT" }));
+    expect(screen.queryByRole("textbox", { name: "인증번호" })).toBeNull();
+    expect(screen.getByRole("button", { name: "인증번호 받기" })).toBeEnabled();
   });
 
   it("transfer amount adds quick amounts, reads them and warns past the balance", async () => {
@@ -736,6 +753,17 @@ describe("booking and returning", () => {
     expect(screen.getByRole("button", { name: /인원/ })).toHaveTextContent(
       "성인 1, 어린이 2, 유아 1",
     );
+  });
+
+  it("booking confirmation says so when the clipboard is blocked", async () => {
+    const user = userEvent.setup();
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockRejectedValue(new Error("denied"));
+    render(<BookingConfirmationDemo />);
+    await user.click(screen.getByRole("button", { name: "복사" }));
+    expect(screen.getByRole("button", { name: "복사하지 못했어요" })).toBeInTheDocument();
+    writeText.mockRestore();
   });
 
   it("stay search bar moves to the next empty segment and searches once filled", async () => {
