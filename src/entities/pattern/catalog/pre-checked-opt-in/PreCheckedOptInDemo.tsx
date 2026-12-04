@@ -4,6 +4,7 @@ import { ConceptCompare, DiffMark } from "@/entities/pattern/catalog/ConceptComp
 
 function DarkSide() {
   const [step, setStep] = useState(0);
+  const [marketing, setMarketing] = useState(true);
 
   if (step === 1) {
     return (
@@ -11,7 +12,9 @@ function DarkSide() {
         <p className="text-sm font-bold">회원가입</p>
         <DiffMark label="선택 표시 없이 미리 체크" className="mt-2.5">
           <p className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800">
-            마케팅 문자 수신에 동의한 채로 가입됐어요
+            {marketing
+              ? "마케팅 문자 수신에 동의한 채로 가입됐어요"
+              : "체크를 직접 풀고 가입했어요"}
           </p>
         </DiffMark>
       </>
@@ -25,7 +28,12 @@ function DarkSide() {
       </label>
       <DiffMark label="선택 표시 없이 미리 체크" className="mt-1.5">
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" defaultChecked /> 마케팅 문자 받기
+          <input
+            type="checkbox"
+            checked={marketing}
+            onChange={(event) => setMarketing(event.target.checked)}
+          />{" "}
+          마케팅 문자 받기
         </label>
       </DiffMark>
       <button
@@ -41,6 +49,14 @@ function DarkSide() {
 
 function FairSide() {
   const [step, setStep] = useState(0);
+  const [marketing, setMarketing] = useState(false);
+  const marketingBox = (
+    <input
+      type="checkbox"
+      checked={marketing}
+      onChange={(event) => setMarketing(event.target.checked)}
+    />
+  );
 
   if (step === 2) {
     return (
@@ -48,7 +64,7 @@ function FairSide() {
         <p className="text-sm font-bold">회원가입</p>
         <DiffMark label="[선택] 표기·체크 해제" className="mt-2.5">
           <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
-            필요한 동의만 하고 가입했어요
+            {marketing ? "마케팅 문자도 직접 골라 가입했어요" : "필요한 동의만 하고 가입했어요"}
           </p>
         </DiffMark>
       </>
@@ -63,7 +79,7 @@ function FairSide() {
         </label>
         <DiffMark label="[선택] 표기·체크 해제" className="mt-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" /> [선택] 마케팅 문자 받기
+            {marketingBox} [선택] 마케팅 문자 받기
           </label>
         </DiffMark>
         <button
@@ -84,7 +100,7 @@ function FairSide() {
       </label>
       <DiffMark label="[선택] 표기·체크 해제" className="mt-1.5">
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" /> [선택] 마케팅 문자 받기
+          {marketingBox} [선택] 마케팅 문자 받기
         </label>
       </DiffMark>
       <button

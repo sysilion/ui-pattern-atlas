@@ -141,6 +141,27 @@ const ACTIONS: readonly (readonly [string, ComponentType, string, readonly Click
     "필요한 동의만 하고 가입했어요",
   ],
   [
+    "PreCheckedOptIn",
+    PreCheckedOptInDemo,
+    "다크 패턴",
+    [
+      ["checkbox", "마케팅 문자 받기"],
+      ["button", "가입하기"],
+    ],
+    "체크를 직접 풀고 가입했어요",
+  ],
+  [
+    "PreCheckedOptIn",
+    PreCheckedOptInDemo,
+    "바른 방법",
+    [
+      ["checkbox", "[필수] 이용약관 동의"],
+      ["checkbox", "[선택] 마케팅 문자 받기"],
+      ["button", "가입하기"],
+    ],
+    "마케팅 문자도 직접 골라 가입했어요",
+  ],
+  [
     "RoachMotel",
     RoachMotelDemo,
     "다크 패턴",
