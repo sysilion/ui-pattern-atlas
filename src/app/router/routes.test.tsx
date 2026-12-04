@@ -44,20 +44,20 @@ describe("catalog page", () => {
     expect(screen.getByRole("button", { name: "전체" })).toHaveAttribute("aria-pressed", "true");
     // Every catalog pattern plus every comparison guide that ships a demo.
     const demoCount = PATTERNS.length + Object.keys(COMPARISON_GUIDES).length;
-    expect(screen.getByRole("status")).toHaveTextContent(`573개 항목 · 데모 ${demoCount}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`659개 항목 · 데모 ${demoCount}개`);
     const itemLinks = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
-    expect(itemLinks).toHaveLength(573);
-    expect(new Set(itemLinks).size).toBe(573);
+    expect(itemLinks).toHaveLength(659);
+    expect(new Set(itemLinks).size).toBe(659);
   });
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     const count = (name: string) => tabs.getByRole("button", { name }).lastChild?.textContent;
-    expect(count("전체")).toBe("573");
+    expect(count("전체")).toBe("659");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
     expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
@@ -278,7 +278,7 @@ describe("catalog page", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       navigation.map((pattern) => `/patterns/${pattern.slug}`),
     );
-    expect(screen.getByRole("status")).toHaveTextContent(`21개 항목 · 데모 ${navigation.length}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`23개 항목 · 데모 ${navigation.length}개`);
   });
 
   // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.
@@ -295,6 +295,7 @@ describe("catalog page", () => {
     ).toEqual([
       "오버레이",
       "카드와 갤러리",
+      "미디어 재생",
       "화면 배치",
       "데이터 시각화",
       "화면 전환과 움직임",
@@ -320,10 +321,13 @@ describe("catalog page", () => {
     ).toEqual([
       "AI 화면",
       "완료와 보상",
+      "이벤트와 보상",
       "가격과 할인 표시",
       "주문과 결제",
+      "금융과 본인인증",
       "예약",
       "반응과 공유",
+      "메신저",
       "검색과 탐색",
       "첫 실행",
       "가입과 로그인",
@@ -650,7 +654,7 @@ describe("roadmap and comparison", () => {
     const router = renderAt("/");
     await userEvent.click(screen.getByRole("button", { name: "헷갈리는 UI" }));
     expect(router.state.location.search).toBe("?category=ui-comparison");
-    expect(screen.getByRole("status")).toHaveTextContent("56개 항목 · 데모 56개");
+    expect(screen.getByRole("status")).toHaveTextContent("65개 항목 · 데모 65개");
     await userEvent.click(screen.getByRole("link", { name: /토스트 \/ 스낵바 Toast \/ Snackbar/ }));
     expect(router.state.location.pathname).toBe("/compare/toast-snackbar");
     expect(screen.getByRole("region", { name: "비교 미리보기" })).toBeInTheDocument();

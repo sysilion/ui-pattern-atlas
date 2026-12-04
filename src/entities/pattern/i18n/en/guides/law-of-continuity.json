@@ -1,0 +1,33 @@
+{
+  "origin": "Max Wertheimer described it as \"good continuation\" in his 1923 paper on the principles of perception. It's one of the core principles of gestalt psychology.",
+  "example": {
+    "commentary": "Letting the last poster in a row run off the edge carries the eye along the row and past the screen. It says the row goes on, so people swipe without being told.",
+    "sourceLabel": "Netflix Help Center",
+    "sourceUrl": "https://help.netflix.com"
+  },
+  "whenToUse": [
+    "Showing ordered information such as steps, schedules or delivery status.",
+    "Leading the eye to the next item in a horizontal list.",
+    "Following values along one line in a chart."
+  ],
+  "whenNotToUse": [
+    "The line is only decoration and says nothing about order.",
+    "Mixing a different group into one line."
+  ],
+  "alternatives": [
+    {
+      "name": "Law of Closure",
+      "slug": "law-of-closure",
+      "reason": "Making an incomplete shape read as one."
+    },
+    {
+      "name": "Stepper / Step Indicator",
+      "slug": "stepper",
+      "reason": "Showing steps with an actual component."
+    }
+  ],
+  "accessibility": [
+    "Build step lists with ol so the order is read.",
+    "Mark the current step with aria-current=\"step\"."
+  ]
+}

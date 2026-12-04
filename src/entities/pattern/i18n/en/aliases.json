@@ -727,5 +727,420 @@
   "refresh-button": ["reload", "sync button", "update button"],
   "zoom-controls": ["zoom in", "zoom out", "magnify", "scale buttons"],
   "download-button": ["download link", "save file", "get file"],
-  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"]
+  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"],
+  "divider": ["separator", "hr", "horizontal rule", "rule"],
+  "kbd": ["keyboard shortcut", "keycap", "hotkey", "shortcut hint"],
+  "relative-time": ["time ago", "timeago", "relative timestamp", "minutes ago", "just now"],
+  "meter": ["usage bar", "quota bar", "gauge", "storage meter", "capacity bar"],
+  "radio-card": ["choice card", "selectable card", "tile radio", "radio tile", "option card"],
+  "cascader": [
+    "cascading select",
+    "nested select",
+    "region picker",
+    "hierarchical select",
+    "drill-down select"
+  ],
+  "input-group": [
+    "input addon",
+    "input adornment",
+    "affix input",
+    "unit input",
+    "prefix suffix input"
+  ],
+  "button-group": ["button set", "button bar", "joined buttons", "grouped buttons"],
+  "footer": ["site footer", "page footer", "bottom links", "business information"],
+  "expandable-row": [
+    "row expansion",
+    "expandable table",
+    "nested row",
+    "detail row",
+    "collapsible row"
+  ],
+  "transfer-list": ["dual listbox", "list shuttle", "transfer", "dual list", "shuttle list"],
+  "phone-input": [
+    "phone number input",
+    "tel input",
+    "country code",
+    "international phone",
+    "mobile number"
+  ],
+  "emoji-picker": ["emoji keyboard", "emoji panel", "emoticon picker", "emoji selector"],
+  "speed-dial": ["expanding FAB", "FAB menu", "floating menu", "action fan"],
+  "menubar": ["menu bar", "application menu", "file edit view menu", "app menu bar"],
+  "grid-list-toggle": ["view switcher", "layout toggle", "view toggle", "grid view", "list view"],
+  "comparison-table": [
+    "product comparison",
+    "spec comparison",
+    "compare products",
+    "spec sheet",
+    "side-by-side comparison"
+  ],
+  "activity-feed": [
+    "activity stream",
+    "audit log",
+    "change log",
+    "team activity",
+    "recent activity"
+  ],
+  "pin-pad": ["PIN entry", "passcode", "PIN keypad", "quick password", "six-digit PIN"],
+  "secure-keypad": [
+    "randomized keypad",
+    "scrambled keypad",
+    "shuffled keypad",
+    "virtual keypad",
+    "random keypad"
+  ],
+  "phone-verification": [
+    "identity verification",
+    "mobile verification",
+    "carrier verification",
+    "phone check",
+    "SMS verification"
+  ],
+  "transfer-amount": [
+    "amount input",
+    "money input",
+    "quick amount",
+    "amount in words",
+    "send amount"
+  ],
+  "recipient-account": [
+    "payee",
+    "account lookup",
+    "recipient",
+    "account holder check",
+    "recent accounts"
+  ],
+  "transaction-history": [
+    "statement",
+    "account activity",
+    "transactions",
+    "payment history",
+    "bank history"
+  ],
+  "video-controls": [
+    "video player",
+    "player controls",
+    "playback bar",
+    "media controls",
+    "video toolbar"
+  ],
+  "seek-preview": [
+    "scrubbing preview",
+    "timeline preview",
+    "thumbnail preview",
+    "chapter preview",
+    "hover preview"
+  ],
+  "mini-player": ["floating player", "sticky player", "picture in picture", "docked player", "PiP"],
+  "playback-speed": [
+    "playback rate",
+    "speed control",
+    "playback speed menu",
+    "1.5x speed",
+    "speed selector"
+  ],
+  "caption-settings": ["subtitles", "closed captions", "CC", "caption size", "subtitle settings"],
+  "autoplay-next": ["up next", "autoplay", "next video", "continuous play", "play next"],
+  "audio-player": [
+    "podcast player",
+    "audio controls",
+    "audio playback",
+    "skip back 15",
+    "voice player"
+  ],
+  "message-grouping": [
+    "chat bubbles",
+    "message clustering",
+    "date divider",
+    "consecutive messages",
+    "bubble grouping"
+  ],
+  "unread-count": ["read receipts", "unread counter", "read count", "seen by", "read status"],
+  "typing-indicator": [
+    "is typing",
+    "typing dots",
+    "typing status",
+    "composing indicator",
+    "three dots"
+  ],
+  "message-reply": [
+    "quote reply",
+    "reply to message",
+    "quoted message",
+    "swipe to reply",
+    "inline reply"
+  ],
+  "message-retry": ["failed message", "resend", "retry send", "message not sent", "send failed"],
+  "pinned-message": [
+    "pin message",
+    "announcement",
+    "pinned notice",
+    "sticky message",
+    "pinned post"
+  ],
+  "attendance-check": [
+    "daily check-in",
+    "login bonus",
+    "attendance stamp",
+    "daily reward",
+    "check-in calendar"
+  ],
+  "prize-wheel": ["spin the wheel", "wheel of fortune", "lucky wheel", "roulette", "spin to win"],
+  "scratch-card": [
+    "scratch off",
+    "scratch to reveal",
+    "instant win",
+    "scratch coupon",
+    "scratch ticket"
+  ],
+  "leaderboard": ["ranking", "high scores", "rankings", "challenge ranking", "top players"],
+  "level-progress": ["experience bar", "XP bar", "tier progress", "level bar", "rank progress"],
+  "referral-reward": [
+    "referral program",
+    "invite code",
+    "refer a friend",
+    "referral code",
+    "invite reward"
+  ],
+  "guest-selector": [
+    "guest picker",
+    "travelers",
+    "number of guests",
+    "adults and children",
+    "occupancy picker"
+  ],
+  "stay-search-bar": [
+    "travel search",
+    "booking search bar",
+    "hotel search",
+    "where when who",
+    "search form"
+  ],
+  "booking-confirmation": [
+    "reservation confirmation",
+    "add to calendar",
+    "booking number",
+    "booking complete",
+    "reservation details"
+  ],
+  "pause-subscription": [
+    "pause membership",
+    "skip a month",
+    "hold subscription",
+    "suspend billing",
+    "take a break"
+  ],
+  "welcome-back": [
+    "returning user",
+    "since you've been away",
+    "what you missed",
+    "welcome back card",
+    "catch up"
+  ],
+  "zero-price-effect": [
+    "Amazon",
+    "zero price effect",
+    "free shipping",
+    "power of free",
+    "free offer",
+    "price of zero"
+  ],
+  "bundle-pricing": [
+    "McDonald's",
+    "bundle discount",
+    "product bundle",
+    "set price",
+    "package pricing",
+    "buy together"
+  ],
+  "reciprocity": [
+    "Duolingo",
+    "reciprocity principle",
+    "give first",
+    "reciprocation",
+    "return the favour",
+    "free value first"
+  ],
+  "commitment-consistency": [
+    "KakaoBank",
+    "foot in the door",
+    "commitment",
+    "consistency principle",
+    "small commitments",
+    "incremental asks"
+  ],
+  "bait-and-switch": [
+    "bait advertising",
+    "bait and switch",
+    "switch tactic",
+    "lure pricing",
+    "misleading offer"
+  ],
+  "trick-question": [
+    "double negative",
+    "confusing opt-out",
+    "trick question",
+    "misleading checkbox",
+    "tricky wording"
+  ],
+  "forced-action": [
+    "forced registration",
+    "app install wall",
+    "forced action",
+    "registration wall",
+    "permission wall"
+  ],
+  "visual-interference": [
+    "interface interference",
+    "hidden decline",
+    "faint opt-out",
+    "misdirection",
+    "small print"
+  ],
+  "affordance": [
+    "YouTube",
+    "perceived affordance",
+    "affordances",
+    "clickable look",
+    "Gibson",
+    "Norman"
+  ],
+  "signifier": [
+    "Instagram",
+    "visual cue",
+    "signifiers",
+    "affordance cue",
+    "drag handle hint",
+    "Norman"
+  ],
+  "mapping": [
+    "Spotify",
+    "natural mapping",
+    "control layout",
+    "spatial mapping",
+    "Norman",
+    "control-display mapping"
+  ],
+  "constraints": [
+    "Airbnb",
+    "error prevention",
+    "forcing function",
+    "input constraints",
+    "Norman",
+    "constraint"
+  ],
+  "nielsen-heuristics": [
+    "Gmail",
+    "usability heuristics",
+    "Jakob Nielsen",
+    "10 heuristics",
+    "visibility of system status",
+    "heuristics"
+  ],
+  "cognitive-load": [
+    "Toss",
+    "mental effort",
+    "cognitive load theory",
+    "working memory",
+    "mental load",
+    "reduce thinking"
+  ],
+  "law-of-closure": [
+    "Apple Fitness",
+    "gestalt closure",
+    "closure",
+    "peek",
+    "partial card",
+    "fill in the gaps"
+  ],
+  "law-of-continuity": [
+    "Netflix",
+    "gestalt continuity",
+    "good continuation",
+    "continuation",
+    "visual flow",
+    "line of sight"
+  ],
+  "figure-ground": [
+    "Apple iOS",
+    "figure ground",
+    "gestalt figure-ground",
+    "Rubin's vase",
+    "foreground and background",
+    "depth"
+  ],
+  "law-of-common-fate": [
+    "Apple iOS",
+    "gestalt common fate",
+    "common fate",
+    "move together",
+    "grouped motion",
+    "shared movement"
+  ],
+  "persona": [
+    "user persona",
+    "archetype",
+    "customer persona",
+    "representative user",
+    "proto-persona"
+  ],
+  "user-journey-map": [
+    "customer journey map",
+    "journey map",
+    "experience map",
+    "journey mapping",
+    "CJM"
+  ],
+  "jobs-to-be-done": [
+    "JTBD",
+    "job story",
+    "jobs theory",
+    "jobs to be done",
+    "outcome-driven innovation"
+  ],
+  "heuristic-evaluation": [
+    "heuristic review",
+    "UX audit",
+    "expert review",
+    "usability inspection",
+    "usability audit"
+  ],
+  "first-click-test": [
+    "first click testing",
+    "click test",
+    "first-click analysis",
+    "navigation test",
+    "findability test"
+  ],
+  "interaction-states": [
+    "hover pressed disabled",
+    "UI states",
+    "button states",
+    "hover state",
+    "disabled state"
+  ],
+  "focus-indicator": ["focus ring", "focus-visible", "outline", "keyboard focus", "focus style"],
+  "semantic-color": [
+    "color tokens",
+    "semantic tokens",
+    "role colors",
+    "status colors",
+    "design tokens"
+  ],
+  "icon-size-stroke": ["icon grid", "stroke width", "icon size", "icon set", "icon weight"],
+  "breakpoints": [
+    "media query",
+    "responsive breakpoints",
+    "breakpoint",
+    "responsive widths",
+    "viewport widths"
+  ],
+  "motion-duration": [
+    "animation duration",
+    "duration",
+    "motion tokens",
+    "transition time",
+    "easing"
+  ]
 }

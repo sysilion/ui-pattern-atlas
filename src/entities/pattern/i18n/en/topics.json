@@ -39,6 +39,10 @@
     "name": "Cards and galleries",
     "description": "Screens that show images and summaries as cards."
   },
+  "media": {
+    "name": "Media playback",
+    "description": "Controls for playing and handling video and audio."
+  },
   "indicator": {
     "name": "Indicators",
     "description": "Small marks that show a state or a count."
@@ -79,9 +83,17 @@
     "name": "Completion and rewards",
     "description": "Screens that give a sense of having finished."
   },
+  "rewards": {
+    "name": "Events and rewards",
+    "description": "Event screens that draw people in, such as check-ins, prize draws and rankings."
+  },
   "reaction-share": {
     "name": "Reactions and sharing",
     "description": "Screens for rating, spreading, and working together."
+  },
+  "messaging": {
+    "name": "Messaging",
+    "description": "Screens for conversations, such as message bubbles, read counts and replies."
   },
   "ai": {
     "name": "AI screens",
@@ -102,6 +114,10 @@
   "checkout": {
     "name": "Orders and payment",
     "description": "Screens for adding to a cart, paying, receiving, and returning."
+  },
+  "finance": {
+    "name": "Money and verification",
+    "description": "Screens that handle money and identity, such as transfers, transaction history and identity checks."
   },
   "booking": {
     "name": "Booking",

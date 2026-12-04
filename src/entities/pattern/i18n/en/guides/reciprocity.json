@@ -1,0 +1,33 @@
+{
+  "origin": "Robert Cialdini set it out as one of six principles of persuasion in his 1984 book Influence. Dennis Regan's 1971 study, where a small gift made people more willing to help, is often cited.",
+  "example": {
+    "commentary": "Instead of asking for an account first, Duolingo lets people finish a lesson and then suggests a profile to save their progress. Having received something first, they are readier to give back.",
+    "sourceLabel": "Duolingo Help Center",
+    "sourceUrl": "https://support.duolingo.com/hc/"
+  },
+  "whenToUse": [
+    "Showing value before asking people to sign up or pay.",
+    "Building trust with free tools, samples or trials.",
+    "Asking for a review or referral right after helping."
+  ],
+  "whenNotToUse": [
+    "Using a small gift as pressure toward an unwanted purchase.",
+    "Using what was given as an excuse to make cancelling hard."
+  ],
+  "alternatives": [
+    {
+      "name": "Endowment Effect",
+      "slug": "endowment-effect",
+      "reason": "Letting people use something first so it feels like theirs."
+    },
+    {
+      "name": "Confirmshaming",
+      "slug": "confirmshaming",
+      "reason": "A dark pattern that guilt-trips people for declining."
+    }
+  ],
+  "accessibility": [
+    "Put sign-up requests below the content instead of in a modal that covers it.",
+    "Leave a clear way to keep reading without signing up."
+  ]
+}

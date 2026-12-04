@@ -517,6 +517,83 @@ import { lineHeightPattern } from "@/entities/pattern/catalog/line-height/patter
 import { letterSpacingPattern } from "@/entities/pattern/catalog/letter-spacing/pattern";
 import { sectionSpacingPattern } from "@/entities/pattern/catalog/section-spacing/pattern";
 import { containerWidthPattern } from "@/entities/pattern/catalog/container-width/pattern";
+import { dividerPattern } from "@/entities/pattern/catalog/divider/pattern";
+import { kbdPattern } from "@/entities/pattern/catalog/kbd/pattern";
+import { relativeTimePattern } from "@/entities/pattern/catalog/relative-time/pattern";
+import { meterPattern } from "@/entities/pattern/catalog/meter/pattern";
+import { radioCardPattern } from "@/entities/pattern/catalog/radio-card/pattern";
+import { cascaderPattern } from "@/entities/pattern/catalog/cascader/pattern";
+import { inputGroupPattern } from "@/entities/pattern/catalog/input-group/pattern";
+import { buttonGroupPattern } from "@/entities/pattern/catalog/button-group/pattern";
+import { footerPattern } from "@/entities/pattern/catalog/footer/pattern";
+import { expandableRowPattern } from "@/entities/pattern/catalog/expandable-row/pattern";
+import { transferListPattern } from "@/entities/pattern/catalog/transfer-list/pattern";
+import { phoneInputPattern } from "@/entities/pattern/catalog/phone-input/pattern";
+import { emojiPickerPattern } from "@/entities/pattern/catalog/emoji-picker/pattern";
+import { speedDialPattern } from "@/entities/pattern/catalog/speed-dial/pattern";
+import { menubarPattern } from "@/entities/pattern/catalog/menubar/pattern";
+import { gridListTogglePattern } from "@/entities/pattern/catalog/grid-list-toggle/pattern";
+import { comparisonTablePattern } from "@/entities/pattern/catalog/comparison-table/pattern";
+import { activityFeedPattern } from "@/entities/pattern/catalog/activity-feed/pattern";
+import { pinPadPattern } from "@/entities/pattern/catalog/pin-pad/pattern";
+import { secureKeypadPattern } from "@/entities/pattern/catalog/secure-keypad/pattern";
+import { phoneVerificationPattern } from "@/entities/pattern/catalog/phone-verification/pattern";
+import { transferAmountPattern } from "@/entities/pattern/catalog/transfer-amount/pattern";
+import { recipientAccountPattern } from "@/entities/pattern/catalog/recipient-account/pattern";
+import { transactionHistoryPattern } from "@/entities/pattern/catalog/transaction-history/pattern";
+import { videoControlsPattern } from "@/entities/pattern/catalog/video-controls/pattern";
+import { seekPreviewPattern } from "@/entities/pattern/catalog/seek-preview/pattern";
+import { miniPlayerPattern } from "@/entities/pattern/catalog/mini-player/pattern";
+import { playbackSpeedPattern } from "@/entities/pattern/catalog/playback-speed/pattern";
+import { captionSettingsPattern } from "@/entities/pattern/catalog/caption-settings/pattern";
+import { autoplayNextPattern } from "@/entities/pattern/catalog/autoplay-next/pattern";
+import { audioPlayerPattern } from "@/entities/pattern/catalog/audio-player/pattern";
+import { messageGroupingPattern } from "@/entities/pattern/catalog/message-grouping/pattern";
+import { unreadCountPattern } from "@/entities/pattern/catalog/unread-count/pattern";
+import { typingIndicatorPattern } from "@/entities/pattern/catalog/typing-indicator/pattern";
+import { messageReplyPattern } from "@/entities/pattern/catalog/message-reply/pattern";
+import { messageRetryPattern } from "@/entities/pattern/catalog/message-retry/pattern";
+import { pinnedMessagePattern } from "@/entities/pattern/catalog/pinned-message/pattern";
+import { attendanceCheckPattern } from "@/entities/pattern/catalog/attendance-check/pattern";
+import { prizeWheelPattern } from "@/entities/pattern/catalog/prize-wheel/pattern";
+import { scratchCardPattern } from "@/entities/pattern/catalog/scratch-card/pattern";
+import { leaderboardPattern } from "@/entities/pattern/catalog/leaderboard/pattern";
+import { levelProgressPattern } from "@/entities/pattern/catalog/level-progress/pattern";
+import { referralRewardPattern } from "@/entities/pattern/catalog/referral-reward/pattern";
+import { guestSelectorPattern } from "@/entities/pattern/catalog/guest-selector/pattern";
+import { staySearchBarPattern } from "@/entities/pattern/catalog/stay-search-bar/pattern";
+import { bookingConfirmationPattern } from "@/entities/pattern/catalog/booking-confirmation/pattern";
+import { pauseSubscriptionPattern } from "@/entities/pattern/catalog/pause-subscription/pattern";
+import { welcomeBackPattern } from "@/entities/pattern/catalog/welcome-back/pattern";
+import { zeroPriceEffectPattern } from "@/entities/pattern/catalog/zero-price-effect/pattern";
+import { bundlePricingPattern } from "@/entities/pattern/catalog/bundle-pricing/pattern";
+import { reciprocityPattern } from "@/entities/pattern/catalog/reciprocity/pattern";
+import { commitmentConsistencyPattern } from "@/entities/pattern/catalog/commitment-consistency/pattern";
+import { baitAndSwitchPattern } from "@/entities/pattern/catalog/bait-and-switch/pattern";
+import { trickQuestionPattern } from "@/entities/pattern/catalog/trick-question/pattern";
+import { forcedActionPattern } from "@/entities/pattern/catalog/forced-action/pattern";
+import { visualInterferencePattern } from "@/entities/pattern/catalog/visual-interference/pattern";
+import { affordancePattern } from "@/entities/pattern/catalog/affordance/pattern";
+import { signifierPattern } from "@/entities/pattern/catalog/signifier/pattern";
+import { mappingPattern } from "@/entities/pattern/catalog/mapping/pattern";
+import { constraintsPattern } from "@/entities/pattern/catalog/constraints/pattern";
+import { nielsenHeuristicsPattern } from "@/entities/pattern/catalog/nielsen-heuristics/pattern";
+import { cognitiveLoadPattern } from "@/entities/pattern/catalog/cognitive-load/pattern";
+import { lawOfClosurePattern } from "@/entities/pattern/catalog/law-of-closure/pattern";
+import { lawOfContinuityPattern } from "@/entities/pattern/catalog/law-of-continuity/pattern";
+import { figureGroundPattern } from "@/entities/pattern/catalog/figure-ground/pattern";
+import { lawOfCommonFatePattern } from "@/entities/pattern/catalog/law-of-common-fate/pattern";
+import { personaPattern } from "@/entities/pattern/catalog/persona/pattern";
+import { userJourneyMapPattern } from "@/entities/pattern/catalog/user-journey-map/pattern";
+import { jobsToBeDonePattern } from "@/entities/pattern/catalog/jobs-to-be-done/pattern";
+import { heuristicEvaluationPattern } from "@/entities/pattern/catalog/heuristic-evaluation/pattern";
+import { firstClickTestPattern } from "@/entities/pattern/catalog/first-click-test/pattern";
+import { interactionStatesPattern } from "@/entities/pattern/catalog/interaction-states/pattern";
+import { focusIndicatorPattern } from "@/entities/pattern/catalog/focus-indicator/pattern";
+import { semanticColorPattern } from "@/entities/pattern/catalog/semantic-color/pattern";
+import { iconSizeStrokePattern } from "@/entities/pattern/catalog/icon-size-stroke/pattern";
+import { breakpointsPattern } from "@/entities/pattern/catalog/breakpoints/pattern";
+import { motionDurationPattern } from "@/entities/pattern/catalog/motion-duration/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1036,6 +1113,83 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   letterSpacingPattern,
   sectionSpacingPattern,
   containerWidthPattern,
+  dividerPattern,
+  kbdPattern,
+  relativeTimePattern,
+  meterPattern,
+  radioCardPattern,
+  cascaderPattern,
+  inputGroupPattern,
+  buttonGroupPattern,
+  footerPattern,
+  expandableRowPattern,
+  transferListPattern,
+  phoneInputPattern,
+  emojiPickerPattern,
+  speedDialPattern,
+  menubarPattern,
+  gridListTogglePattern,
+  comparisonTablePattern,
+  activityFeedPattern,
+  pinPadPattern,
+  secureKeypadPattern,
+  phoneVerificationPattern,
+  transferAmountPattern,
+  recipientAccountPattern,
+  transactionHistoryPattern,
+  videoControlsPattern,
+  seekPreviewPattern,
+  miniPlayerPattern,
+  playbackSpeedPattern,
+  captionSettingsPattern,
+  autoplayNextPattern,
+  audioPlayerPattern,
+  messageGroupingPattern,
+  unreadCountPattern,
+  typingIndicatorPattern,
+  messageReplyPattern,
+  messageRetryPattern,
+  pinnedMessagePattern,
+  attendanceCheckPattern,
+  prizeWheelPattern,
+  scratchCardPattern,
+  leaderboardPattern,
+  levelProgressPattern,
+  referralRewardPattern,
+  guestSelectorPattern,
+  staySearchBarPattern,
+  bookingConfirmationPattern,
+  pauseSubscriptionPattern,
+  welcomeBackPattern,
+  zeroPriceEffectPattern,
+  bundlePricingPattern,
+  reciprocityPattern,
+  commitmentConsistencyPattern,
+  baitAndSwitchPattern,
+  trickQuestionPattern,
+  forcedActionPattern,
+  visualInterferencePattern,
+  affordancePattern,
+  signifierPattern,
+  mappingPattern,
+  constraintsPattern,
+  nielsenHeuristicsPattern,
+  cognitiveLoadPattern,
+  lawOfClosurePattern,
+  lawOfContinuityPattern,
+  figureGroundPattern,
+  lawOfCommonFatePattern,
+  personaPattern,
+  userJourneyMapPattern,
+  jobsToBeDonePattern,
+  heuristicEvaluationPattern,
+  firstClickTestPattern,
+  interactionStatesPattern,
+  focusIndicatorPattern,
+  semanticColorPattern,
+  iconSizeStrokePattern,
+  breakpointsPattern,
+  motionDurationPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

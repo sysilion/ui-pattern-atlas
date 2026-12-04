@@ -1195,6 +1195,428 @@ function OptimisticSkeletonThumb() {
   );
 }
 
+/*
+ * The nine pairs below replay their demos with one click per side: the left
+ * side changes at 26% of the loop, the right side at 50% (thumb-cmx- prefix).
+ */
+function PairStage({
+  cursor,
+  children,
+}: {
+  readonly cursor: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <ThumbStage>
+      {children}
+      <ThumbCursor motion={`thumb-cmx-${cursor}-cursor`} />
+    </ThumbStage>
+  );
+}
+
+function Later({
+  side,
+  children,
+  className = "",
+}: {
+  readonly side: "l" | "r";
+  readonly children: ReactNode;
+  readonly className?: string;
+}) {
+  return (
+    <div className={`thumb-anim thumb-cmx-${side}-to ${className}`} style={HIDDEN}>
+      {children}
+    </div>
+  );
+}
+
+function FieldBox({
+  children,
+  className = "",
+}: {
+  readonly children: ReactNode;
+  readonly className?: string;
+}) {
+  return (
+    <span
+      className={`mt-[3px] flex items-center justify-between rounded-[3px] border border-slate-300 px-[4px] py-[2px] ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+function Hint({ children }: { readonly children: ReactNode }) {
+  return <p className="absolute bottom-[5px] left-[6px] text-slate-500">{children}</p>;
+}
+
+function SelectMenuThumb() {
+  return (
+    <PairStage cursor="select-menu">
+      <Side left={L} title="셀렉트">
+        <p className="mt-[3px] text-slate-600">배송 방법</p>
+        <Swap
+          motion="thumb-cmx-l"
+          from={<FieldBox>일반 배송 ▾</FieldBox>}
+          to={<FieldBox className="border-blue-700">새벽 배송 ▾</FieldBox>}
+        />
+        <Later side="l" className="mt-[4px] text-blue-800">
+          제출할 값: 새벽 배송
+        </Later>
+        <Hint>고른 값이 남아요</Hint>
+      </Side>
+      <Side left={R} title="드롭다운 메뉴">
+        <Sec className="mt-[12px]">주문 관리 ▾</Sec>
+        <Later
+          side="r"
+          className="mt-[2px] w-fit rounded-[3px] border border-slate-200 bg-white p-[3px] shadow-sm"
+        >
+          <p>영수증 보기</p>
+          <p className="mt-[2px]">주문 취소</p>
+        </Later>
+        <Hint>바로 실행돼요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function SelectComboThumb() {
+  return (
+    <PairStage cursor="select-combo">
+      <Side left={L} title="셀렉트">
+        <p className="mt-[3px] text-slate-600">도시</p>
+        <FieldBox>서울 ▾</FieldBox>
+        <Later
+          side="l"
+          className="mt-[2px] rounded-[3px] border border-slate-200 px-[4px] py-[2px] leading-[1.5]"
+        >
+          <p className="text-blue-700">서울</p>
+          <p>부산</p>
+          <p>대구</p>
+          <p>인천</p>
+        </Later>
+        <Hint>펼쳐서 목록에서 골라요</Hint>
+      </Side>
+      <Side left={R} title="콤보박스">
+        <p className="mt-[3px] text-slate-600">도시</p>
+        <Swap
+          motion="thumb-cmx-r"
+          from={<FieldBox className="text-slate-400">예: 대</FieldBox>}
+          to={<FieldBox className="border-blue-700">대</FieldBox>}
+        />
+        <Later
+          side="r"
+          className="mt-[2px] rounded-[3px] border border-slate-200 px-[4px] py-[2px] leading-[1.5]"
+        >
+          <p>대구</p>
+          <p>대전</p>
+        </Later>
+        <Hint>쳐서 목록을 좁혀요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function Knob({ motion }: { readonly motion: string }) {
+  return (
+    <Swap
+      motion={motion}
+      from={
+        <span className="flex h-[8px] w-[14px] rounded-full bg-slate-300 p-[1px]">
+          <span className="size-[6px] rounded-full bg-white" />
+        </span>
+      }
+      to={
+        <span className="flex h-[8px] w-[14px] justify-end rounded-full bg-blue-700 p-[1px]">
+          <span className="size-[6px] rounded-full bg-white" />
+        </span>
+      }
+    />
+  );
+}
+
+function SwitchToggleThumb() {
+  return (
+    <PairStage cursor="switch-toggle">
+      <Side left={L} title="스위치">
+        <span className="mt-[8px] flex items-center gap-[6px] rounded-[3px] border border-slate-200 px-[4px] py-[3px]">
+          와이파이
+          <Knob motion="thumb-cmx-l" />
+        </span>
+        <Swap
+          motion="thumb-cmx-l"
+          className="mt-[4px]"
+          from={<span className="text-slate-500">와이파이 꺼짐</span>}
+          to={<span className="text-blue-800">와이파이 켜짐</span>}
+        />
+        <Hint>설정을 켜고 꺼요</Hint>
+      </Side>
+      <Side left={R} title="토글 버튼">
+        <Swap
+          motion="thumb-cmx-r"
+          className="mt-[8px] ml-[18px]"
+          from={<Sec className="mt-0">굵게</Sec>}
+          to={<Btn className="mt-0">굵게</Btn>}
+        />
+        <Swap
+          motion="thumb-cmx-r"
+          className="mt-[4px] text-[6px]"
+          from={<span>성수 산책 코스</span>}
+          to={<span className="font-bold">성수 산책 코스</span>}
+        />
+        <Hint>도구를 눌러 둬요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function ChipTagThumb() {
+  return (
+    <PairStage cursor="chip-tag">
+      <Side left={L} title="칩">
+        <span className="mt-[9px] flex gap-[3px]">
+          <Swap
+            motion="thumb-cmx-l"
+            from={
+              <span className="block rounded-full border border-slate-300 px-[4px] py-[1px]">
+                무료배송
+              </span>
+            }
+            to={
+              <span className="block rounded-full border border-blue-700 bg-blue-50 px-[4px] py-[1px] text-blue-800">
+                무료배송
+              </span>
+            }
+          />
+          <span className="block rounded-full border border-slate-300 px-[4px] py-[1px]">
+            오늘출발
+          </span>
+        </span>
+        <Swap
+          motion="thumb-cmx-l"
+          className="mt-[5px]"
+          from={<span className="text-slate-500">조건 없음</span>}
+          to={<span className="text-blue-800">적용한 조건: 무료배송</span>}
+        />
+        <Hint>눌러서 조건을 골라요</Hint>
+      </Side>
+      <Side left={R} title="태그">
+        <p className="mt-[3px]">린넨 셔츠 코디</p>
+        <span className="mt-[3px] flex gap-[3px]">
+          <span className="rounded-[2px] bg-slate-100 px-[3px] py-[1px] text-slate-700">#여름</span>
+          <span className="rounded-[2px] bg-slate-100 px-[3px] py-[1px] text-slate-700">#린넨</span>
+        </span>
+        <Later side="r" className="mt-[5px] text-blue-800">
+          &apos;여름&apos; 태그 글 모아 보기
+        </Later>
+        <Hint>내용을 분류해 보여 줘요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function TabsAccordionThumb() {
+  return (
+    <PairStage cursor="tabs-accordion">
+      <Side left={L} title="탭">
+        <span className="mt-[6px] flex border-b border-slate-200">
+          <Swap
+            motion="thumb-cmx-l"
+            from={
+              <span className="block border-b border-blue-700 px-[5px] py-[2px] font-semibold">
+                상세
+              </span>
+            }
+            to={<span className="block px-[5px] py-[2px]">상세</span>}
+          />
+          <Swap
+            motion="thumb-cmx-l"
+            from={<span className="block px-[5px] py-[2px]">리뷰</span>}
+            to={
+              <span className="block border-b border-blue-700 px-[5px] py-[2px] font-semibold">
+                리뷰
+              </span>
+            }
+          />
+        </span>
+        <Swap
+          motion="thumb-cmx-l"
+          className="mt-[4px] text-slate-700"
+          from={<span>린넨 100%, 손세탁</span>}
+          to={<span>후기 128개 · 평점 4.6</span>}
+        />
+        <Hint>한 번에 한 패널만 봐요</Hint>
+      </Side>
+      <Side left={R} title="아코디언">
+        <div className="mt-[6px] rounded-[3px] border border-slate-200 px-[3px] py-[2px]">
+          <span className="flex justify-between">
+            배송은 얼마나 걸리나요?
+            <Swap motion="thumb-cmx-r" from="+" to="−" />
+          </span>
+          <Later side="r" className="text-slate-500">
+            2~3일 걸려요
+          </Later>
+        </div>
+        <div className="mt-[2px] flex justify-between rounded-[3px] border border-slate-200 px-[3px] py-[2px]">
+          교환할 수 있나요?
+          <span>+</span>
+        </div>
+        <Hint>여러 개를 펼쳐 이어 봐요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function ModalPageThumb() {
+  return (
+    <PairStage cursor="modal-page">
+      <Side left={L} title="모달">
+        <Sec className="mt-[8px]">주소 삭제</Sec>
+        <Later
+          side="l"
+          className="absolute inset-x-[5px] top-[34px] rounded-[3px] border border-slate-200 bg-white p-[4px] shadow-md"
+        >
+          <p className="font-semibold">이 주소를 삭제할까요?</p>
+          <span className="mt-[3px] flex justify-end gap-[3px]">
+            <span className="rounded-[2px] border border-slate-300 px-[3px]">취소</span>
+            <span className="rounded-[2px] bg-blue-700 px-[3px] text-white">삭제</span>
+          </span>
+        </Later>
+        <Hint>짧은 확인은 지금 화면 위에서</Hint>
+      </Side>
+      <Side left={R} title="전체 화면 페이지">
+        <Swap
+          motion="thumb-cmx-r"
+          from={<Sec className="mt-[8px]">새 주소 추가</Sec>}
+          to={
+            <span className="block">
+              <span className="block text-blue-700">← 주소 목록</span>
+              <b className="mt-[2px] block text-[6px]">새 주소 추가</b>
+              <FieldBox className="text-slate-400">받는 분</FieldBox>
+              <FieldBox className="text-slate-400">주소</FieldBox>
+            </span>
+          }
+        />
+        <Hint>입력이 길면 새 화면으로</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function MailRows({
+  action,
+  tone,
+  motion,
+}: {
+  readonly action: string;
+  readonly tone: string;
+  readonly motion: string;
+}) {
+  const row = (mail: string) => (
+    <span className="mt-[3px] flex justify-between rounded-[3px] border border-slate-200 px-[4px] py-[2px]">
+      {mail}
+      <span className={tone}>{action}</span>
+    </span>
+  );
+  return (
+    <Swap
+      motion={motion}
+      className="mt-[5px]"
+      from={
+        <span className="block">
+          {row("12월 영수증")}
+          {row("모임 공지")}
+        </span>
+      }
+      to={<span className="block">{row("모임 공지")}</span>}
+    />
+  );
+}
+
+function ArchiveDeleteThumb() {
+  return (
+    <PairStage cursor="archive-delete">
+      <Side left={L} title="보관">
+        <MailRows action="보관" tone="text-blue-700" motion="thumb-cmx-l" />
+        <Later side="l" className="mt-[4px] text-blue-800">
+          <p>보관함으로 옮겼어요</p>
+          <p className="text-slate-500">언제든 꺼낼 수 있어요</p>
+        </Later>
+      </Side>
+      <Side left={R} title="삭제">
+        <MailRows action="삭제" tone="text-rose-700" motion="thumb-cmx-r" />
+        <Later side="r" className="mt-[4px] text-rose-800">
+          <p>휴지통으로 옮겼어요</p>
+          <p className="text-slate-500">30일 뒤 지워져요</p>
+        </Later>
+      </Side>
+    </PairStage>
+  );
+}
+
+function DraftPublishThumb() {
+  return (
+    <PairStage cursor="draft-publish">
+      <Side left={L} title="임시 저장">
+        <FieldBox>성수 카페 산책기</FieldBox>
+        <Sec className="mt-[5px]">임시 저장</Sec>
+        <Later side="l" className="mt-[4px] text-blue-800">
+          나만 볼 수 있게 저장했어요
+        </Later>
+        <Hint>나만 보고 계속 고쳐요</Hint>
+      </Side>
+      <Side left={R} title="게시">
+        <FieldBox>성수 카페 산책기</FieldBox>
+        <Btn className="mt-[5px]">게시</Btn>
+        <Later side="r" className="mt-[4px] text-blue-800">
+          모두에게 공개됐어요
+        </Later>
+        <Hint>다른 사람에게 보여요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
+function LightboxModalThumb() {
+  return (
+    <PairStage cursor="lightbox-modal">
+      <Side left={L} title="라이트박스">
+        <span className="mt-[5px] grid grid-cols-3 gap-[2px]">
+          <span className="h-[16px] rounded-[2px] bg-linear-to-br from-amber-200 to-rose-300" />
+          <span className="h-[16px] rounded-[2px] bg-linear-to-br from-sky-200 to-indigo-300" />
+          <span className="h-[16px] rounded-[2px] bg-linear-to-br from-emerald-200 to-teal-300" />
+        </span>
+        <Later
+          side="l"
+          className="absolute inset-x-[5px] top-[16px] rounded-[3px] bg-slate-900 p-[3px] text-white"
+        >
+          <span className="block h-[38px] rounded-[2px] bg-linear-to-br from-amber-200 to-rose-300" />
+          <span className="mt-[2px] flex justify-between">
+            <span>1 / 3</span>
+            <span>다음</span>
+            <span>닫기</span>
+          </span>
+        </Later>
+        <Hint>사진을 크게 보고 넘겨요</Hint>
+      </Side>
+      <Side left={R} title="모달">
+        <Sec className="mt-[8px]">후기 신고</Sec>
+        <Later
+          side="r"
+          className="absolute inset-x-[5px] top-[34px] rounded-[3px] border border-slate-200 bg-white p-[4px] shadow-md"
+        >
+          <p className="font-semibold">신고 이유를 골라 주세요</p>
+          <span className="mt-[3px] flex gap-[3px]">
+            <span className="rounded-[2px] border border-slate-300 px-[3px]">광고</span>
+            <span className="rounded-[2px] border border-slate-300 px-[3px]">욕설</span>
+          </span>
+        </Later>
+        <Hint>답을 받아야 닫혀요</Hint>
+      </Side>
+    </PairStage>
+  );
+}
+
 export const REST_COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>> = {
   "kebab-meatballs": KebabMeatballs,
   "share-export": ShareExport,
@@ -1230,4 +1652,13 @@ export const REST_COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>>
   "breadcrumb-hierarchy-back": BreadcrumbHierarchyThumb,
   "popover-dropdown-menu": PopoverDropdownThumb,
   "optimistic-ui-skeleton": OptimisticSkeletonThumb,
+  "select-dropdown-menu": SelectMenuThumb,
+  "select-combobox": SelectComboThumb,
+  "switch-toggle-button": SwitchToggleThumb,
+  "chip-tag": ChipTagThumb,
+  "tabs-accordion": TabsAccordionThumb,
+  "modal-dialog-full-screen-page": ModalPageThumb,
+  "archive-delete": ArchiveDeleteThumb,
+  "save-draft-publish": DraftPublishThumb,
+  "lightbox-modal-dialog": LightboxModalThumb,
 };

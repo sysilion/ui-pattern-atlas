@@ -1895,4 +1895,110 @@ export const COMPARISON_BREAKDOWNS: Readonly<Record<string, ComparisonBreakdown>
       second: "불러오는 중이면",
     },
   },
+  "select-dropdown-menu": {
+    shared: ["눌러서 목록을 펼치고 하나를 고릅니다.", "목록이 닫히면 트리거 버튼만 남습니다."],
+    differences: [
+      { label: "고르는 것", first: "값", second: "명령" },
+      { label: "고른 뒤", first: "선택한 값이 버튼에 남음", second: "바로 실행되고 사라짐" },
+      { label: "양식 제출", first: "값이 함께 제출됨", second: "제출과 무관" },
+      { label: "예", first: "배송 방법", second: "주문 취소, 영수증 보기" },
+    ],
+    summary: {
+      question: "고른 결과를 나중에 저장하나요?",
+      first: "저장하면",
+      second: "바로 실행하면",
+    },
+  },
+  "select-combobox": {
+    shared: ["정해진 목록에서 하나를 고릅니다.", "고른 값이 입력란에 남습니다."],
+    differences: [
+      { label: "찾는 방법", first: "펼쳐서 훑어봄", second: "쳐서 좁힘" },
+      { label: "알맞은 개수", first: "대략 15개 이하", second: "수십 개 이상" },
+      { label: "키보드", first: "화살표로 이동", second: "글자 입력 후 화살표" },
+      { label: "예", first: "배송 방법, 정렬", second: "도시, 국가, 주소" },
+    ],
+    summary: { question: "선택지가 한눈에 들어오나요?", first: "들어오면", second: "너무 많으면" },
+  },
+  "switch-toggle-button": {
+    shared: ["눌러서 켜짐과 꺼짐을 오갑니다.", "바뀐 상태가 바로 반영됩니다."],
+    differences: [
+      { label: "뜻", first: "설정이 켜짐", second: "버튼이 눌린 채로 있음" },
+      { label: "모양", first: "좌우로 움직이는 손잡이", second: "채워진 버튼" },
+      { label: "읽어 주는 상태", first: "켜짐/꺼짐 (role=switch)", second: "눌림 (aria-pressed)" },
+      { label: "예", first: "와이파이, 알림 받기", second: "굵게, 기울임, 음소거" },
+    ],
+    summary: {
+      question: "기기나 계정의 설정인가요?",
+      first: "설정이면",
+      second: "도구나 보기 방식이면",
+    },
+  },
+  "chip-tag": {
+    shared: ["짧은 글자를 둥근 상자에 담습니다.", "여러 개를 한 줄에 나란히 놓습니다."],
+    differences: [
+      { label: "누가 정함", first: "사용자가 고름", second: "작성자나 시스템이 붙임" },
+      { label: "누르면", first: "조건이 켜지고 꺼짐", second: "같은 분류의 글로 이동" },
+      { label: "상태", first: "선택됨이 보임", second: "상태 없음" },
+      { label: "예", first: "무료배송, 오늘출발", second: "#여름, #린넨" },
+    ],
+    summary: { question: "눌러서 켜고 끄나요?", first: "켜고 끄면", second: "분류를 보여 주면" },
+  },
+  "tabs-accordion": {
+    shared: ["내용을 나눠 일부만 보여 줍니다.", "제목을 눌러 내용을 엽니다."],
+    differences: [
+      { label: "동시에 보는 수", first: "하나", second: "여러 개" },
+      { label: "배치", first: "제목이 가로로 나란히", second: "제목이 세로로 쌓임" },
+      { label: "알맞은 곳", first: "넓은 화면, 짧은 묶음", second: "좁은 화면, 긴 목록" },
+      { label: "예", first: "상세, 리뷰, 문의", second: "자주 묻는 질문" },
+    ],
+    summary: {
+      question: "두 내용을 같이 볼 일이 있나요?",
+      first: "따로 보면",
+      second: "같이 보면",
+    },
+  },
+  "modal-dialog-full-screen-page": {
+    shared: ["하던 일을 잠시 멈추고 다른 일을 처리합니다.", "끝나면 원래 화면으로 돌아옵니다."],
+    differences: [
+      { label: "내용 양", first: "문장 하나, 버튼 두어 개", second: "입력란 여러 개" },
+      { label: "뒤 화면", first: "흐리게 보임", second: "가려짐" },
+      { label: "돌아가기", first: "취소나 Esc", second: "뒤로 가기" },
+      { label: "예", first: "주소 삭제 확인", second: "새 주소 입력" },
+    ],
+    summary: { question: "한두 번 눌러 끝나나요?", first: "짧으면", second: "입력이 길면" },
+  },
+  "archive-delete": {
+    shared: ["목록에서 항목을 치웁니다.", "되돌릴 길을 남겨 둡니다."],
+    differences: [
+      { label: "가는 곳", first: "보관함", second: "휴지통" },
+      { label: "남는 기간", first: "계속", second: "정해진 기간 뒤 지워짐" },
+      {
+        label: "되돌리기 부담",
+        first: "적음, 바로 실행해도 됨",
+        second: "큼, 실행 취소를 함께 둠",
+      },
+      { label: "예", first: "읽은 메일, 끝난 대화", second: "광고 메일, 잘못 만든 글" },
+    ],
+    summary: { question: "다시 볼 수도 있나요?", first: "그렇다면", second: "필요 없다면" },
+  },
+  "save-draft-publish": {
+    shared: ["쓴 내용을 잃지 않게 저장합니다.", "저장한 뒤에도 고칠 수 있습니다."],
+    differences: [
+      { label: "보는 사람", first: "나만", second: "모두" },
+      { label: "버튼 강조", first: "보조 버튼", second: "주요 버튼" },
+      { label: "확인", first: "필요 없음", second: "공개 범위를 한 번 더 보여 줌" },
+      { label: "예", first: "쓰다 만 후기", second: "올린 후기" },
+    ],
+    summary: { question: "아직 다듬는 중인가요?", first: "다듬는 중이면", second: "다 썼으면" },
+  },
+  "lightbox-modal-dialog": {
+    shared: ["지금 화면 위에 겹쳐 뜹니다.", "닫으면 원래 자리로 돌아옵니다."],
+    differences: [
+      { label: "목적", first: "사진이나 영상 보기", second: "질문에 답하기" },
+      { label: "배경", first: "어둡게 가림", second: "흐리게 덮음" },
+      { label: "닫기", first: "언제든, 바깥 눌러도", second: "답하거나 취소해야" },
+      { label: "예", first: "후기 사진, 상품 이미지", second: "신고 이유 고르기" },
+    ],
+    summary: { question: "사용자가 답해야 하나요?", first: "보기만 하면", second: "답해야 하면" },
+  },
 };
