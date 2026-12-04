@@ -127,6 +127,20 @@ describe("rest of the comparison demos", () => {
     expect(side("콤보박스").getByRole("status")).toHaveTextContent("선택: 대전");
   });
 
+  it("a combobox picks a match with the arrow keys and Enter", async () => {
+    const side = renderDemo("select-combobox");
+    const input = side("콤보박스").getByRole("combobox");
+    await userEvent.type(input, "대");
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      side("콤보박스").getAllByRole("option")[1]!.id,
+    );
+    await userEvent.keyboard("{Enter}");
+    expect(input).toHaveValue("대전");
+    expect(side("콤보박스").getByRole("status")).toHaveTextContent("선택: 대전");
+  });
+
   it("a switch turns a setting on; a toggle button stays pressed", async () => {
     const side = renderDemo("switch-toggle-button");
     await userEvent.click(side("스위치").getByRole("switch", { name: "와이파이" }));

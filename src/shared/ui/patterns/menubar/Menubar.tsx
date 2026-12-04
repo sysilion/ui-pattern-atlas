@@ -31,7 +31,7 @@ export function Menubar({ label, menus }: MenubarProps) {
   useEffect(() => {
     if (open === null || !focusFirstItem.current) return;
     focusFirstItem.current = false;
-    rootRef.current?.querySelector<HTMLElement>('[role="menu"] [role="menuitem"]')?.focus();
+    focusFirstMenuItem();
   }, [open]);
 
   useEffect(() => {
@@ -50,7 +50,16 @@ export function Menubar({ label, menus }: MenubarProps) {
     return next;
   }
 
+  function focusFirstMenuItem() {
+    rootRef.current?.querySelector<HTMLElement>('[role="menu"] [role="menuitem"]')?.focus();
+  }
+
   function openMenu(index: number, withKeyboard: boolean) {
+    // Already open (say, after a click): the effect below will not run again, so move focus now.
+    if (withKeyboard && open === index) {
+      focusFirstMenuItem();
+      return;
+    }
     focusFirstItem.current = withKeyboard;
     setActive(index);
     setOpen(index);

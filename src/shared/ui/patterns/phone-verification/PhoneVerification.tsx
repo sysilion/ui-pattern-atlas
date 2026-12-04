@@ -76,6 +76,16 @@ export function PhoneVerification({
     setError("");
   }
 
+  // A code belongs to the number it was sent to: changing either detail asks for a new one.
+  function changeDetails(nextCarrier: string, nextPhone: string) {
+    setCarrier(nextCarrier);
+    setPhone(nextPhone);
+    if (nextCarrier === carrier && nextPhone === phone) return;
+    setRemaining(null);
+    setCode("");
+    setError("");
+  }
+
   function confirm(event: FormEvent) {
     event.preventDefault();
     if (verify(code)) {
@@ -108,7 +118,7 @@ export function PhoneVerification({
                 name={`${id}-carrier`}
                 value={name}
                 checked={carrier === name}
-                onChange={() => setCarrier(name)}
+                onChange={() => changeDetails(name, phone)}
                 className="sr-only"
               />
               {name}
@@ -128,7 +138,9 @@ export function PhoneVerification({
             autoComplete="tel-national"
             value={formatMobile(phone)}
             disabled={verified}
-            onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 11))}
+            onChange={(event) =>
+              changeDetails(carrier, event.target.value.replace(/\D/g, "").slice(0, 11))
+            }
             className={field}
           />
           <button
