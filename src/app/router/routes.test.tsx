@@ -162,7 +162,8 @@ describe("catalog page", () => {
     await act(async () => {});
     expect(router.state.location.search).toBe(`?q=${encodeURIComponent("알림")}`);
     vi.restoreAllMocks();
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("syncs the search box when the URL changes from outside", async () => {
     const router = renderAt("/?q=modal");
@@ -221,7 +222,8 @@ describe("catalog page", () => {
     renderAt("/");
     await userEvent.keyboard("/");
     expect(screen.getByRole("searchbox")).toHaveFocus();
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it.each([
     { reducedMotion: false, behavior: "smooth" },
@@ -367,7 +369,8 @@ describe("catalog page", () => {
     ).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "전체 패턴 보기" }));
     expect(getCardLinks()).toHaveLength(PATTERNS.length);
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("lets a narrowed empty search widen to all patterns without retyping the query", async () => {
     const router = renderAt(
@@ -488,7 +491,8 @@ describe("small-screen header", () => {
     expect(
       within(screen.getByRole("contentinfo")).getByRole("link", { name: "GitHub" }),
     ).toHaveAttribute("href", "https://github.com/ydj515/ui-pattern-atlas/issues");
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("keeps navigation in the header and page copy with the pattern definition", async () => {
     const router = renderAt("/patterns/compromise-effect");
@@ -546,7 +550,8 @@ describe("mobile header navigation", () => {
     await user.click(menu.getByRole("link", { name: "전체 주제 보기" }));
     expect(router.state.location.pathname).toBe("/roadmap");
     expect(screen.getByRole("button", { name: "메뉴" })).toHaveAttribute("aria-expanded", "false");
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("keeps the search query when switching categories in the catalog bar", async () => {
     const router = renderAt("/?category=input&q=toggle");
@@ -658,7 +663,8 @@ describe("roadmap and comparison", () => {
     await userEvent.click(screen.getByRole("link", { name: /토스트 \/ 스낵바 Toast \/ Snackbar/ }));
     expect(router.state.location.pathname).toBe("/compare/toast-snackbar");
     expect(screen.getByRole("region", { name: "비교 미리보기" })).toBeInTheDocument();
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("filters topics and links completed roadmap entries to their demos", async () => {
     const router = renderAt("/roadmap");
@@ -750,7 +756,8 @@ describe("roadmap and comparison", () => {
       "aria-pressed",
       "true",
     );
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("shows decision questions on comparison index cards and highlights matched descriptions", async () => {
     renderAt("/compare");

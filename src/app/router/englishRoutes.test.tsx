@@ -82,7 +82,8 @@ describe("English pages", () => {
     for (const korean of header.querySelectorAll('[lang="ko"]')) korean.remove();
     expect(header.textContent).not.toMatch(HANGUL);
     expect(screen.getByRole("contentinfo").textContent).not.toMatch(HANGUL);
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("offers the same page in Korean from the language menu", async () => {
     renderIn("en", "/patterns/modal-dialog?q=modal#accessibility");
