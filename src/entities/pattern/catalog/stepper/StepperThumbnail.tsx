@@ -55,15 +55,17 @@ function Steps({ current, motion }: { readonly current: number; readonly motion:
 export function StepperThumbnail() {
   return (
     <ThumbStage>
-      <Steps current={1} motion="thumb-stp-s1 opacity-0" />
-      <Steps current={2} motion="thumb-stp-s2" />
-      <span className="absolute top-[74px] left-[24px] grid h-[13px] w-[26px] place-items-center rounded-[3px] border border-slate-300 text-[6px]">
-        이전
-      </span>
-      <span className="absolute top-[74px] left-[126px] grid h-[13px] w-[26px] place-items-center rounded-[3px] bg-slate-900 text-[6px] font-semibold text-white">
-        다음
-      </span>
-      <ThumbCursor motion="thumb-stp-cursor" />
+      <div className="thumb-t-stepper contents">
+        <Steps current={1} motion="thumb-stp-s1 opacity-0" />
+        <Steps current={2} motion="thumb-stp-s2" />
+        <span className="absolute top-[74px] left-[24px] grid h-[13px] w-[26px] place-items-center rounded-[3px] border border-slate-300 text-[6px]">
+          이전
+        </span>
+        <span className="absolute top-[74px] left-[126px] grid h-[13px] w-[26px] place-items-center rounded-[3px] bg-slate-900 text-[6px] font-semibold text-white">
+          다음
+        </span>
+        <ThumbCursor motion="thumb-stp-cursor" />
+      </div>
     </ThumbStage>
   );
 }

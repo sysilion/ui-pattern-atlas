@@ -7,7 +7,7 @@ const COLORS = { tight: "#cbd5e1", fit: "#475569", wide: "#000000" };
 /** Same booking notice as ColorContrastDemo: too faint, then pure black. */
 export function ColorContrastThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-color-contrast" labels={LABELS} note={NOTE}>
       {(size) => (
         <div
           className="grid w-[132px] gap-[4px] rounded-[6px] bg-white p-[9px] whitespace-nowrap"

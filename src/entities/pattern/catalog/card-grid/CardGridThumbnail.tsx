@@ -34,14 +34,18 @@ function Cards({ aligned, motion }: { readonly aligned: boolean; readonly motion
 export function CardGridThumbnail() {
   return (
     <ThumbStage>
-      <Cards aligned motion="thumb-cg-on" />
-      <Cards aligned={false} motion="thumb-cg-off opacity-0" />
-      <span className="absolute top-[90px] left-[98px] size-[7px] rounded-[1.5px] border border-slate-400" />
-      <span className="thumb-anim thumb-cg-on absolute top-[90px] left-[98px] grid size-[7px] place-items-center rounded-[1.5px] bg-blue-600 text-[5px] text-white">
-        ✓
-      </span>
-      <p className="absolute top-[89px] left-[108px] text-[5.5px] text-slate-600">버튼 줄 맞추기</p>
-      <ThumbCursor motion="thumb-cg-cursor" />
+      <div className="thumb-t-card-grid contents">
+        <Cards aligned motion="thumb-cg-on" />
+        <Cards aligned={false} motion="thumb-cg-off opacity-0" />
+        <span className="absolute top-[90px] left-[98px] size-[7px] rounded-[1.5px] border border-slate-400" />
+        <span className="thumb-anim thumb-cg-on absolute top-[90px] left-[98px] grid size-[7px] place-items-center rounded-[1.5px] bg-blue-600 text-[5px] text-white">
+          ✓
+        </span>
+        <p className="absolute top-[89px] left-[108px] text-[5.5px] text-slate-600">
+          버튼 줄 맞추기
+        </p>
+        <ThumbCursor motion="thumb-cg-cursor" />
+      </div>
     </ThumbStage>
   );
 }

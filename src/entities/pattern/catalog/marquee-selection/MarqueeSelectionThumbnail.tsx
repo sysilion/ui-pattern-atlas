@@ -20,46 +20,48 @@ const tileY = (index: number) => 20 + Math.floor(index / 3) * 40;
 export function MarqueeSelectionThumbnail() {
   return (
     <ThumbStage>
-      <div className="thumb-marq absolute inset-0">
-        <p className="absolute top-[3px] left-[8px] text-[7px] font-semibold">파일 보관함</p>
-        <div className="absolute top-[14px] left-[8px] h-[86px] w-[160px] rounded-md border border-slate-200 bg-slate-50" />
-        {PHOTOS.map((photo, index) => (
-          <div
-            key={photo.label}
-            className="absolute h-[34px] w-[44px] rounded-[3px] p-[2px]"
-            style={{ left: tileX(index), top: tileY(index) }}
-          >
-            {index < 3 && (
+      <div className="thumb-t-marquee-selection contents">
+        <div className="thumb-marq absolute inset-0">
+          <p className="absolute top-[3px] left-[8px] text-[7px] font-semibold">파일 보관함</p>
+          <div className="absolute top-[14px] left-[8px] h-[86px] w-[160px] rounded-md border border-slate-200 bg-slate-50" />
+          {PHOTOS.map((photo, index) => (
+            <div
+              key={photo.label}
+              className="absolute h-[34px] w-[44px] rounded-[3px] p-[2px]"
+              style={{ left: tileX(index), top: tileY(index) }}
+            >
+              {index < 3 && (
+                <span
+                  className={`thumb-anim thumb-marq-t${index} absolute inset-0 rounded-[3px] bg-blue-100 ring-1 ring-blue-500 ${index === 2 ? "opacity-0" : ""}`}
+                />
+              )}
               <span
-                className={`thumb-anim thumb-marq-t${index} absolute inset-0 rounded-[3px] bg-blue-100 ring-1 ring-blue-500 ${index === 2 ? "opacity-0" : ""}`}
+                className={`relative block h-[22px] rounded-[2px] bg-linear-to-br ${photo.tone}`}
               />
-            )}
-            <span
-              className={`relative block h-[22px] rounded-[2px] bg-linear-to-br ${photo.tone}`}
-            />
-            <span className="relative mt-[2px] block truncate text-[4.5px] leading-none text-slate-700">
-              {photo.label}
+              <span className="relative mt-[2px] block truncate text-[4.5px] leading-none text-slate-700">
+                {photo.label}
+              </span>
+            </div>
+          ))}
+
+          <span className="thumb-anim thumb-marq-fill absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500/10 opacity-0" />
+          <span className="thumb-anim thumb-marq-top absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
+          <span className="thumb-anim thumb-marq-left absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
+          <span className="thumb-anim thumb-marq-bottom absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
+          <span className="thumb-anim thumb-marq-right absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
+
+          <p className="absolute top-[103px] left-[8px] text-[5.5px] whitespace-nowrap text-slate-600">
+            <span className="thumb-anim thumb-marq-c0 absolute opacity-0">
+              빈 곳에서 끌어 여러 장을 고르세요
             </span>
-          </div>
-        ))}
+            <span className="thumb-anim thumb-marq-c1 absolute opacity-0">사진 1장 선택됨</span>
+            <span className="thumb-anim thumb-marq-c2 absolute opacity-0">사진 2장 선택됨</span>
+            <span className="thumb-anim thumb-marq-c3 absolute opacity-0">사진 3장 선택됨</span>
+            <span className="thumb-anim thumb-marq-c2b absolute">사진 2장 선택됨</span>
+          </p>
 
-        <span className="thumb-anim thumb-marq-fill absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500/10 opacity-0" />
-        <span className="thumb-anim thumb-marq-top absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
-        <span className="thumb-anim thumb-marq-left absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
-        <span className="thumb-anim thumb-marq-bottom absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
-        <span className="thumb-anim thumb-marq-right absolute top-[17px] left-[11px] size-px origin-top-left bg-blue-500 opacity-0" />
-
-        <p className="absolute top-[103px] left-[8px] text-[5.5px] whitespace-nowrap text-slate-600">
-          <span className="thumb-anim thumb-marq-c0 absolute opacity-0">
-            빈 곳에서 끌어 여러 장을 고르세요
-          </span>
-          <span className="thumb-anim thumb-marq-c1 absolute opacity-0">사진 1장 선택됨</span>
-          <span className="thumb-anim thumb-marq-c2 absolute opacity-0">사진 2장 선택됨</span>
-          <span className="thumb-anim thumb-marq-c3 absolute opacity-0">사진 3장 선택됨</span>
-          <span className="thumb-anim thumb-marq-c2b absolute">사진 2장 선택됨</span>
-        </p>
-
-        <ThumbCursor motion="thumb-marq-cursor" />
+          <ThumbCursor motion="thumb-marq-cursor" />
+        </div>
       </div>
     </ThumbStage>
   );

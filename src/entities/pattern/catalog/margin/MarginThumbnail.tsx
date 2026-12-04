@@ -6,7 +6,7 @@ const SIZES = { tight: 1.5, fit: 6, wide: 18 };
 /** Same two cards as MarginDemo: the blue gap between them grows. */
 export function MarginThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-margin" note={NOTE}>
       {(size) => (
         <div className="w-[104px] text-[8.5px]">
           <p className="rounded-[4px] border border-slate-200 bg-white px-[7px] py-[4px]">

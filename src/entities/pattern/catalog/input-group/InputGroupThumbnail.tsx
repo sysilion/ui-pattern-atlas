@@ -36,20 +36,22 @@ function Field({
 export function InputGroupThumbnail() {
   return (
     <ThumbStage>
-      <Field top={6} label="판매 가격" addon="원" side="suffix" />
-      <span className="thumb-anim thumb-inputgroup-zero absolute top-[20px] left-[20px] text-[7px] text-slate-400">
-        0
-      </span>
-      <span className="thumb-anim thumb-inputgroup-typed absolute top-[20px] left-[20px] text-[7px] whitespace-nowrap opacity-0">
-        12,000
-      </span>
-      <Field top={40} label="무게" addon="kg" side="suffix" />
-      <span className="absolute top-[54px] left-[20px] text-[7px]">1.5</span>
-      <Field top={74} label="상품 링크" addon="https://" side="prefix" />
-      <span className="absolute top-[88px] left-[52px] text-[7px] whitespace-nowrap text-slate-400">
-        shop.example.com
-      </span>
-      <ThumbCursor motion="thumb-inputgroup-cursor" />
+      <div className="thumb-t-input-group contents">
+        <Field top={6} label="판매 가격" addon="원" side="suffix" />
+        <span className="thumb-anim thumb-inputgroup-zero absolute top-[20px] left-[20px] text-[7px] text-slate-400">
+          0
+        </span>
+        <span className="thumb-anim thumb-inputgroup-typed absolute top-[20px] left-[20px] text-[7px] whitespace-nowrap opacity-0">
+          12,000
+        </span>
+        <Field top={40} label="무게" addon="kg" side="suffix" />
+        <span className="absolute top-[54px] left-[20px] text-[7px]">1.5</span>
+        <Field top={74} label="상품 링크" addon="https://" side="prefix" />
+        <span className="absolute top-[88px] left-[52px] text-[7px] whitespace-nowrap text-slate-400">
+          shop.example.com
+        </span>
+        <ThumbCursor motion="thumb-inputgroup-cursor" />
+      </div>
     </ThumbStage>
   );
 }

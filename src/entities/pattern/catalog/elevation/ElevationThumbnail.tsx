@@ -11,7 +11,7 @@ const SHADOWS = {
 /** Same menu as ElevationDemo: no shadow, then too dark a shadow. */
 export function ElevationThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-elevation" labels={LABELS} note={NOTE}>
       {(size) => (
         <div className="relative h-[60px] w-[124px] rounded-[6px] bg-white p-[7px] text-[7px] whitespace-nowrap text-slate-500">
           <p>서울숲 산책 모임</p>

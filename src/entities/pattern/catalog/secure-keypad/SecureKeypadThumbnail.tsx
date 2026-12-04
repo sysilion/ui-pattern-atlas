@@ -25,30 +25,32 @@ function Keys({ keys, motion }: { readonly keys: readonly string[]; readonly mot
 export function SecureKeypadThumbnail() {
   return (
     <ThumbStage>
-      <span className="absolute top-[4px] left-0 w-full text-center text-[7px] font-medium">
-        계좌 비밀번호 4자리
-      </span>
-      <span className="absolute top-[15px] left-[70px] flex gap-[5px]">
-        {Array.from({ length: 4 }, (_, index) => (
-          <span key={index} className="relative size-[6px] rounded-full bg-slate-200">
-            <span
-              className={`thumb-anim thumb-seckey-dot${index} absolute inset-0 rounded-full bg-slate-900 opacity-0`}
-            />
-          </span>
-        ))}
-      </span>
-      <Keys keys={FIRST} motion="thumb-seckey-first" />
-      <Keys keys={SECOND} motion="thumb-seckey-second opacity-0" />
-      <span className="absolute top-[81px] left-[43px] grid h-[12px] w-[43px] place-items-center rounded-[2px] border border-slate-300 text-[6.5px]">
-        재배열
-      </span>
-      <span className="absolute top-[81px] left-[88px] grid h-[12px] w-[43px] place-items-center rounded-[2px] border border-slate-300 text-[7px]">
-        ⌫
-      </span>
-      <span className="thumb-anim thumb-seckey-done absolute top-[98px] left-0 w-full text-center text-[7px] font-medium text-emerald-700 opacity-0">
-        입력됐어요
-      </span>
-      <ThumbCursor motion="thumb-seckey-cursor" />
+      <div className="thumb-t-secure-keypad contents">
+        <span className="absolute top-[4px] left-0 w-full text-center text-[7px] font-medium">
+          계좌 비밀번호 4자리
+        </span>
+        <span className="absolute top-[15px] left-[70px] flex gap-[5px]">
+          {Array.from({ length: 4 }, (_, index) => (
+            <span key={index} className="relative size-[6px] rounded-full bg-slate-200">
+              <span
+                className={`thumb-anim thumb-seckey-dot${index} absolute inset-0 rounded-full bg-slate-900 opacity-0`}
+              />
+            </span>
+          ))}
+        </span>
+        <Keys keys={FIRST} motion="thumb-seckey-first" />
+        <Keys keys={SECOND} motion="thumb-seckey-second opacity-0" />
+        <span className="absolute top-[81px] left-[43px] grid h-[12px] w-[43px] place-items-center rounded-[2px] border border-slate-300 text-[6.5px]">
+          재배열
+        </span>
+        <span className="absolute top-[81px] left-[88px] grid h-[12px] w-[43px] place-items-center rounded-[2px] border border-slate-300 text-[7px]">
+          ⌫
+        </span>
+        <span className="thumb-anim thumb-seckey-done absolute top-[98px] left-0 w-full text-center text-[7px] font-medium text-emerald-700 opacity-0">
+          입력됐어요
+        </span>
+        <ThumbCursor motion="thumb-seckey-cursor" />
+      </div>
     </ThumbStage>
   );
 }

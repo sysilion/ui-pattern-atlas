@@ -10,35 +10,37 @@ const SLIDES = [
 export function CarouselThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[10px] left-[16px] h-[81px] w-[144px] overflow-hidden rounded-md">
-        {SLIDES.map((slide, index) => (
-          <p
-            key={slide.text}
-            className={`thumb-anim thumb-car-s${index} absolute inset-0 grid place-items-center bg-gradient-to-br ${slide.tone} px-[20px] text-center text-[9px] font-bold text-white ${index === 2 ? "" : "opacity-0"}`}
-          >
-            {slide.text}
-          </p>
-        ))}
-        <span className="absolute top-[33px] left-[4px] grid size-[14px] place-items-center rounded-full bg-white/90 text-[8px]">
-          ‹
-        </span>
-        <span className="absolute top-[33px] right-[4px] grid size-[14px] place-items-center rounded-full bg-white/90 text-[8px]">
-          ›
-        </span>
-        <span className="absolute bottom-[5px] left-[56px] flex items-center gap-[3px]">
-          <span className="grid size-[8px] place-items-center rounded-full bg-black/40 text-[4px] text-white">
-            ❚❚
-          </span>
+      <div className="thumb-t-carousel contents">
+        <div className="absolute top-[10px] left-[16px] h-[81px] w-[144px] overflow-hidden rounded-md">
           {SLIDES.map((slide, index) => (
-            <span key={slide.text} className="relative h-[3px] w-[3px] rounded-full bg-white/50">
-              <span
-                className={`thumb-anim thumb-car-s${index} absolute inset-y-0 left-0 w-[8px] rounded-full bg-white ${index === 2 ? "" : "opacity-0"}`}
-              />
-            </span>
+            <p
+              key={slide.text}
+              className={`thumb-anim thumb-car-s${index} absolute inset-0 grid place-items-center bg-gradient-to-br ${slide.tone} px-[20px] text-center text-[9px] font-bold text-white ${index === 2 ? "" : "opacity-0"}`}
+            >
+              {slide.text}
+            </p>
           ))}
-        </span>
+          <span className="absolute top-[33px] left-[4px] grid size-[14px] place-items-center rounded-full bg-white/90 text-[8px]">
+            ‹
+          </span>
+          <span className="absolute top-[33px] right-[4px] grid size-[14px] place-items-center rounded-full bg-white/90 text-[8px]">
+            ›
+          </span>
+          <span className="absolute bottom-[5px] left-[56px] flex items-center gap-[3px]">
+            <span className="grid size-[8px] place-items-center rounded-full bg-black/40 text-[4px] text-white">
+              ❚❚
+            </span>
+            {SLIDES.map((slide, index) => (
+              <span key={slide.text} className="relative h-[3px] w-[3px] rounded-full bg-white/50">
+                <span
+                  className={`thumb-anim thumb-car-s${index} absolute inset-y-0 left-0 w-[8px] rounded-full bg-white ${index === 2 ? "" : "opacity-0"}`}
+                />
+              </span>
+            ))}
+          </span>
+        </div>
+        <ThumbCursor motion="thumb-car-cursor" />
       </div>
-      <ThumbCursor motion="thumb-car-cursor" />
     </ThumbStage>
   );
 }

@@ -15,18 +15,20 @@ function Key({ label, left }: { readonly label: string; readonly left: number })
 export function KbdThumbnail() {
   return (
     <ThumbStage>
-      <span className="thumb-anim thumb-kbd-button absolute top-[15px] left-[22px] grid h-[18px] w-[34px] place-items-center rounded-[4px] border border-slate-300 text-[7.5px] font-bold">
-        굵게
-      </span>
-      <Key label="⌘" left={64} />
-      <Key label="B" left={84} />
-      <span className="absolute top-[44px] left-[22px] h-[46px] w-[132px] rounded-[6px] border border-slate-300" />
-      <span className="absolute top-[52px] left-[30px] text-[8px] whitespace-nowrap">
-        회의는 오후 3시에 시작해요
-      </span>
-      <span className="thumb-anim thumb-kbd-bold absolute top-[52px] left-[30px] bg-white text-[8px] font-bold whitespace-nowrap opacity-0">
-        회의는 오후 3시에 시작해요
-      </span>
+      <div className="thumb-t-kbd contents">
+        <span className="thumb-anim thumb-kbd-button absolute top-[15px] left-[22px] grid h-[18px] w-[34px] place-items-center rounded-[4px] border border-slate-300 text-[7.5px] font-bold">
+          굵게
+        </span>
+        <Key label="⌘" left={64} />
+        <Key label="B" left={84} />
+        <span className="absolute top-[44px] left-[22px] h-[46px] w-[132px] rounded-[6px] border border-slate-300" />
+        <span className="absolute top-[52px] left-[30px] text-[8px] whitespace-nowrap">
+          회의는 오후 3시에 시작해요
+        </span>
+        <span className="thumb-anim thumb-kbd-bold absolute top-[52px] left-[30px] bg-white text-[8px] font-bold whitespace-nowrap opacity-0">
+          회의는 오후 3시에 시작해요
+        </span>
+      </div>
     </ThumbStage>
   );
 }

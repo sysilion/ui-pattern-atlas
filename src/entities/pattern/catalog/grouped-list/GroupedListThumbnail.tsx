@@ -15,32 +15,34 @@ const header =
 export function GroupedListThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[40px] h-[104px] w-[96px] overflow-hidden rounded-md border border-slate-200">
-        <div className="thumb-anim thumb-gl-scroll text-[6px]">
-          {GROUPS.map((group) => (
-            <section key={group.title}>
-              <p className={header}>{group.title}</p>
-              {group.items.map((item) => (
-                <p
-                  key={item}
-                  className="h-[12px] border-b border-slate-100 px-[6px] leading-[12px]"
-                >
-                  {item}
-                </p>
-              ))}
-            </section>
+      <div className="thumb-t-grouped-list contents">
+        <div className="absolute top-[4px] left-[40px] h-[104px] w-[96px] overflow-hidden rounded-md border border-slate-200">
+          <div className="thumb-anim thumb-gl-scroll text-[6px]">
+            {GROUPS.map((group) => (
+              <section key={group.title}>
+                <p className={header}>{group.title}</p>
+                {group.items.map((item) => (
+                  <p
+                    key={item}
+                    className="h-[12px] border-b border-slate-100 px-[6px] leading-[12px]"
+                  >
+                    {item}
+                  </p>
+                ))}
+              </section>
+            ))}
+          </div>
+          {GROUPS.map((group, index) => (
+            <p
+              key={group.title}
+              className={`thumb-anim thumb-gl-pin${index} absolute inset-x-0 top-0 ${header} ${index === 0 ? "" : "opacity-0"}`}
+            >
+              {group.title}
+            </p>
           ))}
         </div>
-        {GROUPS.map((group, index) => (
-          <p
-            key={group.title}
-            className={`thumb-anim thumb-gl-pin${index} absolute inset-x-0 top-0 ${header} ${index === 0 ? "" : "opacity-0"}`}
-          >
-            {group.title}
-          </p>
-        ))}
+        <ThumbCursor motion="thumb-gl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-gl-cursor" />
     </ThumbStage>
   );
 }

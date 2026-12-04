@@ -28,18 +28,20 @@ function Screen({ padded, motion }: { readonly padded: boolean; readonly motion:
 export function SafeAreaThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[40px] h-[104px] w-[58px] overflow-hidden rounded-[12px] border-2 border-slate-900 bg-slate-50">
-        <Screen padded motion="thumb-sa-on" />
-        <Screen padded={false} motion="thumb-sa-off opacity-0" />
-        <span className="absolute top-[2px] left-1/2 z-10 h-[6px] w-[22px] -translate-x-1/2 rounded-full bg-slate-900" />
-        <span className="absolute bottom-[2px] left-1/2 z-10 h-[1.5px] w-[20px] -translate-x-1/2 rounded-full bg-slate-900" />
+      <div className="thumb-t-safe-area contents">
+        <div className="absolute top-[4px] left-[40px] h-[104px] w-[58px] overflow-hidden rounded-[12px] border-2 border-slate-900 bg-slate-50">
+          <Screen padded motion="thumb-sa-on" />
+          <Screen padded={false} motion="thumb-sa-off opacity-0" />
+          <span className="absolute top-[2px] left-1/2 z-10 h-[6px] w-[22px] -translate-x-1/2 rounded-full bg-slate-900" />
+          <span className="absolute bottom-[2px] left-1/2 z-10 h-[1.5px] w-[20px] -translate-x-1/2 rounded-full bg-slate-900" />
+        </div>
+        <span className="absolute top-[50px] left-[104px] size-[7px] rounded-[1.5px] border border-slate-400" />
+        <span className="thumb-anim thumb-sa-on absolute top-[50px] left-[104px] grid size-[7px] place-items-center rounded-[1.5px] bg-blue-600 text-[5px] text-white">
+          ✓
+        </span>
+        <p className="absolute top-[49px] left-[114px] text-[6px] text-slate-600">안전 영역 적용</p>
+        <ThumbCursor motion="thumb-sa-cursor" />
       </div>
-      <span className="absolute top-[50px] left-[104px] size-[7px] rounded-[1.5px] border border-slate-400" />
-      <span className="thumb-anim thumb-sa-on absolute top-[50px] left-[104px] grid size-[7px] place-items-center rounded-[1.5px] bg-blue-600 text-[5px] text-white">
-        ✓
-      </span>
-      <p className="absolute top-[49px] left-[114px] text-[6px] text-slate-600">안전 영역 적용</p>
-      <ThumbCursor motion="thumb-sa-cursor" />
     </ThumbStage>
   );
 }

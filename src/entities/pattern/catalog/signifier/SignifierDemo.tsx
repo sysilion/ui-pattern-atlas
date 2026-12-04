@@ -4,73 +4,65 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
+
+const PHOTOS = [
+  "from-amber-200 to-rose-300",
+  "from-sky-200 to-indigo-300",
+  "from-emerald-200 to-teal-300",
+] as const;
 
 function SignifierServiceExample() {
   const [on, setOn] = useState(false);
+  const [photo, setPhoto] = useState(0);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">인스타그램</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
-        </div>
-        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
-            <button
-              type="button"
-              aria-pressed={!on}
-              onClick={() => setOn(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              표시 없음
-            </button>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => setOn(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              점 표시
-            </button>
-          </div>
+    <ServiceExampleFrame
+      service="인스타그램"
+      labels={["표시 없음", "점 표시"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setPhoto(0);
+      }}
+      status={
+        !on
+          ? "사진이 더 있는지 몰라 옆으로 넘겨 보지 않아요"
+          : photo > 0
+            ? `점을 보고 ${photo + 1}번째 사진으로 넘겼어요`
+            : "사진 아래 점 세 개가 넘겨 볼 사진이 더 있다고 알려 줘요"
+      }
+    >
+      <div className="space-y-2">
+        <p className="font-semibold text-slate-900">seongsu.cafe</p>
+        <button
+          type="button"
+          aria-label="다음 사진"
+          onClick={() => setPhoto((photo + 1) % PHOTOS.length)}
+          className={`relative block h-20 w-full cursor-pointer rounded-lg bg-linear-to-br ${PHOTOS[photo]}`}
+        >
           {on ? (
-            <div className="space-y-2">
-              <p className="font-semibold text-slate-900">seongsu.cafe</p>
-              <div className="relative h-20 rounded-lg bg-linear-to-br from-amber-200 to-rose-300">
-                <span className="absolute top-1.5 right-1.5 rounded-full bg-slate-900/60 px-1.5 text-[10px] text-white">
-                  1/3
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
-                <span>좋아요 128개</span>
-                <span className="flex gap-1">
-                  <span className="size-1.5 rounded-full bg-blue-500" />
-                  <span className="size-1.5 rounded-full bg-slate-300" />
-                  <span className="size-1.5 rounded-full bg-slate-300" />
-                </span>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <p className="font-semibold text-slate-900">seongsu.cafe</p>
-              <div className="h-20 rounded-lg bg-linear-to-br from-amber-200 to-rose-300" />
-              <p className="text-[11px] text-slate-500">좋아요 128개</p>
-            </div>
-          )}
+            <span className="absolute top-1.5 right-1.5 rounded-full bg-slate-900/60 px-1.5 text-[10px] text-white">
+              {photo + 1}/3
+            </span>
+          ) : null}
+        </button>
+        <div className="flex items-center justify-between text-[11px] text-slate-500">
+          <span>좋아요 128개</span>
+          {on ? (
+            <span className="flex gap-1">
+              {PHOTOS.map((colors, index) => (
+                <span
+                  key={colors}
+                  className={`size-1.5 rounded-full ${index === photo ? "bg-blue-500" : "bg-slate-300"}`}
+                />
+              ))}
+            </span>
+          ) : null}
         </div>
       </div>
-      <p role="status" className="text-xs text-slate-600">
-        {on
-          ? "사진 아래 점 세 개가 넘겨 볼 사진이 더 있다고 알려 줘요"
-          : "사진이 더 있는지 몰라 옆으로 넘겨 보지 않아요"}
-      </p>
-    </div>
+    </ServiceExampleFrame>
   );
 }
 

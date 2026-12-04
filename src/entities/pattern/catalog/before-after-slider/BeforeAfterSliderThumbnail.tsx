@@ -20,32 +20,34 @@ function Room({ edited }: { readonly edited: boolean }) {
 export function BeforeAfterSliderThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[8px] left-[28px] h-[90px] w-[120px] overflow-hidden rounded-md">
-        <Room edited />
-        <div
-          className="thumb-anim thumb-ba-clip absolute inset-0 overflow-hidden"
-          style={{ transform: "translateX(-60px)" }}
-        >
+      <div className="thumb-t-before-after-slider contents">
+        <div className="absolute top-[8px] left-[28px] h-[90px] w-[120px] overflow-hidden rounded-md">
+          <Room edited />
           <div
-            className="thumb-anim thumb-ba-inner absolute inset-0"
-            style={{ transform: "translateX(60px)" }}
+            className="thumb-anim thumb-ba-clip absolute inset-0 overflow-hidden"
+            style={{ transform: "translateX(-60px)" }}
           >
-            <Room edited={false} />
+            <div
+              className="thumb-anim thumb-ba-inner absolute inset-0"
+              style={{ transform: "translateX(60px)" }}
+            >
+              <Room edited={false} />
+            </div>
           </div>
-        </div>
-        <span className="absolute top-[4px] left-[4px] rounded-full bg-black/50 px-[4px] text-[5px] text-white">
-          보정 전
-        </span>
-        <span className="absolute top-[4px] right-[4px] rounded-full bg-black/50 px-[4px] text-[5px] text-white">
-          보정 후
-        </span>
-        <span className="thumb-anim thumb-ba-line absolute inset-y-0 left-[59px] w-[2px] bg-white">
-          <span className="absolute top-[38px] left-[-6px] grid size-[14px] place-items-center rounded-full bg-white text-[5px] text-slate-700 shadow">
-            ‹›
+          <span className="absolute top-[4px] left-[4px] rounded-full bg-black/50 px-[4px] text-[5px] text-white">
+            보정 전
           </span>
-        </span>
+          <span className="absolute top-[4px] right-[4px] rounded-full bg-black/50 px-[4px] text-[5px] text-white">
+            보정 후
+          </span>
+          <span className="thumb-anim thumb-ba-line absolute inset-y-0 left-[59px] w-[2px] bg-white">
+            <span className="absolute top-[38px] left-[-6px] grid size-[14px] place-items-center rounded-full bg-white text-[5px] text-slate-700 shadow">
+              ‹›
+            </span>
+          </span>
+        </div>
+        <ThumbCursor motion="thumb-ba-cursor" />
       </div>
-      <ThumbCursor motion="thumb-ba-cursor" />
     </ThumbStage>
   );
 }

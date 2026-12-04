@@ -7,7 +7,7 @@ const LINES = ["오래 걸은 날에는", "따뜻한 차 한 잔과", "조용한
 /** Same note as LineHeightDemo: the lines move apart. */
 export function LineHeightThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-line-height" note={NOTE}>
       {(size) => (
         <p className="bg-blue-100 px-[6px] text-[9px]" style={{ lineHeight: SIZES[size] }}>
           {LINES.map((line) => (

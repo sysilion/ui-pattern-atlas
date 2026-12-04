@@ -4,62 +4,78 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
-function KarrotListingExample() {
-  const [preset, setPreset] = useState(true);
+const EMPTY_FIELDS = ["동네", "카테고리", "거래 장소", "가격", "제목", "설명"];
+const SAMPLE_TITLE = "원목 의자 팝니다";
+
+function ParkinsonsLawServiceExample() {
+  const [on, setOn] = useState(false);
+  const [title, setTitle] = useState("");
+  const [posted, setPosted] = useState(false);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">당근</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
+    <ServiceExampleFrame
+      service="당근"
+      labels={["직접 입력", "기본값 자동 채움"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setTitle("");
+        setPosted(false);
+      }}
+      status={
+        !on
+          ? "모든 칸이 비어 있으면 작성이 길어지고 중간에 이탈하기 쉬워요"
+          : posted
+            ? "기본값 덕분에 제목만 쓰고 1분 안에 등록을 마쳤어요"
+            : "기본값과 짧은 예상 시간을 주면 망설임 없이 금방 등록을 마쳐요"
+      }
+    >
+      <div className="space-y-1.5 rounded-lg border border-slate-200 bg-white p-2.5">
+        <div className="flex items-center justify-between">
+          <span className="font-semibold text-slate-900">내 물건 팔기</span>
+          <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
+            {on ? "약 1분 완료" : "입력 6개"}
+          </span>
         </div>
-        <div className="mt-2.5 flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
-            <button
-              type="button"
-              aria-pressed={!preset}
-              onClick={() => setPreset(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !preset ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              직접 입력
-            </button>
-            <button
-              type="button"
-              aria-pressed={preset}
-              onClick={() => setPreset(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                preset ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              기본값 자동 채움
-            </button>
-          </div>
-          <div className="space-y-1.5 rounded-lg border border-slate-200 bg-white p-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-slate-900">내 물건 팔기</span>
-              <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-                {preset ? "약 1분 완료" : "입력 6개"}
+        {!on ? (
+          <div className="grid grid-cols-3 gap-1 text-[11px] text-slate-400">
+            {EMPTY_FIELDS.map((field) => (
+              <span key={field} className="rounded border border-slate-200 px-1.5 py-1">
+                {field}
               </span>
-            </div>
-            <p className="text-[11px] text-slate-600">
-              {preset
-                ? "성수동 · 거래 장소 자동 입력됨 · 제목만 쓰면 끝"
-                : "동네, 카테고리, 장소, 가격을 모두 직접 입력"}
-            </p>
+            ))}
           </div>
-        </div>
+        ) : posted ? (
+          <p className="rounded-md bg-orange-50 px-2 py-1.5 text-[11px] font-semibold text-orange-800">
+            {title} · 등록 완료
+          </p>
+        ) : (
+          <>
+            <p className="text-[11px] text-slate-600">성수동 · 거래 장소 자동 입력됨</p>
+            <div className="flex gap-1.5">
+              <input
+                aria-label="제목"
+                value={title}
+                placeholder={`예: ${SAMPLE_TITLE}`}
+                onChange={(event) => setTitle(event.target.value)}
+                className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1 placeholder:text-slate-400"
+              />
+              <button
+                type="button"
+                disabled={!title.trim()}
+                onClick={() => setPosted(true)}
+                className="cursor-pointer rounded bg-orange-500 px-2 py-1 text-[11px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                등록하기
+              </button>
+            </div>
+          </>
+        )}
       </div>
-      <p role="status" className="text-xs text-slate-600">
-        {preset
-          ? "기본값과 짧은 예상 시간을 주면 망설임 없이 금방 등록을 마쳐요"
-          : "모든 칸이 비어 있으면 작성이 길어지고 중간에 이탈하기 쉬워요"}
-      </p>
-    </div>
+    </ServiceExampleFrame>
   );
 }
 
@@ -68,7 +84,7 @@ export function ParkinsonsLawDemo() {
     <ExampleCompareTabs
       name="parkinsons-law"
       serviceLabel="당근 예시"
-      serviceDemo={<KarrotListingExample />}
+      serviceDemo={<ParkinsonsLawServiceExample />}
       compareDemo={
         <ConceptCompare
           tone="compare"

@@ -54,60 +54,62 @@ function Candles({ rise, fall, motion }: { rise: string; fall: string; motion: s
 export function CandlestickChartThumbnail() {
   return (
     <ThumbStage>
-      <div className="thumb-candle absolute inset-0">
-        <p className="absolute top-[2px] left-[8px] text-[6.5px] font-semibold">한강전자 일봉</p>
-        {[55600, 53200, 50800].map((value) => (
-          <span
-            key={value}
-            className="absolute right-[152px] text-[4px] leading-none text-slate-500 tabular-nums"
-            style={{ top: y(value) - 2 }}
-          >
-            {value.toLocaleString("ko-KR")}
-          </span>
-        ))}
-        {[4, 5].map((index) => (
-          <span
-            key={index}
-            className={`thumb-anim thumb-candle-col${index} absolute bg-slate-100 ${index === 4 ? "" : "opacity-0"}`}
-            style={{ left: 26 + STEP * index, top: 14, width: STEP, height: 60 }}
-          />
-        ))}
-        <Candles
-          rise="fill-red-500 stroke-red-500"
-          fall="fill-blue-600 stroke-blue-600"
-          motion="thumb-candle-kr"
-        />
-        <Candles
-          rise="fill-emerald-600 stroke-emerald-600"
-          fall="fill-red-500 stroke-red-500"
-          motion="thumb-candle-global opacity-0"
-        />
-        {CANDLES.map(([label], index) =>
-          index % 2 === 0 ? (
+      <div className="thumb-t-candlestick-chart contents">
+        <div className="thumb-candle absolute inset-0">
+          <p className="absolute top-[2px] left-[8px] text-[6.5px] font-semibold">한강전자 일봉</p>
+          {[55600, 53200, 50800].map((value) => (
             <span
-              key={label}
-              className="absolute top-[76px] -translate-x-1/2 text-[4px] text-slate-500 tabular-nums"
-              style={{ left: x(index) }}
+              key={value}
+              className="absolute right-[152px] text-[4px] leading-none text-slate-500 tabular-nums"
+              style={{ top: y(value) - 2 }}
             >
-              {label}
+              {value.toLocaleString("ko-KR")}
             </span>
-          ) : null,
-        )}
-        <p className="thumb-anim thumb-candle-read4 absolute top-[83px] left-[8px] w-[160px] text-[5px] leading-[6.5px] text-slate-700 tabular-nums">
-          12/7 · 상승 +2.8% · 시가 52,700 고가 54,500 저가 52,600 종가 54,200
-        </p>
-        <p className="thumb-anim thumb-candle-read5 absolute top-[83px] left-[8px] w-[160px] text-[5px] leading-[6.5px] text-slate-700 tabular-nums opacity-0">
-          12/8 · 하락 -1.7% · 시가 54,200 고가 54,400 저가 53,100 종가 53,300
-        </p>
-        <span className="absolute top-[99px] left-[8px] size-[5px] rounded-[1px] border border-slate-400" />
-        <span className="thumb-anim thumb-candle-global absolute top-[99px] left-[8px] grid size-[5px] place-items-center rounded-[1px] bg-blue-600 text-[4px] leading-none text-white opacity-0">
-          ✓
-        </span>
-        <p className="absolute top-[98px] left-[16px] text-[5px] text-slate-700">
-          해외 색 기준 (상승 초록)
-        </p>
+          ))}
+          {[4, 5].map((index) => (
+            <span
+              key={index}
+              className={`thumb-anim thumb-candle-col${index} absolute bg-slate-100 ${index === 4 ? "" : "opacity-0"}`}
+              style={{ left: 26 + STEP * index, top: 14, width: STEP, height: 60 }}
+            />
+          ))}
+          <Candles
+            rise="fill-red-500 stroke-red-500"
+            fall="fill-blue-600 stroke-blue-600"
+            motion="thumb-candle-kr"
+          />
+          <Candles
+            rise="fill-emerald-600 stroke-emerald-600"
+            fall="fill-red-500 stroke-red-500"
+            motion="thumb-candle-global opacity-0"
+          />
+          {CANDLES.map(([label], index) =>
+            index % 2 === 0 ? (
+              <span
+                key={label}
+                className="absolute top-[76px] -translate-x-1/2 text-[4px] text-slate-500 tabular-nums"
+                style={{ left: x(index) }}
+              >
+                {label}
+              </span>
+            ) : null,
+          )}
+          <p className="thumb-anim thumb-candle-read4 absolute top-[83px] left-[8px] w-[160px] text-[5px] leading-[6.5px] text-slate-700 tabular-nums">
+            12/7 · 상승 +2.8% · 시가 52,700 고가 54,500 저가 52,600 종가 54,200
+          </p>
+          <p className="thumb-anim thumb-candle-read5 absolute top-[83px] left-[8px] w-[160px] text-[5px] leading-[6.5px] text-slate-700 tabular-nums opacity-0">
+            12/8 · 하락 -1.7% · 시가 54,200 고가 54,400 저가 53,100 종가 53,300
+          </p>
+          <span className="absolute top-[99px] left-[8px] size-[5px] rounded-[1px] border border-slate-400" />
+          <span className="thumb-anim thumb-candle-global absolute top-[99px] left-[8px] grid size-[5px] place-items-center rounded-[1px] bg-blue-600 text-[4px] leading-none text-white opacity-0">
+            ✓
+          </span>
+          <p className="absolute top-[98px] left-[16px] text-[5px] text-slate-700">
+            해외 색 기준 (상승 초록)
+          </p>
 
-        <ThumbCursor motion="thumb-candle-cursor" />
+          <ThumbCursor motion="thumb-candle-cursor" />
+        </div>
       </div>
     </ThumbStage>
   );

@@ -4,69 +4,70 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 const TILE = "rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200";
 
 function ReciprocityServiceExample() {
   const [on, setOn] = useState(false);
+  const [answer, setAnswer] = useState<string | null>(null);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">듀오링고</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
+    <ServiceExampleFrame
+      service="듀오링고"
+      labels={["가입부터", "레슨 먼저"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setAnswer(null);
+      }}
+      status={
+        !on
+          ? "아무것도 받기 전에 정보부터 달라고 해 망설여져요"
+          : answer === "apple"
+            ? "먼저 레슨을 받아 본 뒤라 프로필 만들기에 기꺼이 응해요"
+            : answer === "banana"
+              ? "아쉬워요, 다시 골라 보세요"
+              : "가입 없이 바로 첫 문제를 풀어요"
+      }
+    >
+      {!on ? (
+        <div className="space-y-1.5">
+          <p className="text-base font-bold text-slate-900">계정을 만들어 주세요</p>
+          <p className={TILE}>이메일</p>
+          <p className={TILE}>비밀번호</p>
+          <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
+            가입하기
+          </p>
         </div>
-        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
-            <button
-              type="button"
-              aria-pressed={!on}
-              onClick={() => setOn(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              가입부터
-            </button>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => setOn(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              레슨 먼저
-            </button>
+      ) : answer === "apple" ? (
+        <div className="space-y-1.5">
+          <p className="text-base font-bold text-slate-900">첫 레슨 완료!</p>
+          <p className="text-[11px] text-slate-600">단어 5개를 익혔어요</p>
+          <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
+            진도 저장하려면 프로필 만들기
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-1.5">
+          <p className="text-[11px] text-slate-500">첫 레슨</p>
+          <p className="text-base font-bold text-slate-900">‘사과’는 영어로?</p>
+          <div className="grid grid-cols-2 gap-1.5">
+            {["apple", "banana"].map((word) => (
+              <button
+                key={word}
+                type="button"
+                onClick={() => setAnswer(word)}
+                className="cursor-pointer rounded-md bg-white py-1.5 ring-1 ring-slate-300"
+              >
+                {word}
+              </button>
+            ))}
           </div>
-          {on ? (
-            <div className="space-y-1.5">
-              <p className="text-base font-bold text-slate-900">첫 레슨 완료!</p>
-              <p className="text-[11px] text-slate-600">단어 5개를 익혔어요</p>
-              <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
-                진도 저장하려면 프로필 만들기
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              <p className="text-base font-bold text-slate-900">계정을 만들어 주세요</p>
-              <p className={TILE}>이메일</p>
-              <p className={TILE}>비밀번호</p>
-              <p className="rounded-md bg-lime-600 py-1.5 text-center font-semibold text-white">
-                가입하기
-              </p>
-            </div>
-          )}
         </div>
-      </div>
-      <p role="status" className="text-xs text-slate-600">
-        {on
-          ? "먼저 레슨을 받아 본 뒤라 프로필 만들기에 기꺼이 응해요"
-          : "아무것도 받기 전에 정보부터 달라고 해 망설여져요"}
-      </p>
-    </div>
+      )}
+    </ServiceExampleFrame>
   );
 }
 

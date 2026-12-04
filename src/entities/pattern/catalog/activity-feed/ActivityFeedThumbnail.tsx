@@ -39,20 +39,22 @@ function Row({
 export function ActivityFeedThumbnail() {
   return (
     <ThumbStage>
-      <span className="thumb-anim thumb-feed-pill absolute top-[6px] left-[64px] rounded-full bg-blue-600 px-[6px] py-[1px] text-[6.5px] font-medium whitespace-nowrap text-white">
-        새 활동 1개
-      </span>
-      <Row
-        actor="김하늘"
-        action="님이 '3분기 보고서'를 공유했어요"
-        time="방금 전"
-        top={22}
-        motion="thumb-feed-new opacity-0"
-      />
-      {ROWS.map((row, index) => (
-        <Row key={row.actor} {...row} top={22 + index * 22} motion="thumb-feed-down" />
-      ))}
-      <ThumbCursor motion="thumb-feed-cursor" />
+      <div className="thumb-t-activity-feed contents">
+        <span className="thumb-anim thumb-feed-pill absolute top-[6px] left-[64px] rounded-full bg-blue-600 px-[6px] py-[1px] text-[6.5px] font-medium whitespace-nowrap text-white">
+          새 활동 1개
+        </span>
+        <Row
+          actor="김하늘"
+          action="님이 '3분기 보고서'를 공유했어요"
+          time="방금 전"
+          top={22}
+          motion="thumb-feed-new opacity-0"
+        />
+        {ROWS.map((row, index) => (
+          <Row key={row.actor} {...row} top={22 + index * 22} motion="thumb-feed-down" />
+        ))}
+        <ThumbCursor motion="thumb-feed-cursor" />
+      </div>
     </ThumbStage>
   );
 }

@@ -25,30 +25,32 @@ function Strip({ names }: { readonly names: readonly string[] }) {
 export function RecentlyViewedThumbnail() {
   return (
     <ThumbStage>
-      {SHOP.map((item, index) => (
-        <span
-          key={item.name}
-          className="absolute top-[8px] w-[48px] rounded-[5px] border border-slate-200 p-[3px] text-center text-[7px] leading-[11px] font-medium"
-          style={{ left: 10 + index * 54 }}
-        >
-          <span className={`block h-[24px] rounded-[3px] ${item.color}`} />
-          {item.name}
-        </span>
-      ))}
-      <p className="absolute top-[62px] left-[10px] text-[8px] font-semibold">최근 본 상품</p>
-      <p className="thumb-anim thumb-xrv-some absolute top-[63px] right-[10px] text-[7px] text-slate-600 underline">
-        지우기
-      </p>
-      <p className="thumb-anim thumb-xrv-none absolute top-[80px] left-[10px] text-[7.5px] text-slate-500 opacity-0">
-        아직 본 상품이 없어요
-      </p>
-      <div className="thumb-anim thumb-xrv-one opacity-0">
-        <Strip names={["머그컵"]} />
+      <div className="thumb-t-recently-viewed contents">
+        {SHOP.map((item, index) => (
+          <span
+            key={item.name}
+            className="absolute top-[8px] w-[48px] rounded-[5px] border border-slate-200 p-[3px] text-center text-[7px] leading-[11px] font-medium"
+            style={{ left: 10 + index * 54 }}
+          >
+            <span className={`block h-[24px] rounded-[3px] ${item.color}`} />
+            {item.name}
+          </span>
+        ))}
+        <p className="absolute top-[62px] left-[10px] text-[8px] font-semibold">최근 본 상품</p>
+        <p className="thumb-anim thumb-xrv-some absolute top-[63px] right-[10px] text-[7px] text-slate-600 underline">
+          지우기
+        </p>
+        <p className="thumb-anim thumb-xrv-none absolute top-[80px] left-[10px] text-[7.5px] text-slate-500 opacity-0">
+          아직 본 상품이 없어요
+        </p>
+        <div className="thumb-anim thumb-xrv-one opacity-0">
+          <Strip names={["머그컵"]} />
+        </div>
+        <div className="thumb-anim thumb-xrv-two">
+          <Strip names={["캔버스 백", "머그컵"]} />
+        </div>
+        <ThumbCursor motion="thumb-xrv-cursor" />
       </div>
-      <div className="thumb-anim thumb-xrv-two">
-        <Strip names={["캔버스 백", "머그컵"]} />
-      </div>
-      <ThumbCursor motion="thumb-xrv-cursor" />
     </ThumbStage>
   );
 }

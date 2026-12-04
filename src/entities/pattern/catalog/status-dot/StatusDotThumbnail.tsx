@@ -26,22 +26,24 @@ function Status({
 export function StatusDotThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[10px] left-[24px] h-[68px] w-[128px] rounded-md border border-slate-200 text-[6.5px]">
-        {["API", "결제", "메일 발송"].map((name, index) => (
-          <p key={name} className="absolute left-[8px]" style={{ top: 5 + index * 17 }}>
-            {name}
+      <div className="thumb-t-status-dot contents">
+        <div className="absolute top-[10px] left-[24px] h-[68px] w-[128px] rounded-md border border-slate-200 text-[6.5px]">
+          {["API", "결제", "메일 발송"].map((name, index) => (
+            <p key={name} className="absolute left-[8px]" style={{ top: 5 + index * 17 }}>
+              {name}
+            </p>
+          ))}
+          <Status label="정상" top={6} />
+          <Status label="지연" top={23} motion="thumb-anim thumb-sd-before opacity-0" />
+          <Status label="정상" top={40} motion="thumb-anim thumb-sd-before opacity-0" />
+          <Status label="정상" top={23} motion="thumb-anim thumb-sd-after" />
+          <Status label="장애" top={40} motion="thumb-anim thumb-sd-after" />
+          <p className="absolute inset-x-0 top-[54px] h-[14px] border-t border-slate-100 text-center text-[5.5px] leading-[14px] text-slate-600">
+            새로 고침
           </p>
-        ))}
-        <Status label="정상" top={6} />
-        <Status label="지연" top={23} motion="thumb-anim thumb-sd-before opacity-0" />
-        <Status label="정상" top={40} motion="thumb-anim thumb-sd-before opacity-0" />
-        <Status label="정상" top={23} motion="thumb-anim thumb-sd-after" />
-        <Status label="장애" top={40} motion="thumb-anim thumb-sd-after" />
-        <p className="absolute inset-x-0 top-[54px] h-[14px] border-t border-slate-100 text-center text-[5.5px] leading-[14px] text-slate-600">
-          새로 고침
-        </p>
+        </div>
+        <ThumbCursor motion="thumb-sd-cursor" />
       </div>
-      <ThumbCursor motion="thumb-sd-cursor" />
     </ThumbStage>
   );
 }

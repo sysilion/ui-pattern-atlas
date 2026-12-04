@@ -4,6 +4,7 @@ import {
   ConceptCompare,
   DiffMark,
   ExampleCompareTabs,
+  ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 const APPS = [
@@ -20,6 +21,7 @@ const APPS = [
 function LawOfCommonFateServiceExample() {
   const [on, setOn] = useState(false);
   const [tilt, setTilt] = useState(false);
+  const [removed, setRemoved] = useState<readonly string[]>([]);
 
   useEffect(() => {
     if (!on || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
@@ -28,64 +30,47 @@ function LawOfCommonFateServiceExample() {
   }, [on]);
 
   return (
-    <div className="grid w-full gap-2.5">
-      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-          <span className="font-semibold text-slate-800">애플 iOS</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
-        </div>
-        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
-            <button
-              type="button"
-              aria-pressed={!on}
-              onClick={() => setOn(false)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                !on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              그대로
-            </button>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => setOn(true)}
-              className={`cursor-pointer rounded-md py-1 font-medium ${
-                on ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              함께 흔들림
-            </button>
-          </div>
-          <div className="grid grid-cols-4 gap-2">
-            {APPS.map(([name, color], index) => (
-              <span
-                key={name}
-                className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 transition-transform duration-150"
-                style={
-                  on
-                    ? { transform: `rotate(${index % 2 === (tilt ? 0 : 1) ? 2 : -2}deg)` }
-                    : undefined
-                }
+    <ServiceExampleFrame
+      service="애플 iOS"
+      labels={["그대로", "함께 흔들림"]}
+      on={on}
+      onChange={(next) => {
+        setOn(next);
+        setRemoved([]);
+      }}
+      status={
+        !on
+          ? "아이콘이 멈춰 있어 지금 옮길 수 있는지 알 수 없어요"
+          : removed.length > 0
+            ? `${removed.at(-1)} 앱을 홈 화면에서 뺐어요`
+            : "모든 아이콘이 함께 흔들려 한 묶음으로 편집 중이라는 게 보여요"
+      }
+    >
+      <div className="grid grid-cols-4 gap-2">
+        {APPS.filter(([name]) => !removed.includes(name)).map(([name, color], index) => (
+          <span
+            key={name}
+            className="relative grid justify-items-center gap-0.5 text-[10px] text-slate-600 transition-transform duration-150"
+            style={
+              on ? { transform: `rotate(${index % 2 === (tilt ? 0 : 1) ? 2 : -2}deg)` } : undefined
+            }
+          >
+            {on ? (
+              <button
+                type="button"
+                aria-label={`${name} 앱 빼기`}
+                onClick={() => setRemoved((current) => [...current, name])}
+                className="absolute -top-1 left-0 grid size-3.5 cursor-pointer place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white"
               >
-                {on ? (
-                  <span className="absolute -top-1 left-0 grid size-3 place-items-center rounded-full bg-slate-500 text-[9px] leading-none text-white">
-                    −
-                  </span>
-                ) : null}
-                <span className={`size-8 rounded-lg ${color}`} />
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
+                −
+              </button>
+            ) : null}
+            <span className={`size-8 rounded-lg ${color}`} />
+            {name}
+          </span>
+        ))}
       </div>
-      <p role="status" className="text-xs text-slate-600">
-        {on
-          ? "모든 아이콘이 함께 흔들려 한 묶음으로 편집 중이라는 게 보여요"
-          : "아이콘이 멈춰 있어 지금 옮길 수 있는지 알 수 없어요"}
-      </p>
-    </div>
+    </ServiceExampleFrame>
   );
 }
 

@@ -930,7 +930,7 @@ function FilterSort() {
   );
 }
 
-export const COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>> = {
+const THUMBNAILS: Readonly<Record<string, ComponentType>> = {
   "switch-checkbox": SwitchCheckbox,
   "tabs-segmented-control": TabsSegmented,
   "modal-dialog-bottom-sheet": ModalSheet,
@@ -955,3 +955,19 @@ export const COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>> = {
   "filter-sort": FilterSort,
   ...REST_COMPARISON_THUMBNAILS,
 };
+
+/** Wraps a thumbnail in `thumb-t-<slug>`, which sets its own loop length and start offset. */
+function withTiming(slug: string, Thumbnail: ComponentType): ComponentType {
+  function TimedThumbnail() {
+    return (
+      <div className={`thumb-t-${slug} contents`}>
+        <Thumbnail />
+      </div>
+    );
+  }
+  return TimedThumbnail;
+}
+
+export const COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>> = Object.fromEntries(
+  Object.entries(THUMBNAILS).map(([slug, Thumbnail]) => [slug, withTiming(slug, Thumbnail)]),
+);

@@ -31,16 +31,18 @@ function Panels({ open }: { readonly open: number }) {
 export function ImageAccordionThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[7px] left-[12px] text-[8px] font-semibold">서울 산책 코스</p>
-      <div className="absolute top-[23px] left-[12px] h-[80px] w-[152px]">
-        <div className="thumb-anim thumb-xia-first absolute inset-0">
-          <Panels open={0} />
+      <div className="thumb-t-image-accordion contents">
+        <p className="absolute top-[7px] left-[12px] text-[8px] font-semibold">서울 산책 코스</p>
+        <div className="absolute top-[23px] left-[12px] h-[80px] w-[152px]">
+          <div className="thumb-anim thumb-xia-first absolute inset-0">
+            <Panels open={0} />
+          </div>
+          <div className="thumb-anim thumb-xia-third absolute inset-0" style={{ opacity: 0 }}>
+            <Panels open={2} />
+          </div>
         </div>
-        <div className="thumb-anim thumb-xia-third absolute inset-0" style={{ opacity: 0 }}>
-          <Panels open={2} />
-        </div>
+        <ThumbCursor motion="thumb-xia-cursor" />
       </div>
-      <ThumbCursor motion="thumb-xia-cursor" />
     </ThumbStage>
   );
 }

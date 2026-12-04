@@ -259,3 +259,58 @@ export function ExampleCompareTabs({
     </div>
   );
 }
+
+/**
+ * Frame for a reconstructed service example: the service name, a two-way switch between the
+ * weaker and the stronger version, the scene itself, and a status line that reports the result.
+ */
+export function ServiceExampleFrame({
+  service,
+  labels,
+  on,
+  onChange,
+  status,
+  children,
+}: {
+  readonly service: string;
+  readonly labels: readonly [string, string];
+  readonly on: boolean;
+  readonly onChange: (on: boolean) => void;
+  readonly status: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <div className="grid w-full gap-2.5">
+      <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span className="font-semibold text-slate-800">{service}</span>
+          <span>공식 동작을 바탕으로 재구성한 예시</span>
+        </div>
+        <div className="mt-2.5 flex min-h-36 flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
+            {labels.map((label, index) => {
+              const active = on === (index === 1);
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChange(index === 1)}
+                  className={`cursor-pointer rounded-md py-1 font-medium ${
+                    active ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          {children}
+        </div>
+      </div>
+      <p role="status" className="text-xs text-slate-600">
+        {status}
+      </p>
+    </div>
+  );
+}

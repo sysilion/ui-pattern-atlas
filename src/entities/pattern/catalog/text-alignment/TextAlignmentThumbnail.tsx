@@ -7,7 +7,7 @@ const ALIGN = { tight: "center", fit: "left", wide: "justify" } as const;
 /** Same paragraph as TextAlignmentDemo: centred, then justified. */
 export function TextAlignmentThumbnail() {
   return (
-    <SpacingThumb labels={LABELS} note={NOTE}>
+    <SpacingThumb timing="thumb-t-text-alignment" labels={LABELS} note={NOTE}>
       {(size) => (
         <p
           className="w-[98px] rounded-[6px] bg-white p-[7px] text-[7px] leading-[12px] break-keep"

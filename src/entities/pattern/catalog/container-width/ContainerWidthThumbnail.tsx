@@ -6,7 +6,7 @@ const SIZES = { tight: 58, fit: 106, wide: 160 };
 /** Same paragraph as ContainerWidthDemo: the column narrows, then fills the width. */
 export function ContainerWidthThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-container-width" note={NOTE}>
       {(size) => (
         <div className="grid size-full place-items-center bg-blue-200">
           <div className="h-full bg-white px-[4px] py-[3px]" style={{ width: SIZES[size] }}>

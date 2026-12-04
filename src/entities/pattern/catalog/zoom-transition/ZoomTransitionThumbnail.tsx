@@ -10,27 +10,29 @@ const APPS = [
 export function ZoomTransitionThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[54px] h-[104px] w-[68px] overflow-hidden rounded-[12px] bg-gradient-to-b from-indigo-200 to-slate-200">
-        <div className="absolute top-[8px] left-[6px] grid grid-cols-3 gap-x-[5px]">
-          {APPS.map(([label, tone]) => (
-            <span key={label} className="grid justify-items-center gap-[1px] text-[5px]">
-              <span className={`size-[14px] rounded-[4px] ${tone}`} />
-              {label}
-            </span>
-          ))}
+      <div className="thumb-t-zoom-transition contents">
+        <div className="absolute top-[4px] left-[54px] h-[104px] w-[68px] overflow-hidden rounded-[12px] bg-gradient-to-b from-indigo-200 to-slate-200">
+          <div className="absolute top-[8px] left-[6px] grid grid-cols-3 gap-x-[5px]">
+            {APPS.map(([label, tone]) => (
+              <span key={label} className="grid justify-items-center gap-[1px] text-[5px]">
+                <span className={`size-[14px] rounded-[4px] ${tone}`} />
+                {label}
+              </span>
+            ))}
+          </div>
+          <section
+            className="thumb-anim thumb-zt-screen absolute inset-0 bg-white p-[6px]"
+            style={{ transformOrigin: "32px 15px" }}
+          >
+            <p className="flex items-center justify-between">
+              <b className="text-[8px]">메모</b>
+              <span className="text-[6px] text-blue-700">홈으로</span>
+            </p>
+            <p className="mt-[4px] text-[6px] text-slate-700">우유, 달걀, 식빵 사기</p>
+          </section>
         </div>
-        <section
-          className="thumb-anim thumb-zt-screen absolute inset-0 bg-white p-[6px]"
-          style={{ transformOrigin: "32px 15px" }}
-        >
-          <p className="flex items-center justify-between">
-            <b className="text-[8px]">메모</b>
-            <span className="text-[6px] text-blue-700">홈으로</span>
-          </p>
-          <p className="mt-[4px] text-[6px] text-slate-700">우유, 달걀, 식빵 사기</p>
-        </section>
+        <ThumbCursor motion="thumb-zt-cursor" />
       </div>
-      <ThumbCursor motion="thumb-zt-cursor" />
     </ThumbStage>
   );
 }

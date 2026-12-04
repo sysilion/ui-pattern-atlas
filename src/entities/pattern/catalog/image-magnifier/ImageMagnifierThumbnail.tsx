@@ -28,18 +28,20 @@ function Bag() {
 export function ImageMagnifierThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[8px] left-[12px] h-[95px] w-[152px] overflow-hidden rounded-[8px]">
-        <Bag />
-        {/* The copy moves against the lens, so the enlarged spot stays under it. */}
-        <div className="thumb-anim thumb-xim-lens absolute top-[22px] left-[49px] size-[54px] overflow-hidden rounded-full border-[1.5px] border-white bg-white shadow-lg">
-          <div className="thumb-anim thumb-xim-copy absolute top-0 left-0">
-            <div className="origin-top-left scale-[2.2]">
-              <Bag />
+      <div className="thumb-t-image-magnifier contents">
+        <div className="absolute top-[8px] left-[12px] h-[95px] w-[152px] overflow-hidden rounded-[8px]">
+          <Bag />
+          {/* The copy moves against the lens, so the enlarged spot stays under it. */}
+          <div className="thumb-anim thumb-xim-lens absolute top-[22px] left-[49px] size-[54px] overflow-hidden rounded-full border-[1.5px] border-white bg-white shadow-lg">
+            <div className="thumb-anim thumb-xim-copy absolute top-0 left-0">
+              <div className="origin-top-left scale-[2.2]">
+                <Bag />
+              </div>
             </div>
           </div>
         </div>
+        <ThumbCursor motion="thumb-xim-cursor" />
       </div>
-      <ThumbCursor motion="thumb-xim-cursor" />
     </ThumbStage>
   );
 }

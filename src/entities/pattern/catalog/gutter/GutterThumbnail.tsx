@@ -7,7 +7,7 @@ const PRODUCTS = ["머그컵", "접시", "그릇"];
 /** Same three products as GutterDemo: the blue columns between them grow. */
 export function GutterThumbnail() {
   return (
-    <SpacingThumb note={NOTE}>
+    <SpacingThumb timing="thumb-t-gutter" note={NOTE}>
       {(size) => (
         <ul className="grid w-[126px] grid-cols-3 bg-blue-200" style={{ columnGap: SIZES[size] }}>
           {PRODUCTS.map((product) => (

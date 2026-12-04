@@ -34,44 +34,50 @@ const CALLOUTS = [
 export function CalloutThumbnail() {
   return (
     <ThumbStage>
-      {CHIPS.map((chip, index) => (
-        <span
-          key={chip.label}
-          className="absolute top-[6px] h-[12px] rounded-full border border-slate-300 text-center text-[6.5px] leading-[10px] font-medium text-slate-600"
-          style={{ left: chip.left, width: chip.width }}
-        >
-          {chip.label}
+      <div className="thumb-t-callout contents">
+        {CHIPS.map((chip, index) => (
           <span
-            className={`thumb-anim thumb-callout-p${index + 1} ${index === 0 ? "" : "opacity-0"} absolute -inset-px rounded-full bg-slate-900 text-white`}
+            key={chip.label}
+            className="absolute top-[6px] h-[12px] rounded-full border border-slate-300 text-center text-[6.5px] leading-[10px] font-medium text-slate-600"
+            style={{ left: chip.left, width: chip.width }}
           >
             {chip.label}
-          </span>
-        </span>
-      ))}
-
-      <div className="absolute top-[24px] left-[12px] h-[82px] w-[152px] rounded-md border border-slate-200">
-        <p className="absolute top-[6px] left-[8px] text-[7.5px] font-semibold">비밀번호 재설정</p>
-        <p className="absolute top-[18px] left-[8px] text-[6.5px] text-slate-600">
-          재설정 링크는 가입한 이메일로 보내 드려요.
-        </p>
-        {CALLOUTS.map((callout, index) => (
-          <div
-            key={callout.title}
-            className={`thumb-anim thumb-callout-c${index + 1} ${index === 0 ? "" : "opacity-0"} absolute top-[33px] left-[8px] h-[42px] w-[136px] rounded-md border ${callout.box}`}
-          >
             <span
-              className={`absolute top-[5px] left-[5px] grid size-[9px] place-items-center rounded-full text-[6px] font-bold text-white ${callout.mark}`}
+              className={`thumb-anim thumb-callout-p${index + 1} ${index === 0 ? "" : "opacity-0"} absolute -inset-px rounded-full bg-slate-900 text-white`}
             >
-              {callout.icon}
+              {chip.label}
             </span>
-            <p className="absolute top-[3px] left-[18px] text-[7px] font-semibold">
-              {callout.title}
-            </p>
-            <p className="absolute top-[14px] left-[18px] w-[112px] text-[6.5px]">{callout.text}</p>
-          </div>
+          </span>
         ))}
+
+        <div className="absolute top-[24px] left-[12px] h-[82px] w-[152px] rounded-md border border-slate-200">
+          <p className="absolute top-[6px] left-[8px] text-[7.5px] font-semibold">
+            비밀번호 재설정
+          </p>
+          <p className="absolute top-[18px] left-[8px] text-[6.5px] text-slate-600">
+            재설정 링크는 가입한 이메일로 보내 드려요.
+          </p>
+          {CALLOUTS.map((callout, index) => (
+            <div
+              key={callout.title}
+              className={`thumb-anim thumb-callout-c${index + 1} ${index === 0 ? "" : "opacity-0"} absolute top-[33px] left-[8px] h-[42px] w-[136px] rounded-md border ${callout.box}`}
+            >
+              <span
+                className={`absolute top-[5px] left-[5px] grid size-[9px] place-items-center rounded-full text-[6px] font-bold text-white ${callout.mark}`}
+              >
+                {callout.icon}
+              </span>
+              <p className="absolute top-[3px] left-[18px] text-[7px] font-semibold">
+                {callout.title}
+              </p>
+              <p className="absolute top-[14px] left-[18px] w-[112px] text-[6.5px]">
+                {callout.text}
+              </p>
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-callout-cursor" />
       </div>
-      <ThumbCursor motion="thumb-callout-cursor" />
     </ThumbStage>
   );
 }

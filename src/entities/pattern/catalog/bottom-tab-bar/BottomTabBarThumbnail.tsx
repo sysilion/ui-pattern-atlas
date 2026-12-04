@@ -52,31 +52,33 @@ function Tab({
 export function BottomTabBarThumbnail() {
   return (
     <ThumbStage>
-      {/* The phone keeps BottomTabBarDemo's proportions (w-60 × h-72). */}
-      <div className="absolute top-[3px] left-[44px] h-[106px] w-[88px] overflow-hidden rounded-[12px] border-2 border-slate-900 bg-slate-50">
-        <p className="thumb-anim thumb-bt-home absolute top-[8px] left-[8px] text-[9px] font-semibold opacity-0">
-          홈
-        </p>
-        <p className="thumb-anim thumb-bt-alerts absolute top-[8px] left-[8px] text-[9px] font-semibold">
-          알림
-        </p>
-        <div className="absolute inset-x-0 bottom-0 h-[24px] border-t border-slate-200 bg-white">
-          {TABS.map((tab, index) => (
-            <Tab key={tab.label} tab={tab} index={index} className="text-slate-500" />
-          ))}
-          <Tab
-            tab={TABS[0]}
-            index={0}
-            className="thumb-anim thumb-bt-home font-semibold text-blue-600 opacity-0"
-          />
-          <Tab
-            tab={TABS[2]}
-            index={2}
-            className="thumb-anim thumb-bt-alerts font-semibold text-blue-600"
-          />
+      <div className="thumb-t-bottom-tab-bar contents">
+        {/* The phone keeps BottomTabBarDemo's proportions (w-60 × h-72). */}
+        <div className="absolute top-[3px] left-[44px] h-[106px] w-[88px] overflow-hidden rounded-[12px] border-2 border-slate-900 bg-slate-50">
+          <p className="thumb-anim thumb-bt-home absolute top-[8px] left-[8px] text-[9px] font-semibold opacity-0">
+            홈
+          </p>
+          <p className="thumb-anim thumb-bt-alerts absolute top-[8px] left-[8px] text-[9px] font-semibold">
+            알림
+          </p>
+          <div className="absolute inset-x-0 bottom-0 h-[24px] border-t border-slate-200 bg-white">
+            {TABS.map((tab, index) => (
+              <Tab key={tab.label} tab={tab} index={index} className="text-slate-500" />
+            ))}
+            <Tab
+              tab={TABS[0]}
+              index={0}
+              className="thumb-anim thumb-bt-home font-semibold text-blue-600 opacity-0"
+            />
+            <Tab
+              tab={TABS[2]}
+              index={2}
+              className="thumb-anim thumb-bt-alerts font-semibold text-blue-600"
+            />
+          </div>
         </div>
+        <ThumbCursor motion="thumb-bt-cursor" />
       </div>
-      <ThumbCursor motion="thumb-bt-cursor" />
     </ThumbStage>
   );
 }
