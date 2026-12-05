@@ -1,4 +1,5 @@
 import { type Pattern } from "@/entities/pattern/model/pattern";
+import { withSerifFont } from "@/entities/pattern/ui/withSerifFont";
 
 export const editorialTypographyPattern: Pattern = {
   slug: "editorial-typography",
@@ -14,14 +15,16 @@ export const editorialTypographyPattern: Pattern = {
   tags: ["글자 스타일", "Editorial Typography"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/editorial-typography/guide").then((m) => m.guide),
-  loadPreview: () =>
+  loadPreview: withSerifFont(() =>
     import("@/entities/pattern/catalog/editorial-typography/EditorialTypographyDemo").then(
       (m) => m.EditorialTypographyDemo,
     ),
-  loadThumbnail: () =>
+  ),
+  loadThumbnail: withSerifFont(() =>
     import("@/entities/pattern/catalog/editorial-typography/EditorialTypographyThumbnail").then(
       (m) => m.EditorialTypographyThumbnail,
     ),
+  ),
   loadDemoSource: () =>
     import("@/entities/pattern/catalog/editorial-typography/EditorialTypographyDemo.tsx?raw"),
 };

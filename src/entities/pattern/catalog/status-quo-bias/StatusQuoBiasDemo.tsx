@@ -17,20 +17,25 @@ function GitHubPreviewExample() {
           <span>공식 동작을 바탕으로 재구성한 예시</span>
         </div>
         <div className="mt-2.5 flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-          <div className="space-y-1 rounded-lg border border-slate-200 bg-white p-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-slate-900">
-                {newUi ? "새 이슈 화면 체험 중" : "기존 이슈 화면"}
-              </span>
-              <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-                {newUi ? "언제든 복귀 가능" : "미리보기"}
-              </span>
+          <div className="overflow-hidden rounded-lg border border-slate-300 bg-white">
+            <div className="flex items-center justify-between bg-slate-900 px-2 py-1.5 text-[11px] text-white">
+              <b>atlas / web</b>
+              <span>Issues</span>
             </div>
-            <p className="text-[11px] text-slate-600">
-              {newUi
-                ? "하위 작업과 필터가 정리됐어요. 불편하면 바로 되돌릴 수 있어요."
-                : "기존 단축키와 데이터는 그대로 유지돼요."}
-            </p>
+            <div className="px-2 py-1.5 text-[11px]">
+              <b className="text-green-700">◉</b> <b>검색 개선</b>{" "}
+              <span className="text-slate-500">#42</span>
+            </div>
+            <div
+              className={
+                newUi
+                  ? "ml-4 border-l-2 border-slate-200 px-2 py-1 text-[10px]"
+                  : "border-t border-slate-200 px-2 py-1 text-[11px]"
+              }
+            >
+              <b className="text-green-700">◉</b> 키보드 탐색{" "}
+              <span className="text-slate-500">#43</span>
+            </div>
           </div>
           <button
             type="button"

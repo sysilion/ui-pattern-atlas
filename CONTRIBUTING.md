@@ -26,18 +26,19 @@ mise run dev
 Every task installs dependencies from `pnpm-lock.yaml` first. Each task wraps the
 `package.json` script of the same name, so `pnpm run <script>` works too.
 
-| Task                       | Purpose                                                                                        |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `mise run dev`             | Start the Vite dev server                                                                      |
-| `mise run storybook`       | Start Storybook for site primitives and pattern components on port 6006                        |
-| `mise run test`            | Run the test suite once (`mise run test:coverage` adds coverage thresholds)                    |
-| `mise run format`          | Rewrite files with Prettier                                                                    |
-| `mise run lint`            | Run ESLint                                                                                     |
-| `mise run typecheck`       | Run `tsc --noEmit`                                                                             |
-| `mise run build`           | Typecheck and build into `dist/`                                                               |
-| `mise run preview`         | Build, then serve the production build                                                         |
-| `mise run storybook:build` | Build the static Storybook into `storybook-static/`                                            |
-| `mise run verify`          | Everything CI checks: format, lint, typecheck, coverage, app and Storybook builds (alias `ci`) |
+| Task                       | Purpose                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `mise run dev`             | Start the Vite dev server                                                                              |
+| `mise run storybook`       | Start Storybook for site primitives and pattern components on port 6006                                |
+| `mise run test`            | Run the test suite once (`mise run test:coverage` adds coverage thresholds)                            |
+| `mise run test:layout`     | Check in Chrome that thumbnail labels stay inside their boxes (needs Google Chrome installed)          |
+| `mise run format`          | Rewrite files with Prettier                                                                            |
+| `mise run lint`            | Run ESLint                                                                                             |
+| `mise run typecheck`       | Run `tsc --noEmit`                                                                                     |
+| `mise run build`           | Typecheck and build into `dist/`                                                                       |
+| `mise run preview`         | Build, then serve the production build                                                                 |
+| `mise run storybook:build` | Build the static Storybook into `storybook-static/`                                                    |
+| `mise run verify`          | Everything CI checks: format, lint, typecheck, coverage, layout, app and Storybook builds (alias `ci`) |
 
 ## Project structure
 
@@ -118,7 +119,9 @@ pattern's Korean text is the source; English follows it.
 Several tests guard these rules, so a failing check usually points at the step that was
 missed. `catalog.test.ts` fails when a thumbnail shows Korean text the demo does not, and
 `catalogText.test.ts` when English text is missing, still Korean, or out of step with the
-Korean guide. Fix the pattern rather than loosening the check.
+Korean guide. `thumbnailLayout.browser.test.tsx` renders every thumbnail in Chrome and fails
+when text leaves its box, a resting label is cut off, or a short label wraps. Fix the pattern
+rather than loosening the check.
 
 ## Changing site text
 
@@ -137,8 +140,10 @@ a pattern's Korean summary, description or guide, update its English text as wel
    `refactor:`, etc.).
 4. Run `mise run verify` before opening the pull request, and fill in the pull request
    template.
-5. [`ci.yml`](.github/workflows/ci.yml) runs `mise run verify` on every pull request against
-   `main`. A maintainer reviews and merges it.
+5. [`ci.yml`](.github/workflows/ci.yml) runs the same checks as `mise run verify` on every
+   pull request against `main`, as parallel `lint`, `typecheck`, `test`, `layout` and `build` jobs, so the
+   pull request shows which one failed. The `ci` job passes only when all of them pass. A
+   maintainer reviews and merges it.
 
 ## Deployment
 

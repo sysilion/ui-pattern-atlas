@@ -35,18 +35,20 @@ function Rows({
 export function DataTableThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[8px] left-[14px] h-[67px] w-[148px] overflow-hidden rounded-md border border-slate-200">
-        <p className="flex h-[14px] items-center border-b border-slate-200 bg-slate-50 px-[6px] text-[5.5px] font-medium text-slate-600">
-          <span className="flex-1">
-            지점 <span className="thumb-anim thumb-dt-sorted text-slate-900">▼</span>
-          </span>
-          <span className="w-[40px] text-right">주문 수</span>
-          <span className="w-[50px] text-right">매출</span>
-        </p>
-        <Rows rows={ROWS} motion="thumb-dt-given opacity-0" />
-        <Rows rows={BY_NAME} motion="thumb-dt-sorted" />
+      <div className="thumb-t-data-table contents">
+        <div className="absolute top-[8px] left-[14px] h-[67px] w-[148px] overflow-hidden rounded-md border border-slate-200">
+          <p className="flex h-[14px] items-center border-b border-slate-200 bg-slate-50 px-[6px] text-[5.5px] font-medium text-slate-600">
+            <span className="flex-1">
+              지점 <span className="thumb-anim thumb-dt-sorted text-slate-900">▼</span>
+            </span>
+            <span className="w-[40px] text-right">주문 수</span>
+            <span className="w-[50px] text-right">매출</span>
+          </p>
+          <Rows rows={ROWS} motion="thumb-dt-given opacity-0" />
+          <Rows rows={BY_NAME} motion="thumb-dt-sorted" />
+        </div>
+        <ThumbCursor motion="thumb-dt-cursor" />
       </div>
-      <ThumbCursor motion="thumb-dt-cursor" />
     </ThumbStage>
   );
 }

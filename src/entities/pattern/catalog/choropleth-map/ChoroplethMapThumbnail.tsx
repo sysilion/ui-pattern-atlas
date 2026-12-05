@@ -44,53 +44,55 @@ const HATCH = "bg-[repeating-linear-gradient(45deg,#f1f5f9_0_2px,#cbd5e1_2px_2.6
 export function ChoroplethMapThumbnail() {
   return (
     <ThumbStage>
-      <div className="thumb-choro absolute inset-0">
-        <p className="absolute top-[2px] left-[8px] text-[6.5px] font-semibold">
-          구별 배달 주문 (11월)
-        </p>
-        {DISTRICTS.map(([name, col, row, value]) => {
-          const step = value === null ? null : stepOf(value);
-          return (
-            <span
-              key={name}
-              className={`absolute grid size-[13px] place-items-center rounded-[1.5px] text-[3.5px] leading-none ${
-                step === null
-                  ? `${HATCH} text-slate-600`
-                  : `${STEPS[step]} ${step > 2 ? "text-white" : "text-slate-800"}`
-              }`}
-              style={{ left: tileX(col), top: tileY(row) }}
-            >
-              {name}
-              {step !== 4 ? (
-                <span className="thumb-anim thumb-choro-dim absolute inset-0 rounded-[1.5px] bg-white/75 opacity-0" />
-              ) : null}
-            </span>
-          );
-        })}
-        <span
-          className="thumb-anim thumb-choro-hover absolute size-[15px] rounded-[2px] border border-slate-900"
-          style={{ left: tileX(4) - 1, top: tileY(4) - 1 }}
-        />
-        <p className="thumb-anim thumb-choro-hover absolute top-[87px] left-0 w-full text-center text-[5px] text-slate-700 tabular-nums">
-          강남구 · 58천 건 · 50천 이상 구간
-        </p>
-        {LEGEND.map((label, index) => (
+      <div className="thumb-t-choropleth-map contents">
+        <div className="thumb-choro absolute inset-0">
+          <p className="absolute top-[2px] left-[8px] text-[6.5px] font-semibold">
+            구별 배달 주문 (11월)
+          </p>
+          {DISTRICTS.map(([name, col, row, value]) => {
+            const step = value === null ? null : stepOf(value);
+            return (
+              <span
+                key={name}
+                className={`absolute grid size-[13px] place-items-center rounded-[1.5px] text-[3.5px] leading-none ${
+                  step === null
+                    ? `${HATCH} text-slate-600`
+                    : `${STEPS[step]} ${step > 2 ? "text-white" : "text-slate-800"}`
+                }`}
+                style={{ left: tileX(col), top: tileY(row) }}
+              >
+                {name}
+                {step !== 4 ? (
+                  <span className="thumb-anim thumb-choro-dim absolute inset-0 rounded-[1.5px] bg-white/75 opacity-0" />
+                ) : null}
+              </span>
+            );
+          })}
           <span
-            key={label}
-            className="absolute top-[97px] flex items-center gap-[1.5px] text-[4px] leading-[7px] text-slate-600 tabular-nums"
-            style={{ left: 12 + index * 26 }}
-          >
-            <span className={`size-[4px] rounded-[0.5px] ${STEPS[index]}`} />
-            {label}
+            className="thumb-anim thumb-choro-hover absolute size-[15px] rounded-[2px] border border-slate-900"
+            style={{ left: tileX(4) - 1, top: tileY(4) - 1 }}
+          />
+          <p className="thumb-anim thumb-choro-hover absolute top-[87px] left-0 w-full text-center text-[5px] text-slate-700 tabular-nums">
+            강남구 · 58천 건 · 50천 이상 구간
+          </p>
+          {LEGEND.map((label, index) => (
+            <span
+              key={label}
+              className="absolute top-[97px] flex items-center gap-[1.5px] text-[4px] leading-[7px] text-slate-600 tabular-nums"
+              style={{ left: 12 + index * 26 }}
+            >
+              <span className={`size-[4px] rounded-[0.5px] ${STEPS[index]}`} />
+              {label}
+            </span>
+          ))}
+          <span className="thumb-anim thumb-choro-pressed absolute top-[96px] left-[114px] h-[9px] w-[27px] rounded-[1.5px] border border-slate-900 opacity-0" />
+          <span className="absolute top-[97px] left-[144px] flex items-center gap-[1.5px] text-[4px] leading-[7px] text-slate-600">
+            <span className={`size-[4px] rounded-[0.5px] ${HATCH}`} />
+            자료 없음
           </span>
-        ))}
-        <span className="thumb-anim thumb-choro-pressed absolute top-[96px] left-[114px] h-[9px] w-[27px] rounded-[1.5px] border border-slate-900 opacity-0" />
-        <span className="absolute top-[97px] left-[144px] flex items-center gap-[1.5px] text-[4px] leading-[7px] text-slate-600">
-          <span className={`size-[4px] rounded-[0.5px] ${HATCH}`} />
-          자료 없음
-        </span>
 
-        <ThumbCursor motion="thumb-choro-cursor" />
+          <ThumbCursor motion="thumb-choro-cursor" />
+        </div>
       </div>
     </ThumbStage>
   );

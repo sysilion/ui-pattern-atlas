@@ -22,6 +22,7 @@
     },
     {
       "name": "Select",
+      "slug": "select",
       "reason": "Six or more options."
     }
   ],

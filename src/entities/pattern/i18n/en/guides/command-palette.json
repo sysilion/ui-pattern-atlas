@@ -16,7 +16,8 @@
       "reason": "A few actions on one object."
     },
     {
-      "name": "Search box",
+      "name": "Search Field",
+      "slug": "search-field",
       "reason": "Finding content rather than commands."
     }
   ],

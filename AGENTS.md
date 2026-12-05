@@ -89,8 +89,19 @@ component in `src/shared/ui/patterns/<slug>/`.
   if the copy is too long for the thumbnail, shorten it in the demo too.
 - When the demo changes (copy, flow, or state rules), update the thumbnail and its
   keyframes in `src/entities/pattern/ui/thumbnail-motion.css` in the same change.
+- In UX psychology entries (UX 법칙, 인지 편향, 습관과 동기, 가격의 심리), the right side of
+  the service toggle and of the comparison is the recommended design that takes the principle
+  into account, whether it uses the principle or guards against it; the left side is the screen
+  without it. Put explanations and cautions in the status line or the note, not inside the
+  mock service UI.
 - `src/entities/pattern/catalog/catalog.test.ts` fails when a thumbnail shows Korean
   text that is not in its demo source. Do not weaken that check to make a change pass.
+- `src/entities/pattern/catalog/thumbnailLayout.browser.test.tsx` (`mise run test:layout`)
+  renders every thumbnail in Chrome and fails when text leaves its box, a resting label is cut
+  off by an ancestor, or a short label wraps. It does not see text cut off while a keyframe moves
+  it, shapes that overlap or stick out, or cursors that miss their target. Fix the thumbnail, and
+  the demo when it has the same problem; add to `INTENDED` only for an overflow that is the point
+  of the pattern, with the reason.
 - Thumbnail coordinates are px on the unscaled 176×112 stage (`ThumbStage`); keep element
   positions and cursor targets in the keyframes in sync, and check click targets in a
   browser after changing either.
@@ -118,3 +129,6 @@ component in `src/shared/ui/patterns/<slug>/`.
 
 - When drafting or revising a commit message, read `workflows/commit.md`.
 - When drafting or revising a PR title or description, read `workflows/pr.md`.
+- Write PR titles and descriptions in English and fill in `.github/PULL_REQUEST_TEMPLATE.md`;
+  this overrides the Korean rule and output format in `workflows/pr.md`. Commit messages stay
+  in Korean as `workflows/commit.md` says.

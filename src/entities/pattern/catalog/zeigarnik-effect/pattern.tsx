@@ -10,7 +10,7 @@ export const zeigarnikEffectPattern: Pattern = {
   category: "ux-laws",
   example: {
     service: "링크드인",
-    title: "프로필 완성도 남은 한 단계 채우기",
+    title: "중간에 멈춘 프로필 항목 이어 쓰기",
   },
   summary: "끝내지 못한 일이 계속 떠오른다",
   description:

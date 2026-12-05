@@ -5,9 +5,11 @@
     "sourceLabel": "Starbucks Menu",
     "sourceUrl": "https://www.starbucks.com/menu"
   },
-  "whenToUse": ["You check how the same plan looks depending on what it's compared with."],
+  "whenToUse": [
+    "Evaluating how the same tier or size feels in a two-option versus three-option lineup."
+  ],
   "whenNotToUse": [
-    "You'd conclude the actual share of people choosing a plan from a single recommended label."
+    "Adding an artificially inflated top tier solely to steer people into the middle plan."
   ],
   "alternatives": [
     {
@@ -21,5 +23,7 @@
       "reason": "Showing billing cycle and included benefits on the same basis."
     }
   ],
-  "accessibility": ["Show the recommendation in text, and don't choose a plan on people's behalf."]
+  "accessibility": [
+    "Present each tier's price, size, and benefits in plain text on the same comparison basis."
+  ]
 }

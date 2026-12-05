@@ -41,40 +41,42 @@ function Row({
 export function TreeViewThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[6px] left-[32px] h-[86px] w-[112px] rounded-md border border-slate-200">
-        <Row top={3} level={1} label="디자인" folder open />
-        <Row top={15} level={2} label="로고.svg" folder={false} />
-        <Row
-          top={15}
-          level={2}
-          label="로고.svg"
-          folder={false}
-          className="thumb-anim thumb-tv-logo bg-blue-50 font-medium text-blue-900 opacity-0"
-        />
-        <Row top={27} level={2} label="아이콘" folder />
-        <div className="thumb-anim thumb-tv-kids">
-          <Row top={39} level={3} label="홈.svg" folder={false} />
+      <div className="thumb-t-tree-view contents">
+        <div className="absolute top-[6px] left-[32px] h-[86px] w-[112px] rounded-md border border-slate-200">
+          <Row top={3} level={1} label="디자인" folder open />
+          <Row top={15} level={2} label="로고.svg" folder={false} />
           <Row
-            top={39}
-            level={3}
-            label="홈.svg"
+            top={15}
+            level={2}
+            label="로고.svg"
             folder={false}
-            className="thumb-anim thumb-tv-home bg-blue-50 font-medium text-blue-900"
+            className="thumb-anim thumb-tv-logo bg-blue-50 font-medium text-blue-900 opacity-0"
           />
-          <Row top={51} level={3} label="검색.svg" folder={false} />
+          <Row top={27} level={2} label="아이콘" folder />
+          <div className="thumb-anim thumb-tv-kids">
+            <Row top={39} level={3} label="홈.svg" folder={false} />
+            <Row
+              top={39}
+              level={3}
+              label="홈.svg"
+              folder={false}
+              className="thumb-anim thumb-tv-home bg-blue-50 font-medium text-blue-900"
+            />
+            <Row top={51} level={3} label="검색.svg" folder={false} />
+          </div>
+          <div className="thumb-anim thumb-tv-push" style={{ transform: "translateY(24px)" }}>
+            <Row top={39} level={1} label="문서" folder />
+            <Row top={51} level={1} label="README.md" folder={false} />
+          </div>
         </div>
-        <div className="thumb-anim thumb-tv-push" style={{ transform: "translateY(24px)" }}>
-          <Row top={39} level={1} label="문서" folder />
-          <Row top={51} level={1} label="README.md" folder={false} />
-        </div>
+        <p className="thumb-anim thumb-tv-logo absolute top-[96px] left-[32px] text-[6px] text-slate-500 opacity-0">
+          열린 파일: 로고.svg
+        </p>
+        <p className="thumb-anim thumb-tv-home absolute top-[96px] left-[32px] text-[6px] text-slate-500">
+          열린 파일: 홈.svg
+        </p>
+        <ThumbCursor motion="thumb-tv-cursor" />
       </div>
-      <p className="thumb-anim thumb-tv-logo absolute top-[96px] left-[32px] text-[6px] text-slate-500 opacity-0">
-        열린 파일: 로고.svg
-      </p>
-      <p className="thumb-anim thumb-tv-home absolute top-[96px] left-[32px] text-[6px] text-slate-500">
-        열린 파일: 홈.svg
-      </p>
-      <ThumbCursor motion="thumb-tv-cursor" />
     </ThumbStage>
   );
 }

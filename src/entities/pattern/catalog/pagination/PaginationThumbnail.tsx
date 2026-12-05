@@ -18,31 +18,33 @@ function orderLabel(page: number, index: number) {
 export function PaginationThumbnail() {
   return (
     <ThumbStage>
-      {PAGE_LAYERS.map(({ page, motion }) => (
-        <ul
-          key={page}
-          className={`thumb-anim ${motion} absolute top-[8px] left-[10px] w-[156px] divide-y divide-slate-100 rounded-md border border-slate-200`}
-        >
-          {Array.from({ length: PAGE_SIZE }, (_, index) => (
-            <li key={index} className="flex h-[16px] items-center px-[7px]">
-              {orderLabel(page, index)}
-            </li>
-          ))}
-        </ul>
-      ))}
-
-      <div className="thumb-anim thumb-page-active absolute top-[82px] left-0 size-[16px] rounded bg-slate-900" />
-      <div className="absolute top-[82px] left-[8px] flex gap-[2px]">
-        {PAGE_ITEMS.map((item, index) => (
-          <div
-            key={`${item}-${index}`}
-            className="relative grid size-[16px] place-items-center text-[7px] font-semibold text-white mix-blend-difference"
+      <div className="thumb-t-pagination contents">
+        {PAGE_LAYERS.map(({ page, motion }) => (
+          <ul
+            key={page}
+            className={`thumb-anim ${motion} absolute top-[8px] left-[10px] w-[156px] divide-y divide-slate-100 rounded-md border border-slate-200`}
           >
-            {item}
-          </div>
+            {Array.from({ length: PAGE_SIZE }, (_, index) => (
+              <li key={index} className="flex h-[16px] items-center px-[7px]">
+                {orderLabel(page, index)}
+              </li>
+            ))}
+          </ul>
         ))}
+
+        <div className="thumb-anim thumb-page-active absolute top-[82px] left-0 size-[16px] rounded bg-slate-900" />
+        <div className="absolute top-[82px] left-[8px] flex gap-[2px]">
+          {PAGE_ITEMS.map((item, index) => (
+            <div
+              key={`${item}-${index}`}
+              className="relative grid size-[16px] place-items-center text-[7px] font-semibold text-white mix-blend-difference"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-page-cursor" />
       </div>
-      <ThumbCursor motion="thumb-page-cursor" />
     </ThumbStage>
   );
 }

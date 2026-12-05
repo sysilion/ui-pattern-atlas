@@ -7,7 +7,7 @@
   "whenToUse": [
     "You set the default selection for settings, amounts, or plans.",
     "You review privacy defaults.",
-    "You point people to the value most choose."
+    "You pre-select a safe, sensible starting option for most people."
   ],
   "whenNotToUse": [
     "You'd make the value that benefits only the company the default.",
@@ -15,6 +15,11 @@
     "You'd make defaults hard to change."
   ],
   "alternatives": [
+    {
+      "name": "Status Quo Bias",
+      "slug": "status-quo-bias",
+      "reason": "Addressing reluctance to switch away from a state people already use rather than a preset default."
+    },
     {
       "name": "Pre-checked Opt-in",
       "slug": "pre-checked-opt-in",

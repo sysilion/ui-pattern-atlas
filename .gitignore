@@ -5,6 +5,8 @@ storybook-static/
 *.local
 .DS_Store
 .vite/
+# Vitest browser-mode failure screenshots
+.vitest/
 *.tsbuildinfo
 
 # wrangler pages dev local state
@@ -23,3 +25,6 @@ mise.local.lock
 mise.*.local.toml
 mise.*.local.lock
 .miserc.local.toml
+
+# Wrangler local state
+.wrangler/

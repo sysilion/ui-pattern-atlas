@@ -1,36 +1,40 @@
 {
   "origin": "Described by psychologists Hal Arkes and Catherine Blumer in 1985 to explain why prior irrecoverable investments shape ongoing decisions.",
   "example": {
-    "commentary": "A daily contribution graph makes accumulated effort visible at a glance, motivating developers to keep a healthy coding habit alive—best paired with forgiving break options.",
-    "sourceLabel": "GitHub Docs",
-    "sourceUrl": "https://docs.github.com/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile"
+    "commentary": "The Continue Watching row shows how many episodes you've seen with a progress bar. People often finish a show they don't enjoy because they've already sunk the episodes in, so letting them remove it right from the same row frees them from the time already spent.",
+    "sourceLabel": "Netflix Help Center",
+    "sourceUrl": "https://help.netflix.com"
   },
   "whenToUse": [
-    "Self-chosen habits such as learning, exercise, or coding journals.",
-    "Visualizing cumulative progress over time on a calendar or activity grid.",
-    "Paired with rest-day protection or weekly goals that prevent burnout."
+    "Showing progress on courses or series while giving quitting the same weight.",
+    "Helping people change plans or subscriptions based on future use rather than past payments.",
+    "Offering export or other ways to lower the cost of leaving a long-used tool."
   ],
   "whenNotToUse": [
-    "Wiping all progress to zero after a single missed day to provoke anxiety.",
-    "Requiring paid add-ons to protect a streak.",
-    "Using past points or tier status to block account cancellation."
+    "Holding people back at cancellation by citing the money and time they've already spent.",
+    "Making progress prominent while hiding the way to stop or get a refund.",
+    "Pushing extra purchases because \"it would waste what you've invested\"."
   ],
   "alternatives": [
     {
-      "name": "Streak",
-      "slug": "streak",
-      "reason": "Showing consecutive active days as a counter or badge."
+      "name": "Loss Aversion",
+      "slug": "loss-aversion",
+      "reason": "Focusing on the weight of benefits about to be lost rather than money already spent."
     },
     {
-      "name": "Calendar Heatmap",
-      "slug": "calendar-heatmap",
-      "reason": "Visualizing daily activity density on a calendar grid."
+      "name": "Endowment Effect",
+      "slug": "endowment-effect",
+      "reason": "Valuing what you have now more highly, rather than what you put in before."
+    },
+    {
+      "name": "Zeigarnik Effect",
+      "slug": "zeigarnik-effect",
+      "reason": "Continuing because an unfinished task stays on your mind, not because of past cost."
     }
   ],
   "accessibility": [
-    "Pair color-coded activity squares with explicit text such as '13-day streak'.",
-    "Announce today's toggle result through role=\"status\".",
-    "Use clear luminance steps between shades for color-vision accessibility.",
-    "Let users pause or hide public activity tracking in settings."
+    "Don't rely on the progress bar alone; state \"5 of 8 episodes watched\" in text.",
+    "Place Continue Watching and Remove from list side by side at the same size so both are equally reachable by keyboard.",
+    "Announce the removal through role=\"status\" and offer an undo."
   ]
 }

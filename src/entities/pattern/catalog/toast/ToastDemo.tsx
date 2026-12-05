@@ -11,7 +11,6 @@ function WishlistButton() {
     setSaved(nextSaved);
     showToast(nextSaved ? "찜 목록에 저장했어요" : "찜 목록에서 뺐어요", {
       tone: nextSaved ? "success" : "neutral",
-      action: nextSaved ? { label: "되돌리기", onAction: () => setSaved(false) } : undefined,
     });
   }
 

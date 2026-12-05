@@ -18,21 +18,14 @@ const toneClasses = {
 
 export type ToastTone = keyof typeof toneClasses;
 
-export interface ToastAction {
-  readonly label: string;
-  readonly onAction: () => void;
-}
-
 export interface ToastOptions {
   readonly tone?: ToastTone;
-  readonly action?: ToastAction;
   readonly durationMs?: number;
 }
 
-interface ToastItem extends Required<Omit<ToastOptions, "action">> {
+interface ToastItem extends Required<ToastOptions> {
   readonly id: number;
   readonly message: string;
-  readonly action?: ToastAction;
 }
 
 type ShowToast = (message: string, options?: ToastOptions) => void;
@@ -65,7 +58,6 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
       message,
       tone: options.tone ?? "neutral",
       durationMs: options.durationMs ?? DEFAULT_DURATION_MS,
-      action: options.action,
     };
     // Keep the stack short so older messages do not pile up.
     setToasts((current) => [...current.slice(-2), toast]);
@@ -108,23 +100,9 @@ function ToastMessage({
     <div
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       className={`pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl px-4 py-3 text-sm shadow-lg ${toneClasses[toast.tone]}`}
     >
       <p className="flex-1">{toast.message}</p>
-      {toast.action ? (
-        <button
-          type="button"
-          onClick={() => {
-            toast.action?.onAction();
-            onDismiss(toast.id);
-          }}
-          className="shrink-0 rounded-md px-2 py-1 font-semibold underline-offset-2 hover:underline"
-        >
-          {toast.action.label}
-        </button>
-      ) : null}
     </div>
   );
 }

@@ -7,7 +7,7 @@
 ![pnpm](https://img.shields.io/badge/pnpm-11.28-F69220?logo=pnpm&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)
 
 **English** · [한국어](README.ko.md)
@@ -26,16 +26,16 @@ From basic components to complex interaction patterns, it helps developers disco
 
 - **UI Pattern Catalog**: search by name, Korean name, or what the UI looks like ("확인 창", "토글"), or browse by category. Every card loops a preview of the pattern in use.
 - **Interactive Previews**: each pattern page has a live demo you can click, type into, and use with the keyboard, followed by when to use it, when not to, alternatives, and accessibility notes.
-- **Reusable Implementations**: every pattern is one self-contained React + TypeScript + Tailwind CSS file. Copy it into your project; no UI library needed.
+- **Reusable Implementations**: every component pattern is one self-contained React + TypeScript + Tailwind CSS file. Copy it into your project; no UI library needed.
 
 ## Using a pattern
 
-Open a pattern, go to **Implementation**, and copy the component file. It needs only:
+Open a pattern, go to the **Code** tab, and copy the component file. It needs only:
 
 - React 19
 - Tailwind CSS v4 (default palette)
 
-The usage tab next to it shows the demo's source as an example.
+The `Usage` file next to it shows the demo's source as an example.
 
 ## Using it from an AI assistant (MCP)
 

@@ -14,6 +14,7 @@ import { Checkbox } from "@/shared/ui/patterns/checkbox/Checkbox";
 import { ModalDialog } from "@/shared/ui/patterns/modal-dialog/ModalDialog";
 import { Popover } from "@/shared/ui/patterns/popover/Popover";
 import { SegmentedControl } from "@/shared/ui/patterns/segmented-control/SegmentedControl";
+import { Snackbar } from "@/shared/ui/patterns/snackbar/Snackbar";
 import { Skeleton, SkeletonRegion } from "@/shared/ui/patterns/skeleton/Skeleton";
 import { Spinner } from "@/shared/ui/patterns/spinner/Spinner";
 import { Switch } from "@/shared/ui/patterns/switch/Switch";
@@ -177,40 +178,89 @@ function ModalAndSheet() {
   );
 }
 
-function ToastAction({ undo }: { readonly undo: boolean }) {
-  const toast = useToast();
-  const [archived, setArchived] = useState(false);
-  function archive() {
-    setArchived(true);
-    toast(
-      "배송 알림을 보관했어요",
-      undo ? { action: { label: "되돌리기", onAction: () => setArchived(false) } } : undefined,
-    );
-  }
+function ArchiveNotice({
+  archived,
+  onArchive,
+}: {
+  readonly archived: boolean;
+  readonly onArchive: () => void;
+}) {
   return (
     <>
       <p role="status" className="text-sm">
         {archived ? "보관함 · 배송 일정 안내" : "받은 알림 · 배송 일정 안내"}
       </p>
-      <button type="button" className={action} disabled={archived} onClick={archive}>
+      <button type="button" className={action} disabled={archived} onClick={onArchive}>
         알림 보관
       </button>
     </>
   );
 }
 
+function ArchiveWithToast() {
+  const toast = useToast();
+  const [archived, setArchived] = useState(false);
+  return (
+    <ArchiveNotice
+      archived={archived}
+      onArchive={() => {
+        setArchived(true);
+        toast("배송 알림을 보관했어요");
+      }}
+    />
+  );
+}
+
+function ArchiveWithSnackbar() {
+  const [archived, setArchived] = useState(false);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <ArchiveNotice
+        archived={archived}
+        onArchive={() => {
+          setArchived(true);
+          setOpen(true);
+        }}
+      />
+      <div className="absolute inset-x-0 bottom-4 px-4">
+        <div className="mx-auto max-w-sm">
+          <Snackbar
+            open={open}
+            message="배송 알림을 보관했어요"
+            actionLabel="되돌리기"
+            onAction={() => setArchived(false)}
+            onClose={() => setOpen(false)}
+          />
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
+ * The lower part of a panel, standing in for a screen: both bars show at its bottom edge.
+ * Room is kept for one bar, so showing it does not push the panel taller.
+ */
+const panelScreen = "relative -mx-4 -mb-4 grid gap-3 px-4 pb-18";
+
 function ToastAndSnackbar() {
   return (
-    <ToastProvider>
-      <Panels>
-        <Panel name="토스트">
-          <ToastAction undo={false} />
-        </Panel>
-        <Panel name="스낵바">
-          <ToastAction undo />
-        </Panel>
-      </Panels>
-    </ToastProvider>
+    <Panels>
+      <Panel name="토스트">
+        {/* The transform makes this box the containing block of the toast's fixed region. */}
+        <div className={`${panelScreen} transform-gpu`}>
+          <ToastProvider>
+            <ArchiveWithToast />
+          </ToastProvider>
+        </div>
+      </Panel>
+      <Panel name="스낵바">
+        <div className={panelScreen}>
+          <ArchiveWithSnackbar />
+        </div>
+      </Panel>
+    </Panels>
   );
 }
 

@@ -6,6 +6,7 @@ export const fileUploadPattern: Pattern = {
   name: "File Upload",
   nameKo: "파일 업로드",
   aliases: [
+    "드롭존",
     "드래그 앤 드롭",
     "첨부 파일",
     "dropzone",

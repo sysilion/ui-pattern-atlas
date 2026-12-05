@@ -27,30 +27,32 @@ const PATH = Array.from({ length: SIZE * SIZE }, (_, index) => {
 export function QrShareThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[28px] h-[104px] w-[120px] rounded-[12px] border border-slate-200 p-[8px] text-center text-[5px]">
-        <p className="text-[7.5px] font-bold">토요일 독서 모임</p>
-        <span
-          className="thumb-anim thumb-qr-ask absolute inset-x-[16px] top-[42px] rounded bg-slate-900 py-[3px] text-[6.5px] font-semibold text-white"
-          style={{ opacity: 0 }}
-        >
-          QR 코드로 초대하기
-        </span>
-        <div className="thumb-anim thumb-qr-open">
-          <svg
-            viewBox={`0 0 ${SIZE + 4} ${SIZE + 4}`}
-            className="mx-auto mt-[4px] size-[44px]"
-            shapeRendering="crispEdges"
+      <div className="thumb-t-qr-sharing contents">
+        <div className="absolute top-[4px] left-[28px] h-[104px] w-[120px] rounded-[12px] border border-slate-200 p-[8px] text-center text-[5px]">
+          <p className="text-[7.5px] font-bold">토요일 독서 모임</p>
+          <span
+            className="thumb-anim thumb-qr-ask absolute inset-x-[16px] top-[42px] rounded bg-slate-900 py-[3px] text-[6.5px] font-semibold text-white"
+            style={{ opacity: 0 }}
           >
-            <path d={PATH} fill="#0f172a" />
-          </svg>
-          <p className="mt-[3px] text-slate-600">카메라로 찍으면 초대 페이지가 열려요</p>
-          <p className="text-slate-500">https://atlas.example/i/7KQ2</p>
-          <span className="mt-[3px] inline-block rounded border border-slate-200 px-[4px] text-[5.5px]">
-            닫기
+            QR 코드로 초대하기
           </span>
+          <div className="thumb-anim thumb-qr-open">
+            <svg
+              viewBox={`0 0 ${SIZE + 4} ${SIZE + 4}`}
+              className="mx-auto mt-[4px] size-[44px]"
+              shapeRendering="crispEdges"
+            >
+              <path d={PATH} fill="#0f172a" />
+            </svg>
+            <p className="mt-[3px] text-slate-600">카메라로 찍으면 초대 페이지가 열려요</p>
+            <p className="text-slate-500">https://atlas.example/i/7KQ2</p>
+            <span className="mt-[3px] inline-block rounded border border-slate-200 px-[4px] text-[5.5px]">
+              닫기
+            </span>
+          </div>
         </div>
+        <ThumbCursor motion="thumb-qr-cursor" />
       </div>
-      <ThumbCursor motion="thumb-qr-cursor" />
     </ThumbStage>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from "react";
+import { useId, useState, type ComponentType, type ReactNode } from "react";
 
 import { Icon, type IconName } from "@/entities/pattern/catalog/comparisons/ComparisonIcons";
 import {
@@ -1602,6 +1602,556 @@ function OptimisticVsSkeleton() {
   );
 }
 
+function SelectVsDropdownMenu() {
+  const [shipping, setShipping] = useState("일반 배송");
+  const [ran, setRan] = useState("");
+
+  return (
+    <Panels>
+      <Panel name="셀렉트">
+        <div className="space-y-2 text-xs">
+          <label className="block space-y-1 text-slate-700">
+            <span>배송 방법</span>
+            <select
+              value={shipping}
+              onChange={(event) => setShipping(event.target.value)}
+              className={field}
+            >
+              <option>일반 배송</option>
+              <option>새벽 배송</option>
+            </select>
+          </label>
+          <Note>고른 값이 남아요</Note>
+          <Status>제출할 값: {shipping}</Status>
+        </div>
+      </Panel>
+      <Panel name="드롭다운 메뉴">
+        <div className="space-y-2 text-xs">
+          <DropdownMenu
+            label="주문 관리 메뉴"
+            trigger="주문 관리"
+            items={[
+              { id: "영수증 보기", label: "영수증 보기" },
+              { id: "주문 취소", label: "주문 취소" },
+            ]}
+            onSelect={(id) => setRan(id)}
+          />
+          <Note>바로 실행돼요</Note>
+          <Status>{ran ? `실행: ${ran}` : ""}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+const CITIES = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종"] as const;
+
+function SelectVsCombobox() {
+  const listId = useId();
+  const [city, setCity] = useState("서울");
+  const [query, setQuery] = useState("");
+  const [picked, setPicked] = useState("");
+  const [active, setActive] = useState(-1);
+  const matches = query ? CITIES.filter((name) => name.includes(query)) : [];
+
+  function pick(name: string) {
+    setPicked(name);
+    setQuery(name);
+    setActive(-1);
+  }
+
+  return (
+    <Panels>
+      <Panel name="셀렉트">
+        <div className="space-y-2 text-xs">
+          <label className="block space-y-1 text-slate-700">
+            <span>도시</span>
+            <select
+              value={city}
+              onChange={(event) => setCity(event.target.value)}
+              className={field}
+            >
+              {CITIES.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <Note>펼쳐서 목록에서 골라요</Note>
+          <Status>선택: {city}</Status>
+        </div>
+      </Panel>
+      <Panel name="콤보박스">
+        <div className="space-y-2 text-xs">
+          <label className="block space-y-1 text-slate-700">
+            <span>도시</span>
+            <input
+              role="combobox"
+              aria-expanded={matches.length > 0}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+              value={query}
+              placeholder="예: 대"
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPicked("");
+                setActive(-1);
+              }}
+              onKeyDown={(event) => {
+                if (matches.length === 0) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  const step = event.key === "ArrowDown" ? 1 : -1;
+                  setActive((index) => (index + step + matches.length) % matches.length);
+                } else if (event.key === "Enter" && matches[active] !== undefined) {
+                  event.preventDefault();
+                  pick(matches[active]);
+                }
+              }}
+              className={field}
+            />
+          </label>
+          {matches.length > 0 ? (
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label="도시"
+              className="rounded-lg border border-slate-200"
+            >
+              {matches.map((name, index) => (
+                <li
+                  key={name}
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={picked === name}
+                  onClick={() => pick(name)}
+                  className={`cursor-pointer px-3 py-1.5 hover:bg-slate-50 ${index === active ? "bg-slate-100" : ""}`}
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <Note>쳐서 목록을 좁혀요</Note>
+          <Status>{picked ? `선택: ${picked}` : ""}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function SwitchVsToggleButton() {
+  const [wifi, setWifi] = useState(false);
+  const [bold, setBold] = useState(false);
+
+  return (
+    <Panels>
+      <Panel name="스위치">
+        <div className="space-y-2 text-xs">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={wifi}
+            onClick={() => setWifi((value) => !value)}
+            className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm"
+          >
+            <span>와이파이</span>
+            <span
+              aria-hidden="true"
+              className={`flex h-5 w-9 rounded-full p-0.5 ${wifi ? "justify-end bg-blue-700" : "bg-slate-300"}`}
+            >
+              <span className="size-4 rounded-full bg-white" />
+            </span>
+          </button>
+          <Note>설정을 켜고 꺼요</Note>
+          <Status>{wifi ? "와이파이 켜짐" : "와이파이 꺼짐"}</Status>
+        </div>
+      </Panel>
+      <Panel name="토글 버튼">
+        <div className="space-y-2 text-xs">
+          <button
+            type="button"
+            aria-pressed={bold}
+            onClick={() => setBold((value) => !value)}
+            className={bold ? action : secondary}
+          >
+            굵게
+          </button>
+          <p className={`text-sm ${bold ? "font-bold" : ""}`}>성수 산책 코스</p>
+          <Note>도구를 눌러 둬요</Note>
+          <Status>{bold ? "굵게 적용" : "굵게 해제"}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function ChipVsTag() {
+  const [filters, setFilters] = useState<readonly string[]>([]);
+  const [tag, setTag] = useState("");
+  const toggle = (name: string) =>
+    setFilters((current) =>
+      current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
+    );
+
+  return (
+    <Panels>
+      <Panel name="칩">
+        <div className="space-y-2 text-xs">
+          <div className="flex gap-1.5">
+            {["무료배송", "오늘출발"].map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={filters.includes(name)}
+                onClick={() => toggle(name)}
+                className="rounded-full border border-slate-300 px-3 py-1 aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <Note>눌러서 조건을 골라요</Note>
+          <Status>{filters.length ? `적용한 조건: ${filters.join(", ")}` : "조건 없음"}</Status>
+        </div>
+      </Panel>
+      <Panel name="태그">
+        <div className="space-y-2 text-xs">
+          <p className="text-sm">린넨 셔츠 코디</p>
+          <div className="flex gap-1.5">
+            {["여름", "린넨"].map((name) => (
+              <a
+                key={name}
+                href={`#${name}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setTag(name);
+                }}
+                className="rounded bg-slate-100 px-2 py-0.5 text-slate-700"
+              >
+                #{name}
+              </a>
+            ))}
+          </div>
+          <Note>내용을 분류해 보여 줘요</Note>
+          <Status>{tag ? `'${tag}' 태그 글 모아 보기` : ""}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+const PRODUCT_TABS = [
+  ["상세", "린넨 100%, 손세탁"],
+  ["리뷰", "후기 128개 · 평점 4.6"],
+] as const;
+
+function TabsVsAccordion() {
+  const [tab, setTab] = useState(0);
+  const [open, setOpen] = useState<readonly number[]>([]);
+  const toggle = (index: number) =>
+    setOpen((current) =>
+      current.includes(index) ? current.filter((item) => item !== index) : [...current, index],
+    );
+
+  return (
+    <Panels>
+      <Panel name="탭">
+        <div className="space-y-2 text-xs">
+          <div role="tablist" aria-label="상품 정보" className="flex border-b border-slate-200">
+            {PRODUCT_TABS.map(([name], index) => (
+              <button
+                key={name}
+                type="button"
+                role="tab"
+                aria-selected={tab === index}
+                onClick={() => setTab(index)}
+                className="-mb-px border-b-2 border-transparent px-3 py-1.5 aria-selected:border-blue-700 aria-selected:font-semibold"
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p role="tabpanel" className="text-slate-700">
+            {PRODUCT_TABS[tab]?.[1]}
+          </p>
+          <Note>한 번에 한 패널만 봐요</Note>
+        </div>
+      </Panel>
+      <Panel name="아코디언">
+        <div className="space-y-1.5 text-xs">
+          {[
+            ["배송은 얼마나 걸리나요?", "2~3일 걸려요"],
+            ["교환할 수 있나요?", "7일 안에 할 수 있어요"],
+          ].map(([question, answer], index) => (
+            <div key={question} className="rounded-lg border border-slate-200">
+              <button
+                type="button"
+                aria-expanded={open.includes(index)}
+                onClick={() => toggle(index)}
+                className="flex w-full justify-between px-3 py-1.5 text-left"
+              >
+                {question}
+                <span aria-hidden="true">{open.includes(index) ? "−" : "+"}</span>
+              </button>
+              {open.includes(index) ? <p className="px-3 pb-1.5 text-slate-600">{answer}</p> : null}
+            </div>
+          ))}
+          <Note>여러 개를 펼쳐 이어 봐요</Note>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function ModalVsFullPage() {
+  const [confirming, setConfirming] = useState(false);
+  const [modalResult, setModalResult] = useState("");
+  const [onPage, setOnPage] = useState(false);
+
+  return (
+    <Panels>
+      <Panel name="모달">
+        <div className="relative space-y-2 text-xs">
+          <button type="button" className={secondary} onClick={() => setConfirming(true)}>
+            주소 삭제
+          </button>
+          {confirming ? (
+            <div
+              role="dialog"
+              aria-label="주소 삭제 확인"
+              className="space-y-2 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
+            >
+              <p className="font-semibold">이 주소를 삭제할까요?</p>
+              <div className="flex justify-end gap-1.5">
+                <button
+                  type="button"
+                  className={secondary}
+                  onClick={() => {
+                    setConfirming(false);
+                    setModalResult("취소했어요");
+                  }}
+                >
+                  취소
+                </button>
+                <button
+                  type="button"
+                  className={action}
+                  onClick={() => {
+                    setConfirming(false);
+                    setModalResult("주소를 삭제했어요");
+                  }}
+                >
+                  삭제
+                </button>
+              </div>
+            </div>
+          ) : null}
+          <Note>짧은 확인은 지금 화면 위에서</Note>
+          <Status>{modalResult}</Status>
+        </div>
+      </Panel>
+      <Panel name="전체 화면 페이지">
+        <div className="space-y-2 text-xs">
+          {onPage ? (
+            <div className="space-y-1.5">
+              <button type="button" className="text-blue-700" onClick={() => setOnPage(false)}>
+                ← 주소 목록
+              </button>
+              <p className="text-sm font-semibold">새 주소 추가</p>
+              <input aria-label="받는 분" placeholder="받는 분" className={field} />
+              <input aria-label="주소" placeholder="주소" className={field} />
+            </div>
+          ) : (
+            <button type="button" className={secondary} onClick={() => setOnPage(true)}>
+              새 주소 추가
+            </button>
+          )}
+          <Note>입력이 길면 새 화면으로</Note>
+          <Status>{onPage ? "지금 화면: 새 주소 추가" : "지금 화면: 주소 목록"}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+const MAILS = ["12월 영수증", "모임 공지"] as const;
+
+function ArchiveVsDelete() {
+  const [archived, setArchived] = useState<readonly string[]>([]);
+  const [deleted, setDeleted] = useState<readonly string[]>([]);
+
+  return (
+    <Panels>
+      <Panel name="보관">
+        <div className="space-y-2 text-xs">
+          <ul className="space-y-1">
+            {MAILS.filter((mail) => !archived.includes(mail)).map((mail) => (
+              <li
+                key={mail}
+                className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5"
+              >
+                {mail}
+                <button
+                  type="button"
+                  className="text-blue-700"
+                  onClick={() => setArchived((current) => [...current, mail])}
+                >
+                  보관
+                </button>
+              </li>
+            ))}
+          </ul>
+          <Note>보관함 {archived.length}</Note>
+          <Status>{archived.length ? "보관함으로 옮겼어요. 언제든 꺼낼 수 있어요" : ""}</Status>
+        </div>
+      </Panel>
+      <Panel name="삭제">
+        <div className="space-y-2 text-xs">
+          <ul className="space-y-1">
+            {MAILS.filter((mail) => !deleted.includes(mail)).map((mail) => (
+              <li
+                key={mail}
+                className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-1.5"
+              >
+                {mail}
+                <button
+                  type="button"
+                  className="text-rose-700"
+                  onClick={() => setDeleted((current) => [...current, mail])}
+                >
+                  삭제
+                </button>
+              </li>
+            ))}
+          </ul>
+          <Note>휴지통 {deleted.length}</Note>
+          <Status>{deleted.length ? "휴지통으로 옮겼어요. 30일 뒤 지워져요" : ""}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function SaveDraftVsPublish() {
+  const [draft, setDraft] = useState(false);
+  const [published, setPublished] = useState(false);
+
+  return (
+    <Panels>
+      <Panel name="임시 저장">
+        <div className="space-y-2 text-xs">
+          <p className="rounded-lg border border-slate-200 px-3 py-2">성수 카페 산책기</p>
+          <button type="button" className={secondary} onClick={() => setDraft(true)}>
+            임시 저장
+          </button>
+          <Note>나만 보고 계속 고쳐요</Note>
+          <Status>{draft ? "나만 볼 수 있게 저장했어요" : ""}</Status>
+        </div>
+      </Panel>
+      <Panel name="게시">
+        <div className="space-y-2 text-xs">
+          <p className="rounded-lg border border-slate-200 px-3 py-2">성수 카페 산책기</p>
+          <button type="button" className={action} onClick={() => setPublished(true)}>
+            게시
+          </button>
+          <Note>다른 사람에게 보여요</Note>
+          <Status>{published ? "모두에게 공개됐어요" : ""}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+const PHOTOS = [
+  "from-amber-200 to-rose-300",
+  "from-sky-200 to-indigo-300",
+  "from-emerald-200 to-teal-300",
+];
+
+function LightboxVsModal() {
+  const [photo, setPhoto] = useState<number | null>(null);
+  const [reporting, setReporting] = useState(false);
+  const [reported, setReported] = useState("");
+
+  return (
+    <Panels>
+      <Panel name="라이트박스">
+        <div className="space-y-2 text-xs">
+          {photo === null ? (
+            <div className="grid grid-cols-3 gap-1">
+              {PHOTOS.map((colors, index) => (
+                <button
+                  key={colors}
+                  type="button"
+                  aria-label={`사진 ${index + 1} 크게 보기`}
+                  onClick={() => setPhoto(index)}
+                  className={`h-10 rounded bg-linear-to-br ${colors}`}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-1.5 rounded-lg bg-slate-900 p-2 text-white">
+              <div className={`h-20 rounded bg-linear-to-br ${PHOTOS[photo]}`} />
+              <div className="flex items-center justify-between">
+                <span>
+                  {photo + 1} / {PHOTOS.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPhoto((photo + 1) % PHOTOS.length)}
+                  className="rounded bg-white/15 px-2 py-0.5"
+                >
+                  다음
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhoto(null)}
+                  className="rounded bg-white/15 px-2 py-0.5"
+                >
+                  닫기
+                </button>
+              </div>
+            </div>
+          )}
+          <Note>사진을 크게 보고 넘겨요</Note>
+        </div>
+      </Panel>
+      <Panel name="모달">
+        <div className="space-y-2 text-xs">
+          <button type="button" className={secondary} onClick={() => setReporting(true)}>
+            후기 신고
+          </button>
+          {reporting ? (
+            <div
+              role="dialog"
+              aria-label="후기 신고"
+              className="space-y-2 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
+            >
+              <p className="font-semibold">신고 이유를 골라 주세요</p>
+              {["광고", "욕설"].map((reason) => (
+                <button
+                  key={reason}
+                  type="button"
+                  className={secondary}
+                  onClick={() => {
+                    setReporting(false);
+                    setReported(`'${reason}'(으)로 신고했어요`);
+                  }}
+                >
+                  {reason}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <Note>답을 받아야 닫혀요</Note>
+          <Status>{reported}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
 export const REST_COMPARISON_PREVIEWS: Readonly<Record<string, ComponentType>> = {
   "kebab-meatballs": KebabMeatballs,
   "share-export": ShareExport,
@@ -1637,4 +2187,13 @@ export const REST_COMPARISON_PREVIEWS: Readonly<Record<string, ComponentType>> =
   "breadcrumb-hierarchy-back": BreadcrumbVsHierarchyBack,
   "popover-dropdown-menu": PopoverVsDropdownMenu,
   "optimistic-ui-skeleton": OptimisticVsSkeleton,
+  "select-dropdown-menu": SelectVsDropdownMenu,
+  "select-combobox": SelectVsCombobox,
+  "switch-toggle-button": SwitchVsToggleButton,
+  "chip-tag": ChipVsTag,
+  "tabs-accordion": TabsVsAccordion,
+  "modal-dialog-full-screen-page": ModalVsFullPage,
+  "archive-delete": ArchiveVsDelete,
+  "save-draft-publish": SaveDraftVsPublish,
+  "lightbox-modal-dialog": LightboxVsModal,
 };

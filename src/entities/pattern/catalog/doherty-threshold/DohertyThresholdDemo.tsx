@@ -50,7 +50,7 @@ function SlackExample() {
           <span className="font-semibold text-slate-800">슬랙</span>
           <span>공식 동작을 바탕으로 재구성한 예시</span>
         </div>
-        <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div className="mt-2.5 flex min-h-36 flex-col gap-2 justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
             <button
               type="button"
@@ -73,24 +73,29 @@ function SlackExample() {
               즉시 반영 (0.1초)
             </button>
           </div>
-          <div className="min-h-10 rounded-lg bg-white px-2.5 py-2 text-xs">
-            {state === "idle" ? (
-              <span className="text-slate-400">전송 버튼을 눌러 반응 차이를 느껴 보세요</span>
-            ) : state === "waiting" ? (
-              <span className="text-amber-700">서버 응답 기다리는 중…</span>
-            ) : (
-              <span className="font-medium text-slate-900">
-                민수: 내일 10시 회의 괜찮아요!{" "}
-                <span className="text-[10px] text-emerald-700">전송됨</span>
-              </span>
-            )}
+          <div className="overflow-hidden rounded-lg border border-purple-200 bg-white text-[11px]">
+            <div className="bg-purple-950 px-2 py-1.5 font-bold text-white"># 디자인-리뷰</div>
+            <div className="space-y-1 px-2 py-2 text-slate-800">
+              <p>
+                <b className="mr-1 text-purple-900">지안</b> 내일 10시 어때요?
+              </p>
+              {state === "waiting" && <p className="text-amber-700">서버 응답 기다리는 중…</p>}
+              {state === "sent" && (
+                <p>
+                  <b className="mr-1 text-teal-800">민수</b> 좋아요!{" "}
+                  <span className="text-[9px] text-emerald-700">전송됨</span>
+                </p>
+              )}
+            </div>
           </div>
           <button
             type="button"
             onClick={send}
-            className="w-full cursor-pointer rounded-lg bg-slate-900 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 hover:border-teal-600"
+            aria-label="메시지 보내기"
           >
-            메시지 보내기
+            <span>{state === "idle" ? "좋아요!" : "# 디자인-리뷰"}</span>
+            <b className="rounded bg-teal-700 px-2 py-0.5 text-white">보내기</b>
           </button>
         </div>
       </div>
@@ -101,7 +106,7 @@ function SlackExample() {
             ? "0.4초 안에 즉시 화면에 나타나 몰입이 이어져요"
             : state === "sent"
               ? "서버 응답이 끝난 뒤에야 메시지가 나타났어요"
-              : "같은 메시지 전송도 0.4초 안팎의 반응 속도에 따라 체감이 달라요"}
+              : "전송 버튼을 눌러 반응 차이를 느껴 보세요"}
       </p>
     </div>
   );

@@ -31,26 +31,28 @@ function marked(text: string, query: string) {
 export function SearchTermHighlightThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        {STATES.map((state, index) => (
-          <div
-            key={state.query}
-            className={`thumb-anim thumb-shl-s${index} absolute inset-[8px]`}
-            style={index === 2 ? undefined : { opacity: 0 }}
-          >
-            <p className="h-[16px] rounded-[4px] border border-slate-300 px-[4px] leading-[14px]">
-              {state.query}
-            </p>
-            <p className="mt-[3px] text-[5.5px] text-slate-500">{state.count}</p>
-            {state.items.map((item) => (
-              <p key={item} className="mt-[3px] leading-[8px]">
-                {marked(item, state.query)}
+      <div className="thumb-t-search-term-highlight contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          {STATES.map((state, index) => (
+            <div
+              key={state.query}
+              className={`thumb-anim thumb-shl-s${index} absolute inset-[8px]`}
+              style={index === 2 ? undefined : { opacity: 0 }}
+            >
+              <p className="h-[16px] rounded-[4px] border border-slate-300 px-[4px] leading-[14px]">
+                {state.query}
               </p>
-            ))}
-          </div>
-        ))}
+              <p className="mt-[3px] text-[5.5px] text-slate-500">{state.count}</p>
+              {state.items.map((item) => (
+                <p key={item} className="mt-[3px] leading-[8px]">
+                  {marked(item, state.query)}
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-shl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-shl-cursor" />
     </ThumbStage>
   );
 }

@@ -15,6 +15,8 @@ const TOP_TITLES = [
   { rank: 3, title: "궤도 여행", genre: "SF" },
 ] as const;
 
+const SIX_JAMS = ["딸기", "블루베리", "살구", "무화과", "유자", "라즈베리"] as const;
+
 export function ChoiceOverloadDemo() {
   const [mode, setMode] = useState<Mode>("example");
   const [view, setView] = useState<CatalogView>("top10");
@@ -86,70 +88,81 @@ export function ChoiceOverloadDemo() {
               </div>
               {view === "all" ? (
                 <div className="grid grid-cols-6 gap-1">
-                  {Array.from({ length: 18 }, (_, index) => (
+                  {Array.from({ length: 24 }, (_, index) => (
                     <span
                       key={index}
-                      className="h-6 rounded bg-slate-800/90 text-center text-[9px] leading-6 text-slate-400"
+                      className="h-5 rounded bg-slate-800/90 text-center text-[9px] leading-5 text-slate-400"
                     >
                       {index + 1}
                     </span>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-1.5">
-                  {TOP_TITLES.map((item) => {
-                    const selected = playingTitle === item.title;
-                    return (
-                      <button
-                        key={item.title}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setPlayingTitle(item.title)}
-                        className={`flex h-20 flex-col justify-between rounded-xl border p-2 text-left ${
-                          selected
-                            ? "border-red-500 bg-red-950/60"
-                            : "border-white/15 bg-slate-900 hover:border-white/40"
-                        }`}
-                      >
-                        <span className="text-xs font-black text-red-500">{item.rank}</span>
-                        <span>
-                          <span className="block text-[11px] font-bold leading-tight">
-                            {item.title}
+                <div className="space-y-1">
+                  <p className="text-[10px] text-slate-400">오늘의 TOP 10 중 1~3위</p>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {TOP_TITLES.map((item) => {
+                      const selected = playingTitle === item.title;
+                      return (
+                        <button
+                          key={item.title}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setPlayingTitle(item.title)}
+                          className={`flex h-17 flex-col justify-between rounded-xl border p-1.5 text-left ${
+                            selected
+                              ? "border-red-500 bg-red-950/60"
+                              : "border-white/15 bg-slate-900 hover:border-white/40"
+                          }`}
+                        >
+                          <span className="text-xs font-black text-red-500">{item.rank}</span>
+                          <span>
+                            <span className="block text-[11px] leading-tight font-bold">
+                              {item.title}
+                            </span>
+                            <span className="block text-[10px] text-slate-400">
+                              {selected ? "재생 중" : item.genre}
+                            </span>
                           </span>
-                          <span className="block text-[10px] text-slate-400">
-                            {selected ? "재생 중" : item.genre}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
           </div>
         ) : mode === "a" ? (
           <>
-            <p className="mb-2 text-sm font-bold">잼 고르기</p>
+            <p className="mb-2 text-sm font-bold">잼 고르기 (24가지)</p>
             <div className="grid grid-cols-6 gap-1">
               {Array.from({ length: 24 }, (_, index) => (
                 <span
                   key={index}
-                  className="size-8 rounded-full"
-                  style={{ background: `hsl(${index * 15} 70% 70%)` }}
-                />
+                  className="grid size-8 place-items-center rounded-full text-[9px] font-semibold text-slate-900"
+                  style={{ background: `hsl(${index * 15} 70% 78%)` }}
+                >
+                  맛{index + 1}
+                </span>
               ))}
             </div>
           </>
         ) : (
           <>
-            <p className="mb-2 text-sm font-bold">잼 고르기</p>
-            <div className="grid grid-cols-6 gap-1">
-              {Array.from({ length: 6 }, (_, index) => (
+            <p className="mb-2 text-sm font-bold">잼 고르기 (6가지)</p>
+            <div className="grid grid-cols-3 gap-1.5">
+              {SIX_JAMS.map((flavor, index) => (
                 <span
-                  key={index}
-                  className="size-8 rounded-full"
-                  style={{ background: `hsl(${index * 60} 70% 70%)` }}
-                />
+                  key={flavor}
+                  className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-800"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="size-3.5 shrink-0 rounded-full"
+                    style={{ background: `hsl(${index * 60} 70% 70%)` }}
+                  />
+                  {flavor}
+                </span>
               ))}
             </div>
             <p className="mt-2 text-xs text-slate-600">처음이라면 딸기잼을 추천해요</p>

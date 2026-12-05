@@ -2,10 +2,12 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { ExportPanelDemo } from "@/entities/pattern/catalog/export/ExportPanelDemo";
 import { CommentThreadDemo } from "@/entities/pattern/catalog/comment-thread/CommentThreadDemo";
 import { CopyLinkDemo } from "@/entities/pattern/catalog/copy-link/CopyLinkDemo";
 import { EmojiRatingDemo } from "@/entities/pattern/catalog/emoji-rating/EmojiRatingDemo";
 import { EmojiReactionDemo } from "@/entities/pattern/catalog/emoji-reaction/EmojiReactionDemo";
+import { FollowButtonDemo } from "@/entities/pattern/catalog/follow/FollowButtonDemo";
 import { InviteDialogDemo } from "@/entities/pattern/catalog/invite-dialog/InviteDialogDemo";
 import { LikeButtonDemo } from "@/entities/pattern/catalog/like-button/LikeButtonDemo";
 import { MentionInputDemo } from "@/entities/pattern/catalog/mention/MentionInputDemo";
@@ -338,5 +340,30 @@ describe("NearbyShare", () => {
     expect(screen.getByRole("status")).toHaveTextContent("수락을 기다리는 중");
     act(() => vi.advanceTimersByTime(1200));
     expect(screen.getByRole("status")).toHaveTextContent("보냈어요");
+  });
+});
+
+describe("FollowButton", () => {
+  it("says the state in its name and undoes on a second press", async () => {
+    const user = userEvent.setup();
+    render(<FollowButtonDemo />);
+    await user.click(screen.getByRole("button", { name: "동네가게 팔로우" }));
+    expect(screen.getByText("팔로워 129명")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("피드에 새 글이 모여요");
+    await user.click(screen.getByRole("button", { name: "동네가게 팔로잉" }));
+    expect(screen.getByText("팔로워 128명")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+});
+
+describe("ExportPanel", () => {
+  it("exports in the chosen format and names the file", async () => {
+    const user = userEvent.setup();
+    render(<ExportPanelDemo />);
+    expect(screen.getByRole("group", { name: "파일 형식" })).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "PDF" }));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await user.click(screen.getByRole("button", { name: "내보내기" }));
+    expect(screen.getByRole("status")).toHaveTextContent("주문내역_11월.pdf 파일을 만들었어요");
   });
 });

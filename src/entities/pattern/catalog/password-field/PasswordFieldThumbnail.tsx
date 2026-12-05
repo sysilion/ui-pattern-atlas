@@ -26,41 +26,43 @@ function Eye({ crossed }: { readonly crossed: boolean }) {
 export function PasswordFieldThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[8px] left-[24px] text-[7px] font-medium">새 비밀번호</p>
-      <span className="absolute top-[19px] left-[24px] h-[15px] w-[128px] rounded border border-slate-300" />
-      {[
-        { text: "•••", motion: "thumb-pw-v1" },
-        { text: "•••••••", motion: "thumb-pw-v2" },
-        { text: "••••••••", motion: "thumb-pw-v3" },
-        { text: "sky2026!", motion: "thumb-pw-v4" },
-      ].map((value) => (
-        <p
-          key={value.motion}
-          className={`thumb-anim ${value.motion} absolute top-[22.5px] left-[30px] text-[6.5px] tracking-wide ${value.motion === "thumb-pw-v4" ? "" : "opacity-0"}`}
-        >
-          {value.text}
-        </p>
-      ))}
-      <span className="absolute top-[22px] left-[138px] text-slate-500">
-        <Eye crossed />
-      </span>
-      <span className="thumb-anim thumb-pw-v4 absolute top-[22px] left-[138px] bg-white text-blue-700">
-        <Eye crossed={false} />
-      </span>
-
-      {RULES.map((rule, index) => (
-        <div
-          key={rule.label}
-          className="absolute left-[24px] h-[9px] w-[100px] text-[6px]"
-          style={{ top: 40 + index * 10 }}
-        >
-          <p className="absolute inset-0 text-slate-500">· {rule.label}</p>
-          <p className={`thumb-anim ${rule.motion} absolute inset-0 bg-white text-emerald-700`}>
-            ✓ {rule.label}
+      <div className="thumb-t-password-field contents">
+        <p className="absolute top-[8px] left-[24px] text-[7px] font-medium">새 비밀번호</p>
+        <span className="absolute top-[19px] left-[24px] h-[15px] w-[128px] rounded border border-slate-300" />
+        {[
+          { text: "•••", motion: "thumb-pw-v1" },
+          { text: "•••••••", motion: "thumb-pw-v2" },
+          { text: "••••••••", motion: "thumb-pw-v3" },
+          { text: "sky2026!", motion: "thumb-pw-v4" },
+        ].map((value) => (
+          <p
+            key={value.motion}
+            className={`thumb-anim ${value.motion} absolute top-[22.5px] left-[30px] text-[6.5px] tracking-wide ${value.motion === "thumb-pw-v4" ? "" : "opacity-0"}`}
+          >
+            {value.text}
           </p>
-        </div>
-      ))}
-      <ThumbCursor motion="thumb-pw-cursor" />
+        ))}
+        <span className="absolute top-[22px] left-[138px] text-slate-500">
+          <Eye crossed />
+        </span>
+        <span className="thumb-anim thumb-pw-v4 absolute top-[22px] left-[138px] bg-white text-blue-700">
+          <Eye crossed={false} />
+        </span>
+
+        {RULES.map((rule, index) => (
+          <div
+            key={rule.label}
+            className="absolute left-[24px] h-[9px] w-[100px] text-[6px]"
+            style={{ top: 40 + index * 10 }}
+          >
+            <p className="absolute inset-0 text-slate-500">· {rule.label}</p>
+            <p className={`thumb-anim ${rule.motion} absolute inset-0 bg-white text-emerald-700`}>
+              ✓ {rule.label}
+            </p>
+          </div>
+        ))}
+        <ThumbCursor motion="thumb-pw-cursor" />
+      </div>
     </ThumbStage>
   );
 }

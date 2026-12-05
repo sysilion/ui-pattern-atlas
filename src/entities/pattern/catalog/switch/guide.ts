@@ -13,7 +13,7 @@ export const guide: PatternGuide = {
     "약관 동의처럼 '동의함'을 명시적으로 표시해야 할 때",
   ],
   alternatives: [
-    { name: "Checkbox", reason: "폼 제출과 함께 반영되는 선택" },
+    { name: "체크박스", slug: "checkbox", reason: "폼 제출과 함께 반영되는 선택" },
     { name: "세그먼트 컨트롤", slug: "segmented-control", reason: "두 개 이상의 이름 있는 상태" },
   ],
   accessibility: [

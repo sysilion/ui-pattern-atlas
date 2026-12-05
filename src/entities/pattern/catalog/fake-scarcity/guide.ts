@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "아루네시 마투르(Arunesh Mathur) 등의 2019년 온라인 쇼핑 다크 패턴 연구에서 '가짜 재고 부족(Low-stock Messages)'과 '가짜 높은 수요(High-demand Messages)'로 분류돼 널리 알려졌어요.",
   whenToUse: [
     "재고, 조회 수 표시를 검토할 때",
     "희소성 표시에 쓰는 데이터 출처를 확인할 때",

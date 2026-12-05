@@ -8,12 +8,12 @@ export const guide: PatternGuide = {
     "개수가 자주 바뀔 때",
   ],
   whenNotToUse: [
-    "개수가 중요하지 않고 새로 생겼다는 것만 알리면 될 때(새 기능 점 사용)",
+    "개수가 중요하지 않고 새 소식이 있다는 것만 알리면 될 때(알림 점 사용)",
     "상태를 알릴 때(상태 점 사용)",
     "모든 메뉴에 붙여 눈에 띄지 않게 될 때",
   ],
   alternatives: [
-    { name: "새 기능 점", slug: "feature-dot", reason: "개수 없이 새로 생긴 것만 알릴 때" },
+    { name: "알림 점", slug: "notification-dot", reason: "개수 없이 새 소식만 알릴 때" },
     { name: "안 읽음 표시", slug: "unread-indicator", reason: "목록의 항목별 새 표시" },
   ],
   accessibility: [

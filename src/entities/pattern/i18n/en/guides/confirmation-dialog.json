@@ -21,8 +21,8 @@
       "reason": "A warning raised by the system, not by people."
     },
     {
-      "name": "Toast",
-      "slug": "toast",
+      "name": "Undo",
+      "slug": "undo",
       "reason": "Running first and offering undo."
     }
   ],

@@ -47,46 +47,48 @@ function Chip({ label, on }: { readonly label: string; readonly on?: string }) {
 export function SearchFiltersThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        <b className="text-[7.5px]">린넨 셔츠 검색 결과</b>
-        <p className="mt-[3px] text-[5.5px] text-slate-600">가격</p>
-        <p className="flex gap-[3px]">
-          <Chip label="3만 원 이하" on="thumb-sfl-price" />
-          <Chip label="3만~5만 원" />
-        </p>
-        <p className="mt-[2px] text-[5.5px] text-slate-600">색상</p>
-        <p className="flex gap-[3px]">
-          <Chip label="흰색" on="thumb-sfl-white" />
-          <Chip label="베이지" />
-          <Chip label="네이비" />
-        </p>
-        {STATES.map((state, index) => (
-          <div
-            key={state.count}
-            className={`thumb-anim thumb-sfl-s${index} absolute inset-x-[8px] top-[58px] border-t border-slate-100 pt-[3px]`}
-            style={index === 2 ? undefined : { opacity: 0 }}
-          >
-            <p className="flex items-center gap-[3px]">
-              <b>{state.count}</b>
-              {state.chips.map((chip) => (
-                <span key={chip} className="rounded-full bg-slate-100 px-[3px] text-[5.5px]">
-                  {chip} ×
-                </span>
-              ))}
-              {state.chips.length > 0 ? (
-                <span className="ml-auto text-[5px] text-slate-500 underline">모두 지우기</span>
-              ) : null}
-            </p>
-            {state.rows.map(([name, price]) => (
-              <p key={name} className="mt-[2px] flex justify-between text-[5.5px] text-slate-700">
-                {name}
-                <span>{price}</span>
+      <div className="thumb-t-search-filters contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          <b className="text-[7.5px]">린넨 셔츠 검색 결과</b>
+          <p className="mt-[3px] text-[5.5px] text-slate-600">가격</p>
+          <p className="flex gap-[3px]">
+            <Chip label="3만 원 이하" on="thumb-sfl-price" />
+            <Chip label="3만~5만 원" />
+          </p>
+          <p className="mt-[2px] text-[5.5px] text-slate-600">색상</p>
+          <p className="flex gap-[3px]">
+            <Chip label="흰색" on="thumb-sfl-white" />
+            <Chip label="베이지" />
+            <Chip label="네이비" />
+          </p>
+          {STATES.map((state, index) => (
+            <div
+              key={state.count}
+              className={`thumb-anim thumb-sfl-s${index} absolute inset-x-[8px] top-[58px] border-t border-slate-100 pt-[3px]`}
+              style={index === 2 ? undefined : { opacity: 0 }}
+            >
+              <p className="flex items-center gap-[3px]">
+                <b>{state.count}</b>
+                {state.chips.map((chip) => (
+                  <span key={chip} className="rounded-full bg-slate-100 px-[3px] text-[5.5px]">
+                    {chip} ×
+                  </span>
+                ))}
+                {state.chips.length > 0 ? (
+                  <span className="ml-auto text-[5px] text-slate-500 underline">모두 지우기</span>
+                ) : null}
               </p>
-            ))}
-          </div>
-        ))}
+              {state.rows.map(([name, price]) => (
+                <p key={name} className="mt-[2px] flex justify-between text-[5.5px] text-slate-700">
+                  {name}
+                  <span>{price}</span>
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-sfl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-sfl-cursor" />
     </ThumbStage>
   );
 }

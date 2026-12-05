@@ -13,24 +13,26 @@ const PARAGRAPHS = [
 export function ScrollProgressThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[40px] h-[104px] w-[96px] overflow-hidden rounded-md border border-slate-200">
-        <span className="absolute inset-x-0 top-0 z-10 h-[2px] bg-slate-100">
-          <span
-            className="thumb-anim thumb-scp-bar block h-full origin-left bg-blue-600"
-            style={{ transform: "scaleX(0.6)" }}
-          />
-        </span>
-        <div
-          className="thumb-anim thumb-scp-text space-y-[6px] px-[6px] pt-[6px] text-[5.5px] leading-[8px] text-slate-700"
-          style={{ transform: "translateY(-60px)" }}
-        >
-          <p className="text-[7px] font-semibold text-slate-900">버튼 문구 쓰는 법</p>
-          {PARAGRAPHS.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      <div className="thumb-t-scroll-progress contents">
+        <div className="absolute top-[4px] left-[40px] h-[104px] w-[96px] overflow-hidden rounded-md border border-slate-200">
+          <span className="absolute inset-x-0 top-0 z-10 h-[2px] bg-slate-100">
+            <span
+              className="thumb-anim thumb-scp-bar block h-full origin-left bg-blue-600"
+              style={{ transform: "scaleX(0.6)" }}
+            />
+          </span>
+          <div
+            className="thumb-anim thumb-scp-text space-y-[6px] px-[6px] pt-[6px] text-[5.5px] leading-[8px] text-slate-700"
+            style={{ transform: "translateY(-60px)" }}
+          >
+            <p className="text-[7px] font-semibold text-slate-900">버튼 문구 쓰는 법</p>
+            {PARAGRAPHS.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
+        <ThumbCursor motion="thumb-scp-cursor" />
       </div>
-      <ThumbCursor motion="thumb-scp-cursor" />
     </ThumbStage>
   );
 }

@@ -11,11 +11,13 @@
   ],
   "alternatives": [
     {
-      "name": "Like button",
+      "name": "Like Button",
+      "slug": "like-button",
       "reason": "Reacting with a visible button."
     },
     {
-      "name": "Reaction picker",
+      "name": "Emoji Reaction",
+      "slug": "emoji-reaction",
       "reason": "Choosing among several feelings."
     }
   ],

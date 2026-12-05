@@ -2,8 +2,16 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
+import { CharacterCounterDemo } from "@/entities/pattern/catalog/character-counter/CharacterCounterDemo";
+import { ClearableFieldDemo } from "@/entities/pattern/catalog/clear-button/ClearableFieldDemo";
+import { LabeledFieldDemo } from "@/entities/pattern/catalog/label/LabeledFieldDemo";
+import { MaxLengthFieldDemo } from "@/entities/pattern/catalog/max-length/MaxLengthFieldDemo";
+import { NumericKeypadDemo } from "@/entities/pattern/catalog/numeric-keypad/NumericKeypadDemo";
+import { PlaceholderFieldDemo } from "@/entities/pattern/catalog/placeholder/PlaceholderFieldDemo";
 import { FloatingLabelDemo } from "@/entities/pattern/catalog/floating-label/FloatingLabelDemo";
+import { HelperTextFieldDemo } from "@/entities/pattern/catalog/helper-text/HelperTextFieldDemo";
 import { InputMaskDemo } from "@/entities/pattern/catalog/input-mask/InputMaskDemo";
+import { MarkedFieldDemo } from "@/entities/pattern/catalog/required-mark/MarkedFieldDemo";
 import { MultiStepFormDemo } from "@/entities/pattern/catalog/multi-step-form/MultiStepFormDemo";
 import { NumberStepperDemo } from "@/entities/pattern/catalog/number-stepper/NumberStepperDemo";
 import { OtpInputDemo } from "@/entities/pattern/catalog/otp-input/OtpInputDemo";
@@ -200,5 +208,121 @@ describe("FloatingLabel", () => {
     });
     expect(screen.getByRole("textbox", { name: "이메일" })).toHaveAttribute("placeholder", " ");
     expect(screen.getByRole("textbox", { name: "이름" })).toBeInTheDocument();
+  });
+});
+
+describe("HelperTextField", () => {
+  it("keeps describing the field after the person types", async () => {
+    const user = userEvent.setup();
+    render(<HelperTextFieldDemo />);
+    const field = screen.getByLabelText("새 비밀번호");
+    await user.type(field, "seoul2026");
+    expect(field).toHaveAccessibleDescription("8자 이상, 숫자를 하나 이상 넣어 주세요");
+  });
+});
+
+describe("MarkedField", () => {
+  it("stops at an empty required field and lets the optional one stay empty", async () => {
+    const user = userEvent.setup();
+    render(<MarkedFieldDemo />);
+    const name = screen.getByRole("textbox", { name: "받는 분 (필수)" });
+    expect(name).toBeRequired();
+    expect(screen.getByRole("textbox", { name: "배송 메모 (선택)" })).not.toBeRequired();
+    await user.click(screen.getByRole("button", { name: "다음" }));
+    expect(name).toHaveFocus();
+    expect(name).toBeInvalid();
+    expect(name).toHaveAccessibleDescription("받는 분을 입력해 주세요");
+    await user.type(name, "김하늘");
+    await user.click(screen.getByRole("button", { name: "다음" }));
+    expect(screen.getByRole("status")).toHaveTextContent("다음 단계로 넘어갔어요");
+  });
+});
+
+describe("PlaceholderField", () => {
+  it("keeps its name once the example is gone", async () => {
+    const user = userEvent.setup();
+    render(<PlaceholderFieldDemo />);
+    const field = screen.getByPlaceholderText("예: 010-1234-5678");
+    await user.type(field, "010-1234-5678");
+    expect(field).toHaveValue("010-1234-5678");
+    expect(field).toHaveAccessibleName("휴대폰 번호");
+  });
+});
+
+describe("LabeledField", () => {
+  it("focuses the field and toggles the checkbox from their labels", async () => {
+    const user = userEvent.setup();
+    render(<LabeledFieldDemo />);
+    await user.click(screen.getByText("휴대폰 번호"));
+    expect(screen.getByRole("textbox", { name: "휴대폰 번호" })).toHaveFocus();
+    await user.click(screen.getByText("문자로 배송 알림 받기"));
+    expect(screen.getByRole("checkbox", { name: "문자로 배송 알림 받기" })).toBeChecked();
+  });
+});
+
+describe("CharacterCounter", () => {
+  it("allows text past the limit and says how much to cut", async () => {
+    const user = userEvent.setup();
+    render(<CharacterCounterDemo />);
+    const field = screen.getByRole("textbox", { name: "한 줄 후기" });
+    await user.type(field, "배송이 빠르고");
+    expect(field).toHaveAccessibleDescription("7/12");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await user.type(field, " 포장도 좋아요");
+    expect(field).toHaveValue("배송이 빠르고 포장도 좋아요");
+    expect(field).toBeInvalid();
+    expect(screen.getByRole("status")).toHaveTextContent("3자 줄여 주세요");
+  });
+
+  it("does not count an emoji as two characters", async () => {
+    const user = userEvent.setup();
+    render(<CharacterCounterDemo />);
+    const field = screen.getByRole("textbox", { name: "한 줄 후기" });
+    await user.type(field, "😀");
+    expect(field).toHaveAccessibleDescription("1/12");
+  });
+});
+
+describe("MaxLengthField", () => {
+  it("states the limit, stops there and says it is reached", async () => {
+    const user = userEvent.setup();
+    render(<MaxLengthFieldDemo />);
+    const field = screen.getByRole("textbox", { name: "닉네임" });
+    expect(field).toHaveAccessibleDescription("8자까지 쓸 수 있어요");
+    await user.type(field, "동네가게단골손님들");
+    expect(field).toHaveValue("동네가게단골손님");
+    expect(screen.getByRole("status")).toHaveTextContent("8자를 모두 썼어요");
+  });
+});
+
+describe("ClearableField", () => {
+  it("empties the field, keeps focus there and hides the button", async () => {
+    const user = userEvent.setup();
+    render(<ClearableFieldDemo />);
+    const field = screen.getByRole("textbox", { name: "상품 이름" });
+    expect(field).toHaveValue("린넨 셔츠");
+    await user.click(screen.getByRole("button", { name: "상품 이름 지우기" }));
+    expect(field).toHaveValue("");
+    expect(field).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "상품 이름 지우기" })).not.toBeInTheDocument();
+  });
+});
+
+describe("NumericKeypad", () => {
+  it("types from its buttons and from the keyboard, and deletes one digit", async () => {
+    const user = userEvent.setup();
+    render(<NumericKeypadDemo />);
+    const amount = screen.getByRole("status");
+    await user.click(screen.getByRole("button", { name: "0" }));
+    expect(amount).toHaveTextContent("0원");
+    await user.click(screen.getByRole("button", { name: "3" }));
+    await user.keyboard("000");
+    expect(amount).toHaveTextContent("3,000원");
+    await user.keyboard("{Backspace}");
+    expect(amount).toHaveTextContent("300원");
+    await user.click(screen.getByRole("button", { name: "한 자리 지우기" }));
+    expect(amount).toHaveTextContent("30원");
+    await user.keyboard("99999999");
+    expect(amount).toHaveTextContent("3,099,999원");
   });
 });

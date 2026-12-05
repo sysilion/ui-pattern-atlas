@@ -1,6 +1,7 @@
 import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
+import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 
 export type CategoryFilter = PatternCategoryId | "all" | "status";
 
@@ -58,8 +59,12 @@ function getNormalizedFields(pattern: Pattern): NormalizedPatternFields {
   if (cached) return cached;
 
   const english = englishAliasesBySlug[pattern.slug];
-  const rawAliases =
-    english && english !== pattern.aliases ? [...pattern.aliases, ...english] : pattern.aliases;
+  const extra = SEARCH_ALIASES[pattern.slug];
+  const rawAliases = [
+    ...pattern.aliases,
+    ...(english && english !== pattern.aliases ? english : []),
+    ...(extra ?? []),
+  ];
   const category = getCategory(pattern.category);
   const fields: NormalizedPatternFields = {
     names: [pattern.name, pattern.nameKo].map(normalizeSearchText),

@@ -6,15 +6,7 @@ export const defaultEffectPattern: Pattern = {
   kind: "concept",
   name: "Default Effect",
   nameKo: "기본값 효과",
-  aliases: [
-    "디폴트 효과",
-    "기본 설정 효과",
-    "애플",
-    "Apple",
-    "iOS",
-    "default effect",
-    "status quo bias",
-  ],
+  aliases: ["디폴트 효과", "기본 설정 효과", "애플", "Apple", "iOS", "default effect"],
   category: "cognitive-bias",
   example: {
     service: "애플 iOS",

@@ -2,6 +2,10 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { CloseButtonDemo } from "@/entities/pattern/catalog/close-button/CloseButtonDemo";
+import { DownloadButtonDemo } from "@/entities/pattern/catalog/download-button/DownloadButtonDemo";
+import { RefreshButtonDemo } from "@/entities/pattern/catalog/refresh-button/RefreshButtonDemo";
+import { ZoomControlsDemo } from "@/entities/pattern/catalog/zoom-controls/ZoomControlsDemo";
 import { ButtonDemo } from "@/entities/pattern/catalog/button/ButtonDemo";
 import { CopyButtonDemo } from "@/entities/pattern/catalog/copy-button/CopyButtonDemo";
 import { DisabledButtonDemo } from "@/entities/pattern/catalog/disabled-button/DisabledButtonDemo";
@@ -159,5 +163,58 @@ describe("HoldToConfirm", () => {
     fireEvent.keyDown(button, { key: " " });
     act(() => vi.advanceTimersByTime(1500));
     expect(screen.getByRole("status")).toHaveTextContent("프로젝트를 삭제했어요");
+  });
+});
+
+describe("CloseButton", () => {
+  it("puts the notice away and moves focus to what is left", async () => {
+    const user = userEvent.setup();
+    render(<CloseButtonDemo />);
+    await user.click(screen.getByRole("button", { name: "쿠폰 안내 닫기" }));
+    expect(screen.queryByText("쿠폰을 받았어요")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "안내 다시 보기" })).toHaveFocus();
+  });
+});
+
+describe("RefreshButton", () => {
+  it("keeps the content while loading, ignores a second press, then updates", () => {
+    vi.useFakeTimers();
+    render(<RefreshButtonDemo />);
+    const button = screen.getByRole("button", { name: "주문 새로고침" });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByText("새 주문 3건")).toBeInTheDocument();
+    fireEvent.click(button);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(screen.getByText("새 주문 5건")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("방금 업데이트");
+    expect(button).toHaveAttribute("aria-busy", "false");
+  });
+});
+
+describe("ZoomControls", () => {
+  it("zooms step by step and stops at both ends without losing focus", async () => {
+    const user = userEvent.setup();
+    render(<ZoomControlsDemo />);
+    const zoomIn = screen.getByRole("button", { name: "확대" });
+    expect(screen.getByRole("button", { name: "축소" })).toHaveAttribute("aria-disabled", "true");
+    await user.click(zoomIn);
+    expect(screen.getByRole("status")).toHaveTextContent("150%");
+    await user.click(zoomIn);
+    await user.click(zoomIn);
+    expect(screen.getByRole("status")).toHaveTextContent("200%");
+    expect(zoomIn).toHaveAttribute("aria-disabled", "true");
+    expect(zoomIn).toHaveFocus();
+  });
+});
+
+describe("DownloadButton", () => {
+  it("is a download link named with the format and size, and says it has started", () => {
+    render(<DownloadButtonDemo />);
+    const link = screen.getByRole("link", { name: "다운로드 TXT, 1KB 미만" });
+    expect(link).toHaveAttribute("download", "영수증_1024.txt");
+    link.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(link);
+    expect(screen.getByRole("status")).toHaveTextContent("영수증_1024.txt를 내려받기 시작했어요");
   });
 });

@@ -12,6 +12,12 @@ export const PATTERN_CATEGORIES = [
     description: "이미지와 내용을 묶어 보여 주는 화면",
   },
   {
+    id: "media",
+    label: "Media playback",
+    labelKo: "미디어 재생",
+    description: "동영상과 오디오를 재생하고 다루는 컨트롤",
+  },
+  {
     id: "layout",
     label: "Layout",
     labelKo: "화면 배치",
@@ -40,6 +46,12 @@ export const PATTERN_CATEGORIES = [
     label: "Gesture",
     labelKo: "제스처",
     description: "손가락으로 누르거나 밀고 당기는 동작",
+  },
+  {
+    id: "cursor",
+    label: "Cursor effects",
+    labelKo: "커서 반응",
+    description: "포인터를 따라 움직이거나 모습이 바뀌는 화면",
   },
   {
     id: "navigation",
@@ -114,6 +126,12 @@ export const PATTERN_CATEGORIES = [
     description: "끝냈다는 감각을 주는 화면",
   },
   {
+    id: "rewards",
+    label: "Events and rewards",
+    labelKo: "이벤트와 보상",
+    description: "출석, 뽑기, 순위처럼 참여를 이끄는 이벤트 화면",
+  },
+  {
     id: "pricing-display",
     label: "Pricing and discounts",
     labelKo: "가격과 할인 표시",
@@ -126,6 +144,12 @@ export const PATTERN_CATEGORIES = [
     description: "담고, 결제하고, 받고, 되돌리는 화면",
   },
   {
+    id: "finance",
+    label: "Money and verification",
+    labelKo: "금융과 본인인증",
+    description: "송금, 거래 내역, 본인인증처럼 돈과 신원을 다루는 화면",
+  },
+  {
     id: "booking",
     label: "Booking",
     labelKo: "예약",
@@ -136,6 +160,12 @@ export const PATTERN_CATEGORIES = [
     label: "Reaction and share",
     labelKo: "반응과 공유",
     description: "평가하고 퍼뜨리고 함께 쓰는 화면",
+  },
+  {
+    id: "messaging",
+    label: "Messaging",
+    labelKo: "메신저",
+    description: "말풍선, 읽음 표시, 답장처럼 대화를 주고받는 화면",
   },
   {
     id: "search-discovery",
@@ -208,6 +238,18 @@ export const PATTERN_CATEGORIES = [
     label: "Dark patterns",
     labelKo: "다크 패턴",
     description: "사람을 속여 원하지 않는 선택을 하게 만드는 화면",
+  },
+  {
+    id: "foundations",
+    label: "Design foundations",
+    labelKo: "디자인 기초",
+    description: "같은 화면에서 크기, 색, 모양을 하나만 달리한 비교",
+  },
+  {
+    id: "spacing",
+    label: "Spacing",
+    labelKo: "여백과 간격",
+    description: "같은 화면을 간격만 달리한 비교",
   },
   {
     id: "design-style",

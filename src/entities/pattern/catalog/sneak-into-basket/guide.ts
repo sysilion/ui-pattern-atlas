@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "해리 브리그널(Harry Brignull)이 2010년 다크 패턴 유형으로 정리한 개념이에요. 유럽연합 소비자권리지침(2011)은 구매자가 명시적으로 동의하지 않은 추가 상품의 자동 결제를 금지하고 있어요.",
   whenToUse: [
     "장바구니, 결제 화면의 추가 상품을 검토할 때",
     "부가 상품을 권할 때의 기준을 정할 때",

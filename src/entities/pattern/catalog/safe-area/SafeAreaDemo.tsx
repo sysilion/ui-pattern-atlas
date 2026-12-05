@@ -31,12 +31,14 @@ export function SafeAreaDemo() {
           </SafeArea>
           <SafeArea
             edges={applied ? ["bottom"] : []}
-            className="flex gap-2 bg-white px-2 pt-2 shadow-sm"
+            className="flex gap-1.5 bg-white px-2 pt-2 shadow-sm"
           >
-            <span className="flex-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-400">
+            <span className="min-w-0 flex-1 truncate rounded-full bg-slate-100 px-2.5 py-1.5 text-xs text-slate-400">
               메시지 입력
             </span>
-            <span className="rounded-full bg-blue-600 px-3 py-1.5 text-xs text-white">보내기</span>
+            <span className="rounded-full bg-blue-600 px-2.5 py-1.5 text-xs whitespace-nowrap text-white">
+              보내기
+            </span>
           </SafeArea>
         </div>
       </div>

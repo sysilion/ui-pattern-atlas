@@ -7,6 +7,7 @@ import {
   normalizeSearchText,
   searchPatterns,
 } from "@/features/search-patterns/model/searchPatterns";
+import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 
 function slugsFor(
   text: string,
@@ -36,7 +37,7 @@ describe("searchPatterns", () => {
 
   it("matches aliases people actually type", () => {
     expect(slugsFor("확인 창")).toContain("modal-dialog");
-    expect(slugsFor("스낵바")).toContain("toast");
+    expect(slugsFor("스낵바")[0]).toBe("snackbar");
     expect(slugsFor("토글").slice(0, 2)).toEqual(
       expect.arrayContaining(["switch", "toggle-button"]),
     );
@@ -117,5 +118,48 @@ describe("searchPatterns", () => {
     expect(slugsFor("안 쓰는 옵션 숨기기")).toEqual(
       expect.arrayContaining(["progressive-disclosure", "disabled-button"]),
     );
+  });
+
+  it("keeps SEARCH_ALIASES aligned with real pattern slugs and non-empty terms", () => {
+    const validSlugs = new Set(PATTERNS.map((pattern) => pattern.slug));
+    for (const [slug, aliases] of Object.entries(SEARCH_ALIASES)) {
+      expect(validSlugs.has(slug), `unknown slug in SEARCH_ALIASES: ${slug}`).toBe(true);
+      expect(aliases.length, slug).toBeGreaterThan(0);
+      for (const alias of aliases) {
+        expect(alias.trim(), slug).not.toBe("");
+      }
+    }
+  });
+
+  it.each([
+    ["드롭존", "file-upload"],
+    ["드랍존", "file-upload"],
+    ["드랍다운", "dropdown-menu"],
+    ["카루셀", "carousel"],
+    ["케러셀", "carousel"],
+    ["스켈레턴", "skeleton"],
+    ["스넥바", "snackbar"],
+    ["바텀쉬트", "bottom-sheet"],
+    ["알럿", "alert-dialog"],
+    ["컨펌창", "confirmation-dialog"],
+    ["드로워", "drawer"],
+    ["브레드크럼브", "breadcrumb"],
+    ["인피니트스크롤", "infinite-scroll"],
+    ["오토컴플릿", "combobox"],
+    ["팹", "fab"],
+    ["다크모드", "theme-switcher"],
+    ["글라스모피즘", "glassmorphism"],
+    ["스큐모피즘", "skeuomorphism"],
+    ["매이슨리", "masonry-grid"],
+    ["엔빵", "split-bill"],
+    ["셰브론", "chevron"],
+  ])("finds %s via Korean loanword and practical aliases", async (query, expectedSlug) => {
+    expect(slugsFor(query)).toContain(expectedSlug);
+    await loadCatalogText("en");
+    expect(
+      searchPatterns(localizedPatterns("en"), { text: query, category: "all" }).map(
+        (pattern) => pattern.slug,
+      ),
+    ).toContain(expectedSlug);
   });
 });

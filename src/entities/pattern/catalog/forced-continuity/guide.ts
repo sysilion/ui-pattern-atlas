@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "해리 브리그널(Harry Brignull)이 2010년 다크 패턴 유형으로 정리한 개념이에요. 무료 체험이 끝날 때 사전 알림 없이 유료 결제로 넘어가고 해지까지 막는 관행을 가리켜요.",
   whenToUse: [
     "무료 체험, 자동 갱신 구독을 설계할 때",
     "결제 전 알림 시점을 정할 때",

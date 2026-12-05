@@ -49,7 +49,7 @@
   },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
-    "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task, and can carry a short action such as undo (a snackbar)."
+    "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task."
   },
   "alert-banner": {
     "summary": "A message at the top of the page that stays until dismissed.",
@@ -64,7 +64,7 @@
     "description": "An error summary gathers everything to fix above a form that failed to submit. People see how many things went wrong, and each item jumps to its field."
   },
   "undo": {
-    "summary": "A snackbar that reverses an action such as delete.",
+    "summary": "A notice that reverses an action such as delete.",
     "description": "Undo applies an easy-to-regret action such as delete on screen first and gives a short window to take it back; only then is it final. It interrupts the flow less than asking for confirmation every time."
   },
   "callout": {
@@ -470,6 +470,10 @@
   "presence": {
     "summary": "Showing online and away.",
     "description": "Presence puts a small dot on the corner of an avatar to show whether the person is online or away. People can change their own status."
+  },
+  "notification-dot": {
+    "summary": "A dot saying there is something new.",
+    "description": "A notification dot puts a small dot on an icon to say that something new arrived. It shows no count, and it disappears once the notifications are opened."
   },
   "feature-dot": {
     "summary": "A dot on a newly added menu item.",
@@ -1477,7 +1481,7 @@
   },
   "confirmshaming": {
     "summary": "Putting guilt on the decline button.",
-    "description": "Confirmshaming writes the decline option as a jab, such as \"No thanks, I'd rather pay full price\", so people feel ashamed for saying no. The right way is to write both choices in the same tone and weight."
+    "description": "Confirmshaming writes the decline option as a jab, such as \"No thanks, I'd rather pay full price\", so people feel ashamed for saying no. The right way is to write both choices in the same neutral tone."
   },
   "pre-checked-opt-in": {
     "summary": "Turning on marketing consent by default.",
@@ -1489,7 +1493,7 @@
   },
   "hidden-costs": {
     "summary": "Charges that appear at the last step.",
-    "description": "Hidden costs show only a low price on the product page and add fees and shipping at the last step of checkout, so people pay a different amount than they first saw. The right way is to include every unavoidable cost in the first price shown."
+    "description": "Hidden costs show only a low price on the first screen and add mandatory fees such as booking fees or shipping at the last step of checkout, so people pay a different amount than they first saw. The right way is to include every unavoidable cost in the first price shown."
   },
   "fake-urgency": {
     "summary": "A fake deadline that resets after it ends.",
@@ -1560,7 +1564,7 @@
     "description": "The Zeigarnik effect says unfinished tasks stay in memory longer than finished ones and make people want to wrap them up. Showing progress and what's left helps people complete settings or a profile.",
     "example": {
       "service": "LinkedIn",
-      "title": "Finishing the last profile step"
+      "title": "Resuming an interrupted profile section"
     }
   },
   "choice-overload": {
@@ -1605,10 +1609,10 @@
   },
   "halo-effect": {
     "summary": "One standout positive trait colors judgment of the whole product.",
-    "description": "The halo effect describes how a strong single impression—such as a high rating or polished look—leads people to assume other attributes are equally strong. Show practical constraints alongside headline scores for balanced decisions.",
+    "description": "The halo effect describes how a strong single impression—such as an award badge or prestigious brand—leads people to assume unrelated attributes like fees, privacy, or reliability are equally strong. Show objective terms alongside headline accolades.",
     "example": {
-      "service": "Coupang",
-      "title": "Showing delivery time and return terms beside star ratings"
+      "service": "Apple App Store",
+      "title": "Showing subscription fees and privacy labels beside an Editors' Choice badge"
     }
   },
   "status-quo-bias": {
@@ -1624,7 +1628,7 @@
     "description": "The bandwagon effect pulls users toward whichever choice looks most popular. Pair popularity badges with clear fit criteria so people pick what actually matches their needs.",
     "example": {
       "service": "Musinsa",
-      "title": "Filtering real-time rankings by age and body-fit criteria"
+      "title": "Pairing a '#1 trending' badge with the body type it fits"
     }
   },
   "framing-effect": {
@@ -1632,12 +1636,12 @@
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
     "example": {
       "service": "Notion",
-      "title": "Annual billing 20% savings toggle"
+      "title": "Framing the same $120/year plan as '$10/mo'"
     }
   },
   "compromise-effect": {
     "summary": "The middle option feels reasonable depending on the lineup.",
-    "description": "When the top and bottom of price and benefits change, the same plan can look like the middle option. Adding a higher plan or turning on the recommended mark lets you see separately what the lineup implies and what the label stresses.",
+    "description": "When the top and bottom of a lineup shift, the exact same option can become the safe middle choice between two extremes. Adding a higher tier or larger size reveals how extremeness aversion changes perception.",
     "example": {
       "service": "Starbucks",
       "title": "Tall, Grande, and Venti three-size menu"
@@ -1829,10 +1833,10 @@
   },
   "parkinsons-law": {
     "summary": "A task expands to fill the time and scope left open for it.",
-    "description": "Open-ended forms invite procrastination and drop-off. Realistic time estimates, clear step counts, and smart defaults help users finish much faster.",
+    "description": "When time or scope is left wide open, even small tasks stretch to fill the whole slot. Setting realistic timeboxes and tight task bounds keeps people focused on what matters.",
     "example": {
-      "service": "Karrot",
-      "title": "Pre-filling location defaults for a 1-minute listing flow"
+      "service": "Google Calendar",
+      "title": "Cutting the default event length from 60 to 30 minutes"
     }
   },
   "progressive-disclosure": {
@@ -1869,18 +1873,18 @@
   },
   "endowment-effect": {
     "summary": "People value things more once they feel like theirs.",
-    "description": "Once personal files, notes, or preferences live inside a workspace, users value it more strongly than an empty trial—provided data export remains open.",
+    "description": "Once a feature or benefit feels like yours, people value it much more than before they had it. When you offer a free trial, state the billing date and keep cancellation and data export open at all times.",
     "example": {
-      "service": "Dropbox",
-      "title": "Growing attachment as personal files fill free storage"
+      "service": "YouTube Premium",
+      "title": "Attachment to a benefit that became \"your Premium\" during a free trial"
     }
   },
   "sunk-cost-effect": {
-    "summary": "Visible past effort encourages continuing a habit.",
-    "description": "Seeing accumulated days or activity squares makes people want to keep their streak going. Combine streaks with forgiving break options to avoid anxiety.",
+    "summary": "Irrecoverable past time and effort make people reluctant to stop or switch.",
+    "description": "When money, time, or effort is already spent and can't be recovered, people keep going even when there is little left to gain. When you show progress or past payments, give stopping the same weight.",
     "example": {
-      "service": "GitHub",
-      "title": "Continuing a daily contribution graph streak"
+      "service": "Netflix",
+      "title": "Removing a show you rated \"Not for me\" from Continue Watching"
     }
   },
   "repeatable-fields": {
@@ -2006,5 +2010,565 @@
   "waitlist": {
     "summary": "Joining the waitlist for a sold-out session, with the place in line and payment deadline.",
     "description": "A waitlist lets people ask for a seat alert on a sold-out session. A session that still has seats is offered first; joining shows the current place in line and how long there is to pay after an alert, and leaving takes one press."
+  },
+  "split-flap": {
+    "summary": "Text that flips cell by cell like a departure board.",
+    "description": "A split flap changes text the way airport and station departure boards do: each cell flips through several characters and stops. Cells stop from left to right, so the new text arrives in reading order."
+  },
+  "shiny-text": {
+    "summary": "A band of light passing over the letters.",
+    "description": "Shiny text sends a slanted band of light across the letters so they seem to glint. The band is a gradient clipped to the letters, so the text can still be selected and copied."
+  },
+  "ken-burns": {
+    "summary": "A still photo that slowly zooms and drifts.",
+    "description": "The Ken Burns effect slowly zooms and pans a still photo so it feels like film. Only the photo moves; the caption stays put so it is easy to read."
+  },
+  "image-magnifier": {
+    "summary": "A round lens that enlarges the spot under the pointer.",
+    "description": "An image magnifier enlarges only the part under the pointer in a round lens. People can check details such as a label or texture while the whole picture stays in view."
+  },
+  "image-accordion": {
+    "summary": "A row of photos where the one you point at widens.",
+    "description": "An image accordion lines up narrow photos and widens the one people point at or press. Everything stays visible in a small space while one item opens up."
+  },
+  "halftone": {
+    "summary": "A photo drawn with dots of different sizes.",
+    "description": "Halftone turns light and dark into dot size so a photo looks printed: dots are large in dark areas and small in light ones. It uses CSS only, so the original photo and its alt text stay."
+  },
+  "magnetic-button": {
+    "summary": "A button that leans toward a nearby pointer.",
+    "description": "A magnetic button leans a little toward a nearby pointer and returns when it leaves. It draws attention to the target while being pressed like any other button."
+  },
+  "image-trail": {
+    "summary": "Photos left behind along the pointer's path.",
+    "description": "An image trail shows photos one by one along the path of the pointer and fades them out. It is decoration that hints at a large body of work; choosing a photo needs its own control."
+  },
+  "hover-reveal": {
+    "summary": "Pointing at a name shows its photo beside the pointer.",
+    "description": "A hover reveal keeps a plain list of names and shows the photo of the one people point at beside the pointer. The list stays short and people get a preview before choosing."
+  },
+  "blend-cursor": {
+    "summary": "A circle that follows the pointer and inverts colours.",
+    "description": "A blend mode cursor is a circle that follows the pointer and inverts what is under it. It uses mix-blend-mode: difference, so black letters turn white and a white background turns black."
+  },
+  "spotlight": {
+    "summary": "A light that follows the pointer over a dark panel.",
+    "description": "A spotlight brightens the words on a dark panel as it follows the pointer. The text can be read without it; the light only adds brightness."
+  },
+  "tilt-card": {
+    "summary": "A card that leans toward the pointer.",
+    "description": "A tilt card leans in three dimensions toward the pointer while a soft glare moves over it. It feels like a card in the hand, which suits memberships and collectibles."
+  },
+  "cursor-label": {
+    "summary": "A word beside the pointer saying what a press does.",
+    "description": "A cursor label puts a short word such as Play beside the pointer to say what a press will do. Photos and videos need no button drawn on top."
+  },
+  "ripple": {
+    "summary": "A wave that spreads from the point of the press.",
+    "description": "A ripple spreads a faint circle from the point that was pressed to show the press landed. It starts at the pointer or finger, or in the middle for a keyboard press."
+  },
+  "cursor-trail": {
+    "summary": "A tail of dots that follows the pointer.",
+    "description": "A cursor trail draws a tail of dots behind the pointer. Each dot eases toward the one ahead, so the tail bends smoothly and gathers when the pointer stops."
+  },
+  "padding": {
+    "summary": "The space between a box's edge and its content.",
+    "description": "Padding is the space between the edge of a box and what is inside it. Too little makes text stick to the edge; too much makes the box look large for its content."
+  },
+  "margin": {
+    "summary": "The space outside a box, between it and others.",
+    "description": "Margin is the space outside a box that keeps it away from others. Close boxes read as one group; distant ones read as separate."
+  },
+  "gutter": {
+    "summary": "The gap between columns in a grid.",
+    "description": "A gutter is the empty gap between columns in a grid. Too narrow and items merge; too wide and the row is hard to read across."
+  },
+  "line-height": {
+    "summary": "The distance between lines of text.",
+    "description": "Line height is the height of a line compared with the letter size. Korean body text reads well at around 1.6 times the size; large headings use less."
+  },
+  "letter-spacing": {
+    "summary": "The space between letters.",
+    "description": "Letter spacing is the space between letters. Tightening a large Korean heading slightly makes it look solid; too tight and letters collide, too wide and words fall apart."
+  },
+  "section-spacing": {
+    "summary": "The gap between large groups of content.",
+    "description": "Section spacing is the larger gap that separates one group of heading and content from the next. It must be clearly larger than the gaps inside a group to show where each ends."
+  },
+  "container-width": {
+    "summary": "The widest space that content may take.",
+    "description": "Container width is the widest space content may take. On wide screens, long lines make the next one hard to find; narrow ones break so often that reading stops and starts."
+  },
+  "type-scale": {
+    "summary": "The ratio that sets text sizes.",
+    "description": "A type scale sets the heading, subheading and body sizes by one ratio. Too small a step hides which line is the heading; too large a step lets the heading crowd out the body."
+  },
+  "font-weight": {
+    "summary": "Marking important text by its thickness.",
+    "description": "Font weight uses the thickness of letters to mark what matters. With nothing bold, the eye has nowhere to rest; with everything bold, nothing stands out."
+  },
+  "text-alignment": {
+    "summary": "How lines of text line up at their edges.",
+    "description": "Text alignment decides how lines of text line up. Left alignment makes the next line easy to find, centring suits short text, and justifying opens gaps between words in narrow boxes."
+  },
+  "line-break": {
+    "summary": "Where long text moves to the next line.",
+    "description": "Line breaking decides where long text moves to the next line. Korean broken between letters splits words in two, so break at words, and even out line lengths in headings for a neater look."
+  },
+  "color-contrast": {
+    "summary": "The brightness gap between text and background.",
+    "description": "Color contrast is the brightness difference between text and its background. Too little is hard to read in sunlight or with weak eyesight. Keep body text at 4.5:1 or more, less important text included."
+  },
+  "border-radius": {
+    "summary": "How far the corners of a box are cut.",
+    "description": "Border radius is how far the corners of a box are cut. Square looks firm and round looks soft. A box inside a box needs the outer value minus the padding for the corners to look parallel."
+  },
+  "elevation": {
+    "summary": "Showing height above the page with shadow.",
+    "description": "Elevation shows how high a box floats above the page with a shadow. Without one a menu blends into what is behind; too dark and only the shadow is seen. Higher layers get wider, softer shadows."
+  },
+  "aspect-ratio": {
+    "summary": "The width-to-height ratio of photos and video.",
+    "description": "Aspect ratio is the width-to-height ratio of a photo or video. The same photo loses different parts at each ratio. Reserving the space by ratio stops the page from jumping when a photo loads late."
+  },
+  "dim": {
+    "summary": "A dark layer behind a dialog.",
+    "description": "A dim covers the screen behind a dialog with a see-through black layer. The change in brightness says only the dialog can be answered now, and pressing the layer closes it."
+  },
+  "blur": {
+    "summary": "The screen behind a dialog, out of focus.",
+    "description": "A blur puts the screen behind a dialog out of focus. It stays light, so colors and layout still say where you were, while the unreadable text keeps attention on the dialog."
+  },
+  "follow": {
+    "summary": "Getting an account's new posts in the feed.",
+    "description": "A follow button keeps new posts from a person or shop coming to your feed. Pressing it changes the text to \"Following\" to show the current state, and pressing again undoes it."
+  },
+  "recently-viewed": {
+    "summary": "Opened items, collected automatically.",
+    "description": "Recently viewed collects the products or posts people opened so they can go back. The last one comes first, seeing one again moves it to the front, and the history can be cleared."
+  },
+  "helper-text": {
+    "summary": "A note that stays under the field.",
+    "description": "Helper text keeps the rule or reason for a field in view below it. Unlike a placeholder, it does not vanish when people type, so the rule can be checked again while writing."
+  },
+  "required-mark": {
+    "summary": "Telling must-fill fields from skippable ones.",
+    "description": "Required and optional marks put \"(required)\" or \"(optional)\" beside a field name to say which must be filled. A required field left empty gets focus and says what to fix."
+  },
+  "placeholder": {
+    "summary": "A short example inside an empty field.",
+    "description": "A placeholder shows in faint text how to fill an empty field. It goes away once something is typed, so the name of the field stays above it as a label."
+  },
+  "label": {
+    "summary": "The name that says what a field is for.",
+    "description": "A label is a name that always shows above a field or beside a checkbox. Pressing it selects the field, and it stays after a value is typed."
+  },
+  "character-counter": {
+    "summary": "The current length beside the limit.",
+    "description": "A character counter shows how much is typed and the limit below a field. Going over does not block typing; it says how many characters to cut, so people can trim at the end."
+  },
+  "max-length": {
+    "summary": "Input that stops at the limit.",
+    "description": "A max length stops input once a set number of characters is typed. The limit is written beforehand and reaching it is announced, so people know why nothing more goes in."
+  },
+  "clear-button": {
+    "summary": "Emptying a field in one press.",
+    "description": "A clear button is an X at the end of a filled field that empties it in one press. Focus stays in the field, so people can type again right away."
+  },
+  "numeric-keypad": {
+    "summary": "Big number buttons on the screen.",
+    "description": "A numeric keypad puts big buttons from 0 to 9 on the screen. The device keyboard never covers it, so the value and the next button stay in the same place."
+  },
+  "popup": {
+    "summary": "A small notice that does not block the page.",
+    "description": "A non-modal popup opens a small window at one side while the page behind stays usable. People can go on without reading it, or put it away with close or not today."
+  },
+  "export": {
+    "summary": "Turning content into a file of a chosen format.",
+    "description": "Export takes what is on the screen out as a file, like CSV or PDF. It shows what will be included and in which format, then says the name of the file."
+  },
+  "close-button": {
+    "summary": "The X that puts away what is open.",
+    "description": "A close button is an X in the corner of a window or notice that puts it away. It does not change screens; what was underneath comes back. It does not mean save or cancel."
+  },
+  "refresh-button": {
+    "summary": "Fetching the latest again.",
+    "description": "A refresh button fetches the latest content without leaving the screen. What is there stays while it loads, and it says when it was just updated."
+  },
+  "zoom-controls": {
+    "summary": "Making what is in view bigger, step by step.",
+    "description": "Zoom controls put zoom in, zoom out and the current scale beside a map or picture. People who find pinching hard can zoom one step at a time, and the buttons stop at the ends."
+  },
+  "download-button": {
+    "summary": "Taking a file to the device.",
+    "description": "A download button takes a file to the device and writes the format and size on it. People know what they get before pressing, and it is told apart from saving inside the app."
+  },
+  "snackbar": {
+    "summary": "A result with one action to go on with.",
+    "description": "A snackbar briefly shows a result at the bottom of the screen with one action to go on with. It suits optional actions, like viewing the item just added or undoing what was just done."
+  },
+  "divider": {
+    "summary": "A line between groups of content.",
+    "description": "A divider draws a thin line between groups of content that differ, so people see where one group ends. It goes between groups, not between every row."
+  },
+  "kbd": {
+    "summary": "Keys to press, drawn as key caps.",
+    "description": "Kbd draws the keys to press, such as ⌘ B, as key caps. Placed next to a button, it tells people the same action works from the keyboard."
+  },
+  "relative-time": {
+    "summary": "A time written relative to now, such as \"3 minutes ago\".",
+    "description": "Relative time writes a recorded time as \"just now\", \"5 minutes ago\" or \"yesterday\". People see at once how recent it is, and the exact time is a tap or a hover away."
+  },
+  "meter": {
+    "summary": "How much of a fixed range is used, such as storage.",
+    "description": "A meter shows as a bar how full a fixed amount is, such as storage or a monthly quota. As it nears the limit, the colour and a message warn ahead of time."
+  },
+  "radio-card": {
+    "summary": "Pick one of a few cards that each carry details.",
+    "description": "Radio cards lay out a few cards with prices or perks side by side and let people pick one. The whole card is the target, and the picked card shows a border and a check."
+  },
+  "cascader": {
+    "summary": "Picking a parent opens its children, such as region then district.",
+    "description": "A cascader opens the options under each pick in the next column. Picking the last level closes the panel and shows the chosen path on one line."
+  },
+  "input-group": {
+    "summary": "An input with a unit or a button attached, such as won or kg.",
+    "description": "An input group attaches a unit, fixed text or a button before or after the field and shows them as one block. People type only the number, and the attached part is not part of the value."
+  },
+  "button-group": {
+    "summary": "Related buttons joined into one block.",
+    "description": "A button group joins buttons used together, such as previous, today and next, inside one border. Each button keeps its own action, and none stays pressed."
+  },
+  "footer": {
+    "summary": "Site links and company details at the end of the page.",
+    "description": "A footer gathers terms and help links, the company's business details and the copyright at the very bottom of the page. Long business details stay folded until someone opens them."
+  },
+  "expandable-row": {
+    "summary": "Open a table row to show its details below it.",
+    "description": "An expandable row puts a toggle before each row and opens that row's details right below it. The table keeps its columns, and only the rows people need get the extra detail."
+  },
+  "transfer-list": {
+    "summary": "Pick items by moving them between two lists.",
+    "description": "A transfer list sets the full list and the chosen list side by side, and moves ticked items across with the buttons in between. Even a long pick stays visible as a list."
+  },
+  "phone-input": {
+    "summary": "Pick a country code, then type the number in its format.",
+    "description": "A phone input asks for the country code first and groups the number in that country's format as people type. When stored, the digits become the international form that starts with +82."
+  },
+  "emoji-picker": {
+    "summary": "A panel for picking emoji by category or search.",
+    "description": "An emoji picker opens a panel from a button beside the input, where people find emoji by category or by name and add them to the text. Picking one closes the panel and returns to the input."
+  },
+  "speed-dial": {
+    "summary": "A floating button that fans out a few actions.",
+    "description": "A speed dial fans out a few related actions above a floating button when it is pressed. The big button turns into a close button, and picking an action folds them back."
+  },
+  "menubar": {
+    "summary": "File, Edit and View menus across the top of a desktop app.",
+    "description": "A menubar lines up menus of grouped commands, such as File, Edit and View, across the top of an app. Once one menu is open, pointing at another switches to it."
+  },
+  "grid-list-toggle": {
+    "summary": "Switch the same items between a grid and a list.",
+    "description": "A grid / list toggle shows the same items either as a grid with large pictures or as a list with one row of details each. Two icon buttons above the list switch between them."
+  },
+  "comparison-table": {
+    "summary": "The specs of chosen products side by side in columns.",
+    "description": "A comparison table puts chosen products in columns and their specs in rows, so the same spec lines up across products. Turning on \"differences only\" hides the rows where every product is the same."
+  },
+  "activity-feed": {
+    "summary": "A record of who did what and when, newest first.",
+    "description": "An activity feed stacks what teammates did as \"who, what, when\" sentences, newest first. New activity does not push the list; a button announces it and adds it on top when pressed."
+  },
+  "pin-pad": {
+    "summary": "Confirm who you are quickly with a few digits.",
+    "description": "A check where tapping six digits on an on-screen keypad fills a row of dots. It asks for a short code instead of a long password for frequent checks such as transfers and payments."
+  },
+  "secure-keypad": {
+    "summary": "Shuffle the digits so the spots tapped give the password away.",
+    "description": "A keypad with its digits and blank keys in a shuffled order. The spots someone taps say nothing about the password, and a shuffle button lays the digits out again."
+  },
+  "phone-verification": {
+    "summary": "Confirm a code sent to your phone number before the timer runs out.",
+    "description": "An identity check where someone picks their carrier, gets a code sent to their phone number and types it back before time runs out. The code field appears only after the code is sent, and an expired code has to be sent again."
+  },
+  "transfer-amount": {
+    "summary": "Read a large amount back in words and add to it with buttons.",
+    "description": "An amount field that shows the sum large and reads it back below in words, such as \"150 thousand won\". Buttons add common amounts such as 10,000 or 50,000 won, and going past the balance is flagged at once."
+  },
+  "recipient-account": {
+    "summary": "Take an account number and bank, and confirm by the holder's name.",
+    "description": "A screen that takes the account number and bank for a transfer, or a recent account. It shows the holder's name before going on, so a mistyped number is caught."
+  },
+  "transaction-history": {
+    "summary": "Money in and out, grouped by date.",
+    "description": "A list of money coming in and going out, grouped by date. Money in and money out are told apart by sign and colour, and either can be shown on its own."
+  },
+  "video-controls": {
+    "summary": "The bar under a video for play, position, sound and full screen.",
+    "description": "A control bar laid over a video. Play and pause, the position and time, mute and full screen sit on one line, and shortcuts work too."
+  },
+  "seek-preview": {
+    "summary": "Preview the scene and chapter before jumping on the timeline.",
+    "description": "Hovering over or dragging along the timeline shows that point's frame, chapter name and time in a bubble. People see where they will land before they click."
+  },
+  "mini-player": {
+    "summary": "Keep playing in a small corner player once the full one scrolls away.",
+    "description": "When the player scrolls off screen, a small player docks in the corner and playback carries on. Tapping it goes back to the full player, and closing it stops playback."
+  },
+  "playback-speed": {
+    "summary": "A menu to pick a playback speed from 0.5× to 2×.",
+    "description": "A menu that picks a playback speed from 0.5× to 2×. The current speed is checked, and changing it updates the time left as well."
+  },
+  "caption-settings": {
+    "summary": "Turn captions on and pick their language and text size.",
+    "description": "Settings that turn a video's captions on and off and pick their language and text size. Each change shows at once in the caption over the video."
+  },
+  "autoplay-next": {
+    "summary": "Play the next video after a few seconds, with a way to cancel.",
+    "description": "When a video ends, the next one is shown and plays after a short countdown. Cancel and Play now are the same size, and autoplay can be turned off in the settings."
+  },
+  "audio-player": {
+    "summary": "Resume and skip through spoken audio such as podcasts.",
+    "description": "A player for long audio such as podcasts or lectures. It resumes where people stopped, and the back 15 seconds and forward 30 seconds buttons replay or skip ahead."
+  },
+  "message-grouping": {
+    "summary": "Group one person's bubbles sent in the same minute, split by day.",
+    "description": "Messages one person sends in the same minute become one group, with the name shown once above it and the time once beside the last bubble. A divider marks each new day."
+  },
+  "unread-count": {
+    "summary": "How many people in a group chat have not read your message yet.",
+    "description": "A small number beside a message in a group chat showing how many people have not read it yet. It goes down as people come in and read, and disappears once everyone has."
+  },
+  "typing-indicator": {
+    "summary": "Three dots in a bubble while the other person writes a reply.",
+    "description": "Three dots move in a bubble while the other person writes a reply. It tells people an answer is coming so they do not ask again or close the window, and it goes away as soon as the reply arrives."
+  },
+  "message-reply": {
+    "summary": "Quote a message in your reply, and jump back to it from the quote.",
+    "description": "Pick a message in a chat and answer it with a quote. A strip above the field shows what you are replying to, and the quote in the sent bubble jumps back to the original message."
+  },
+  "message-retry": {
+    "summary": "Mark a message that failed to send and send it again as is.",
+    "description": "A message that could not be sent because the connection dropped is marked in red with \"Not sent\", and can be resent or deleted right there. What people wrote never disappears without a word."
+  },
+  "pinned-message": {
+    "summary": "Keep an important message above the chat, and jump to it on tap.",
+    "description": "An important message, such as a meeting time, hangs at the top of the chat as a notice. It stays in sight as the chat grows, pressing it moves to the original message, and it can be unpinned when no longer needed."
+  },
+  "attendance-check": {
+    "summary": "Stamp a board daily and collect a bigger reward on the last day.",
+    "description": "An event board where people stamp a week of days and collect the reward written in each. Today is highlighted, and a bigger reward on the last day keeps people coming back all week."
+  },
+  "prize-wheel": {
+    "summary": "A prize wheel that slows to a stop on a result set in advance.",
+    "description": "Pressing the button spins a wheel that slows to a stop on a prize. The result is set before it spins and announced only once it stops, with the spins left shown alongside."
+  },
+  "scratch-card": {
+    "summary": "Scratch off a cover to see the result, or open it in one go.",
+    "description": "An event where people scratch a silver cover with a finger or pointer to see the result beneath. Past about half, the rest comes off on its own, and a button opens it in one go for anyone who finds scratching hard."
+  },
+  "leaderboard": {
+    "summary": "The top few, plus your own rank.",
+    "description": "A ranking that adds your own row under the top few. Even far down the list, people see where they stand without scrolling, and they can switch the period."
+  },
+  "level-progress": {
+    "summary": "Your level now and the XP left to the next one.",
+    "description": "The current level and the XP filled toward the next, shown as a bar and numbers. Each activity fills the bar; when it fills, the level goes up and the leftover XP carries over."
+  },
+  "referral-reward": {
+    "summary": "Your invite code and how many friends are left to the reward.",
+    "description": "One card with your invite code and a copy button, a share link button, and how many more friends earn the reward. It shows at a glance what to do and what it earns."
+  },
+  "guest-selector": {
+    "summary": "Counts adults, children and infants separately and stops at the room's limit.",
+    "description": "A picker that counts guests by age group with minus and plus buttons. Adults never drop below one, and once the party reaches the room's limit it shows why it can't add more."
+  },
+  "stay-search-bar": {
+    "summary": "One bar that takes the place, dates and guests in turn.",
+    "description": "A single-line search bar split into place, dates and guests. Pressing a segment opens its panel below, and each choice moves on to the next empty segment so the bar fills in one pass."
+  },
+  "booking-confirmation": {
+    "summary": "The booking number, what was booked, the cancellation deadline and add to calendar.",
+    "description": "The screen shown once a booking goes through. The booking number to quote can be copied, it shows what was booked and when along with the free cancellation deadline, and the stay downloads as a calendar file."
+  },
+  "pause-subscription": {
+    "summary": "Pauses for one to three months instead of cancelling, with the restart date shown up front.",
+    "description": "An option to pause a subscription for a set time instead of ending it. Each length shows the day billing starts again, and once paused the card keeps that date and a button to restart now."
+  },
+  "welcome-back": {
+    "summary": "Shows someone back after a while what changed and what they were in the middle of.",
+    "description": "A card for someone returning after some time away. It lists in two or three lines what changed for them meanwhile, with a button to pick up the one thing they left unfinished and a button to close the card."
+  },
+  "zero-price-effect": {
+    "summary": "Zero pulls far harder than a few won.",
+    "description": "Once a price hits zero, people decide much more easily than when a small amount is left. Even with the same total, folding the shipping fee into the price and saying \"free shipping\" gets chosen more often.",
+    "example": {
+      "service": "Amazon",
+      "title": "Showing how much more until free shipping"
+    }
+  },
+  "bundle-pricing": {
+    "summary": "Selling things used together at one price makes them easier to choose than one by one.",
+    "description": "A pricing approach that groups products or features used together under one price. People don't have to add things up one by one and see the saving at once, so they decide faster than when buying separately.",
+    "example": {
+      "service": "McDonald's",
+      "title": "A burger, side and drink sold as one meal"
+    }
+  },
+  "reciprocity": {
+    "summary": "People who receive something first want to give back.",
+    "description": "The tendency to want to return what we've been given. Showing something useful before asking people to sign up or pay makes them more likely to say yes.",
+    "example": {
+      "service": "Duolingo",
+      "title": "Letting people try a lesson before signing up"
+    }
+  },
+  "commitment-consistency": {
+    "summary": "People who keep a small promise try to keep the next one too.",
+    "description": "The tendency to stick with what we've promised or decided for ourselves. Asking for a small commitment first and growing it once kept lasts longer than offering a big goal all at once.",
+    "example": {
+      "service": "KakaoBank",
+      "title": "A 26-week savings plan that starts small and grows weekly"
+    }
+  },
+  "bait-and-switch": {
+    "summary": "Offering something other than what was advertised.",
+    "description": "A dark pattern that draws people in with a low price or a promised result and then pushes a different product or action. The fair way is to say plainly that an item is sold out or a condition changed, and let people choose an alternative themselves."
+  },
+  "trick-question": {
+    "summary": "Wording that confuses people into a choice they didn't want.",
+    "description": "A dark pattern that stacks negatives or changes what a tick means from item to item, so a quick read leads to the unwanted option. The fair way is to describe what happens when the box is ticked in one plain, positive sentence and leave it off by default."
+  },
+  "forced-action": {
+    "summary": "Making people do something unrelated before they can do what they came for.",
+    "description": "A dark pattern that blocks the content or feature people wanted and only opens it after an unrelated step such as signing up, installing an app or granting a permission. The fair way is to let people do what they came for first and offer extra steps as a choice."
+  },
+  "visual-interference": {
+    "summary": "Hiding the way to decline, or key terms, in faint small print.",
+    "description": "A dark pattern that makes the wanted choice big and bright and the way to decline, or an unfavourable term, faint and small so it's easy to miss. The fair way is to highlight a recommendation if you like but keep the other choice clearly visible as a button of the same shape."
+  },
+  "affordance": {
+    "summary": "The shape and structure of a control suggest what you can do with it.",
+    "description": "Originally the action possibilities between an object and a person; in digital UI it usually refers to perceived affordance—where raised surfaces, tracks, or knobs suggest how to interact without extra explanation.",
+    "example": {
+      "service": "YouTube",
+      "title": "A round handle that looks draggable on the progress bar"
+    }
+  },
+  "signifier": {
+    "summary": "A mark that tells you what you can do and where.",
+    "description": "An explicit added cue showing what can be done and where. Like a \"push\" sign on a door, dots under photos, or a grip (⠿) glyph beside a list item, it reveals actions that shape alone doesn't show.",
+    "example": {
+      "service": "Instagram",
+      "title": "Dots under a multi-photo post"
+    }
+  },
+  "mapping": {
+    "summary": "Lay controls out the same way as the things they control.",
+    "description": "The principle of matching the layout of controls to the layout of what they affect. When switches sit where the lights are, nobody has to memorise which button turns on what.",
+    "example": {
+      "service": "Spotify",
+      "title": "A volume bar that gets louder to the right"
+    }
+  },
+  "constraints": {
+    "summary": "Ruling out wrong choices from the start cuts mistakes.",
+    "description": "The principle of narrowing what can be done to prevent mistakes up front. Rather than accepting a wrong value and asking people to fix it, values that can't be chosen are simply unavailable.",
+    "example": {
+      "service": "Airbnb",
+      "title": "Blocking unavailable dates in the calendar"
+    }
+  },
+  "nielsen-heuristics": {
+    "summary": "Ten usability principles for checking a screen.",
+    "description": "Ten usability principles set out by Jakob Nielsen. Criteria such as visibility of system status, match with the real world, user control, consistency and error prevention help find problems on a screen quickly.",
+    "example": {
+      "service": "Gmail",
+      "title": "Undo right after sending"
+    }
+  },
+  "cognitive-load": {
+    "summary": "The more there is to process at once, the more people slip and tire.",
+    "description": "The amount of mental effort it takes to understand and use a screen. Packing conditions into one paragraph or adding things to remember raises the load, so split information up and keep only what's needed.",
+    "example": {
+      "service": "Toss",
+      "title": "Transfers that ask one thing per screen"
+    }
+  },
+  "law-of-closure": {
+    "summary": "People see an incomplete shape as a complete one.",
+    "description": "A gestalt principle: people fill in the gaps of an incomplete shape and see one whole. Letting a card peek in at the end of a horizontal list makes people read it as a full card and notice there's more.",
+    "example": {
+      "service": "Apple Music",
+      "title": "A peeking album cover that reveals more items off-screen"
+    }
+  },
+  "law-of-continuity": {
+    "summary": "Things placed on one line are seen as one continuous flow.",
+    "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told.",
+    "example": {
+      "service": "Google Maps",
+      "title": "Lines that run straight through a junction so each one is easy to follow"
+    }
+  },
+  "figure-ground": {
+    "summary": "People split a view into what's in front and the ground behind it.",
+    "description": "A gestalt principle: people divide what they see into a figure in front and the ground behind it. Dimming the page behind a modal lifts the dialog forward and makes clear where to look.",
+    "example": {
+      "service": "Apple iOS",
+      "title": "Dimming the screen behind the share sheet"
+    }
+  },
+  "law-of-common-fate": {
+    "summary": "Things that move together are seen as one group.",
+    "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved.",
+    "example": {
+      "service": "Apple iOS",
+      "title": "Dragging multiple selected apps together in the same direction"
+    }
+  },
+  "persona": {
+    "summary": "A document that turns the goals and frustrations found in research into one person.",
+    "description": "A document that gathers the goals, situations and frustrations found in interviews and observation into one fictional person. It's useful for design decisions only when it says what people are trying to do and where they get stuck, more than their age or hobbies."
+  },
+  "user-journey-map": {
+    "summary": "A map of what people do, feel and struggle with at each stage.",
+    "description": "A map that lays out the stages people go through to reach a goal, noting at each stage what they did, how they felt and what got in the way. Unlike a flow chart of screens, it shows where and why people get stuck."
+  },
+  "jobs-to-be-done": {
+    "summary": "Framing needs as the jobs people \"hire\" a product to do.",
+    "description": "The view that people don't buy a product for itself but \"hire\" it to get a job done. Writing a request as the situation, motivation and desired outcome instead of the feature asked for leads to better solutions."
+  },
+  "heuristic-evaluation": {
+    "summary": "Experts check screens against usability principles to find problems.",
+    "description": "A few evaluators check screens separately against principles such as Nielsen's 10 heuristics, then pool the problems they found with the principle, location and severity. Big problems can be caught quickly without recruiting users."
+  },
+  "first-click-test": {
+    "summary": "Give a task and record where people click first.",
+    "description": "Research that gives a task such as \"cancel your order\" and records where participants click first. People who click right first are far more likely to finish, so it's a quick way to check menu names and layout."
+  },
+  "interaction-states": {
+    "summary": "Give default, hover, pressed and disabled their own look.",
+    "description": "The basics of making a pressable or selectable element look different by default, on hover, while pressed and when unavailable. Telling states apart shows at once whether something was pressed and whether it can be."
+  },
+  "focus-indicator": {
+    "summary": "An outline that shows where keyboard focus is now.",
+    "description": "The mark around the element currently chosen while moving with a keyboard. Removing the default outline without a replacement leaves keyboard users unable to tell where they are."
+  },
+  "semantic-color": {
+    "summary": "Name colours by role, such as success or danger, instead of \"blue-600\".",
+    "description": "Defining colours by role names such as success, danger and warning rather than by value. The same meaning gets the same colour everywhere, and changing a theme only means changing the value behind each role."
+  },
+  "icon-size-stroke": {
+    "summary": "Draw icons on one grid with one stroke width.",
+    "description": "The basics of drawing icons on a single grid, such as 24px, with the same stroke width so they read as one set. Mixed sizes and weights make a screen look messy and suggest the wrong icon is more important."
+  },
+  "breakpoints": {
+    "summary": "The screen widths where the layout changes.",
+    "description": "The points where the number of columns or the menu style changes with screen width. Changing only where content gets cramped or lines get too long, rather than adding one per device width, keeps the list short and long-lived."
+  },
+  "motion-duration": {
+    "summary": "Set animation length by how far and how much things move.",
+    "description": "The basics of deciding how many milliseconds an animation runs. Keeping small changes such as a colour shift short and big transitions across the screen a little longer feels fast while letting people follow what changed."
   }
 }

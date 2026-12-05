@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { PopupDemo } from "@/entities/pattern/catalog/popup/PopupDemo";
 import { AlertDialogDemo } from "@/entities/pattern/catalog/alert-dialog/AlertDialogDemo";
+import { BlurDemo } from "@/entities/pattern/catalog/blur/BlurDemo";
 import { ConfirmationDialogDemo } from "@/entities/pattern/catalog/confirmation-dialog/ConfirmationDialogDemo";
+import { DimDemo } from "@/entities/pattern/catalog/dim/DimDemo";
 import { AlertDialog } from "@/shared/ui/patterns/alert-dialog/AlertDialog";
 import { CommandPalette } from "@/shared/ui/patterns/command-palette/CommandPalette";
 import {
@@ -330,5 +333,41 @@ describe("HoverCard", () => {
     expect(await screen.findByText(/프로덕트 디자이너/)).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(screen.queryByText(/프로덕트 디자이너/)).not.toBeInTheDocument());
+  });
+});
+
+describe.each([
+  ["Dim", DimDemo],
+  ["Blur", BlurDemo],
+])("%s", (_, Demo) => {
+  it("closes from its button and from a press on the covered background", async () => {
+    const user = userEvent.setup();
+    render(<Demo />);
+    const open = screen.getByRole("button", { name: "쿠폰 받기" });
+    await user.click(open);
+    expect(screen.getByRole("dialog", { name: "쿠폰을 받았어요" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await user.click(open);
+    await user.click(screen.getByRole("dialog"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});
+
+describe("Popup", () => {
+  it("leaves the page usable, takes no focus and closes with Escape", async () => {
+    const user = userEvent.setup();
+    render(<PopupDemo />);
+    const popup = screen.getByRole("dialog", { name: "주말 쿠폰" });
+    expect(popup).not.toHaveAttribute("aria-modal");
+    expect(document.body).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "담기" }));
+    expect(screen.getByRole("status")).toHaveTextContent("장바구니 1개");
+    expect(popup).toBeInTheDocument();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "오늘 그만 보기" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "팝업 다시 보기" })).toHaveFocus();
   });
 });

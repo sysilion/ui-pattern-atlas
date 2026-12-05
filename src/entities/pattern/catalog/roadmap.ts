@@ -38,10 +38,13 @@ export function comparisonSlug(entry: RoadmapEntry): string {
 const SITUATION_TOPICS: readonly string[] = [
   "ai",
   "completion",
+  "rewards",
   "pricing-display",
   "checkout",
+  "finance",
   "booking",
   "reaction-share",
+  "messaging",
   "search-discovery",
   "onboarding",
   "auth",
@@ -80,7 +83,8 @@ export const CATALOG_SECTIONS = [
   {
     id: "styles",
     label: "디자인 스타일",
-    includes: (topic) => topic.id === "design-style" || topic.id === "typography-style",
+    includes: (topic) =>
+      ["foundations", "spacing", "design-style", "typography-style"].includes(topic.id),
   },
   { id: "ui-comparison", label: "헷갈리는 UI", includes: (topic) => topic.kind === "비교" },
 ] as const satisfies readonly {

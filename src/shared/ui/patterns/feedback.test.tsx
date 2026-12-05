@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { SnackbarDemo } from "@/entities/pattern/catalog/snackbar/SnackbarDemo";
 import { ConfirmationMessageDemo } from "@/entities/pattern/catalog/confirmation-message/ConfirmationMessageDemo";
 import { ErrorSummaryDemo } from "@/entities/pattern/catalog/error-summary/ErrorSummaryDemo";
 import { NotificationCenterDemo } from "@/entities/pattern/catalog/notification-center/NotificationCenterDemo";
@@ -189,5 +190,35 @@ describe("PushNotification", () => {
 
     expect(screen.queryByRole("button", { name: "알림 받기" })).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("브라우저 설정에서 알림을 허용해 주세요.");
+  });
+});
+
+describe("Snackbar", () => {
+  it("runs its action, closes and leaves focus on the next screen", async () => {
+    const user = userEvent.setup();
+    render(<SnackbarDemo />);
+    await user.click(screen.getByRole("button", { name: "장바구니에 담기" }));
+    expect(screen.getByText("머그컵을 담았어요").closest("[aria-live]")).toHaveAttribute(
+      "aria-live",
+      "polite",
+    );
+    await user.click(screen.getByRole("button", { name: "보러 가기" }));
+    expect(screen.getByRole("heading", { name: "장바구니" })).toBeInTheDocument();
+    expect(screen.getByText("머그컵 1개")).toBeInTheDocument();
+    expect(screen.queryByText("머그컵을 담았어요")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "상품으로 돌아가기" })).toHaveFocus();
+  });
+
+  it("closes on its own, but not while its button has focus", () => {
+    vi.useFakeTimers();
+    render(<SnackbarDemo />);
+    fireEvent.click(screen.getByRole("button", { name: "장바구니에 담기" }));
+    const action = screen.getByRole("button", { name: "보러 가기" });
+    act(() => action.focus());
+    act(() => vi.advanceTimersByTime(20_000));
+    expect(action).toBeInTheDocument();
+    act(() => action.blur());
+    act(() => vi.advanceTimersByTime(8000));
+    expect(screen.queryByText("머그컵을 담았어요")).not.toBeInTheDocument();
   });
 });

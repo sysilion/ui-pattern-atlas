@@ -69,7 +69,7 @@ export function SearchField({ inputRef, value, onValueChange }: SearchFieldProps
       ) : (
         <kbd
           aria-hidden="true"
-          className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-tag border border-rule px-1.5 text-micro text-graphite sm:block"
+          className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-tag border border-rule px-1.5 font-sans text-micro text-graphite sm:block"
         >
           /
         </kbd>

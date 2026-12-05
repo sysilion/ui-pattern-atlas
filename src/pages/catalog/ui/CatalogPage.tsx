@@ -130,7 +130,7 @@ function ReferenceList({
           <li key={href} className="border-t border-rule">
             <Link to={href} state={{ returnSearch }} className="group block py-4">
               <h3 className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-serif text-headword font-semibold underline-offset-4 group-hover:underline">
+                <span className="text-headword font-semibold underline-offset-4 group-hover:underline">
                   <Highlight text={text.title} query={query} />
                 </span>
                 {text.secondaryName ? (
@@ -157,9 +157,11 @@ function ReferenceList({
 /** Comparison guides as dictionary-style cards: a looping miniature of both sides, then the pair. */
 function ComparisonGrid({
   references,
+  query,
   returnSearch,
 }: {
   readonly references: readonly CatalogReference[];
+  readonly query: string;
   readonly returnSearch: string;
 }) {
   const locale = useLocale();
@@ -175,17 +177,21 @@ function ComparisonGrid({
               <ThumbnailFrame load={loadThumbnail} />
               <div className={catalogCardBodyClassName}>
                 <h3 className="flex flex-wrap items-baseline gap-x-2">
-                  <span className={catalogCardHeadwordClassName}>{text.title}</span>
+                  <span className={catalogCardHeadwordClassName}>
+                    <Highlight text={text.title} query={query} />
+                  </span>
                   {text.secondaryName ? (
                     <>
                       {" "}
                       <span className="text-caption font-normal text-graphite">
-                        {text.secondaryName}
+                        <Highlight text={text.secondaryName} query={query} />
                       </span>
                     </>
                   ) : null}
                 </h3>
-                <p className="mt-1 text-body-sm text-ink/80">{text.description}</p>
+                <p className="mt-1 text-body-sm text-ink/80">
+                  <Highlight text={text.description} query={query} />
+                </p>
                 <p className="mt-1 text-micro text-graphite">{messages.entryStatus[status]}</p>
               </div>
             </Link>
@@ -222,7 +228,16 @@ export function CatalogPage() {
     section: selectedSection,
     activeTab,
   } = resolveCatalogCategory(searchParams.get(CATEGORY_PARAM));
-  const isBrowsing = !text.trim();
+  const trimmedText = text.trim();
+  const isBrowsing = !trimmedText;
+  const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === category);
+  const currentScopeLabel = selectedTopic
+    ? topicName(selectedTopic, locale)
+    : selectedSection
+      ? messages.sections[selectedSection.id]
+      : category === "status"
+        ? messages.sections.components
+        : null;
   // Keep sibling topics available when narrowing a search to one topic.
   const scope = category === "status" ? category : activeTab;
   const visibleTopics = TOPICS.filter((topic) => {
@@ -254,6 +269,9 @@ export function CatalogPage() {
   const visibleIds = new Set(resultGroups.map(({ topic }) => topic.id));
   const results = patternMatches.filter((pattern) => visibleIds.has(pattern.category));
   const related = resultGroups.flatMap(({ references }) => references);
+  // Comparison guides keep their thumbnail cards in search results, as when browsing.
+  const comparisons = related.filter(({ topic }) => topic.kind === "비교");
+  const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
   const total = results.length + related.length;
   const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
 
@@ -282,14 +300,17 @@ export function CatalogPage() {
       count,
       href: isBrowsing ? undefined : catalogCategoryHref(topic.id, returnSearch),
     }));
-  const overview = isBrowsing
-    ? undefined
-    : {
-        id: scope,
-        name: messages.sections.all,
-        count: groups.reduce((sum, group) => sum + group.count, 0),
-        href: catalogCategoryHref(scope, returnSearch),
-      };
+  // A tab that is a single topic (헷갈리는 UI) already lists itself; a second "all" entry would
+  // repeat it with the same link and count.
+  const overview =
+    isBrowsing || topicLinks.some(({ id }) => id === scope)
+      ? undefined
+      : {
+          id: scope,
+          name: messages.sections.all,
+          count: groups.reduce((sum, group) => sum + group.count, 0),
+          href: catalogCategoryHref(scope, returnSearch),
+        };
   const resultsRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -406,17 +427,43 @@ export function CatalogPage() {
 
           {total === 0 ? (
             <div className="py-20">
-              <p className="font-serif text-title font-semibold">
-                {text ? messages.search.noMatch(text) : messages.catalog.emptyCategory}
+              <p className="text-title font-medium">
+                {trimmedText
+                  ? messages.search.noMatch(trimmedText)
+                  : messages.catalog.emptyCategory}
               </p>
-              <p className="mt-2 text-graphite">{messages.catalog.tryOtherWords}</p>
-              <Button
-                variant="primary"
-                className="mt-6"
-                onClick={() => updateParams({ text: "", category: "all" })}
-              >
-                {messages.catalog.showAll}
-              </Button>
+              <p className="mt-2 text-graphite">
+                {trimmedText && currentScopeLabel
+                  ? messages.catalog.emptyInScope(currentScopeLabel)
+                  : messages.catalog.tryOtherWords}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                {trimmedText && currentScopeLabel ? (
+                  <>
+                    <Button
+                      variant="primary"
+                      className="max-w-full text-left"
+                      onClick={() => updateParams({ category: "all" })}
+                    >
+                      {messages.catalog.searchInAll(trimmedText)}
+                    </Button>
+                    <Button
+                      variant="quiet"
+                      className="px-3 py-2"
+                      onClick={() => updateParams({ text: "", category: "all" })}
+                    >
+                      {messages.catalog.showAll}
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    variant="primary"
+                    onClick={() => updateParams({ text: "", category: "all" })}
+                  >
+                    {messages.catalog.showAll}
+                  </Button>
+                )}
+              </div>
             </div>
           ) : isBrowsing ? (
             groups.map(({ topic, patterns, references, count }) => {
@@ -433,7 +480,7 @@ export function CatalogPage() {
                       <h2
                         id={topicHeadingId(topic.id)}
                         tabIndex={-1}
-                        className="font-serif text-title font-bold"
+                        className="text-title font-medium"
                       >
                         {topicName(topic, locale)}
                       </h2>
@@ -463,7 +510,11 @@ export function CatalogPage() {
                     ) : null}
                     {references.length > 0 ? (
                       topic.kind === "비교" ? (
-                        <ComparisonGrid references={references} returnSearch={returnSearch} />
+                        <ComparisonGrid
+                          references={references}
+                          query=""
+                          returnSearch={returnSearch}
+                        />
                       ) : (
                         <ReferenceList
                           references={references}
@@ -478,7 +529,7 @@ export function CatalogPage() {
             })
           ) : (
             <section aria-labelledby="search-results" className="space-y-8 py-10">
-              <h2 id="search-results" className="font-serif text-title font-bold">
+              <h2 id="search-results" className="text-title font-medium">
                 {messages.catalog.searchResults}
               </h2>
               {results.length > 0 ? (
@@ -489,8 +540,15 @@ export function CatalogPage() {
                   returnSearch={returnSearch}
                 />
               ) : null}
-              {related.length > 0 ? (
-                <ReferenceList references={related} query={text} returnSearch={returnSearch} />
+              {comparisons.length > 0 ? (
+                <ComparisonGrid references={comparisons} query={text} returnSearch={returnSearch} />
+              ) : null}
+              {otherReferences.length > 0 ? (
+                <ReferenceList
+                  references={otherReferences}
+                  query={text}
+                  returnSearch={returnSearch}
+                />
               ) : null}
             </section>
           )}

@@ -17,9 +17,9 @@
       "reason": "Flows where a trial turns into a paid plan."
     },
     {
-      "name": "Confirmation Dialog",
-      "slug": "confirmation-dialog",
-      "reason": "Confirming once before canceling."
+      "name": "Subscription Cancellation",
+      "slug": "subscription-cancellation",
+      "reason": "A fair cancellation flow that states the end date first and finishes on one screen."
     }
   ],
   "accessibility": [

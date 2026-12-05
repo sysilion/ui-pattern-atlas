@@ -7,7 +7,7 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 function MusinsaRankingExample() {
-  const [filtered, setFiltered] = useState(true);
+  const [trending, setTrending] = useState(true);
 
   return (
     <div className="grid w-full gap-2.5">
@@ -20,40 +20,45 @@ function MusinsaRankingExample() {
           <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
             <button
               type="button"
-              aria-pressed={!filtered}
-              onClick={() => setFiltered(false)}
+              aria-pressed={!trending}
+              onClick={() => setTrending(false)}
               className={`cursor-pointer rounded-md py-1 font-medium ${
-                !filtered ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+                !trending ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
               }`}
             >
-              전체 랭킹
+              순위 표시 없음
             </button>
             <button
               type="button"
-              aria-pressed={filtered}
-              onClick={() => setFiltered(true)}
+              aria-pressed={trending}
+              onClick={() => setTrending(true)}
               className={`cursor-pointer rounded-md py-1 font-medium ${
-                filtered ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
+                trending ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
               }`}
             >
-              내 체형 기준
+              급상승 + 맞는 체형
             </button>
           </div>
           <div className="space-y-1 rounded-lg border border-slate-200 bg-white p-2.5">
-            <span className="inline-block rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-800">
-              {filtered ? "175cm · 20대 1위" : "실시간 전체 1위"}
-            </span>
-            <p className="font-semibold text-slate-900">오버핏 코튼 셔츠</p>
-            <p className="text-[11px] text-slate-500">
-              {filtered ? "비슷한 체형 구매자 78%가 L 사이즈 선택" : "오늘 2,400명 구매"}
-            </p>
+            {trending ? (
+              <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                실시간 급상승 1위 · 오늘 2,400명 구매
+              </span>
+            ) : null}
+            <p className="font-semibold text-slate-900">오버핏 후드 집업 · 59,000원</p>
+            <p className="text-[11px] text-slate-500">코튼 100% · 실측 치수 보기</p>
+            {trending ? (
+              <p className="text-[11px] font-medium text-slate-700">
+                어깨 넓은 체형에 추천 · 평소보다 한 치수 작게
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
-        {filtered
-          ? "인기 순위에 내 조건(연령·체형)을 겹쳐 보여 주면 대세 추종에 따른 실패를 줄여요"
-          : "전체 1위라는 문구만 보면 내 체형과 맞는지 따지지 않고 따라 사기 쉬워요"}
+        {trending
+          ? "‘급상승 1위’ 배지가 붙으면 남들을 따라 고르고 싶어져요. 맞는 체형을 함께 적어 두면 따라 사도 후회가 적어요"
+          : "인기 표시가 없으면 소재와 가격만 보고 판단해요"}
       </p>
     </div>
   );
@@ -69,30 +74,28 @@ export function BandwagonEffectDemo() {
         <ConceptCompare
           tone="compare"
           left={{
-            label: "인기 문구만 강조",
-            note: "남들이 많이 고른다는 이유만으로 내 조건에 안 맞는 옵션을 택하기 쉬워요",
+            label: "순위 없이 비교",
+            note: "인기 문구가 없으면 내 사용 규모에 맞는 요금제를 차분히 골라요",
             content: (
-              <DiffMark label="조건 없이 인기 순위만 강조">
+              <DiffMark label="대세 배지 없이 기능·가격 비교">
                 <div className="space-y-1 text-xs">
-                  <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
-                    가장 많이 선택
-                  </span>
-                  <p className="font-medium text-slate-900">프로 요금제 · 월 29,000원</p>
+                  <p className="font-medium text-slate-900">스타터 · 월 9,000원 (개인용)</p>
+                  <p className="text-slate-600">프로 · 월 29,000원 (팀 5인 이상)</p>
                 </div>
               </DiffMark>
             ),
           }}
           right={{
-            label: "인기와 적합 기준 함께 표기",
-            note: "누구에게 맞는 옵션인지 기준을 함께 알려 주면 후회 없는 선택을 도와요",
+            label: "인기와 맞는 대상 함께",
+            note: "‘가장 인기’ 배지가 선택을 끌어요. 누구에게 맞는지 함께 밝혀 따라 골라도 후회가 없게 해요",
             content: (
-              <DiffMark label="대상 기준을 함께 안내">
+              <DiffMark label="인기 배지와 맞는 대상을 함께 표기">
                 <div className="space-y-1 text-xs">
-                  <span className="inline-block rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-800">
-                    팀 5인 이상에서 가장 많이 선택
+                  <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                    지금 84%가 선택 · 가장 인기
                   </span>
-                  <p className="font-medium text-slate-900">프로 요금제 · 월 29,000원</p>
-                  <p className="text-[11px] text-slate-500">개인 사용자는 스타터로 충분해요</p>
+                  <p className="font-medium text-slate-900">프로 · 월 29,000원</p>
+                  <p className="text-[11px] text-slate-500">팀 5인 이상에 맞아요</p>
                 </div>
               </DiffMark>
             ),

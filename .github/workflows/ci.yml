@@ -16,22 +16,120 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  # Fail instead of resolving tools missing from mise.lock.
+  MISE_LOCKED: 1
+
+# The checks `mise run verify` runs locally, split into parallel jobs so a pull request shows
+# which one failed and reports every failure at once. Keep the two lists in sync.
 jobs:
-  verify:
+  lint:
+    name: lint
     runs-on: ubuntu-latest
-    env:
-      # Fail instead of resolving tools missing from mise.lock.
-      MISE_LOCKED: 1
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
       - name: Install toolchain from mise.toml
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.4.0
         with:
           version: 2026.11.9
           install: true
           cache: true
 
-      - name: Verify
-        run: mise run verify
+      - name: Check formatting
+        run: mise run format-check
+
+      - name: Lint
+        run: mise run lint
+
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install toolchain from mise.toml
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.9
+          install: true
+          cache: true
+
+      - name: Typecheck
+        run: mise run typecheck
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install toolchain from mise.toml
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.9
+          install: true
+          cache: true
+
+      - name: Test with coverage
+        run: mise run test:coverage
+
+  layout:
+    name: layout
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install toolchain from mise.toml
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.9
+          install: true
+          cache: true
+
+      # Runs in the Google Chrome that GitHub's Ubuntu runners ship with; no browser is downloaded.
+      - name: Check thumbnail text layout
+        run: mise run test:layout
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install toolchain from mise.toml
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.9
+          install: true
+          cache: true
+
+      - name: Build the site
+        run: mise run build
+
+      - name: Build Storybook
+        run: mise run storybook:build
+
+  # The one check the main ruleset requires, so jobs can be added or renamed without touching
+  # the ruleset. It runs even when a job fails or is cancelled, and passes only if all passed.
+  ci:
+    name: ci
+    if: always()
+    needs: [lint, typecheck, test, layout, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              exit 1
+            fi
+          done

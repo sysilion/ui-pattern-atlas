@@ -42,13 +42,7 @@
     "discard changes",
     "delete confirmation"
   ],
-  "toast": [
-    "snackbar",
-    "notification",
-    "status message",
-    "success message",
-    "show a message that disappears"
-  ],
+  "toast": ["notification", "status message", "success message", "show a message that disappears"],
   "alert-banner": ["banner", "notice", "announcement", "callout", "alert"],
   "inline-validation": [
     "form validation",
@@ -239,6 +233,7 @@
   "page-indicator": ["dots", "pagination dots", "carousel dots"],
   "unread-indicator": ["unread dot", "new item marker", "unread state"],
   "presence": ["online status", "availability", "away status"],
+  "notification-dot": ["red dot", "new notification dot", "alert dot"],
   "feature-dot": ["new badge", "discovery dot", "new feature dot"],
   "scroll-progress": ["reading progress", "scroll indicator", "progress bar"],
   "password-strength-meter": [
@@ -526,10 +521,10 @@
   "chrome-typography": ["Y2K", "metallic type", "chrome text"],
   "confirmshaming": ["manipulink", "guilt-tripping", "shame button"],
   "pre-checked-opt-in": ["pre-ticked box", "opt-out by default", "default consent"],
-  "roach-motel": ["hard to cancel", "subscription trap", "cancellation maze"],
+  "roach-motel": ["hard to cancel", "cancellation maze", "cancel obstacle"],
   "hidden-costs": ["drip pricing", "junk fees", "hidden fees"],
   "fake-urgency": ["fake countdown", "false urgency", "fake timer"],
-  "disguised-ads": ["disguised advertising", "bait ad", "fake download button"],
+  "disguised-ads": ["disguised advertising", "fake ad", "native ad", "fake download button"],
   "nagging": ["nag screen", "persistent prompts", "repeated popups"],
   "sneak-into-basket": ["pre-added items", "sneaked items", "auto-added options"],
   "fake-scarcity": ["false scarcity", "fake stock counter", "fake low stock"],
@@ -549,11 +544,17 @@
   "zeigarnik-effect": ["open loops", "unfinished task effect", "Zeigarnik", "LinkedIn"],
   "choice-overload": ["paradox of choice", "choice paralysis", "Netflix"],
   "loss-aversion": ["Amazon Prime", "prospect theory", "loss avoidance"],
-  "default-effect": ["Apple", "iOS", "status quo bias", "default bias", "defaults"],
-  "social-proof": ["Airbnb", "bandwagon effect", "herd behavior"],
+  "default-effect": ["Apple", "iOS", "default bias", "defaults", "preset option"],
+  "social-proof": ["Airbnb", "social proof", "reviews", "ratings"],
   "scarcity": ["Booking.com", "scarcity principle", "limited availability"],
   "framing-effect": ["Notion", "framing", "positive vs negative framing"],
-  "halo-effect": ["Coupang", "halo bias", "first impression bias", "rating halo"],
+  "halo-effect": [
+    "App Store",
+    "Editors' Choice",
+    "halo bias",
+    "first impression bias",
+    "award halo"
+  ],
   "status-quo-bias": ["GitHub", "inertia bias", "resistance to change", "keeping current state"],
   "bandwagon-effect": ["Musinsa", "herd mentality", "popularity bias", "follow the crowd"],
   "compromise-effect": ["Starbucks", "middle option", "middle plan", "extremeness aversion"],
@@ -596,7 +597,13 @@
   "law-of-similarity": ["Figma", "gestalt similarity", "visual consistency", "matching styles"],
   "serial-position-effect": ["Instagram", "primacy effect", "recency effect", "first and last"],
   "postels-law": ["KakaoBank", "robustness principle", "forgiving input", "input normalization"],
-  "parkinsons-law": ["Karrot", "parkinsons law", "time boxing UX", "task scope"],
+  "parkinsons-law": [
+    "Google Calendar",
+    "default event duration",
+    "parkinsons law",
+    "time boxing UX",
+    "task scope"
+  ],
   "progressive-disclosure": [
     "Apple",
     "staged disclosure",
@@ -608,8 +615,8 @@
   "goal-gradient-effect": ["Nike Run Club", "goal gradient", "stamp card", "progress motivation"],
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
-  "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
-  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+  "endowment-effect": ["YouTube Premium", "free trial", "ownership bias", "endowment effect"],
+  "sunk-cost-effect": ["Netflix", "sunk cost fallacy", "continue watching", "concorde fallacy"],
   "repeatable-fields": [
     "repeater",
     "dynamic form fields",
@@ -683,5 +690,470 @@
   "subscribe-and-save": ["subscription purchase", "auto delivery", "repeat delivery"],
   "return-exchange": ["return request", "exchange request", "returns flow"],
   "reschedule": ["change booking", "move appointment", "rebook"],
-  "waitlist": ["waiting list", "seat alert", "sold-out notify"]
+  "waitlist": ["waiting list", "seat alert", "sold-out notify"],
+  "split-flap": ["split-flap display", "departure board", "flip board", "flap display"],
+  "shiny-text": ["shimmer text", "text shimmer", "shining text", "light sweep"],
+  "ken-burns": ["slow zoom", "photo pan", "pan and zoom"],
+  "image-magnifier": ["image zoom", "loupe", "magnifying glass", "product zoom"],
+  "image-accordion": ["expanding gallery", "accordion gallery", "expanding cards"],
+  "halftone": ["halftone effect", "dot pattern", "print dots"],
+  "magnetic-button": ["magnetic cursor", "sticky button", "attracting button"],
+  "image-trail": ["image trail effect", "mouse image trail", "picture trail"],
+  "hover-reveal": ["hover image", "image on hover", "list preview"],
+  "blend-cursor": ["difference cursor", "inverted cursor", "mix-blend cursor"],
+  "spotlight": ["cursor light", "glow cursor", "spotlight effect"],
+  "tilt-card": ["3D card", "parallax card", "hover tilt"],
+  "cursor-label": ["cursor text", "cursor tooltip", "following label"],
+  "ripple": ["ripple effect", "touch ripple", "ink effect", "press wave"],
+  "cursor-trail": ["mouse trail", "pointer trail", "cursor tail"],
+  "padding": ["inner spacing", "inset", "internal space"],
+  "margin": ["outer spacing", "outside space"],
+  "gutter": ["column gap", "grid gap", "grid spacing"],
+  "line-height": ["leading", "line spacing"],
+  "letter-spacing": ["tracking", "character spacing"],
+  "section-spacing": ["section gap", "block spacing"],
+  "container-width": ["max width", "measure", "content width", "line length"],
+  "type-scale": ["modular scale", "font size scale", "heading sizes"],
+  "font-weight": ["bold text", "boldness", "text emphasis"],
+  "text-alignment": ["left align", "center align", "justified text"],
+  "line-break": ["word break", "text wrap", "balanced heading", "keep-all"],
+  "color-contrast": ["contrast ratio", "text contrast", "WCAG contrast"],
+  "border-radius": ["rounded corners", "corner radius", "nested radius"],
+  "elevation": ["drop shadow", "box shadow", "shadow level", "depth"],
+  "aspect-ratio": ["image ratio", "16:9", "crop ratio"],
+  "dim": ["scrim", "dark overlay", "dimmed background"],
+  "blur": ["backdrop blur", "background blur", "frosted overlay"],
+  "follow": ["following", "subscribe", "follow account"],
+  "recently-viewed": ["recent items", "viewing history", "last viewed"],
+  "helper-text": ["hint text", "field hint", "input help"],
+  "required-mark": ["required field", "optional field", "mandatory mark", "required asterisk"],
+  "placeholder": ["placeholder text", "input hint", "example text"],
+  "label": ["form label", "field label", "input label"],
+  "character-counter": ["character count", "letter count", "remaining characters"],
+  "max-length": ["maxlength", "length limit", "character limit"],
+  "clear-button": ["clear input", "reset field", "clear icon"],
+  "numeric-keypad": ["number pad", "PIN pad", "amount keypad"],
+  "popup": ["popup", "pop-up", "non-modal dialog", "layer popup"],
+  "export": ["export data", "export to CSV", "save as file"],
+  "close-button": ["dismiss button", "X button", "close icon"],
+  "refresh-button": ["reload", "sync button", "update button"],
+  "zoom-controls": ["zoom in", "zoom out", "magnify", "scale buttons"],
+  "download-button": ["download link", "save file", "get file"],
+  "snackbar": ["snack bar", "message with action", "bottom notification bar", "action toast"],
+  "divider": ["separator", "hr", "horizontal rule", "rule"],
+  "kbd": ["keyboard shortcut", "keycap", "hotkey", "shortcut hint"],
+  "relative-time": ["time ago", "timeago", "relative timestamp", "minutes ago", "just now"],
+  "meter": ["usage bar", "quota bar", "gauge", "storage meter", "capacity bar"],
+  "radio-card": ["choice card", "selectable card", "tile radio", "radio tile", "option card"],
+  "cascader": [
+    "cascading select",
+    "nested select",
+    "region picker",
+    "hierarchical select",
+    "drill-down select"
+  ],
+  "input-group": [
+    "input addon",
+    "input adornment",
+    "affix input",
+    "unit input",
+    "prefix suffix input"
+  ],
+  "button-group": ["button set", "button bar", "joined buttons", "grouped buttons"],
+  "footer": ["site footer", "page footer", "bottom links", "business information"],
+  "expandable-row": [
+    "row expansion",
+    "expandable table",
+    "nested row",
+    "detail row",
+    "collapsible row"
+  ],
+  "transfer-list": ["dual listbox", "list shuttle", "transfer", "dual list", "shuttle list"],
+  "phone-input": [
+    "phone number input",
+    "tel input",
+    "country code",
+    "international phone",
+    "mobile number"
+  ],
+  "emoji-picker": ["emoji keyboard", "emoji panel", "emoticon picker", "emoji selector"],
+  "speed-dial": ["expanding FAB", "FAB menu", "floating menu", "action fan"],
+  "menubar": ["menu bar", "application menu", "file edit view menu", "app menu bar"],
+  "grid-list-toggle": ["view switcher", "layout toggle", "view toggle", "grid view", "list view"],
+  "comparison-table": [
+    "product comparison",
+    "spec comparison",
+    "compare products",
+    "spec sheet",
+    "side-by-side comparison"
+  ],
+  "activity-feed": [
+    "activity stream",
+    "audit log",
+    "change log",
+    "team activity",
+    "recent activity"
+  ],
+  "pin-pad": ["PIN entry", "passcode", "PIN keypad", "quick password", "six-digit PIN"],
+  "secure-keypad": [
+    "randomized keypad",
+    "scrambled keypad",
+    "shuffled keypad",
+    "virtual keypad",
+    "random keypad"
+  ],
+  "phone-verification": [
+    "identity verification",
+    "mobile verification",
+    "carrier verification",
+    "phone check",
+    "SMS verification"
+  ],
+  "transfer-amount": [
+    "amount input",
+    "money input",
+    "quick amount",
+    "amount in words",
+    "send amount"
+  ],
+  "recipient-account": [
+    "payee",
+    "account lookup",
+    "recipient",
+    "account holder check",
+    "recent accounts"
+  ],
+  "transaction-history": [
+    "statement",
+    "account activity",
+    "transactions",
+    "payment history",
+    "bank history"
+  ],
+  "video-controls": [
+    "video player",
+    "player controls",
+    "playback bar",
+    "media controls",
+    "video toolbar"
+  ],
+  "seek-preview": [
+    "scrubbing preview",
+    "timeline preview",
+    "thumbnail preview",
+    "chapter preview",
+    "hover preview"
+  ],
+  "mini-player": ["floating player", "sticky player", "picture in picture", "docked player", "PiP"],
+  "playback-speed": [
+    "playback rate",
+    "speed control",
+    "playback speed menu",
+    "1.5x speed",
+    "speed selector"
+  ],
+  "caption-settings": ["subtitles", "closed captions", "CC", "caption size", "subtitle settings"],
+  "autoplay-next": ["up next", "autoplay", "next video", "continuous play", "play next"],
+  "audio-player": [
+    "podcast player",
+    "audio controls",
+    "audio playback",
+    "skip back 15",
+    "voice player"
+  ],
+  "message-grouping": [
+    "chat bubbles",
+    "message clustering",
+    "date divider",
+    "consecutive messages",
+    "bubble grouping"
+  ],
+  "unread-count": ["read receipts", "unread counter", "read count", "seen by", "read status"],
+  "typing-indicator": [
+    "is typing",
+    "typing dots",
+    "typing status",
+    "composing indicator",
+    "three dots"
+  ],
+  "message-reply": [
+    "quote reply",
+    "reply to message",
+    "quoted message",
+    "swipe to reply",
+    "inline reply"
+  ],
+  "message-retry": ["failed message", "resend", "retry send", "message not sent", "send failed"],
+  "pinned-message": [
+    "pin message",
+    "announcement",
+    "pinned notice",
+    "sticky message",
+    "pinned post"
+  ],
+  "attendance-check": [
+    "daily check-in",
+    "login bonus",
+    "attendance stamp",
+    "daily reward",
+    "check-in calendar"
+  ],
+  "prize-wheel": ["spin the wheel", "wheel of fortune", "lucky wheel", "roulette", "spin to win"],
+  "scratch-card": [
+    "scratch off",
+    "scratch to reveal",
+    "instant win",
+    "scratch coupon",
+    "scratch ticket"
+  ],
+  "leaderboard": ["ranking", "high scores", "rankings", "challenge ranking", "top players"],
+  "level-progress": ["experience bar", "XP bar", "tier progress", "level bar", "rank progress"],
+  "referral-reward": [
+    "referral program",
+    "invite code",
+    "refer a friend",
+    "referral code",
+    "invite reward"
+  ],
+  "guest-selector": [
+    "guest picker",
+    "travelers",
+    "number of guests",
+    "adults and children",
+    "occupancy picker"
+  ],
+  "stay-search-bar": [
+    "travel search",
+    "booking search bar",
+    "hotel search",
+    "where when who",
+    "search form"
+  ],
+  "booking-confirmation": [
+    "reservation confirmation",
+    "add to calendar",
+    "booking number",
+    "booking complete",
+    "reservation details"
+  ],
+  "pause-subscription": [
+    "pause membership",
+    "skip a month",
+    "hold subscription",
+    "suspend billing",
+    "take a break"
+  ],
+  "welcome-back": [
+    "returning user",
+    "since you've been away",
+    "what you missed",
+    "welcome back card",
+    "catch up"
+  ],
+  "zero-price-effect": [
+    "Amazon",
+    "zero price effect",
+    "free shipping",
+    "power of free",
+    "free offer",
+    "price of zero"
+  ],
+  "bundle-pricing": [
+    "McDonald's",
+    "bundle discount",
+    "product bundle",
+    "set price",
+    "package pricing",
+    "buy together"
+  ],
+  "reciprocity": [
+    "Duolingo",
+    "reciprocity principle",
+    "give first",
+    "reciprocation",
+    "return the favour",
+    "free value first"
+  ],
+  "commitment-consistency": [
+    "KakaoBank",
+    "foot in the door",
+    "commitment",
+    "consistency principle",
+    "small commitments",
+    "incremental asks"
+  ],
+  "bait-and-switch": [
+    "bait advertising",
+    "bait and switch",
+    "switch tactic",
+    "lure pricing",
+    "misleading offer"
+  ],
+  "trick-question": [
+    "double negative",
+    "confusing opt-out",
+    "trick question",
+    "misleading checkbox",
+    "tricky wording"
+  ],
+  "forced-action": [
+    "forced registration",
+    "app install wall",
+    "forced action",
+    "registration wall",
+    "permission wall"
+  ],
+  "visual-interference": [
+    "interface interference",
+    "hidden decline",
+    "faint opt-out",
+    "misdirection",
+    "small print"
+  ],
+  "affordance": [
+    "YouTube",
+    "perceived affordance",
+    "affordances",
+    "clickable look",
+    "Gibson",
+    "Norman"
+  ],
+  "signifier": [
+    "Instagram",
+    "visual cue",
+    "signifiers",
+    "affordance cue",
+    "drag handle hint",
+    "Norman"
+  ],
+  "mapping": [
+    "Spotify",
+    "natural mapping",
+    "control layout",
+    "spatial mapping",
+    "Norman",
+    "control-display mapping"
+  ],
+  "constraints": [
+    "Airbnb",
+    "error prevention",
+    "forcing function",
+    "input constraints",
+    "Norman",
+    "constraint"
+  ],
+  "nielsen-heuristics": [
+    "Gmail",
+    "usability heuristics",
+    "Jakob Nielsen",
+    "10 heuristics",
+    "visibility of system status",
+    "heuristics"
+  ],
+  "cognitive-load": [
+    "Toss",
+    "mental effort",
+    "cognitive load theory",
+    "working memory",
+    "mental load",
+    "reduce thinking"
+  ],
+  "law-of-closure": [
+    "Apple Music",
+    "gestalt closure",
+    "closure",
+    "peek",
+    "partial card",
+    "fill in the gaps"
+  ],
+  "law-of-continuity": [
+    "Google Maps",
+    "transit map",
+    "gestalt continuity",
+    "good continuation",
+    "continuation",
+    "visual flow",
+    "line of sight"
+  ],
+  "figure-ground": [
+    "Apple iOS",
+    "figure ground",
+    "gestalt figure-ground",
+    "Rubin's vase",
+    "foreground and background",
+    "depth"
+  ],
+  "law-of-common-fate": [
+    "Apple iOS",
+    "gestalt common fate",
+    "common fate",
+    "move together",
+    "grouped motion",
+    "shared movement"
+  ],
+  "persona": [
+    "user persona",
+    "archetype",
+    "customer persona",
+    "representative user",
+    "proto-persona"
+  ],
+  "user-journey-map": [
+    "customer journey map",
+    "journey map",
+    "experience map",
+    "journey mapping",
+    "CJM"
+  ],
+  "jobs-to-be-done": [
+    "JTBD",
+    "job story",
+    "jobs theory",
+    "jobs to be done",
+    "outcome-driven innovation"
+  ],
+  "heuristic-evaluation": [
+    "heuristic review",
+    "UX audit",
+    "expert review",
+    "usability inspection",
+    "usability audit"
+  ],
+  "first-click-test": [
+    "first click testing",
+    "click test",
+    "first-click analysis",
+    "navigation test",
+    "findability test"
+  ],
+  "interaction-states": [
+    "hover pressed disabled",
+    "UI states",
+    "button states",
+    "hover state",
+    "disabled state"
+  ],
+  "focus-indicator": ["focus ring", "focus-visible", "outline", "keyboard focus", "focus style"],
+  "semantic-color": [
+    "color tokens",
+    "semantic tokens",
+    "role colors",
+    "status colors",
+    "design tokens"
+  ],
+  "icon-size-stroke": ["icon grid", "stroke width", "icon size", "icon set", "icon weight"],
+  "breakpoints": [
+    "media query",
+    "responsive breakpoints",
+    "breakpoint",
+    "responsive widths",
+    "viewport widths"
+  ],
+  "motion-duration": [
+    "animation duration",
+    "duration",
+    "motion tokens",
+    "transition time",
+    "easing"
+  ]
 }

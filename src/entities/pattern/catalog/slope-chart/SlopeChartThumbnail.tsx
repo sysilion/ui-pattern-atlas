@@ -53,28 +53,30 @@ function Lines({ focus }: { readonly focus?: number }) {
 export function SlopeChartThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        <b>결제 수단 비중</b>
-        {[undefined, 1, 0].map((focus, index) => (
-          <svg
-            key={index}
-            viewBox="0 0 300 180"
-            className={`${index === 0 ? "" : `thumb-anim thumb-dv-slope-${index === 1 ? "a" : "b"} `}absolute top-[18px] left-[8px] w-[136px] bg-white`}
-            style={index === 0 ? undefined : { opacity: 0 }}
-          >
-            <text x={92} y={12} textAnchor="middle" className="fill-slate-500 text-[13px]">
-              작년
-            </text>
-            <text x={208} y={12} textAnchor="middle" className="fill-slate-500 text-[13px]">
-              올해
-            </text>
-            <line x1={92} x2={92} y1={20} y2={172} className="stroke-slate-200" />
-            <line x1={208} x2={208} y1={20} y2={172} className="stroke-slate-200" />
-            <Lines focus={focus} />
-          </svg>
-        ))}
+      <div className="thumb-t-slope-chart contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          <b>결제 수단 비중</b>
+          {[undefined, 1, 0].map((focus, index) => (
+            <svg
+              key={index}
+              viewBox="0 0 300 180"
+              className={`${index === 0 ? "" : `thumb-anim thumb-dv-slope-${index === 1 ? "a" : "b"} `}absolute top-[18px] left-[8px] w-[136px] bg-white`}
+              style={index === 0 ? undefined : { opacity: 0 }}
+            >
+              <text x={92} y={12} textAnchor="middle" className="fill-slate-500 text-[13px]">
+                작년
+              </text>
+              <text x={208} y={12} textAnchor="middle" className="fill-slate-500 text-[13px]">
+                올해
+              </text>
+              <line x1={92} x2={92} y1={20} y2={172} className="stroke-slate-200" />
+              <line x1={208} x2={208} y1={20} y2={172} className="stroke-slate-200" />
+              <Lines focus={focus} />
+            </svg>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-dv-slope-cursor" />
       </div>
-      <ThumbCursor motion="thumb-dv-slope-cursor" />
     </ThumbStage>
   );
 }

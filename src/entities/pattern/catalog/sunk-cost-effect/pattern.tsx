@@ -6,15 +6,15 @@ export const sunkCostEffectPattern: Pattern = {
   kind: "concept",
   name: "Sunk Cost Effect",
   nameKo: "매몰 비용 효과",
-  aliases: ["매몰 비용의 오류", "연속 기록", "깃허브", "GitHub", "sunk cost fallacy", "streak"],
+  aliases: ["매몰 비용의 오류", "넷플릭스", "Netflix", "이어 보기", "sunk cost fallacy"],
   category: "habit-motivation",
   example: {
-    service: "깃허브",
-    title: "매일 쌓아 온 잔디(커밋) 기록 이어 가기",
+    service: "넷플릭스",
+    title: "‘별로예요’ 누른 시리즈를 시청 중 목록에서 빼기",
   },
-  summary: "이미 들인 시간과 노력이 아까워 행동을 계속 이어 간다",
+  summary: "이미 들여 되돌릴 수 없는 시간·노력이 아까워 중단이나 전환을 망설인다",
   description:
-    "지금까지 투자한 시간·기록·연속 달성 일수가 눈에 보이면 그것을 끊지 않으려고 꾸준히 행동을 이어 가는 경향입니다. 긍정적인 습관 형성을 돕되 쉬는 날에 과도한 죄책감을 주지 않아야 합니다.",
+    "이미 들여 되돌릴 수 없는 돈·시간·노력이 아까워, 앞으로 얻을 것이 적은데도 하던 일을 계속하는 경향입니다. 진행률이나 지난 결제를 보여 줄 때는 그만두는 길을 같은 무게로 두어야 합니다.",
   tags: ["습관과 동기", "UX 심리"],
   loadGuide: () => import("@/entities/pattern/catalog/sunk-cost-effect/guide").then((m) => m.guide),
   loadPreview: () =>

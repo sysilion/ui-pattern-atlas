@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "콜린 그레이(Colin M. Gray) 등의 연구팀이 2018년 CHI 논문에서 기존 다크 패턴 분류에 추가해 널리 알려진 유형이에요. 작업을 방해하며 같은 요청을 반복하는 인터페이스를 가리켜요.",
   whenToUse: [
     "권한, 평가, 업그레이드 요청의 빈도를 정할 때",
     "거절을 얼마 동안 기억할지 정할 때",

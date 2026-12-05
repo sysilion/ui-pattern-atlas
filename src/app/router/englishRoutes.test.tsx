@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -23,6 +23,32 @@ function renderIn(locale: Locale, path: string) {
 }
 
 const HANGUL = /[가-힣]/;
+
+const canonicalHref = () =>
+  document.head.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
+
+describe("canonical link", () => {
+  it.each([
+    ["ko", "/patterns/toast?q=toast#usage", "https://ui-pattern-atlas.pages.dev/patterns/toast"],
+    ["en", "/patterns/toast", "https://ui-pattern-atlas.pages.dev/en/patterns/toast"],
+    ["ko", "/?category=overlay", "https://ui-pattern-atlas.pages.dev/"],
+    ["en", "/", "https://ui-pattern-atlas.pages.dev/en/"],
+    [
+      "en",
+      "/compare/toast-snackbar",
+      "https://ui-pattern-atlas.pages.dev/en/compare/toast-snackbar",
+    ],
+  ] as const)("names the %s page %s by its own address", async (locale, path, expected) => {
+    renderIn(locale, path);
+    await waitFor(() => expect(canonicalHref()).toBe(expected));
+  });
+
+  it("is left out on a page that does not exist", async () => {
+    renderIn("ko", "/patterns/no-such-pattern");
+    await screen.findByRole("heading", { name: "페이지를 찾을 수 없어요" });
+    expect(canonicalHref()).toBeNull();
+  });
+});
 
 describe("English pages", () => {
   beforeAll(() => {
@@ -56,7 +82,8 @@ describe("English pages", () => {
     for (const korean of header.querySelectorAll('[lang="ko"]')) korean.remove();
     expect(header.textContent).not.toMatch(HANGUL);
     expect(screen.getByRole("contentinfo").textContent).not.toMatch(HANGUL);
-  });
+    // Renders the whole catalog; it took 4-5 s on CI runners under coverage.
+  }, 15_000);
 
   it("offers the same page in Korean from the language menu", async () => {
     renderIn("en", "/patterns/modal-dialog?q=modal#accessibility");
@@ -116,9 +143,9 @@ describe("English pages", () => {
     await userEvent.click(screen.getByRole("searchbox", { name: "Search UI patterns" }));
     await userEvent.paste("snackbar");
     const results = within(await screen.findByRole("list", { name: "Pattern demos" }));
-    expect(results.getByRole("link", { name: /^Toast/ })).toHaveAttribute(
+    expect(results.getByRole("link", { name: /^Snackbar/ })).toHaveAttribute(
       "href",
-      "/en/patterns/toast",
+      "/en/patterns/snackbar",
     );
     // Renders the whole catalog twice; CI runners are several times slower than a laptop.
   }, 15_000);
@@ -146,15 +173,23 @@ describe("English pages", () => {
     );
   });
 
-  it("titles a comparison in English", () => {
+  it("titles and explains a comparison in English", async () => {
     renderIn("en", "/compare/switch-checkbox");
     expect(
       screen.getByRole("heading", { level: 1, name: "Switch · Checkbox" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Selection and components")).toBeInTheDocument();
-    expect(
-      screen.getByText("Applying a setting at once versus collecting consent or list choices."),
-    ).toBeInTheDocument();
+    const shared = await screen.findByRole("region", { name: "In common" });
+    expect(shared).toHaveTextContent("Shows one of two states, on or off.");
+    const table = within(screen.getByRole("table", { name: "Differences" }));
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "Aspect",
+      "Switch",
+      "Checkbox",
+    ]);
+    expect(screen.getByRole("region", { name: "In short" })).toHaveTextContent(
+      "Does it take effect as soon as it is pressed?",
+    );
   });
 
   it("gives the guidance sections in English, with English alternatives", async () => {
@@ -183,5 +218,34 @@ describe("English pages", () => {
     expect(
       screen.getByText("Turn on event news and check whether it needs saving."),
     ).toBeInTheDocument();
+  });
+
+  it("shows English decision questions and description highlights on the comparison index", async () => {
+    renderIn("en", "/compare");
+    const spinnerCard = screen.getByRole("link", { name: /Spinner · Skeleton/ });
+    expect(spinnerCard).toHaveTextContent("Can we show the layout outline while loading?");
+    expect(screen.getByRole("main").textContent).not.toMatch(HANGUL);
+
+    const search = screen.getByRole("searchbox", { name: "Search comparisons" });
+    await userEvent.type(search, "consent");
+    expect(screen.getByRole("status")).toHaveTextContent("1 comparison");
+    const switchCard = screen.getByRole("link", { name: /Switch · Checkbox/ });
+    expect(switchCard).toHaveTextContent("Criteria");
+    const marks = Array.from(switchCard.querySelectorAll("mark")).map((node) => node.textContent);
+    expect(marks).toContain("consent");
+  });
+
+  it("offers to widen a narrowed empty catalog search in English", async () => {
+    const router = renderIn("en", "/?category=ui-comparison&q=dropzone");
+    expect(screen.getByText("No patterns match 'dropzone'")).toBeInTheDocument();
+    expect(
+      screen.getByText("No results in UI comparisons. You can search across all patterns instead."),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Search all for 'dropzone'" }));
+    expect(router.state.location.search).toBe("?q=dropzone");
+    expect(screen.getByRole("link", { name: /File Upload/ })).toHaveAttribute(
+      "href",
+      "/en/patterns/file-upload",
+    );
   });
 });

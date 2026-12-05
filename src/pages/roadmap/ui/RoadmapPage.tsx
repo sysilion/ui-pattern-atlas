@@ -62,7 +62,7 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
         parents={selectedTopic ? [{ label: messages.roadmap.title, to: "/roadmap" }] : []}
         current={selectedTopic ? topicName(selectedTopic, locale) : messages.roadmap.title}
       />
-      <h1 className="mt-8 font-serif text-display font-bold">{messages.roadmap.title}</h1>
+      <h1 className="mt-8 text-display font-semibold">{messages.roadmap.title}</h1>
       <p className="mt-3 text-lead text-graphite">{messages.roadmap.lead}</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -111,7 +111,7 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
           aria-labelledby={`roadmap-${topic.id}`}
           className="mt-10 border-t border-rule pt-6"
         >
-          <h2 id={`roadmap-${topic.id}`} className="font-serif text-title font-bold">
+          <h2 id={`roadmap-${topic.id}`} className="text-title font-medium">
             {topicName(topic, locale)}
           </h2>
           <p className="mt-1 text-body-sm text-graphite">{topicDescription(topic, locale)}</p>

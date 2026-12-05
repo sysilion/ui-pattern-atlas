@@ -34,17 +34,19 @@ function Events({ current, motion }: { readonly current: number; readonly motion
 export function TimelineThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[32px] h-[104px] w-[112px] overflow-hidden rounded-md border border-slate-200">
-        <div className="absolute inset-x-0 top-0 h-[82px]">
-          <span className="absolute top-[8px] left-[8px] h-[60px] w-px bg-slate-200" />
-          <Events current={2} motion="thumb-tl-before opacity-0" />
-          <Events current={3} motion="thumb-tl-after" />
+      <div className="thumb-t-timeline contents">
+        <div className="absolute top-[4px] left-[32px] h-[104px] w-[112px] overflow-hidden rounded-md border border-slate-200">
+          <div className="absolute inset-x-0 top-0 h-[82px]">
+            <span className="absolute top-[8px] left-[8px] h-[60px] w-px bg-slate-200" />
+            <Events current={2} motion="thumb-tl-before opacity-0" />
+            <Events current={3} motion="thumb-tl-after" />
+          </div>
+          <span className="absolute top-[86px] left-[8px] grid h-[12px] w-[96px] place-items-center rounded-[3px] border border-slate-300 text-[5.5px] font-medium">
+            새로 고침
+          </span>
         </div>
-        <span className="absolute top-[86px] left-[8px] grid h-[12px] w-[96px] place-items-center rounded-[3px] border border-slate-300 text-[5.5px] font-medium">
-          새로 고침
-        </span>
+        <ThumbCursor motion="thumb-tl-cursor" />
       </div>
-      <ThumbCursor motion="thumb-tl-cursor" />
     </ThumbStage>
   );
 }

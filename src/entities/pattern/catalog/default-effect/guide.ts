@@ -11,7 +11,7 @@ export const guide: PatternGuide = {
   whenToUse: [
     "설정, 금액, 요금제의 기본 선택을 정할 때",
     "개인정보 기본 설정을 검토할 때",
-    "많은 사람이 고르는 값을 안내할 때",
+    "대부분의 사용자에게 안전하고 무난한 초기값을 미리 골라 둘 때",
   ],
   whenNotToUse: [
     "회사에만 유리한 값을 기본으로 둘 때",
@@ -19,6 +19,11 @@ export const guide: PatternGuide = {
     "기본값을 바꾸기 어렵게 만들 때",
   ],
   alternatives: [
+    {
+      name: "현상 유지 편향",
+      slug: "status-quo-bias",
+      reason: "초기 기본값이 아니라 이미 쓰던 상태·방식을 바꾸지 않으려는 경향을 다룰 때",
+    },
     { name: "미리 체크된 동의", slug: "pre-checked-opt-in", reason: "동의를 기본값으로 켤 때" },
     { name: "라디오 그룹", slug: "radio-group", reason: "하나를 고르는 입력" },
   ],

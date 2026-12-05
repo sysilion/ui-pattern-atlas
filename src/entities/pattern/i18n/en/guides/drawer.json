@@ -23,6 +23,7 @@
     },
     {
       "name": "Bottom Sheet",
+      "slug": "bottom-sheet",
       "reason": "Choices handled with one hand on mobile."
     }
   ],

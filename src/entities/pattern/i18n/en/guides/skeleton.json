@@ -13,10 +13,12 @@
   "alternatives": [
     {
       "name": "Spinner",
+      "slug": "spinner",
       "reason": "Small areas or short processes."
     },
     {
       "name": "Progress Bar",
+      "slug": "progress-bar",
       "reason": "Long tasks whose progress is known."
     },
     {

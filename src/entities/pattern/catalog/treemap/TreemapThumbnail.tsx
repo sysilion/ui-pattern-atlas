@@ -28,44 +28,50 @@ const LAYOUTS = [
 export function TreemapThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
-        <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
-          <span className="thumb-anim thumb-dv-tree-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
-          <span className="relative h-[11px] flex-1 leading-[11px]">휴대폰</span>
-          <span className="relative h-[11px] flex-1 leading-[11px]">태블릿</span>
-        </p>
-        <b className="mt-[4px] block">저장 공간</b>
-        {LAYOUTS.map((rects, index) => (
-          <svg
-            key={index}
-            viewBox="0 0 300 180"
-            className={`thumb-anim thumb-dv-tree-${index === 0 ? "a" : "b"} absolute top-[34px] left-[8px] w-[112px]`}
-            style={index === 0 ? undefined : { opacity: 0 }}
-          >
-            {rects.map(([label, value, x, y, w, h], rank) => (
-              <g key={label}>
-                <rect
-                  x={x + 1.5}
-                  y={y + 1.5}
-                  width={w - 3}
-                  height={h - 3}
-                  rx={4}
-                  className={SHADES[rank]}
-                />
-                {w > 56 && h > 30 ? (
-                  <text x={x + 9} y={y + 24} className="fill-white text-[17px] font-semibold">
-                    {label}
-                    <tspan x={x + 9} dy={22} className="font-normal">
-                      {value}GB
-                    </tspan>
-                  </text>
-                ) : null}
-              </g>
-            ))}
-          </svg>
-        ))}
+      <div className="thumb-t-treemap contents">
+        <div className="absolute top-[4px] left-[12px] h-[104px] w-[152px] overflow-hidden rounded-[12px] border border-slate-200 p-[8px] text-[6.5px]">
+          <p className="relative flex rounded-[4px] bg-slate-100 p-[2px] text-center">
+            <span className="thumb-anim thumb-dv-tree-pill absolute top-[2px] left-[2px] h-[11px] w-[66px] rounded-[3px] bg-white shadow-sm" />
+            <span className="relative h-[11px] flex-1 leading-[11px]">휴대폰</span>
+            <span className="relative h-[11px] flex-1 leading-[11px]">태블릿</span>
+          </p>
+          <b className="mt-[4px] block">저장 공간</b>
+          {LAYOUTS.map((rects, index) => (
+            <svg
+              key={index}
+              viewBox="0 0 300 180"
+              className={`thumb-anim thumb-dv-tree-${index === 0 ? "a" : "b"} absolute top-[34px] left-[8px] w-[112px]`}
+              style={index === 0 ? undefined : { opacity: 0 }}
+            >
+              {rects.map(([label, value, x, y, w, h], rank) => (
+                <g key={label}>
+                  <rect
+                    x={x + 1.5}
+                    y={y + 1.5}
+                    width={w - 3}
+                    height={h - 3}
+                    rx={4}
+                    className={SHADES[rank]}
+                  />
+                  {w > 56 && h > 30 ? (
+                    <text
+                      x={x + 9}
+                      y={y + (h > 52 ? 24 : 16)}
+                      className={`fill-white font-semibold ${h > 52 ? "text-[17px]" : "text-[14px]"}`}
+                    >
+                      {label}
+                      <tspan x={x + 9} dy={h > 52 ? 22 : 16} className="font-normal">
+                        {value}GB
+                      </tspan>
+                    </text>
+                  ) : null}
+                </g>
+              ))}
+            </svg>
+          ))}
+        </div>
+        <ThumbCursor motion="thumb-dv-tree-cursor" />
       </div>
-      <ThumbCursor motion="thumb-dv-tree-cursor" />
     </ThumbStage>
   );
 }

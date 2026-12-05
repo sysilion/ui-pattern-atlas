@@ -4,7 +4,58 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import { playwright } from "@vitest/browser-playwright";
+import { runnerImport, type Plugin } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
+
+// The `@` alias is defined by this file, so it cannot resolve while the config itself loads.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
+import { localizeIndexHtmlForEnglish } from "./src/app/englishIndexHtml";
+// Types only: the module itself loads at build time through Vite's module runner.
+import type * as SitemapModule from "@/app/sitemap";
+
+/**
+ * Emits `en/index.html`, the built page with an English <head>, so link previews of English
+ * addresses show English text and the English Open Graph image. Pages serves it for `/en/`,
+ * and `public/_redirects` rewrites every deeper English route to it.
+ */
+function englishIndexHtml(): Plugin {
+  return {
+    name: "english-index-html",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_options, bundle) {
+      const page = bundle["index.html"];
+      if (page?.type !== "asset" || typeof page.source !== "string") {
+        this.error("english-index-html: built index.html not found");
+      }
+      this.emitFile({
+        type: "asset",
+        fileName: "en/index.html",
+        source: localizeIndexHtmlForEnglish(page.source),
+      });
+    },
+  };
+}
+
+/**
+ * Emits `sitemap.xml` with every page in both languages. The list comes from the catalog, which
+ * imports through the `@` alias, so it loads through Vite's module runner with that alias.
+ */
+function sitemap(): Plugin {
+  const src = fileURLToPath(new URL("./src", import.meta.url));
+  return {
+    name: "sitemap",
+    apply: "build",
+    async generateBundle() {
+      const { module } = await runnerImport<typeof SitemapModule>(join(src, "app/sitemap.ts"), {
+        configFile: false,
+        resolve: { alias: { "@": src } },
+      });
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: module.renderSitemap() });
+    },
+  };
+}
 
 /**
  * Maps each catalog folder to its pattern category by reading the entry file, so thumbnails
@@ -38,7 +89,7 @@ function thumbnailChunkName(moduleId: string): string | null {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), englishIndexHtml(), sitemap()],
   build: {
     rolldownOptions: {
       output: {
@@ -61,9 +112,34 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "jsdom",
-    setupFiles: ["./src/test/setup.ts"],
-    css: false,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          environment: "jsdom",
+          setupFiles: ["./src/test/setup.ts"],
+          css: false,
+          exclude: [...configDefaults.exclude, "**/*.browser.test.{ts,tsx}"],
+        },
+      },
+      {
+        // Layout checks need real text measurement, so they run in Chrome. Playwright drives the
+        // Chrome already installed on the machine (GitHub's Ubuntu runners ship one), so nothing
+        // is downloaded.
+        extends: true,
+        test: {
+          name: "layout",
+          include: ["src/**/*.browser.test.{ts,tsx}"],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({ launchOptions: { channel: "chrome" } }),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
