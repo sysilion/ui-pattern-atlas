@@ -71,82 +71,94 @@ function MappingServiceExample() {
   );
 }
 
+const ROOMS = ["창가", "소파", "주방", "현관"] as const;
+
+function RoomFloorplan({ lit }: { readonly lit: number }) {
+  return (
+    <div className="grid grid-cols-2 gap-1 rounded-md border border-slate-200 bg-slate-50 p-1 text-[10px]">
+      {ROOMS.map((room, index) => (
+        <span
+          key={room}
+          className={`flex items-center justify-center gap-0.5 rounded py-0.5 font-medium ${
+            lit === index
+              ? "bg-amber-100 text-amber-900 ring-1 ring-amber-300"
+              : "bg-white text-slate-500"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`size-1.5 rounded-full ${lit === index ? "bg-amber-500" : "bg-slate-300"}`}
+          />
+          {room}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function MappingCompare() {
+  const [leftLit, setLeftLit] = useState(0);
+  const [rightLit, setRightLit] = useState(0);
+
   return (
     <ConceptCompare
       tone="compare"
       left={{
-        label: "번호 순서",
-        note: "어느 버튼이 어느 조명인지 외워야 해요",
+        label: "일렬 배치 (1×4)",
+        note: "방은 2×2인데 스위치가 한 줄이라 어느 조명인지 외워야 해요",
         content: (
-          <>
-            <p className="text-sm font-bold">거실 조명</p>
-            <DiffMark label="번호만 보고 추측" className="mt-2.5">
-              <div className="grid grid-cols-4 gap-1.5">
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  조명 1
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  조명 2
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  조명 3
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  조명 4
-                </button>
+          <div className="space-y-1.5">
+            <RoomFloorplan lit={leftLit} />
+            <DiffMark label="방 배치와 다른 일렬 스위치">
+              <div className="grid grid-cols-4 gap-1">
+                {ROOMS.map((room, index) => (
+                  <button
+                    key={room}
+                    type="button"
+                    aria-label={`${room} 조명`}
+                    aria-pressed={leftLit === index}
+                    onClick={() => setLeftLit(index)}
+                    className={`cursor-pointer rounded border py-1 text-center text-[11px] font-medium ${
+                      leftLit === index
+                        ? "border-amber-400 bg-amber-50 text-amber-900"
+                        : "border-slate-300 bg-white text-slate-700"
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                ))}
               </div>
             </DiffMark>
-          </>
+          </div>
         ),
       }}
       right={{
-        label: "실제 위치대로",
-        note: "스위치가 방의 배치대로 놓여 바로 찾아요",
+        label: "실제 위치대로 (2×2)",
+        note: "방 배치와 똑같이 2×2로 놓으면 눌러 보지 않아도 위치가 대응돼요",
         content: (
-          <>
-            <p className="text-sm font-bold">거실 조명</p>
-            <DiffMark label="방 배치대로 놓은 스위치" className="mt-2.5">
-              <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-dashed border-slate-300 p-1.5">
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  창가
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  소파
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  주방
-                </button>
-                <button
-                  type="button"
-                  className="rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700"
-                >
-                  현관
-                </button>
+          <div className="grid grid-cols-2 items-center gap-2">
+            <RoomFloorplan lit={rightLit} />
+            <DiffMark label="방과 같은 2×2 스위치">
+              <div className="grid grid-cols-2 gap-1 rounded border border-dashed border-slate-300 p-1">
+                {ROOMS.map((room, index) => (
+                  <button
+                    key={room}
+                    type="button"
+                    aria-label={`${room} 조명`}
+                    aria-pressed={rightLit === index}
+                    onClick={() => setRightLit(index)}
+                    className={`cursor-pointer rounded border py-0.5 text-center text-[11px] font-medium ${
+                      rightLit === index
+                        ? "border-amber-400 bg-amber-50 text-amber-900"
+                        : "border-slate-300 bg-white text-slate-700"
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                ))}
               </div>
             </DiffMark>
-          </>
+          </div>
         ),
       }}
     />

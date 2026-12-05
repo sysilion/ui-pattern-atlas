@@ -22,6 +22,16 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     {
+      name: "이케아 효과",
+      slug: "ikea-effect",
+      reason: "단순 소유가 아니라 직접 만들거나 꾸미는 노력을 통해 애착이 생길 때",
+    },
+    {
+      name: "매몰 비용 효과",
+      slug: "sunk-cost-effect",
+      reason: "현재 소유 가치가 아니라 이미 들인 과거 시간·비용이 아까워 유지할 때",
+    },
+    {
       name: "손실 회피",
       slug: "loss-aversion",
       reason: "이미 가진 것을 잃는 고통이 더 크게 작용하는 원리",

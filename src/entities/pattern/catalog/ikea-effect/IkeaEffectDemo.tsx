@@ -15,13 +15,27 @@ const ACCENTS = [
 function FigmaExample() {
   const [accent, setAccent] = useState<(typeof ACCENTS)[number]>(ACCENTS[0]);
   const [rounded, setRounded] = useState(false);
+  const isCustomized = accent.id !== "indigo" || rounded;
 
   return (
     <div className="grid w-full gap-2.5">
       <div className="min-h-48 rounded-2xl border border-slate-200 bg-white p-3.5">
         <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
           <span className="font-semibold text-slate-800">피그마</span>
-          <span>공식 동작을 바탕으로 재구성한 예시</span>
+          {isCustomized ? (
+            <button
+              type="button"
+              onClick={() => {
+                setAccent(ACCENTS[0]);
+                setRounded(false);
+              }}
+              className="cursor-pointer text-[11px] font-medium text-blue-700 underline"
+            >
+              기본값으로 되돌리기
+            </button>
+          ) : (
+            <span>공식 동작을 바탕으로 재구성한 예시</span>
+          )}
         </div>
         <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div className="flex items-center justify-between rounded-lg bg-white p-2.5 shadow-xs">

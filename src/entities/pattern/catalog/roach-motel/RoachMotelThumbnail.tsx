@@ -22,11 +22,14 @@ export function RoachMotelThumbnail() {
           <div style={{ zoom: 0.5 }} className="grid w-[304px] p-3.5 text-slate-900">
             <div className="thumb-anim thumb-dp-roa-d0 col-start-1 row-start-1">
               <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-rose-50/80 ring-1 ring-rose-300 mt-2.5">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-rose-600 text-white">
+              <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+                앱에서 1번 눌러 가입
+              </p>
+              <div className="-mx-1.5 mt-2 rounded-xl bg-rose-50/80 p-1.5 ring-1 ring-rose-300">
+                <span className="mb-1 inline-block rounded bg-rose-600 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   전화 해지만 흐리게 안내
                 </span>
-                <span className="inline-block text-center text-[11px] text-slate-400 underline">
+                <span className="block text-left text-[11px] text-slate-400 underline">
                   해지하기
                 </span>
               </div>
@@ -36,8 +39,11 @@ export function RoachMotelThumbnail() {
               style={{ opacity: 0 }}
             >
               <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-rose-50/80 ring-1 ring-rose-300 mt-2.5">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-rose-600 text-white">
+              <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+                앱에서 1번 눌러 가입
+              </p>
+              <div className="-mx-1.5 mt-2 rounded-xl bg-rose-50/80 p-1.5 ring-1 ring-rose-300">
+                <span className="mb-1 inline-block rounded bg-rose-600 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   전화 해지만 흐리게 안내
                 </span>
                 <p className="text-[11px] text-slate-400">
@@ -50,11 +56,14 @@ export function RoachMotelThumbnail() {
               style={{ opacity: 0 }}
             >
               <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2.5">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+              <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+                앱에서 1번 눌러 가입
+              </p>
+              <div className="-mx-1.5 mt-2 rounded-xl bg-emerald-50/80 p-1.5 ring-1 ring-emerald-300">
+                <span className="mb-1 inline-block rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   가입한 화면에서 바로 해지
                 </span>
-                <span className="inline-block w-full flex-1 rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
+                <span className="inline-block w-full rounded-lg border border-slate-300 bg-white py-1.5 text-center text-xs font-medium text-slate-700">
                   구독 해지
                 </span>
                 <p className="mt-1.5 text-xs text-slate-600">
@@ -67,8 +76,11 @@ export function RoachMotelThumbnail() {
               style={{ opacity: 0 }}
             >
               <p className="text-sm font-bold">구독 중 · 월 9,900원</p>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2.5">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+              <p className="mt-0.5 text-[11px] leading-tight text-slate-500">
+                앱에서 1번 눌러 가입
+              </p>
+              <div className="-mx-1.5 mt-2 rounded-xl bg-emerald-50/80 p-1.5 ring-1 ring-emerald-300">
+                <span className="mb-1 inline-block rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   가입한 화면에서 바로 해지
                 </span>
                 <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">

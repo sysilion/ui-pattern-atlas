@@ -16,7 +16,11 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     { name: "몰래 자동 결제", slug: "forced-continuity", reason: "체험이 유료로 넘어가는 흐름" },
-    { name: "확인 다이얼로그", slug: "confirmation-dialog", reason: "해지 전에 한 번 확인할 때" },
+    {
+      name: "구독 해지",
+      slug: "subscription-cancellation",
+      reason: "끝나는 날짜를 먼저 알리고 한 화면에서 마치는 바른 해지 흐름",
+    },
   ],
   accessibility: [
     "해지 버튼을 다른 버튼과 같은 방식으로 찾을 수 있게 둡니다.",

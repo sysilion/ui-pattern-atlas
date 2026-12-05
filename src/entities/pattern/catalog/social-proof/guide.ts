@@ -20,6 +20,11 @@ export const guide: PatternGuide = {
     "소수의 의견을 다수처럼 보이게 할 때",
   ],
   alternatives: [
+    {
+      name: "편승 효과",
+      slug: "bandwagon-effect",
+      reason: "검증된 리뷰·평점이 아니라 실시간 인기·유행 흐름에 따라 선택하는 경향을 다룰 때",
+    },
     { name: "평점 배지", slug: "rating-badge", reason: "평점과 리뷰 수를 함께 보여 줄 때" },
     { name: "가짜 희소성", slug: "fake-scarcity", reason: "꾸민 숫자로 압박할 때" },
   ],

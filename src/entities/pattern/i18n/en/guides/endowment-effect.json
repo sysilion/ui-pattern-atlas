@@ -17,6 +17,16 @@
   ],
   "alternatives": [
     {
+      "name": "IKEA Effect",
+      "slug": "ikea-effect",
+      "reason": "Attachment formed by actively building or customizing something rather than merely owning it."
+    },
+    {
+      "name": "Sunk Cost Effect",
+      "slug": "sunk-cost-effect",
+      "reason": "Sticking with a choice because of irrecoverable past time or money already spent."
+    },
+    {
       "name": "Loss Aversion",
       "slug": "loss-aversion",
       "reason": "Why losing something already owned hurts more."

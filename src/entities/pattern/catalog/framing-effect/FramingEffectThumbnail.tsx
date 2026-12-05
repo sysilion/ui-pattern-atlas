@@ -1,6 +1,6 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Replays the Notion monthly vs annual 20% savings framing toggle in FramingEffectDemo. */
+/** Replays the Notion lump-sum vs monthly-equivalent framing toggle in FramingEffectDemo. */
 export function FramingEffectThumbnail() {
   return (
     <ThumbStage>
@@ -16,20 +16,22 @@ export function FramingEffectThumbnail() {
           >
             <div className="grid grid-cols-2 gap-[2px] rounded bg-slate-200/80 p-[1.5px] text-[5px]">
               <span className="rounded bg-white py-[2px] text-center font-semibold text-slate-900">
-                월 결제
+                연 총액 표시
               </span>
-              <span className="py-[2px] text-center text-slate-600">연 결제 · 20% 절약</span>
+              <span className="py-[2px] text-center text-slate-600">월 환산 표시</span>
             </div>
             <div>
-              <b className="block text-[11px] text-slate-900">월 $10</b>
-              <span className="block text-[5.5px] text-slate-500">연 환산 $120</span>
+              <b className="block text-[11px] text-slate-900">연 $96</b>
+              <span className="block text-[5.5px] text-slate-500">
+                1년치 일시 결제 · 월 $8 환산
+              </span>
             </div>
           </div>
           <div className="thumb-anim thumb-dk-framing-effect-b absolute inset-0 flex flex-col justify-between p-[7px]">
             <div className="grid grid-cols-2 gap-[2px] rounded bg-slate-200/80 p-[1.5px] text-[5px]">
-              <span className="py-[2px] text-center text-slate-600">월 결제</span>
+              <span className="py-[2px] text-center text-slate-600">연 총액 표시</span>
               <span className="rounded bg-white py-[2px] text-center font-semibold text-slate-900">
-                연 결제 · 20% 절약
+                월 환산 표시
               </span>
             </div>
             <div>

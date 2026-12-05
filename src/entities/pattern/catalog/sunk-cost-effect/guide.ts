@@ -6,7 +6,7 @@ export const guide: PatternGuide = {
     "1985년 심리학자 할 아크스(Hal Arkes)와 캐서린 블루머(Catherine Blumer)가 이미 지불해 되돌릴 수 없는 비용이 이후 결정에 영향을 미친다고 정리한 연구에서 알려졌어요.",
   example: {
     commentary:
-      "프로필의 커밋 잔디 그래프가 매일 쌓여 가는 기록을 한눈에 보여 줘요. 며칠째 이어 온 초록 칸이 아까워 오늘도 작은 커밋 하나를 더 남기고 싶어져요.",
+      "프로필의 커밋 잔디 그래프는 수개월간 쏟아부은 누적 노력을 한눈에 보여 줘요. 이미 쌓은 180일 기록이 아까워 쉬어야 할 때도 억지로 이어 가려는 심리가 작동하므로, 휴식일 보호나 공개 설정을 함께 두는 것이 건강해요.",
     sourceLabel: "GitHub 공식 문서",
     sourceUrl:
       "https://docs.github.com/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile",
@@ -14,7 +14,7 @@ export const guide: PatternGuide = {
   whenToUse: [
     "학습·운동·코딩처럼 사용자가 스스로 꾸준히 이어 가고 싶은 습관 기록",
     "누적 노력과 성장 이력을 달력·그래프로 시각화해 동기를 부여할 때",
-    "휴식일 보호나 주간 목표처럼 번아웃을 막는 안전장치와 함께 쓸 때",
+    "휴식일 보호나 데이터 내보내기처럼 과도한 묶임을 막는 안전장치와 함께 쓸 때",
   ],
   whenNotToUse: [
     "하루만 쉬어도 모든 기록을 0으로 초기화해 과도한 불안을 줄 때",
@@ -22,6 +22,16 @@ export const guide: PatternGuide = {
     "해지하려는 사용자에게 ‘지금까지 쌓은 등급이 사라진다’며 탈퇴를 막을 때",
   ],
   alternatives: [
+    {
+      name: "손실 회피",
+      slug: "loss-aversion",
+      reason: "이미 들인 비용이 아니라 앞으로 잃을 혜택의 무게를 다룰 때",
+    },
+    {
+      name: "보유 효과",
+      slug: "endowment-effect",
+      reason: "과거 투자가 아니라 현재 소유한 대상에 더 높은 가치를 매기는 경향",
+    },
     { name: "연속 기록", slug: "streak", reason: "연속 달성 일수를 배지나 카운터로 보여 줄 때" },
     {
       name: "달력 히트맵",
@@ -30,8 +40,8 @@ export const guide: PatternGuide = {
     },
   ],
   accessibility: [
-    "색상 칸만으로 기록을 표현하지 않고 ‘연속 13일 기록’처럼 숫자를 함께 둡니다.",
-    '오늘 기록 버튼 실행 결과를 role="status"로 알립니다.',
+    "색상 칸만으로 기록을 표현하지 않고 ‘180일 · 412건’처럼 숫자를 함께 둡니다.",
+    '설정 전환 결과를 role="status"로 알립니다.',
     "색각 이상 사용자도 구분할 수 있게 명도 차이가 뚜렷한 단계 색을 씁니다.",
     "쉬는 날이나 기록 숨기기 옵션을 설정에서 고를 수 있게 둡니다.",
   ],

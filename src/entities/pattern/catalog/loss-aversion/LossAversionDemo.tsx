@@ -8,7 +8,7 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 function AmazonPrimeExample() {
-  const [step, setStep] = useState<"member" | "confirm" | "kept">("member");
+  const [step, setStep] = useState<"member" | "confirm" | "kept" | "cancelled">("member");
 
   return (
     <div className="grid w-full gap-2.5">
@@ -46,18 +46,34 @@ function AmazonPrimeExample() {
               <button
                 type="button"
                 onClick={() => setStep("kept")}
-                className="cursor-pointer rounded-lg bg-amber-400 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-300"
+                className="cursor-pointer rounded-lg border border-amber-500 bg-amber-400 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-300"
               >
                 혜택 유지하기
               </button>
               <button
                 type="button"
-                onClick={() => setStep("member")}
-                className="cursor-pointer rounded-lg border border-slate-300 bg-white py-1.5 text-xs text-slate-700 hover:bg-slate-50"
+                onClick={() => setStep("cancelled")}
+                className="cursor-pointer rounded-lg border border-slate-400 bg-white py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
               >
-                처음으로
+                그래도 해지하기
               </button>
             </div>
+          </div>
+        ) : step === "cancelled" ? (
+          <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div>
+              <p className="text-xs font-bold text-slate-900">멤버십 해지가 예약됐어요</p>
+              <p className="mt-1 text-[11px] text-slate-600">
+                이번 결제 기간이 끝날 때까지는 혜택이 유지돼요
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStep("member")}
+              className="w-full cursor-pointer rounded-lg border border-slate-300 bg-white py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+            >
+              다시 보기
+            </button>
           </div>
         ) : (
           <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3">
@@ -82,7 +98,9 @@ function AmazonPrimeExample() {
           ? "해지 버튼을 눌러 잃게 되는 혜택 안내를 확인해 보세요"
           : step === "confirm"
             ? "사라지는 혜택을 먼저 보여 주면 해지를 다시 고민하게 돼요"
-            : "잃게 될 혜택을 확인한 뒤 멤버십을 유지했어요"}
+            : step === "cancelled"
+              ? "사라지는 혜택을 확인한 뒤에도 같은 무게의 버튼으로 해지를 마칠 수 있어요"
+              : "잃게 될 혜택을 확인한 뒤 멤버십을 유지했어요"}
       </p>
     </div>
   );

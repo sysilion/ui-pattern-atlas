@@ -74,22 +74,24 @@ export function EndowmentEffectDemo() {
         <ConceptCompare
           tone="compare"
           left={{
-            label: "비어 있는 체험 공간",
-            note: "내 기록이 없으면 다른 서비스로 옮겨도 아쉬움이 없어요",
+            label: "아직 갖기 전 혜택",
+            note: "써 보기 전에는 같은 기능도 결제할 가치가 작게 느껴져요",
             content: (
-              <DiffMark label="소유감 형성 전">
-                <p className="text-sm font-bold">체험 공간 (0개)</p>
-                <p className="mt-1 text-xs text-slate-500">샘플 데이터만 둘러보는 상태</p>
+              <DiffMark label="소유 전 · 새로 구매해야 하는 혜택">
+                <p className="text-sm font-bold">프로 기능 안내</p>
+                <p className="mt-1 text-xs text-slate-500">월 9,900원 · 아직 써 보지 않은 상태</p>
               </DiffMark>
             ),
           }}
           right={{
-            label: "내 기록이 쌓인 공간",
-            note: "내 파일과 설정이 쌓이면 가치를 더 크게 느끼지만, 내보내기는 늘 자유로워야 해요",
+            label: "이미 보유한 혜택",
+            note: "내 계정에 열린 혜택으로 써 본 뒤에는 포기하기 훨씬 아깝게 느껴져요",
             content: (
-              <DiffMark label="내 데이터로 소유감 형성">
-                <p className="text-sm font-bold text-blue-800">내 보관함 (3개 저장됨)</p>
-                <p className="mt-1 text-xs text-slate-600">사진·문서가 담긴 나만의 공간</p>
+              <DiffMark label="소유 후 · 이미 내 혜택으로 보유 중">
+                <p className="text-sm font-bold text-blue-800">내 프로 이용권 (14일 체험 중)</p>
+                <p className="mt-1 text-xs text-slate-600">
+                  이미 내 저장소·혜택으로 쓰던 기능이라 가치가 더 크게 느껴져요
+                </p>
               </DiffMark>
             ),
           }}

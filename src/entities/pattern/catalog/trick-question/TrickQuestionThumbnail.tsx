@@ -63,7 +63,7 @@ export function TrickQuestionThumbnail() {
                 </span>
                 <div className="flex items-start gap-2 text-sm">
                   <span className="size-3.5 shrink-0 rounded-[3px] border border-slate-400 bg-white" />{" "}
-                  혜택 소식 받기 (선택)
+                  [선택] 혜택 소식 받기
                 </div>
               </div>
             </div>
@@ -80,7 +80,7 @@ export function TrickQuestionThumbnail() {
                   <span className="grid size-3.5 shrink-0 place-items-center rounded-[3px] bg-blue-600 text-[9px] text-white">
                     ✓
                   </span>{" "}
-                  혜택 소식 받기 (선택)
+                  [선택] 혜택 소식 받기
                 </div>
               </div>
               <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">

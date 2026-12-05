@@ -17,7 +17,7 @@ export const framingEffectPattern: Pattern = {
   category: "cognitive-bias",
   example: {
     service: "노션",
-    title: "연간 결제 ‘20% 절약’ 요금 토글",
+    title: "같은 연 $96 요금을 ‘월 $8 · 20% 절약’으로 표현",
   },
   summary: "같은 정보도 표현 방식에 따라 판단이 달라진다",
   description:

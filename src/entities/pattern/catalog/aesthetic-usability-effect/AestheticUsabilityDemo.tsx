@@ -18,16 +18,30 @@ function CanvaExample() {
         </div>
         <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
           {polished ? (
-            <div className="rounded-lg bg-white p-2.5 shadow-xs">
-              <p className="text-[10px] font-semibold tracking-wide text-violet-700">WORKSHOP</p>
-              <p className="mt-0.5 text-sm font-bold text-slate-900">디자인 시스템 세미나</p>
-              <p className="mt-1 text-[11px] text-slate-500">12월 5일 오후 2시 · 온라인</p>
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-white p-2.5 shadow-xs">
+              <div>
+                <p className="text-[10px] font-semibold tracking-wide text-violet-700">WORKSHOP</p>
+                <p className="mt-0.5 text-sm font-bold text-slate-900">디자인 시스템 세미나</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">12월 5일 오후 2시 · 온라인</p>
+              </div>
+              <button
+                type="button"
+                className="shrink-0 cursor-pointer rounded-md bg-violet-600 px-2 py-1 text-[11px] font-semibold text-white"
+              >
+                편집
+              </button>
             </div>
           ) : (
             <div className="border border-slate-400 bg-white p-1 text-slate-900">
               <span className="text-xs">WORKSHOP </span>
               <span className="text-xs">디자인 시스템 세미나 </span>
-              <span className="text-xs">12월 5일 오후 2시 온라인</span>
+              <span className="text-xs">12월 5일 오후 2시 온라인 </span>
+              <button
+                type="button"
+                className="cursor-pointer border border-slate-400 px-1 text-[11px]"
+              >
+                편집
+              </button>
             </div>
           )}
           <div className="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -81,9 +95,18 @@ export function AestheticUsabilityDemo() {
             note: "기능은 같아도 시각적 정돈이 없으면 복잡하게 느껴져요",
             content: (
               <DiffMark label="균일하지 않은 밀집 배치">
-                <p className="text-xs leading-tight text-slate-700">
-                  이름/이메일/저장버튼이 간격 없이 한 줄에 붙어 있음
-                </p>
+                <div className="flex flex-wrap items-center gap-0.5 border border-slate-300 bg-white p-1 text-[11px] text-slate-800">
+                  <span>이름</span>
+                  <span className="border border-slate-400 px-1">김하늘</span>
+                  <span>이메일</span>
+                  <span className="border border-slate-400 px-1">sky@mail.kr</span>
+                  <button
+                    type="button"
+                    className="border border-slate-500 bg-slate-100 px-1 text-[11px]"
+                  >
+                    저장
+                  </button>
+                </div>
               </DiffMark>
             ),
           }}
@@ -92,8 +115,29 @@ export function AestheticUsabilityDemo() {
             note: "간격과 글자 위계를 맞추면 같은 기능도 신뢰감 있고 쉬워 보여요",
             content: (
               <DiffMark label="일관된 간격·크기 위계">
-                <p className="text-sm font-bold text-slate-900">프로필 저장</p>
-                <p className="mt-1 text-xs text-slate-500">항목별 간격과 버튼 강조를 정돈</p>
+                <div className="space-y-1.5 rounded-lg bg-white p-2 text-xs shadow-2xs ring-1 ring-slate-200">
+                  <p className="font-bold text-slate-900">프로필 저장</p>
+                  <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                    <div>
+                      <p className="text-[10px] text-slate-500">이름</p>
+                      <p className="mt-0.5 rounded border border-slate-200 px-1.5 py-0.5 text-slate-800">
+                        김하늘
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-slate-500">이메일</p>
+                      <p className="mt-0.5 rounded border border-slate-200 px-1.5 py-0.5 text-slate-800">
+                        sky@mail.kr
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="w-full rounded-md bg-blue-600 py-1 text-center text-[11px] font-semibold text-white"
+                  >
+                    저장
+                  </button>
+                </div>
               </DiffMark>
             ),
           }}

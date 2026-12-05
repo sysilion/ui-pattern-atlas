@@ -27,7 +27,7 @@
     }
   ],
   "accessibility": [
-    "Group options in a radio group so they are read one by one.",
+    "Announce current and total steps when splitting flows, and group mutually exclusive choices with radio groups.",
     "Use plain words and keep one condition per sentence."
   ]
 }

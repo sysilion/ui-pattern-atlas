@@ -3,21 +3,25 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   origin:
-    "1977년 심리학자 제임스 깁슨(James J. Gibson)이 환경이 동물에게 주는 행동의 가능성을 뜻하는 말로 만들었어요. 1988년 돈 노먼(Don Norman)이 『디자인과 인간 심리(The Design of Everyday Things)』에서 디자인에 들여왔어요.",
+    "1977년 심리학자 제임스 깁슨(James J. Gibson)이 환경이 제공하는 행동의 가능성으로 정의했고, 돈 노먼(Don Norman)이 디자인에 들여온 뒤 디지털 UI에서는 형태 자체가 동작을 드러내는 '지각된 어포던스(perceived affordance)'로 널리 쓰여요.",
   example: {
     commentary:
-      "재생 막대에 둥근 손잡이를 붙이면 설명 없이도 손잡이를 잡아 원하는 지점으로 끌 수 있다는 걸 알아채요. 모양 자체가 할 수 있는 동작을 알려 주는 셈이에요.",
+      "재생 막대에 잡을 수 있는 둥근 노브(손잡이) 형태가 드러나면 설명 없이도 끌어서 위치를 바꿀 수 있다는 걸 알아채요. 선만 남기면 실제로 이동할 수 있어도 읽기 전용 막대처럼 보이기 쉬워요.",
     sourceLabel: "YouTube 공식 고객센터",
     sourceUrl: "https://support.google.com/youtube",
   },
   whenToUse: [
-    "버튼, 링크, 끌기 손잡이처럼 누르거나 움직일 수 있는 것을 만들 때",
+    "버튼, 링크, 슬라이더처럼 누르거나 움직일 수 있는 컨트롤의 형태를 설계할 때",
     "평면 디자인에서 누를 수 있는 것과 아닌 것을 구분할 때",
     "새로운 조작 방식을 처음 보여 줄 때",
   ],
   whenNotToUse: ["누를 수 없는 것을 버튼처럼 꾸밀 때", "장식 때문에 실제 동작과 다른 모양을 줄 때"],
   alternatives: [
-    { name: "시그니파이어", slug: "signifier", reason: "할 수 있는 일을 표시나 글로 알려 줄 때" },
+    {
+      name: "시그니파이어",
+      slug: "signifier",
+      reason: "형태만으로 부족해 점·아이콘·안내 문구 같은 별도 표시를 덧붙일 때",
+    },
     { name: "피츠의 법칙", slug: "fitts-law", reason: "누를 곳의 크기와 거리를 정할 때" },
   ],
   accessibility: [

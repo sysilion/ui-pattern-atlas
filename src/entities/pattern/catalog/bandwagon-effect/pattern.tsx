@@ -18,7 +18,7 @@ export const bandwagonEffectPattern: Pattern = {
   category: "cognitive-bias",
   example: {
     service: "무신사",
-    title: "실시간 랭킹에 연령·체형 기준을 함께 보여 주기",
+    title: "‘실시간 급상승 1위’ 인기 순위가 선택을 이끄는 구조",
   },
   summary: "많은 사람이 선택했다는 이유만으로 같은 선택을 따르려는 편향",
   description:

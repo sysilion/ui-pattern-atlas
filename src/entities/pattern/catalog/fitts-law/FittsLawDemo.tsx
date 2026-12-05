@@ -47,7 +47,7 @@ export function FittsLawDemo() {
           : lastControl === "wide-skip"
             ? `${formatTime(seconds)}로 10초 이동 · 가는 막대를 조준하지 않고 넓은 영역으로 바로 넘겨요`
             : lastControl === "corner-play"
-              ? "구석 작은 재생 버튼으로 전환 · 크기가 작고 가장자리라 정확히 찍어야 해요"
+              ? "구석 작은 재생 버튼으로 전환 · 크기가 작고 손이 닿는 가운데에서 멀어 정확히 찍어야 해요"
               : "구석의 작은 재생 버튼과 가운데 큰 재생·10초 영역을 번갈아 눌러 보세요";
 
   return (
@@ -165,17 +165,20 @@ export function FittsLawDemo() {
           </div>
         ) : mode === "a" ? (
           <div className="relative h-40">
-            <a href="#pay" className="absolute top-0 right-0 text-[11px] text-blue-700 underline">
+            <button
+              type="button"
+              className="absolute top-0 right-0 cursor-pointer text-[11px] text-blue-700 underline"
+            >
               결제하기
-            </a>
-            <p className="pt-8 text-sm">린넨 셔츠 39,000원</p>
+            </button>
+            <p className="pt-8 text-sm">무선 헤드폰 189,000원</p>
           </div>
         ) : (
           <div className="relative h-40">
-            <p className="text-sm">린넨 셔츠 39,000원</p>
+            <p className="text-sm">무선 헤드폰 189,000원</p>
             <button
               type="button"
-              className="absolute inset-x-0 bottom-0 h-12 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
+              className="absolute inset-x-0 bottom-0 h-12 cursor-pointer rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
             >
               결제하기
             </button>

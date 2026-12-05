@@ -6,14 +6,14 @@ export const guide: PatternGuide = {
     "1955년 영국의 역사학자 시릴 노스코트 파킨슨(C. Northcote Parkinson)이 이코노미스트 기고문에서 ‘일은 주어진 시간을 다 채울 때까지 늘어난다’고 풍자하며 널리 알려졌어요.",
   example: {
     commentary:
-      "중고 물품 등록 시 동네와 거래 희망 장소를 미리 채워 두고 ‘약 1분 완료’ 범위를 제시하면 사용자가 세부 항목에서 망설이지 않고 금방 등록을 마쳐요.",
-    sourceLabel: "당근 공식 사이트",
-    sourceUrl: "https://www.daangn.com",
+      "구글 캘린더의 ‘빠른 회의’ 설정은 기본 회의 시간을 5~10분 줄이거나 25분 단위로 제한해요. 회의에 배정된 시간 상한이 짧아지면 같은 안건도 늘어지지 않고 제시간에 결정돼요.",
+    sourceLabel: "Google 캘린더 고객센터",
+    sourceUrl: "https://support.google.com/calendar/answer/37095",
   },
   whenToUse: [
-    "가입, 설문, 결제처럼 사용자가 미루거나 이탈하기 쉬운 다단계 작업",
-    '예상 소요 시간("약 1분")과 자동 완성·기본값을 함께 제공해 완료 속도를 높일 때',
-    "작은 단계로 쪼개 각 화면의 목표 범위를 분명히 제한할 때",
+    "회의 예약, 집중 세션, 퀴즈처럼 시간을 열어 두면 끝없이 늘어지는 작업에 짧은 기본 시간·타임박스를 둘 때",
+    "긴 작성·편집 흐름을 짧은 단계와 현실적인 예상 시간으로 쪼개 집중을 유지할 때",
+    "초안·피드백 입력에 글자 수나 항목 상한을 두어 핵심만 빠르게 채우게 할 때",
   ],
   whenNotToUse: [
     "긴 계약 검토나 신중한 설정처럼 시간을 충분히 들여 확인해야 하는 작업에 인위적인 카운트다운 압박을 줄 때",
@@ -21,14 +21,14 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     {
+      name: "테슬러의 법칙",
+      slug: "teslers-law",
+      reason: "시간 제한이 아니라 시스템 자동 채움으로 입력 복잡성을 흡수할 때",
+    },
+    {
       name: "점진적 공개",
       slug: "progressive-disclosure",
       reason: "꼭 필요한 항목만 먼저 열어 인지 부담을 줄일 때",
-    },
-    {
-      name: "힉의 법칙",
-      slug: "hicks-law",
-      reason: "시간 제약이 아니라 선택지 개수를 줄여 결정 속도를 높일 때",
     },
   ],
   accessibility: [

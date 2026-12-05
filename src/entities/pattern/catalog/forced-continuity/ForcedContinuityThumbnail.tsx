@@ -56,9 +56,11 @@ export function ForcedContinuityThumbnail() {
                 <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
                   결제일·금액·사전 알림 명시
                 </span>
-                <p className="text-sm font-semibold">12월 1일부터 월 14,900원이 결제돼요</p>
+                <p className="text-sm font-semibold tabular-nums">
+                  12월 1일부터 월 14,900원이 결제돼요
+                </p>
                 <p className="text-xs text-slate-600">
-                  결제 하루 전에 알려 드리고, 언제든 해지할 수 있어요
+                  결제 하루 전 알림 켜짐 · 설정 &gt; 구독 관리에서 해지
                 </p>
               </div>
               <span className="inline-block text-center mt-2.5 w-full rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
@@ -74,9 +76,11 @@ export function ForcedContinuityThumbnail() {
                 <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
                   결제일·금액·사전 알림 명시
                 </span>
-                <p className="text-sm font-semibold">12월 1일부터 월 14,900원이 결제돼요</p>
+                <p className="text-sm font-semibold tabular-nums">
+                  12월 1일부터 월 14,900원이 결제돼요
+                </p>
                 <p className="text-xs text-slate-600">
-                  결제 하루 전에 알려 드리고, 언제든 해지할 수 있어요
+                  결제 하루 전 알림 켜짐 · 설정 &gt; 구독 관리에서 해지
                 </p>
               </div>
               <p className="mt-2.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">

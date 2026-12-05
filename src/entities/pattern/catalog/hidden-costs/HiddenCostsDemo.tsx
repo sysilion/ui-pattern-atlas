@@ -8,21 +8,30 @@ function DarkSide() {
   if (step === 1) {
     return (
       <>
-        <p className="text-xs text-slate-600">상품 페이지</p>
-        <p className="text-lg font-bold">39,000원</p>
-        <DiffMark label="결제 직전 +6,900원 추가" className="mt-2">
-          <p className="text-xs text-slate-600">결제 단계</p>
-          <p className="text-lg font-bold text-rose-700">45,900원</p>
-          <p className="text-xs text-slate-600">수수료·배송비 추가</p>
+        <p className="text-xs text-slate-600">좌석 선택 · 공연 티켓</p>
+        <p className="text-lg font-bold tabular-nums">65,000원</p>
+        <DiffMark label="결제 직전 +6,000원 추가" className="mt-2">
+          <div role="status">
+            <p className="text-xs text-slate-600">결제 단계</p>
+            <p className="text-lg font-bold text-rose-700 tabular-nums">71,000원</p>
+            <p className="text-xs text-slate-600 tabular-nums">예매·발권 수수료 6,000원 추가</p>
+          </div>
         </DiffMark>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
   return (
     <>
-      <p className="text-xs text-slate-600">상품 페이지</p>
-      <p className="text-lg font-bold">39,000원</p>
-      <DiffMark label="결제 직전 +6,900원 추가" className="mt-2">
+      <p className="text-xs text-slate-600">좌석 선택 · 공연 티켓</p>
+      <p className="text-lg font-bold tabular-nums">65,000원</p>
+      <DiffMark label="결제 직전 +6,000원 추가" className="mt-2">
         <button
           type="button"
           onClick={() => setStep(1)}
@@ -42,22 +51,32 @@ function FairSide() {
     return (
       <>
         <DiffMark label="처음부터 총액 안내">
-          <p className="text-xs text-slate-600">상품 페이지</p>
-          <p className="text-lg font-bold">45,900원</p>
-          <p className="text-xs text-slate-600">배송비·수수료 포함</p>
+          <p className="text-xs text-slate-600">좌석 선택 · 공연 티켓</p>
+          <p className="text-lg font-bold tabular-nums">71,000원</p>
+          <p className="text-xs text-slate-600">예매·발권 수수료 포함</p>
         </DiffMark>
-        <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
-          결제 단계 45,900원 · 그대로예요
+        <p
+          role="status"
+          className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 tabular-nums"
+        >
+          결제 단계 71,000원 · 그대로예요
         </p>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
   return (
     <>
       <DiffMark label="처음부터 총액 안내">
-        <p className="text-xs text-slate-600">상품 페이지</p>
-        <p className="text-lg font-bold">45,900원</p>
-        <p className="text-xs text-slate-600">배송비·수수료 포함</p>
+        <p className="text-xs text-slate-600">좌석 선택 · 공연 티켓</p>
+        <p className="text-lg font-bold tabular-nums">71,000원</p>
+        <p className="text-xs text-slate-600">예매·발권 수수료 포함</p>
       </DiffMark>
       <button
         type="button"

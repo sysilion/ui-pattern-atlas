@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "아루네시 마투르(Arunesh Mathur) 등의 2019년 대규모 쇼핑몰 다크 패턴 연구에서 '가짜 카운트다운 타이머(Countdown Timers)'로 분류되며 주목받았고, 이후 해리 브리그널의 분류에서도 독립 유형으로 정리됐어요.",
   whenToUse: [
     "할인, 이벤트 배너의 시간 표시를 검토할 때",
     "타이머가 실제 마감과 맞는지 확인할 때",

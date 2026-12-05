@@ -34,7 +34,10 @@ function ConstraintsServiceExample() {
       }
     >
       <div className="space-y-1.5">
-        <p className="font-semibold text-slate-900">12월 · 성수 스테이</p>
+        <div className="flex items-center justify-between">
+          <p className="font-semibold text-slate-900">12월 · 성수 스테이</p>
+          {on ? <span className="text-[10px] text-slate-500">취소선: 예약 마감</span> : null}
+        </div>
         <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
           {DAYS.map((date) => {
             const blocked = on && BOOKED.includes(date);
@@ -43,6 +46,7 @@ function ConstraintsServiceExample() {
                 key={date}
                 type="button"
                 disabled={blocked}
+                title={blocked ? "예약 마감" : undefined}
                 aria-pressed={day === date}
                 onClick={() => setDay(date)}
                 className={`rounded py-1 ${

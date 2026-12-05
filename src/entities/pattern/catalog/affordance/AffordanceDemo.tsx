@@ -28,7 +28,9 @@ function AffordanceServiceExample() {
       }}
       status={
         !on
-          ? "가는 선만 있으면 끌어서 옮길 수 있는지 알기 어려워요"
+          ? position !== 84
+            ? `막대를 눌러 ${clock(position)}로 옮겼지만, 선만 있어선 끌 수 있다는 걸 알기 어려워요`
+            : "가는 선만 있으면 읽기 전용 막대처럼 보여 끌어서 옮길 수 있는지 알기 어려워요"
           : position !== 84
             ? `손잡이를 끌어 ${clock(position)}로 옮겼어요`
             : "둥근 손잡이가 보이면 잡아서 끌 수 있다는 걸 바로 알아요"
@@ -49,7 +51,14 @@ function AffordanceServiceExample() {
             className="block h-3.5 w-full cursor-pointer accent-red-600"
           />
         ) : (
-          <div className="relative h-1 rounded-full bg-slate-300">
+          <div
+            onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+              setPosition(Math.round(ratio * LENGTH));
+            }}
+            className="relative h-1.5 cursor-pointer rounded-full bg-slate-300"
+          >
             <span
               className="absolute inset-y-0 left-0 rounded-full bg-red-600"
               style={{ width: `${(position / LENGTH) * 100}%` }}
@@ -71,7 +80,7 @@ function AffordanceCompare() {
         note: "글자만 있어 누를 수 있는지 알기 어려워요",
         content: (
           <>
-            <p className="text-sm font-bold">린넨 셔츠 39,000원</p>
+            <p className="text-sm font-bold">무선 이어폰 89,000원</p>
             <DiffMark label="누를 수 있어 보이지 않음" className="mt-2.5">
               <p className="text-sm text-slate-700">장바구니에 담기</p>
             </DiffMark>
@@ -83,11 +92,11 @@ function AffordanceCompare() {
         note: "도톰한 버튼 모양이 누를 수 있다고 알려 줘요",
         content: (
           <>
-            <p className="text-sm font-bold">린넨 셔츠 39,000원</p>
+            <p className="text-sm font-bold">무선 이어폰 89,000원</p>
             <DiffMark label="눌러 보고 싶은 모양" className="mt-2.5">
               <button
                 type="button"
-                className="rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white w-full py-2 shadow-md"
+                className="w-full rounded-lg bg-blue-600 py-2 text-center text-xs font-semibold text-white shadow-md"
               >
                 장바구니에 담기
               </button>

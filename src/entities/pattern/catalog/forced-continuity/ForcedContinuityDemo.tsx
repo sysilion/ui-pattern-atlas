@@ -9,12 +9,22 @@ function DarkSide() {
     return (
       <>
         <p className="text-sm font-bold">7일 무료 체험</p>
-        <p className="mt-2.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800">
+        <p
+          role="status"
+          className="mt-2.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800 tabular-nums"
+        >
           체험 시작 · 12월 1일에 알림 없이 14,900원 결제
         </p>
         <DiffMark label="버튼 아래 작고 흐린 고지" className="mt-1.5">
-          <p className="text-[10px] text-slate-400">이후 월 14,900원 자동 결제</p>
+          <p className="text-[10px] text-slate-400 tabular-nums">이후 월 14,900원 자동 결제</p>
         </DiffMark>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
@@ -29,7 +39,7 @@ function DarkSide() {
         무료로 시작하기
       </button>
       <DiffMark label="버튼 아래 작고 흐린 고지" className="mt-1.5">
-        <p className="text-[10px] text-slate-400">이후 월 14,900원 자동 결제</p>
+        <p className="text-[10px] text-slate-400 tabular-nums">이후 월 14,900원 자동 결제</p>
       </DiffMark>
     </>
   );
@@ -43,14 +53,24 @@ function FairSide() {
       <>
         <p className="text-sm font-bold">7일 무료 체험</p>
         <DiffMark label="결제일·금액·사전 알림 명시" className="mt-2">
-          <p className="text-sm font-semibold">12월 1일부터 월 14,900원이 결제돼요</p>
+          <p className="text-sm font-semibold tabular-nums">12월 1일부터 월 14,900원이 결제돼요</p>
           <p className="text-xs text-slate-600">
-            결제 하루 전에 알려 드리고, 언제든 해지할 수 있어요
+            결제 하루 전 알림 켜짐 · 설정 &gt; 구독 관리에서 해지
           </p>
         </DiffMark>
-        <p className="mt-2.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
+        <p
+          role="status"
+          className="mt-2.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 tabular-nums"
+        >
           체험 시작 · 11월 30일에 결제 알림을 보내요
         </p>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
@@ -58,9 +78,9 @@ function FairSide() {
     <>
       <p className="text-sm font-bold">7일 무료 체험</p>
       <DiffMark label="결제일·금액·사전 알림 명시" className="mt-2">
-        <p className="text-sm font-semibold">12월 1일부터 월 14,900원이 결제돼요</p>
+        <p className="text-sm font-semibold tabular-nums">12월 1일부터 월 14,900원이 결제돼요</p>
         <p className="text-xs text-slate-600">
-          결제 하루 전에 알려 드리고, 언제든 해지할 수 있어요
+          결제 하루 전 알림 켜짐 · 설정 &gt; 구독 관리에서 해지
         </p>
       </DiffMark>
       <button

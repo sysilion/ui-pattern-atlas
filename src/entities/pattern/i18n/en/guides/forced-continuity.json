@@ -1,4 +1,5 @@
 {
+  "origin": "Harry Brignull listed it as a dark pattern type in 2010 for free trials that silently roll over into paid subscriptions without warning or an easy way to cancel.",
   "whenToUse": [
     "You design free trials or auto-renewing subscriptions.",
     "You decide when to send the pre-charge reminder.",

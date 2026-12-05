@@ -2,9 +2,11 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "해리 브리그널(Harry Brignull)이 2010년 다크 패턴 유형으로 정리했어요. 가격을 단계마다 조금씩 올린다는 뜻에서 '드립 프라이싱(Drip Pricing)'으로도 불리며, 미국 연방거래위원회(FTC)는 이를 '정크 피(Junk Fees)' 규제 대상으로 다뤄요.",
   whenToUse: [
-    "상품 목록, 상세, 결제의 가격 표시를 맞출 때",
-    "수수료와 배송비를 언제 보여 줄지 정할 때",
+    "목록·좌석 선택부터 결제까지 가격 표시를 맞출 때",
+    "예매 수수료나 배송비 같은 필수 비용을 언제 보여 줄지 정할 때",
     "최종 금액이 달라지는 지점을 찾을 때",
   ],
   whenNotToUse: [

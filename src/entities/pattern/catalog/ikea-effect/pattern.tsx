@@ -10,7 +10,7 @@ export const ikeaEffectPattern: Pattern = {
   category: "habit-motivation",
   example: {
     service: "피그마",
-    title: "직접 색과 구성을 맞춰 만든 디자인 카드",
+    title: "직접 색과 모서리를 맞춰 만든 버튼 컴포넌트",
   },
   summary: "직접 손대어 만든 결과물에 더 큰 애착을 느낀다",
   description:

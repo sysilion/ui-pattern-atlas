@@ -24,9 +24,9 @@ function NielsenHeuristicsServiceExample() {
       }}
       status={
         undone
-          ? "보내기를 취소해 메일이 나가지 않았어요"
+          ? "원칙 3(사용자 통제와 자유) · 보내기를 취소해 메일이 나가지 않았어요"
           : on
-            ? "몇 초 동안 되돌릴 수 있어 실수해도 통제권이 남아요"
+            ? "원칙 3(사용자 통제와 자유) · 몇 초 동안 되돌릴 수 있어 실수해도 통제권이 남아요"
             : "잘못 보내도 되돌릴 방법이 없어요"
       }
     >
@@ -74,14 +74,21 @@ function NielsenHeuristicsCompare() {
         ),
       }}
       right={{
-        label: "상태 보임",
-        note: "첫 번째 원칙처럼 지금 무슨 일이 일어나는지 보여 줘요",
+        label: "상태 보임 (원칙 1)",
+        note: "원칙 1(시스템 상태 가시성)처럼 지금 무슨 일이 일어나는지 바로 보여 줘요",
         content: (
           <>
             <p className="text-sm font-bold">사진 3장 올리기</p>
             <DiffMark label="진행 상황을 바로 보여 줌" className="mt-2.5">
               <p className="text-xs text-slate-700">3장 중 2장 올리는 중</p>
-              <div className="mt-1.5 h-1.5 rounded-full bg-slate-200">
+              <div
+                role="progressbar"
+                aria-label="사진 업로드 진행률"
+                aria-valuenow={2}
+                aria-valuemin={0}
+                aria-valuemax={3}
+                className="mt-1.5 h-1.5 rounded-full bg-slate-200"
+              >
                 <div className="h-1.5 w-2/3 rounded-full bg-blue-600" />
               </div>
             </DiffMark>

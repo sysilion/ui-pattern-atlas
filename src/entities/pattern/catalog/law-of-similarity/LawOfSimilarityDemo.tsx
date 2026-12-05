@@ -42,33 +42,40 @@ function FigmaToolbarExample() {
           <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-2.5">
             <span className="font-semibold text-slate-800">랜딩 시안</span>
             <div className="flex items-center gap-1.5 text-[11px]">
-              <span
+              <button
+                type="button"
                 className={
                   unified
-                    ? "rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700"
-                    : "rounded-full bg-emerald-600 px-2 py-1 text-white"
+                    ? "cursor-pointer rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700"
+                    : "cursor-pointer rounded-full bg-emerald-600 px-2 py-1 text-white"
                 }
               >
                 복사
-              </span>
-              <span
+              </button>
+              <button
+                type="button"
                 className={
                   unified
-                    ? "rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700"
-                    : "rounded border border-amber-400 bg-amber-50 px-2 py-1 text-amber-900"
+                    ? "cursor-pointer rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700"
+                    : "cursor-pointer rounded border border-amber-400 bg-amber-50 px-2 py-1 text-amber-900"
                 }
               >
                 내보내기
-              </span>
-              <span className="rounded-md bg-blue-600 px-2 py-1 font-medium text-white">공유</span>
+              </button>
+              <button
+                type="button"
+                className="cursor-pointer rounded-md bg-blue-600 px-2 py-1 font-medium text-white"
+              >
+                공유
+              </button>
             </div>
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
         {unified
-          ? "보조 도구(복사·내보내기)를 같은 스타일로 통일하면 핵심 버튼(공유)이 또렷해져요"
-          : "보조 버튼마다 색과 모양이 다르면 어떤 버튼이 핵심인지 한눈에 파악하기 어려워요"}
+          ? "같은 보조 도구(복사·내보내기)를 동일한 모양으로 통일하면 한눈에 같은 역할 묶음으로 읽혀요"
+          : "같은 보조 버튼인데 색과 모양이 다르면 서로 다른 기능처럼 보여 역할 묶음이 흐려져요"}
       </p>
     </div>
   );
@@ -85,36 +92,64 @@ export function LawOfSimilarityDemo() {
           tone="compare"
           left={{
             label: "역할과 무관한 스타일",
-            note: "같은 보조 버튼인데 색과 모양이 제각각이라 우선순위가 안 보여요",
+            note: "누를 수 있는 링크와 정적 배지의 스타일이 뒤섞여 무엇이 같은 역할인지 헷갈려요",
             content: (
-              <DiffMark label="보조 동작 스타일이 불일치">
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-medium text-white">
-                    저장
-                  </span>
-                  <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-white">공유</span>
-                  <span className="rounded border border-amber-400 bg-amber-50 px-2.5 py-1 text-amber-900">
-                    복사
-                  </span>
+              <DiffMark label="링크와 정적 배지 스타일이 혼용됨">
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] text-white">
+                      정상 운영
+                    </span>
+                    <button
+                      type="button"
+                      className="cursor-pointer rounded border border-amber-400 bg-amber-50 px-2 py-0.5 text-[11px] text-amber-900"
+                    >
+                      도움말 보기
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      className="cursor-pointer text-[11px] font-medium text-emerald-700 underline"
+                    >
+                      이용 약관
+                    </button>
+                    <span className="rounded border border-slate-300 px-2 py-0.5 text-[11px] text-slate-600">
+                      베타
+                    </span>
+                  </div>
                 </div>
               </DiffMark>
             ),
           }}
           right={{
             label: "역할별로 통일한 스타일",
-            note: "보조 동작을 같은 모양으로 통일하면 주요 버튼과 역할이 즉시 갈려요",
+            note: "떨어져 있어도 같은 스타일(파란 밑줄 링크 / 회색 배지)끼리 같은 기능으로 바로 묶여요",
             content: (
-              <DiffMark label="주요 1개 + 보조 스타일 통일">
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-medium text-white">
-                    저장
-                  </span>
-                  <span className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
-                    공유
-                  </span>
-                  <span className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
-                    복사
-                  </span>
+              <DiffMark label="떨어져 있어도 링크·배지 역할이 즉시 구분됨">
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                      정상 운영
+                    </span>
+                    <button
+                      type="button"
+                      className="cursor-pointer text-[11px] font-medium text-blue-700 underline"
+                    >
+                      도움말 보기
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      className="cursor-pointer text-[11px] font-medium text-blue-700 underline"
+                    >
+                      이용 약관
+                    </button>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                      베타
+                    </span>
+                  </div>
                 </div>
               </DiffMark>
             ),

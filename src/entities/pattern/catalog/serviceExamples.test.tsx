@@ -10,6 +10,7 @@ import { ConstraintsDemo } from "@/entities/pattern/catalog/constraints/Constrai
 import { FigureGroundDemo } from "@/entities/pattern/catalog/figure-ground/FigureGroundDemo";
 import { LawOfClosureDemo } from "@/entities/pattern/catalog/law-of-closure/LawOfClosureDemo";
 import { LawOfCommonFateDemo } from "@/entities/pattern/catalog/law-of-common-fate/LawOfCommonFateDemo";
+import { LawOfContinuityDemo } from "@/entities/pattern/catalog/law-of-continuity/LawOfContinuityDemo";
 import { MappingDemo } from "@/entities/pattern/catalog/mapping/MappingDemo";
 import { MillersLawDemo } from "@/entities/pattern/catalog/millers-law/MillersLawDemo";
 import { NielsenHeuristicsDemo } from "@/entities/pattern/catalog/nielsen-heuristics/NielsenHeuristicsDemo";
@@ -70,11 +71,23 @@ describe("concept service examples", () => {
     expect(screen.getByText("얼마를 보낼까요?")).toBeInTheDocument();
   });
 
-  it("fills more of the activity ring", async () => {
+  it("advances the Apple Music peeking shelf to reveal the cut-off album", async () => {
     render(<LawOfClosureDemo />);
-    await switchTo("열린 링");
-    await userEvent.click(screen.getByRole("button", { name: "운동 10분 더 하기" }));
-    expect(screen.getByText("운동하기 28 / 30분")).toBeInTheDocument();
+    await switchTo("끝에 걸침");
+    expect(screen.getByText("1 / 4")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "다음" }));
+    expect(screen.getByText("2 / 4")).toBeInTheDocument();
+  });
+
+  it("moves along the Google Maps route line when a stop is selected", async () => {
+    render(<LawOfContinuityDemo />);
+    await switchTo("경로 선 연결");
+    const transfer = screen.getByRole("button", { name: /선릉역/ });
+    await userEvent.click(transfer);
+    expect(transfer).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "경로 선을 따라 선릉역 환승 구간을 확인했어요",
+    );
   });
 
   it("closes the share sheet by tapping the dimmed background", async () => {
@@ -84,11 +97,13 @@ describe("concept service examples", () => {
     expect(screen.getByRole("status")).toHaveTextContent("어두운 바깥을 눌러 시트를 닫았어요");
   });
 
-  it("removes a jiggling Home Screen app", async () => {
+  it("moves selected iOS apps together in the same direction", async () => {
     render(<LawOfCommonFateDemo />);
-    await switchTo("함께 흔들림");
-    await userEvent.click(screen.getByRole("button", { name: "날씨 앱 빼기" }));
-    expect(screen.queryByText("날씨")).toBeNull();
+    await switchTo("묶음 동시 이동");
+    await userEvent.click(screen.getByRole("button", { name: "함께 옮기기" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "선택한 메모·지도가 같은 방향으로 함께 움직여 한 묶음으로 보여요",
+    );
   });
 
   it("gives a Duolingo lesson before asking for a profile", async () => {
@@ -123,6 +138,8 @@ describe("concept service examples", () => {
     render(<MillersLawDemo />);
     await switchTo("4자리씩 묶기");
     const field = screen.getByRole("textbox", { name: "카드 번호" });
+    expect(field).toHaveValue("4242 4242 4242 4242");
+    await userEvent.clear(field);
     await userEvent.type(field, "42424242");
     expect(field).toHaveValue("4242 4242");
     expect(screen.getByRole("status")).toHaveTextContent("입력하는 대로 4자리마다 띄어 써 줘요");
@@ -135,13 +152,10 @@ describe("concept service examples", () => {
     expect(screen.getByText("우버 X 호출 중 · 4분 뒤 도착")).toBeInTheDocument();
   });
 
-  it("posts a Karrot listing with only a title", async () => {
+  it("books a 25-minute Google Calendar speedy meeting", async () => {
     render(<ParkinsonsLawDemo />);
-    await switchTo("기본값 자동 채움");
-    const post = screen.getByRole("button", { name: "등록하기" });
-    expect(post).toBeDisabled();
-    await userEvent.type(screen.getByRole("textbox", { name: "제목" }), "원목 의자 팝니다");
-    await userEvent.click(post);
-    expect(screen.getByText("원목 의자 팝니다 · 등록 완료")).toBeInTheDocument();
+    await switchTo("빠른 회의 25분");
+    await userEvent.click(screen.getByRole("button", { name: "25분 일정 저장" }));
+    expect(screen.getByText("오후 2:00 – 2:25 · 예약 완료")).toBeInTheDocument();
   });
 });

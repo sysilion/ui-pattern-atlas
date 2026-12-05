@@ -7,8 +7,8 @@ export const lawOfClosurePattern: Pattern = {
   name: "Law of Closure",
   nameKo: "폐쇄성의 법칙",
   aliases: [
-    "애플 피트니스",
-    "Apple Fitness",
+    "애플 뮤직",
+    "Apple Music",
     "게슈탈트 폐쇄성",
     "닫힘의 법칙",
     "빈 곳 채워 보기",
@@ -18,8 +18,8 @@ export const lawOfClosurePattern: Pattern = {
   ],
   category: "ux-laws",
   example: {
-    service: "애플 피트니스",
-    title: "덜 채운 활동 링도 하나의 원으로 읽기",
+    service: "애플 뮤직",
+    title: "화면 끝에 걸친 앨범 카드로 숨은 목록 알아채기",
   },
   summary: "덜 그린 모양도 사람은 완성된 모양으로 본다",
   description:

@@ -161,9 +161,9 @@ const EXAMPLE_COMPARE_DEMOS: readonly (readonly [
     SocialProofDemo,
     "에어비앤비 예시",
     "정보만",
-    "다른 사람의 선택",
+    "다른 사람의 평가",
     "상품 정보만으로 판단해야 해요",
-    "다른 사람의 실제 선택이 판단을 돕지만, 숫자는 사실이어야 해요",
+    "실제 사용자의 검증된 평점과 후기가 품질 판단을 도와요",
   ],
   [
     "Scarcity",
@@ -268,19 +268,19 @@ const EXAMPLE_COMPARE_DEMOS: readonly (readonly [
     "EndowmentEffect",
     EndowmentEffectDemo,
     "드롭박스 예시",
-    "비어 있는 체험 공간",
-    "내 기록이 쌓인 공간",
-    "내 기록이 없으면 다른 서비스로 옮겨도 아쉬움이 없어요",
-    "내 파일과 설정이 쌓이면 가치를 더 크게 느끼지만, 내보내기는 늘 자유로워야 해요",
+    "아직 갖기 전 혜택",
+    "이미 보유한 혜택",
+    "써 보기 전에는 같은 기능도 결제할 가치가 작게 느껴져요",
+    "내 계정에 열린 혜택으로 써 본 뒤에는 포기하기 훨씬 아깝게 느껴져요",
   ],
   [
     "SunkCost",
     SunkCostDemo,
     "깃허브 예시",
-    "누적 기록 미표시",
-    "연속 기록 시각화",
-    "어제까지 얼마나 했는지 안 보이면 하루 걸러도 체감이 적어요",
-    "쌓아 온 노력이 보이면 습관을 이어 가지만, 쉬는 날 배려도 함께 두세요",
+    "과거 투자에 묶인 선택",
+    "앞으로의 가치 기준 판단",
+    "이미 들인 6개월이 아까워 불편한 도구를 계속 쓰게 돼요",
+    "지난 시간은 매몰 비용으로 분리하고, 데이터 내보내기로 이동을 도와요",
   ],
 ];
 
@@ -362,10 +362,10 @@ describe("dark pattern and UX psychology demos", () => {
     scarcity.unmount();
 
     const framing = render(<FramingEffectDemo />);
-    await user.click(screen.getByRole("button", { name: "월 결제" }));
-    expect(screen.getByText("월 $10")).toBeInTheDocument();
-    expect(screen.getByText("연 환산 $120")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "연 결제 · 20% 절약" }));
+    await user.click(screen.getByRole("button", { name: "연 총액 표시" }));
+    expect(screen.getByText("연 $96")).toBeInTheDocument();
+    expect(screen.getByText("1년치 일시 결제 · 월 $8 환산")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "월 환산 표시" }));
     expect(screen.getByText("월 $8")).toBeInTheDocument();
     expect(screen.getByText("연 $96 일시 결제")).toBeInTheDocument();
     framing.unmount();
@@ -519,28 +519,30 @@ describe("dark pattern and UX psychology demos", () => {
     );
   });
 
-  it("Zeigarnik replays the LinkedIn profile completion step alongside the progress comparison", async () => {
+  it("Zeigarnik replays the LinkedIn interrupted profile step alongside the progress comparison", async () => {
     const user = userEvent.setup();
     render(<ZeigarnikDemo />);
     expect(screen.getByRole("radio", { name: "링크드인 예시" })).toBeChecked();
-    expect(screen.getByRole("progressbar", { name: "프로필 완성도" })).toHaveAttribute(
+    expect(screen.getByRole("progressbar", { name: "프로필 작성 중" })).toHaveAttribute(
       "aria-valuenow",
-      "4",
+      "2",
     );
-    await user.click(screen.getByRole("button", { name: "기술 추가" }));
-    expect(screen.getByRole("progressbar", { name: "프로필 완성도" })).toHaveAttribute(
+    await user.click(screen.getByRole("button", { name: "이어 쓰기" }));
+    expect(screen.getByRole("progressbar", { name: "프로필 작성 중" })).toHaveAttribute(
       "aria-valuenow",
-      "5",
+      "3",
     );
-    expect(screen.getByText("프로필 완성")).toBeInTheDocument();
+    expect(screen.getByText("경력 저장 완료")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "되돌리기" }));
-    expect(screen.getByRole("button", { name: "기술 추가" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "이어 쓰기" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("radio", { name: "진행률 없음" }));
-    expect(screen.getByRole("status")).toHaveTextContent("무엇이 남았는지 몰라 끝까지 하지 않아요");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "무엇이 남았는지 몰라 중간에 멈춘 일을 잊기 쉬워요",
+    );
     await user.click(screen.getByRole("radio", { name: "남은 일 보이기" }));
     expect(screen.getByRole("status")).toHaveTextContent(
-      "끝내지 못한 일이 보이면 마무리하고 싶어져요",
+      "중간에 멈춘 미완성 항목이 보이면 다시 이어서 마무리하고 싶어져요",
     );
   });
 

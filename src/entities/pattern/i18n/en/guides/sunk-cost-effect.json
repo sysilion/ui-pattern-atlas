@@ -1,14 +1,14 @@
 {
   "origin": "Described by psychologists Hal Arkes and Catherine Blumer in 1985 to explain why prior irrecoverable investments shape ongoing decisions.",
   "example": {
-    "commentary": "A daily contribution graph makes accumulated effort visible at a glance, motivating developers to keep a healthy coding habit alive—best paired with forgiving break options.",
+    "commentary": "A contribution graph makes months of accumulated effort visible at a glance. Because irrecoverable past investment can push people to keep going even when they need a break, pairing history with rest-day protection keeps the habit healthy.",
     "sourceLabel": "GitHub Docs",
     "sourceUrl": "https://docs.github.com/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile"
   },
   "whenToUse": [
     "Self-chosen habits such as learning, exercise, or coding journals.",
     "Visualizing cumulative progress over time on a calendar or activity grid.",
-    "Paired with rest-day protection or weekly goals that prevent burnout."
+    "Paired with rest-day protection or data export options that prevent lock-in anxiety."
   ],
   "whenNotToUse": [
     "Wiping all progress to zero after a single missed day to provoke anxiety.",
@@ -16,6 +16,16 @@
     "Using past points or tier status to block account cancellation."
   ],
   "alternatives": [
+    {
+      "name": "Loss Aversion",
+      "slug": "loss-aversion",
+      "reason": "Focusing on the sting of losing future benefits rather than irrecoverable past investment."
+    },
+    {
+      "name": "Endowment Effect",
+      "slug": "endowment-effect",
+      "reason": "Valuing something more simply because you currently possess it."
+    },
     {
       "name": "Streak",
       "slug": "streak",
@@ -28,8 +38,8 @@
     }
   ],
   "accessibility": [
-    "Pair color-coded activity squares with explicit text such as '13-day streak'.",
-    "Announce today's toggle result through role=\"status\".",
+    "Pair color-coded activity squares with explicit text such as '180 days · 412 commits'.",
+    "Announce toggle results through role=\"status\".",
     "Use clear luminance steps between shades for color-vision accessibility.",
     "Let users pause or hide public activity tracking in settings."
   ]

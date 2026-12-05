@@ -7,54 +7,85 @@ import {
   ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
-const POSTERS = [
-  "from-rose-400 to-rose-700",
-  "from-sky-400 to-indigo-700",
-  "from-amber-300 to-orange-600",
-  "from-emerald-300 to-teal-700",
-  "from-fuchsia-400 to-purple-700",
-  "from-slate-400 to-slate-700",
+const STOPS = [
+  { station: "강남역", role: "출발", detail: "2호선 3정거장" },
+  { station: "선릉역", role: "환승", detail: "분당선 2정거장" },
+  { station: "서울숲역", role: "도착", detail: "도보 3분" },
 ] as const;
 
 function LawOfContinuityServiceExample() {
   const [on, setOn] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+  const currentStop = STOPS[activeStep] ?? STOPS[0];
 
   return (
     <ServiceExampleFrame
-      service="넷플릭스"
-      labels={["딱 맞게 자름", "반쯤 걸침"]}
+      service="구글 지도"
+      labels={["글로만 안내", "경로 선 연결"]}
       on={on}
-      onChange={setOn}
+      onChange={(next) => {
+        setOn(next);
+        setActiveStep(0);
+      }}
       status={
-        on
-          ? "잘린 포스터를 따라 시선이 옆으로 이어져 넘겨 보게 돼요"
-          : "줄이 화면 끝에서 딱 끝나 더 있는지 몰라요"
+        !on
+          ? "선 없이 글만 나열하면 출발부터 환승·도착 흐름이 한눈에 안 들어와요"
+          : activeStep > 0
+            ? `경로 선을 따라 ${currentStop.station} ${currentStop.role} 구간을 확인했어요`
+            : "한 줄의 경로 선을 따라 출발·환승·도착 순서가 바로 이어져요"
       }
     >
-      <div className="space-y-1.5">
-        <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
-        {on ? (
-          <div
-            role="group"
-            aria-label="지금 뜨는 콘텐츠 목록"
-            tabIndex={0}
-            className="flex snap-x gap-1.5 overflow-x-auto pb-1"
-          >
-            {POSTERS.map((colors) => (
-              <span
-                key={colors}
-                className={`h-24 w-[29%] shrink-0 snap-start rounded bg-linear-to-b ${colors}`}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-1.5">
-            {POSTERS.slice(0, 3).map((colors) => (
-              <span key={colors} className={`h-24 rounded bg-linear-to-b ${colors}`} />
-            ))}
-          </div>
-        )}
-      </div>
+      {on ? (
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3.5 bottom-3.5 left-[10px] z-10 w-0.5 bg-blue-500"
+          />
+          <ol className="relative space-y-1.5 text-[11px]">
+            {STOPS.map((stop, index) => {
+              const current = index === activeStep;
+              return (
+                <li key={stop.station}>
+                  <button
+                    type="button"
+                    aria-current={current ? "step" : undefined}
+                    onClick={() => setActiveStep(index)}
+                    className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors ${
+                      current ? "bg-white ring-1 ring-blue-200" : "hover:bg-white/70"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`relative z-20 size-2.5 shrink-0 rounded-full ${
+                        current
+                          ? "bg-blue-600 ring-2 ring-blue-200"
+                          : "border-2 border-blue-500 bg-white"
+                      }`}
+                    />
+                    <span className="font-semibold text-slate-900">{stop.station}</span>
+                    <span className="text-[10px] text-slate-500">{stop.role}</span>
+                    <span className="ml-auto text-slate-500">{stop.detail}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ) : (
+        <div className="space-y-1.5 text-[11px] text-slate-700">
+          {STOPS.map((stop) => (
+            <div
+              key={stop.station}
+              className="flex items-center justify-between rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200"
+            >
+              <span className="font-semibold text-slate-900">
+                {stop.role} · {stop.station}
+              </span>
+              <span className="text-slate-500">{stop.detail}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </ServiceExampleFrame>
   );
 }
@@ -130,7 +161,7 @@ export function LawOfContinuityDemo() {
   return (
     <ExampleCompareTabs
       name="law-of-continuity"
-      serviceLabel="넷플릭스 예시"
+      serviceLabel="구글 지도 예시"
       serviceDemo={<LawOfContinuityServiceExample />}
       compareDemo={<LawOfContinuityCompare />}
     />

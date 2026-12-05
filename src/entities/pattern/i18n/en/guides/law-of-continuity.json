@@ -1,13 +1,13 @@
 {
   "origin": "Max Wertheimer described it as \"good continuation\" in his 1923 paper on the principles of perception. It's one of the core principles of gestalt psychology.",
   "example": {
-    "commentary": "Letting the last poster in a row run off the edge carries the eye along the row and past the screen. It says the row goes on, so people swipe without being told.",
-    "sourceLabel": "Netflix Help Center",
-    "sourceUrl": "https://help.netflix.com"
+    "commentary": "Joining the departure, transfer, and arrival stops with one continuous route line carries the eye smoothly from top to bottom. People read the travel order and transfer point at a glance without extra explanation.",
+    "sourceLabel": "Google Maps Help",
+    "sourceUrl": "https://support.google.com/maps"
   },
   "whenToUse": [
     "Showing ordered information such as steps, schedules or delivery status.",
-    "Leading the eye to the next item in a horizontal list.",
+    "Showing a flow from start to finish, such as a map route or timeline.",
     "Following values along one line in a chart."
   ],
   "whenNotToUse": [
@@ -18,7 +18,7 @@
     {
       "name": "Law of Closure",
       "slug": "law-of-closure",
-      "reason": "Making an incomplete shape read as one."
+      "reason": "Making a shape with gaps or a cut-off edge read as one whole."
     },
     {
       "name": "Stepper / Step Indicator",

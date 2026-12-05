@@ -6,7 +6,7 @@ export const guide: PatternGuide = {
     "1927년 심리학자 블루마 자이가르닉(Bluma Zeigarnik)의 연구에서 이름을 따왔어요. 식당 종업원이 계산 전 주문은 잘 기억하다가 계산이 끝나면 잊는다는 관찰에서 시작된 것으로 알려져 있어요.",
   example: {
     commentary:
-      "프로필 상단에 현재 완성도와 비어 있는 마지막 한 단계를 함께 보여 줘요. 끝내지 못한 칸이 눈에 보이면 자연스럽게 마저 채워 두고 싶어져요.",
+      "프로필 상단에 현재 진행 단계와 중간에 멈춰 둔 미완료 항목을 함께 보여 줘요. 아직 닫히지 않은 과제가 눈에 띄면 잊지 않고 다시 이어서 마무리하게 돼요.",
     sourceLabel: "LinkedIn 공식 고객센터",
     sourceUrl: "https://www.linkedin.com/help/linkedin",
   },
@@ -21,6 +21,11 @@ export const guide: PatternGuide = {
     "끝없이 새 할 일을 붙일 때",
   ],
   alternatives: [
+    {
+      name: "목표 경사 효과",
+      slug: "goal-gradient-effect",
+      reason: "미완료 기억보다 목표선에 가까워질수록 속도가 빨라지는 원리를 다룰 때",
+    },
     { name: "설정 체크리스트", slug: "setup-checklist", reason: "처음 할 일 목록" },
     { name: "프로그레스 바", slug: "progress-bar", reason: "진행률 표시" },
   ],

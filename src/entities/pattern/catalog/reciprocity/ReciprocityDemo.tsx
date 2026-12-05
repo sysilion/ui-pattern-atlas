@@ -77,17 +77,17 @@ function ReciprocityCompare() {
       tone="compare"
       left={{
         label: "먼저 요구",
-        note: "받은 것이 없는데 가입부터 하라고 해서 떠나요",
+        note: "받은 가치가 없는데 구독부터 하라고 하면 바로 떠나요",
         content: (
           <>
-            <p className="text-sm font-bold">된장찌개 레시피</p>
-            <DiffMark label="보기 전에 가입부터" className="mt-2.5">
-              <p className="text-xs text-slate-700">가입하면 레시피를 볼 수 있어요</p>
+            <p className="text-sm font-bold">무료 급여 실수령액 계산기</p>
+            <DiffMark label="결과 보기 전에 구독부터 요구" className="mt-2.5">
+              <p className="text-xs text-slate-700">뉴스레터를 구독해야 계산 결과를 볼 수 있어요</p>
               <button
                 type="button"
-                className="rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full"
+                className="mt-2 w-full rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white"
               >
-                가입하기
+                구독하고 결과 보기
               </button>
             </DiffMark>
           </>
@@ -95,18 +95,22 @@ function ReciprocityCompare() {
       }}
       right={{
         label: "먼저 주기",
-        note: "레시피를 먼저 보여 주고 저장할 때 가입을 부탁해요",
+        note: "조건 없이 결과를 먼저 주면 고마움에 보답하려는 마음으로 후기·구독에 응해요",
         content: (
           <>
-            <p className="text-sm font-bold">된장찌개 레시피</p>
-            <p className="text-xs text-slate-500">재료 7가지 · 20분</p>
-            <DiffMark label="먼저 보여 주고 나중에 부탁" className="mt-2.5">
-              <p className="text-xs text-slate-700">마음에 들었다면 저장해 두세요</p>
+            <p className="text-sm font-bold">무료 급여 실수령액 계산기</p>
+            <p className="text-xs font-semibold text-emerald-700 tabular-nums">
+              예상 실수령액 3,420,000원 (바로 공개)
+            </p>
+            <DiffMark label="조건 없이 먼저 제공 후 보답 요청" className="mt-2.5">
+              <p className="text-xs text-slate-700">
+                도움이 되셨다면 주간 절세 뉴스레터로 응원해 주세요
+              </p>
               <button
                 type="button"
-                className="rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full"
+                className="mt-2 w-full rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white"
               >
-                가입하고 저장
+                뉴스레터 구독하기
               </button>
             </DiffMark>
           </>

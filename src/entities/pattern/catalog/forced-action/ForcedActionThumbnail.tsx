@@ -52,20 +52,23 @@ export function ForcedActionThumbnail() {
             >
               <p className="text-sm font-bold">주변 맛집 12곳</p>
               <div className="mt-1.5 text-sm">
-                <span className="inline-block block w-full rounded-md px-1 py-1 text-left">
+                <span className="block w-full rounded-md px-1 py-1 text-left">
                   성수 칼국수 · 도보 4분
                 </span>
                 <p className="px-1 py-1">망원 덮밥집 · 도보 9분</p>
               </div>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+              <div className="-mx-1.5 mt-2 rounded-xl bg-emerald-50/80 p-1.5 ring-1 ring-emerald-300">
+                <span className="mb-1 inline-block rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   목록은 그대로, 앱은 권유만
                 </span>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
                   <span>앱에서 길 안내도 받아 보세요</span>
-                  <span className="inline-block text-center shrink-0 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs">
-                    앱 열기
-                  </span>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="inline-block rounded-md border border-slate-300 bg-white px-2 py-1 text-center text-xs">
+                      앱 열기
+                    </span>
+                    <span className="inline-block px-1 py-1 text-xs text-slate-500">닫기</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -77,15 +80,18 @@ export function ForcedActionThumbnail() {
               <p className="mt-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
                 성수 칼국수 정보를 열었어요
               </p>
-              <div className="-mx-1.5 rounded-xl p-1.5 bg-emerald-50/80 ring-1 ring-emerald-300 mt-2">
-                <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-emerald-700 text-white">
+              <div className="-mx-1.5 mt-2 rounded-xl bg-emerald-50/80 p-1.5 ring-1 ring-emerald-300">
+                <span className="mb-1 inline-block rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
                   목록은 그대로, 앱은 권유만
                 </span>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
                   <span>앱에서 길 안내도 받아 보세요</span>
-                  <span className="inline-block text-center shrink-0 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs">
-                    앱 열기
-                  </span>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="inline-block rounded-md border border-slate-300 bg-white px-2 py-1 text-center text-xs">
+                      앱 열기
+                    </span>
+                    <span className="inline-block px-1 py-1 text-xs text-slate-500">닫기</span>
+                  </div>
                 </div>
               </div>
             </div>

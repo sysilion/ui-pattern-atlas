@@ -6,14 +6,7 @@ export const socialProofPattern: Pattern = {
   kind: "concept",
   name: "Social Proof",
   nameKo: "사회적 증거",
-  aliases: [
-    "사회적 증명",
-    "밴드왜건 효과",
-    "에어비앤비",
-    "Airbnb",
-    "social proof",
-    "herd behavior",
-  ],
+  aliases: ["사회적 증명", "에어비앤비", "Airbnb", "social proof", "reviews", "ratings"],
   category: "cognitive-bias",
   example: {
     service: "에어비앤비",
