@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   ConceptCompare,
@@ -7,16 +7,21 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 const FEED_ITEMS = [
-  { tag: "요리 팁", title: "1분 계란말이 뒤집기" },
-  { tag: "디자인", title: "버튼 여백 4px 규칙" },
-  { tag: "여행", title: "교토 아침 산책 코스" },
-  { tag: "생산성", title: "회의록 3줄 요약법" },
-  { tag: "커피", title: "집에서 아이스 라떼 비율" },
+  { handle: "@one.pan", tag: "요리 팁", title: "1분 계란말이 뒤집기", likes: 128 },
+  { handle: "@type.lab", tag: "디자인", title: "버튼 여백 4px 규칙", likes: 86 },
+  { handle: "@kyoto.walk", tag: "여행", title: "교토 아침 산책 코스", likes: 240 },
+  { handle: "@work.notes", tag: "생산성", title: "회의록 3줄 요약법", likes: 74 },
+  { handle: "@home.cafe", tag: "커피", title: "집에서 아이스 라떼 비율", likes: 182 },
 ] as const;
 
 function TikTokExample() {
   const [index, setIndex] = useState(0);
   const current = FEED_ITEMS[index] ?? FEED_ITEMS[0];
+
+  const startY = useRef<number | null>(null);
+  function nextPost() {
+    setIndex((previous) => (previous + 1) % FEED_ITEMS.length);
+  }
 
   return (
     <div className="grid w-full gap-2.5">
@@ -25,20 +30,47 @@ function TikTokExample() {
           <span className="font-semibold text-slate-800">틱톡</span>
           <span>공식 동작을 바탕으로 재구성한 예시</span>
         </div>
-        <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl bg-slate-950 p-3 text-white">
-          <div>
-            <span className="inline-block rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-300">
-              추천 · {current.tag}
-            </span>
-            <p className="mt-2 text-sm font-bold">{current.title}</p>
-            <p className="mt-0.5 text-[11px] text-slate-400">다음 주제는 넘겨 봐야 알아요</p>
+        <div
+          className="relative mt-2.5 flex h-36 w-full touch-pan-x touch-pinch-zoom select-none flex-col overflow-hidden rounded-xl bg-zinc-950 text-white"
+          onPointerDown={(event) => {
+            if (
+              !event.isPrimary ||
+              event.button !== 0 ||
+              (event.target instanceof Element && event.target.closest("button"))
+            )
+              return;
+            startY.current = event.clientY;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerCancel={() => {
+            startY.current = null;
+          }}
+          onPointerUp={(event) => {
+            if (event.isPrimary && startY.current !== null && startY.current - event.clientY >= 24)
+              nextPost();
+            startY.current = null;
+          }}
+        >
+          <div className="flex justify-center gap-3 pt-3 text-[10px] font-bold">
+            <span className="text-zinc-400">팔로잉</span>
+            <span className="border-b-2 border-rose-400 pb-1">추천</span>
+          </div>
+          <div key={current.handle} className="feed-post-enter mt-auto px-3 pb-3">
+            <p className="text-[10px] font-bold text-cyan-300">{current.handle}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="mt-1 text-sm font-bold">{current.title}</p>
+              <span aria-label={`좋아요 ${current.likes}개`} className="text-[11px] text-rose-300">
+                ♥ {current.likes}
+              </span>
+            </div>
+            <p className="mt-1 text-[10px] text-zinc-300">#{current.tag}</p>
           </div>
           <button
             type="button"
-            onClick={() => setIndex((prev) => (prev + 1) % FEED_ITEMS.length)}
-            className="w-full cursor-pointer rounded-lg bg-white py-1.5 text-xs font-bold text-slate-950 hover:bg-slate-200"
+            onClick={nextPost}
+            className="border-t border-white/20 py-2 text-[10px] font-semibold hover:bg-white/10"
           >
-            다음 추천 보기
+            ↑ 다음 추천 보기
           </button>
         </div>
       </div>

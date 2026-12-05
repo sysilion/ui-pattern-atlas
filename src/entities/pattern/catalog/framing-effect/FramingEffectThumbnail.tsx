@@ -20,6 +20,17 @@ export function FramingEffectThumbnail() {
               </span>
               <span className="py-[2px] text-center text-slate-600">월 환산 표시</span>
             </div>
+            <div style={{ zoom: 0.6 }}>
+              <div className="border-l-2 border-stone-800 pl-2">
+                <p className="text-[10px] text-stone-500">스튜디오 / 워크스페이스</p>
+                <p className="text-sm font-bold text-stone-900">
+                  Plus{" "}
+                  <span className="font-sans text-[10px] font-normal text-stone-600">
+                    · 멤버 1인당
+                  </span>
+                </p>
+              </div>
+            </div>
             <div>
               <b className="block text-[11px] text-slate-900">연 $120</b>
               <span className="block text-[5.5px] text-slate-500">
@@ -33,6 +44,17 @@ export function FramingEffectThumbnail() {
               <span className="rounded bg-white py-[2px] text-center font-semibold text-slate-900">
                 월 환산 표시
               </span>
+            </div>
+            <div style={{ zoom: 0.6 }}>
+              <div className="border-l-2 border-stone-800 pl-2">
+                <p className="text-[10px] text-stone-500">스튜디오 / 워크스페이스</p>
+                <p className="text-sm font-bold text-stone-900">
+                  Plus{" "}
+                  <span className="font-sans text-[10px] font-normal text-stone-600">
+                    · 멤버 1인당
+                  </span>
+                </p>
+              </div>
             </div>
             <div>
               <div className="flex items-center gap-[4px]">

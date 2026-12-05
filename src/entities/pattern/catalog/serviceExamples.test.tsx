@@ -9,6 +9,7 @@ import { CommitmentConsistencyDemo } from "@/entities/pattern/catalog/commitment
 import { EndowmentEffectDemo } from "@/entities/pattern/catalog/endowment-effect/EndowmentEffectDemo";
 import { ConstraintsDemo } from "@/entities/pattern/catalog/constraints/ConstraintsDemo";
 import { FigureGroundDemo } from "@/entities/pattern/catalog/figure-ground/FigureGroundDemo";
+import { IkeaEffectDemo } from "@/entities/pattern/catalog/ikea-effect/IkeaEffectDemo";
 import { LawOfClosureDemo } from "@/entities/pattern/catalog/law-of-closure/LawOfClosureDemo";
 import { LawOfCommonFateDemo } from "@/entities/pattern/catalog/law-of-common-fate/LawOfCommonFateDemo";
 import { LawOfContinuityDemo } from "@/entities/pattern/catalog/law-of-continuity/LawOfContinuityDemo";
@@ -20,6 +21,7 @@ import { ReciprocityDemo } from "@/entities/pattern/catalog/reciprocity/Reciproc
 import { SignifierDemo } from "@/entities/pattern/catalog/signifier/SignifierDemo";
 import { SunkCostDemo } from "@/entities/pattern/catalog/sunk-cost-effect/SunkCostDemo";
 import { TeslersLawDemo } from "@/entities/pattern/catalog/teslers-law/TeslersLawDemo";
+import { VariableRewardDemo } from "@/entities/pattern/catalog/variable-reward/VariableRewardDemo";
 import { ZeroPriceEffectDemo } from "@/entities/pattern/catalog/zero-price-effect/ZeroPriceEffectDemo";
 
 async function switchTo(label: string) {
@@ -27,6 +29,17 @@ async function switchTo(label: string) {
 }
 
 describe("concept service examples", () => {
+  it("cycles through each recommended post with the keyboard", async () => {
+    render(<VariableRewardDemo />);
+    const next = screen.getByRole("button", { name: /다음 추천 보기/ });
+    next.focus();
+    for (const handle of ["@type.lab", "@kyoto.walk", "@work.notes", "@home.cafe", "@one.pan"]) {
+      await userEvent.keyboard("{Enter}");
+      expect(screen.getByText(handle)).toBeVisible();
+      expect(next).toHaveFocus();
+    }
+  });
+
   it("seeks the thin YouTube bar with the keyboard before the handle is shown", async () => {
     render(<AffordanceDemo />);
     const bar = screen.getByRole("slider", { name: "재생 위치" });
@@ -82,6 +95,21 @@ describe("concept service examples", () => {
     await switchTo("하나씩 묻기");
     await userEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(screen.getByText("얼마를 보낼까요?")).toBeInTheDocument();
+  });
+
+  it("keeps a placed Figma instance in sync with the edited component and clears it on reset", async () => {
+    render(<IkeaEffectDemo />);
+    await switchTo("에메랄드");
+    await switchTo("둥글게");
+    await switchTo("인스턴스 추가");
+    const buttons = screen.getAllByText("저장");
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) expect(button).toHaveClass("bg-emerald-600", "rounded-full");
+    await switchTo("앰버");
+    for (const button of buttons) expect(button).toHaveClass("bg-amber-500");
+    await switchTo("기본값으로 되돌리기");
+    expect(screen.getAllByText("저장")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "인스턴스 추가" })).toBeVisible();
   });
 
   it("advances the Apple Music peeking shelf to reveal the cut-off album", async () => {

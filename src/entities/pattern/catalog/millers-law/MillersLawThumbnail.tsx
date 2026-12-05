@@ -24,7 +24,16 @@ export function MillersLawThumbnail() {
                 <span className="relative text-slate-700">4자리씩 묶기</span>
               </span>
             </div>
-            <div className="mt-2.5 grid">
+            <div className="mt-2">
+              <div className="flex items-center justify-between rounded-lg bg-indigo-600 px-2.5 py-2 text-white">
+                <div>
+                  <p className="text-[9px] font-semibold text-indigo-100">Stripe Checkout</p>
+                  <p className="text-xs font-bold">온라인 워크숍</p>
+                </div>
+                <b className="text-sm">₩24,000</b>
+              </div>
+            </div>
+            <div className="mt-1.5 grid">
               <div className="thumb-anim thumb-sx-mil-off col-start-1 row-start-1">
                 <div className="space-y-1">
                   <p className="text-[11px] font-medium text-slate-600">카드 번호</p>

@@ -1,34 +1,55 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
 const ALBUMS = [
-  { id: "jazz", colors: "from-indigo-400 to-slate-800" },
-  { id: "drive", colors: "from-amber-300 to-rose-500" },
-  { id: "rain", colors: "from-sky-400 to-teal-700" },
-  { id: "piano", colors: "from-violet-400 to-fuchsia-700" },
+  { title: "새벽 재즈", artist: "윤슬 트리오", color: "bg-indigo-900" },
+  { title: "주말 드라이브", artist: "모노 클럽", color: "bg-rose-700" },
+  { title: "비 오는 날", artist: "윤 하늘", color: "bg-teal-800" },
+  { title: "집중 피아노", artist: "오후 네 시", color: "bg-violet-800" },
 ] as const;
 
-function PeekShelf({ index }: { readonly index: number }) {
+function AlbumShelf({ on, index }: { readonly on: boolean; readonly index: number }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-[11px]">
-        <span className="font-semibold text-slate-900">오늘의 추천</span>
-        <div className="flex items-center gap-1.5">
-          <span className="text-slate-500 tabular-nums">{index + 1} / 4</span>
-          <span className="rounded bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white">
-            다음
-          </span>
-        </div>
+        <b className="text-rose-700">앨범 추천</b>
+        {on ? (
+          <div className="flex items-center gap-1.5">
+            <span>{index + 1} / 4</span>
+            <span className="rounded-full bg-rose-700 px-2 py-0.5 text-[10px] font-semibold text-white">
+              다음
+            </span>
+          </div>
+        ) : (
+          <span className="text-slate-500">2개 표시</span>
+        )}
       </div>
       <div className="overflow-hidden">
-        <div className="flex gap-2" style={{ transform: `translateX(-${index * 45}%)` }}>
-          {ALBUMS.map((album) => (
-            <div
-              key={album.id}
-              className={`relative h-20 w-[42%] shrink-0 rounded-lg bg-linear-to-br ${album.colors}`}
-            >
-              <span className="absolute right-2 bottom-2 size-5 rounded-full bg-white/30" />
-            </div>
-          ))}
+        <div
+          className={
+            on
+              ? "flex gap-2 motion-safe:transition-transform motion-safe:duration-300"
+              : "grid grid-cols-2 gap-2"
+          }
+          style={
+            on ? { transform: `translateX(calc(-${index * 42}% - ${index * 0.5}rem))` } : undefined
+          }
+        >
+          {(on ? [...ALBUMS, ...ALBUMS.slice(0, 2)] : ALBUMS.slice(0, 2)).map((album, i) => {
+            const readable = !on || (i >= index && i < index + 2);
+            return (
+              <div
+                key={`${album.title}-${i}`}
+                className={`flex h-[76px] min-w-0 flex-col justify-end rounded-md p-2 text-white ${album.color} ${on ? "w-[42%] shrink-0" : ""}`}
+              >
+                {readable && (
+                  <>
+                    <b className="text-xs">{album.title}</b>
+                    <span className="text-[10px] text-white/85">{album.artist}</span>
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -61,34 +82,19 @@ export function LawOfClosureThumbnail() {
             </div>
             <div className="mt-2.5 grid">
               <div className="thumb-anim thumb-sx-clo-off col-start-1 row-start-1">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-slate-900">오늘의 추천</span>
-                    <span className="text-slate-500">2개 표시</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {ALBUMS.slice(0, 2).map((album) => (
-                      <div
-                        key={album.id}
-                        className={`relative h-20 rounded-lg bg-linear-to-br ${album.colors}`}
-                      >
-                        <span className="absolute right-2 bottom-2 size-5 rounded-full bg-white/30" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <AlbumShelf on={false} index={0} />
               </div>
               <div
                 className="thumb-anim thumb-sx-clo-a col-start-1 row-start-1"
                 style={{ opacity: 0 }}
               >
-                <PeekShelf index={0} />
+                <AlbumShelf on index={0} />
               </div>
               <div
                 className="thumb-anim thumb-sx-clo-b col-start-1 row-start-1"
                 style={{ opacity: 0 }}
               >
-                <PeekShelf index={1} />
+                <AlbumShelf on index={1} />
               </div>
             </div>
           </div>

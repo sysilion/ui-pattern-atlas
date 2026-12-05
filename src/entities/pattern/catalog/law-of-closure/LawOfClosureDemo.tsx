@@ -8,10 +8,10 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 const ALBUMS = [
-  { id: "jazz", label: "새벽 재즈", colors: "from-indigo-400 to-slate-800" },
-  { id: "drive", label: "주말 드라이브", colors: "from-amber-300 to-rose-500" },
-  { id: "rain", label: "비 오는 날", colors: "from-sky-400 to-teal-700" },
-  { id: "piano", label: "집중 피아노", colors: "from-violet-400 to-fuchsia-700" },
+  { title: "새벽 재즈", artist: "윤슬 트리오", color: "bg-indigo-900" },
+  { title: "주말 드라이브", artist: "모노 클럽", color: "bg-rose-700" },
+  { title: "비 오는 날", artist: "윤 하늘", color: "bg-teal-800" },
+  { title: "집중 피아노", artist: "오후 네 시", color: "bg-violet-800" },
 ] as const;
 
 function LawOfClosureServiceExample() {
@@ -37,7 +37,7 @@ function LawOfClosureServiceExample() {
     >
       <div className="space-y-2">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-slate-900">오늘의 추천</span>
+          <span className="font-bold text-rose-700">앨범 추천</span>
           {on ? (
             <div className="flex items-center gap-1.5">
               <span className="text-slate-500 tabular-nums">
@@ -46,7 +46,7 @@ function LawOfClosureServiceExample() {
               <button
                 type="button"
                 onClick={() => setIndex((current) => (current + 1) % ALBUMS.length)}
-                className="cursor-pointer rounded bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white"
+                className="cursor-pointer rounded-full bg-rose-700 px-2 py-0.5 text-[10px] font-semibold text-white"
               >
                 다음
               </button>
@@ -55,42 +55,37 @@ function LawOfClosureServiceExample() {
             <span className="text-slate-500">2개 표시</span>
           )}
         </div>
-        {on ? (
-          <div className="overflow-hidden">
-            <div
-              className="flex gap-2 transition-transform duration-300"
-              style={{ transform: `translateX(-${index * 45}%)` }}
-            >
-              {ALBUMS.map((album) => (
+        <div className="overflow-hidden">
+          <div
+            className={
+              on
+                ? "flex gap-2 motion-safe:transition-transform motion-safe:duration-300"
+                : "grid grid-cols-2 gap-2"
+            }
+            style={
+              on
+                ? { transform: `translateX(calc(-${index * 42}% - ${index * 0.5}rem))` }
+                : undefined
+            }
+          >
+            {(on ? [...ALBUMS, ...ALBUMS.slice(0, 2)] : ALBUMS.slice(0, 2)).map((album, i) => {
+              const readable = !on || (i >= index && i < index + 2);
+              return (
                 <div
-                  key={album.id}
-                  aria-label={album.label}
-                  className={`relative h-20 w-[42%] shrink-0 rounded-lg bg-linear-to-br ${album.colors}`}
+                  key={`${album.title}-${i}`}
+                  className={`flex h-[76px] min-w-0 flex-col justify-end rounded-md p-2 text-white ${album.color} ${on ? "w-[42%] shrink-0" : ""}`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-2 bottom-2 size-5 rounded-full bg-white/30"
-                  />
+                  {readable && (
+                    <>
+                      <b className="text-xs">{album.title}</b>
+                      <span className="text-[10px] text-white/85">{album.artist}</span>
+                    </>
+                  )}
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            {ALBUMS.slice(0, 2).map((album) => (
-              <div
-                key={album.id}
-                aria-label={album.label}
-                className={`relative h-20 rounded-lg bg-linear-to-br ${album.colors}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute right-2 bottom-2 size-5 rounded-full bg-white/30"
-                />
-              </div>
-            ))}
-          </div>
-        )}
+        </div>
       </div>
     </ServiceExampleFrame>
   );

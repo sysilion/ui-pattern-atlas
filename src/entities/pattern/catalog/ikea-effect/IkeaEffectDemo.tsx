@@ -15,7 +15,8 @@ const ACCENTS = [
 function FigmaExample() {
   const [accent, setAccent] = useState<(typeof ACCENTS)[number]>(ACCENTS[0]);
   const [rounded, setRounded] = useState(false);
-  const isCustomized = accent.id !== "indigo" || rounded;
+  const [placed, setPlaced] = useState(false);
+  const isCustomized = accent.id !== "indigo" || rounded || placed;
 
   return (
     <div className="grid w-full gap-2.5">
@@ -28,6 +29,7 @@ function FigmaExample() {
               onClick={() => {
                 setAccent(ACCENTS[0]);
                 setRounded(false);
+                setPlaced(false);
               }}
               className="cursor-pointer text-[11px] font-medium text-blue-700 underline"
             >
@@ -38,20 +40,41 @@ function FigmaExample() {
           )}
         </div>
         <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <div className="flex items-center justify-between rounded-lg bg-white p-2.5 shadow-xs">
-            <div>
-              <p className="text-xs font-bold text-slate-900">내 버튼 컴포넌트</p>
-              <p className="text-[10px] text-slate-500">
-                {accent.label} · {rounded ? "둥근 모서리" : "기본 모서리"}
-              </p>
+          <div className="overflow-hidden rounded-md border border-zinc-300 bg-zinc-100">
+            <div className="flex items-center justify-between bg-zinc-800 px-2 py-1 text-[10px] font-semibold text-white">
+              <span>Drafts / UI Kit</span>
+              <span>내 버튼 컴포넌트</span>
             </div>
-            <span
-              className={`px-2.5 py-1 text-xs font-semibold text-white ${accent.className} ${
-                rounded ? "rounded-full" : "rounded-md"
-              }`}
-            >
-              저장
-            </span>
+            <div className="grid grid-cols-2 gap-2 p-2">
+              {["◇ Button", "Frame 02"].map((label, i) => (
+                <div key={label} className="min-w-0">
+                  <p className="mb-0.5 text-[10px] font-semibold text-violet-700">{label}</p>
+                  <div
+                    className={
+                      i === 0
+                        ? "grid h-9 place-items-center border border-violet-500 bg-white"
+                        : "grid h-9 place-items-center border border-zinc-300 bg-white"
+                    }
+                  >
+                    {i === 0 || placed ? (
+                      <span
+                        className={`px-2 py-0.5 text-[11px] font-semibold text-white ${accent.className} ${rounded ? "rounded-full" : "rounded-sm"}`}
+                      >
+                        저장
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPlaced(true)}
+                        className="cursor-pointer rounded px-1.5 py-1 text-[10px] font-bold text-violet-700 hover:bg-violet-50"
+                      >
+                        인스턴스 추가
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="flex items-center justify-between gap-2">
             <div className="flex gap-1">
@@ -87,8 +110,9 @@ function FigmaExample() {
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
-        {accent.label} · {rounded ? "둥근 모서리" : "기본 모서리"} — 직접 고른 조합일수록 애착이
-        생겨요
+        {placed
+          ? `Frame 02에 내 버튼을 놓았어요. 원본을 바꾸면 인스턴스에도 반영돼요.`
+          : `${accent.label} · ${rounded ? "둥근 모서리" : "기본 모서리"} — 직접 고른 조합일수록 애착이 생겨요`}
       </p>
     </div>
   );

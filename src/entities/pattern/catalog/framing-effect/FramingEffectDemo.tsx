@@ -43,6 +43,13 @@ function NotionExample() {
               월 환산 표시
             </button>
           </div>
+          <div className="border-l-2 border-stone-800 pl-2">
+            <p className="text-[10px] text-stone-500">스튜디오 / 워크스페이스</p>
+            <p className="text-sm font-bold text-stone-900">
+              Plus{" "}
+              <span className="font-sans text-[10px] font-normal text-stone-600">· 멤버 1인당</span>
+            </p>
+          </div>
           <div>
             <div className="flex items-baseline gap-1.5">
               <p className="text-lg font-bold text-slate-900 tabular-nums">

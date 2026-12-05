@@ -63,8 +63,17 @@ function SubwayMap({
           ? "2호선과 수인분당선이 선릉역에서 꺾여 만나는 노선도"
           : "2호선과 수인분당선이 선릉역을 곧게 지나 교차하는 노선도"
       }
-      className="h-24 w-full"
+      className="h-24 w-full rounded-md bg-stone-100"
     >
+      <g aria-hidden="true">
+        <rect x="6" y="6" width="53" height="31" rx="5" fill="#dbead8" />
+        <path
+          d="M-5 39 L245 75 M63 -10 L28 120 M166 -10 L143 120 M-5 93 L245 20"
+          fill="none"
+          stroke="white"
+          strokeWidth="7"
+        />
+      </g>
       <path d={map.bundang} fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinejoin="round" />
       <path
         d={map.line2}
@@ -123,13 +132,15 @@ function LawOfContinuityServiceExample() {
     >
       <div className="space-y-1">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-slate-900">선릉역 주변 노선</span>
+          <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
+            <b className="mr-1 text-blue-600">⌕</b>선릉역 주변 노선
+          </span>
           <button
             type="button"
             aria-pressed={highlight}
             onClick={() => setHighlight((current) => !current)}
             className={`cursor-pointer rounded px-2 py-0.5 text-[10px] font-semibold text-white ${
-              highlight ? "bg-green-600" : "bg-slate-900"
+              highlight ? "bg-green-700" : "bg-blue-700"
             }`}
           >
             2호선 보기

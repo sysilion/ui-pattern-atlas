@@ -34,6 +34,13 @@ function MillersLawServiceExample() {
             : "입력하는 대로 4자리마다 띄어 써 줘요"
       }
     >
+      <div className="flex items-center justify-between rounded-lg bg-indigo-600 px-2.5 py-2 text-white">
+        <div>
+          <p className="text-[9px] font-semibold text-indigo-100">Stripe Checkout</p>
+          <p className="text-xs font-bold">온라인 워크숍</p>
+        </div>
+        <b className="text-sm">₩24,000</b>
+      </div>
       <label className="block space-y-1">
         <span className="text-[11px] font-medium text-slate-600">카드 번호</span>
         <input
