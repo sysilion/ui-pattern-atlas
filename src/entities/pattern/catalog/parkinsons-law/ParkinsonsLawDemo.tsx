@@ -14,7 +14,7 @@ function ParkinsonsLawServiceExample() {
   return (
     <ServiceExampleFrame
       service="구글 캘린더"
-      labels={["기본 60분", "빠른 회의 25분"]}
+      labels={["기본 60분", "기본 30분"]}
       on={on}
       onChange={(next) => {
         setOn(next);
@@ -22,17 +22,17 @@ function ParkinsonsLawServiceExample() {
       }}
       status={
         !on
-          ? "회의 시간을 60분으로 열어 두면 안건이 적어도 60분을 다 채워 길어져요"
+          ? "일정 기본 길이가 60분이면 안건 2개짜리 회의도 60분을 다 채워요"
           : saved
-            ? "25분 시간 상한을 걸어 핵심 안건만 빠르게 끝내도록 예약했어요"
-            : "빠른 회의로 시간 상한을 25분으로 줄이면 핵심 안건에 집중해 제시간에 마쳐요"
+            ? "같은 안건 2개를 30분 일정으로 예약했어요"
+            : "기본 길이를 30분으로 줄이면 같은 안건 2개도 30분 안에 결정하고 마쳐요"
       }
     >
       <div className="space-y-1.5 rounded-lg border border-slate-200 bg-white p-2.5">
         <div className="flex items-center justify-between">
           <span className="font-semibold text-slate-900">주간 디자인 리뷰</span>
           <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-            {on ? "25분 제한" : "60분 슬롯"}
+            {on ? "30분 슬롯" : "60분 슬롯"}
           </span>
         </div>
         {!on ? (
@@ -42,19 +42,17 @@ function ParkinsonsLawServiceExample() {
           </>
         ) : saved ? (
           <p className="rounded-md bg-blue-50 px-2 py-1.5 text-[11px] font-semibold text-blue-800">
-            오후 2:00 – 2:25 · 예약 완료
+            오후 2:00 – 2:30 · 예약 완료
           </p>
         ) : (
           <>
-            <p className="text-[11px] font-medium text-slate-700">
-              오후 2:00 – 2:25 · 빠른 회의 켜짐
-            </p>
+            <p className="text-[11px] font-medium text-slate-700">오후 2:00 – 2:30 (30분)</p>
             <button
               type="button"
               onClick={() => setSaved(true)}
               className="w-full cursor-pointer rounded bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white"
             >
-              25분 일정 저장
+              30분 일정 저장
             </button>
           </>
         )}
@@ -91,17 +89,17 @@ export function ParkinsonsLawDemo() {
           }}
           right={{
             label: "짧은 타임박스 설정",
-            note: "종료 시각을 앞당겨 두면 핵심 안건만 빠르게 결정하고 마쳐요",
+            note: "기본 시간을 30분으로 줄여 두면 핵심 안건만 빠르게 결정하고 마쳐요",
             content: (
-              <DiffMark label="25분 타임박스 · 같은 안건 2개">
+              <DiffMark label="30분 슬롯 · 같은 안건 2개">
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
                     <p className="font-medium text-slate-900">주간 디자인 리뷰</p>
                     <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-                      25분 제한
+                      30분 배정
                     </span>
                   </div>
-                  <p className="text-slate-600">같은 안건 2개를 25분 안에 결정하고 끝내요.</p>
+                  <p className="text-slate-600">같은 안건 2개를 30분 안에 결정하고 끝내요.</p>
                 </div>
               </DiffMark>
             ),

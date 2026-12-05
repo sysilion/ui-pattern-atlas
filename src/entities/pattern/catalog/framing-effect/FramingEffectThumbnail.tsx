@@ -7,7 +7,7 @@ export function FramingEffectThumbnail() {
       <div className="thumb-t-framing-effect contents">
         <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
           <span className="font-semibold text-slate-700">노션</span>
-          <span>20% 절약</span>
+          <span>월 환산 표시</span>
         </div>
         <div className="absolute top-[20px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 bg-slate-50 text-[6px]">
           <div
@@ -21,9 +21,9 @@ export function FramingEffectThumbnail() {
               <span className="py-[2px] text-center text-slate-600">월 환산 표시</span>
             </div>
             <div>
-              <b className="block text-[11px] text-slate-900">연 $96</b>
+              <b className="block text-[11px] text-slate-900">연 $120</b>
               <span className="block text-[5.5px] text-slate-500">
-                1년치 일시 결제 · 월 $8 환산
+                1년치 일시 결제 · 월 $10 환산
               </span>
             </div>
           </div>
@@ -36,12 +36,12 @@ export function FramingEffectThumbnail() {
             </div>
             <div>
               <div className="flex items-center gap-[4px]">
-                <b className="text-[11px] text-slate-900">월 $8</b>
+                <b className="text-[11px] text-slate-900">월 $10</b>
                 <span className="rounded-full bg-emerald-100 px-[4px] py-[1px] text-[5px] font-bold text-emerald-800">
-                  20% 절약
+                  연 결제 시
                 </span>
               </div>
-              <span className="block text-[5.5px] text-slate-500">연 $96 일시 결제</span>
+              <span className="block text-[5.5px] text-slate-500">연 $120 일시 결제</span>
             </div>
           </div>
         </div>

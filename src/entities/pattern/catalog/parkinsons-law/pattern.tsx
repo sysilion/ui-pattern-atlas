@@ -9,7 +9,7 @@ export const parkinsonsLawPattern: Pattern = {
   aliases: [
     "작업 시간 팽창",
     "타임박스",
-    "빠른 회의",
+    "기본 일정 길이",
     "구글 캘린더",
     "Google Calendar",
     "parkinsons law",
@@ -18,7 +18,7 @@ export const parkinsonsLawPattern: Pattern = {
   category: "ux-laws",
   example: {
     service: "구글 캘린더",
-    title: "‘빠른 회의’로 60분 일정을 25분 상한으로 줄이기",
+    title: "기본 일정 길이를 60분에서 30분으로 줄이기",
   },
   summary: "작업은 완료하기 위해 주어진 시간만큼 끝없이 늘어난다",
   description:

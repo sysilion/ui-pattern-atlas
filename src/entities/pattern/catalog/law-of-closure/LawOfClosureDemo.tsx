@@ -31,8 +31,8 @@ function LawOfClosureServiceExample() {
         !on
           ? "앨범 두 장이 화면 끝에 딱 맞아 옆에 더 있는지 알기 어려워요"
           : index > 0
-            ? "잘려 있던 앨범이 온전하게 나타나고, 다음 앨범이 다시 걸쳐 보여요"
-            : "끝에 잘린 세 번째 앨범도 온전한 사각형으로 읽혀 옆에 더 있다는 걸 알아채요"
+            ? "넘기면 반만 보이던 앨범이 머릿속에서 채운 네모 그대로 나타나요"
+            : "끝에 반만 보이는 앨범도 머릿속에서 나머지를 채워 온전한 네모로 읽어요"
       }
     >
       <div className="space-y-2">
@@ -45,7 +45,7 @@ function LawOfClosureServiceExample() {
               </span>
               <button
                 type="button"
-                onClick={() => setIndex((current) => (current + 1) % (ALBUMS.length - 1))}
+                onClick={() => setIndex((current) => (current + 1) % ALBUMS.length)}
                 className="cursor-pointer rounded bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white"
               >
                 다음

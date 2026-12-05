@@ -6,9 +6,9 @@ export const guide: PatternGuide = {
     "1955년 영국의 역사학자 시릴 노스코트 파킨슨(C. Northcote Parkinson)이 이코노미스트 기고문에서 ‘일은 주어진 시간을 다 채울 때까지 늘어난다’고 풍자하며 널리 알려졌어요.",
   example: {
     commentary:
-      "구글 캘린더의 ‘빠른 회의’ 설정은 기본 회의 시간을 5~10분 줄이거나 25분 단위로 제한해요. 회의에 배정된 시간 상한이 짧아지면 같은 안건도 늘어지지 않고 제시간에 결정돼요.",
+      "구글 캘린더는 설정에서 새 일정의 기본 길이를 정할 수 있어요. 기본값을 60분에서 30분으로 줄여 두면 같은 안건도 늘어지지 않고 30분 안에 결정돼요.",
     sourceLabel: "Google 캘린더 고객센터",
-    sourceUrl: "https://support.google.com/calendar/answer/37095",
+    sourceUrl: "https://support.google.com/calendar",
   },
   whenToUse: [
     "회의 예약, 집중 세션, 퀴즈처럼 시간을 열어 두면 끝없이 늘어지는 작업에 짧은 기본 시간·타임박스를 둘 때",

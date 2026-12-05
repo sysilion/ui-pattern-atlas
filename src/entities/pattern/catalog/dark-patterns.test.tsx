@@ -267,7 +267,7 @@ const EXAMPLE_COMPARE_DEMOS: readonly (readonly [
   [
     "EndowmentEffect",
     EndowmentEffectDemo,
-    "드롭박스 예시",
+    "유튜브 프리미엄 예시",
     "아직 갖기 전 혜택",
     "이미 보유한 혜택",
     "써 보기 전에는 같은 기능도 결제할 가치가 작게 느껴져요",
@@ -276,11 +276,11 @@ const EXAMPLE_COMPARE_DEMOS: readonly (readonly [
   [
     "SunkCost",
     SunkCostDemo,
-    "깃허브 예시",
-    "과거 투자에 묶인 선택",
-    "앞으로의 가치 기준 판단",
-    "이미 들인 6개월이 아까워 불편한 도구를 계속 쓰게 돼요",
-    "지난 시간은 매몰 비용으로 분리하고, 데이터 내보내기로 이동을 도와요",
+    "넷플릭스 예시",
+    "들인 비용만 보고 계속",
+    "남은 쓸모로 판단",
+    "이미 낸 89,000원이 아까워 맞지 않는 강의를 끝까지 들어요",
+    "지난 비용은 돌아오지 않으니 남은 내용이 필요한지로 고르게 도와요",
   ],
 ];
 
@@ -363,11 +363,11 @@ describe("dark pattern and UX psychology demos", () => {
 
     const framing = render(<FramingEffectDemo />);
     await user.click(screen.getByRole("button", { name: "연 총액 표시" }));
-    expect(screen.getByText("연 $96")).toBeInTheDocument();
-    expect(screen.getByText("1년치 일시 결제 · 월 $8 환산")).toBeInTheDocument();
+    expect(screen.getByText("연 $120")).toBeInTheDocument();
+    expect(screen.getByText("1년치 일시 결제 · 월 $10 환산")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "월 환산 표시" }));
-    expect(screen.getByText("월 $8")).toBeInTheDocument();
-    expect(screen.getByText("연 $96 일시 결제")).toBeInTheDocument();
+    expect(screen.getByText("월 $10")).toBeInTheDocument();
+    expect(screen.getByText("연 $120 일시 결제")).toBeInTheDocument();
     framing.unmount();
 
     const anchoring = render(<AnchoringDemo />);

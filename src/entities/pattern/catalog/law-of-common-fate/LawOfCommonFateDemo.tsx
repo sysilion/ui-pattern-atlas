@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   ConceptCompare,
@@ -29,15 +29,15 @@ function LawOfCommonFateServiceExample() {
       }}
       status={
         !on
-          ? "선택한 앱 중 메모만 움직이면 지도도 함께 옮겨지는지 헷갈려요"
+          ? "메모만 움직여 함께 고른 지도도 같이 옮겨지는지 알 수 없어요"
           : moved
-            ? "선택한 메모·지도가 같은 방향으로 함께 움직여 한 묶음으로 보여요"
-            : "선택한 앱 2개가 같은 방향·속도로 함께 움직이고 나머지는 멈춰 있어요"
+            ? "메모·지도만 같은 방향으로 함께 움직여 표시 없이도 한 묶음으로 보여요"
+            : "함께 옮기기를 누르면 고른 앱 2개만 같은 방향·속도로 움직여요"
       }
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-semibold text-slate-900">선택 2개</span>
+          <span className="font-semibold text-slate-900">선택 2개 · 메모, 지도</span>
           {on ? (
             <button
               type="button"
@@ -56,15 +56,11 @@ function LawOfCommonFateServiceExample() {
             return (
               <div
                 key={app.name}
-                className={`grid justify-items-center gap-0.5 text-[10px] transition-transform duration-300 ${
-                  lifted ? "translate-x-1.5 -translate-y-2" : ""
-                } ${!app.selected && moved && on ? "opacity-55" : "text-slate-700"}`}
+                className={`grid justify-items-center gap-0.5 text-[10px] text-slate-700 transition-transform duration-500 ${
+                  lifted ? "translate-x-3 -translate-y-3" : ""
+                }`}
               >
-                <span
-                  className={`size-9 rounded-lg ${app.color} ${
-                    app.selected ? "ring-2 ring-blue-600 ring-offset-1" : ""
-                  } ${lifted ? "shadow-md" : ""}`}
-                />
+                <span className={`size-9 rounded-lg ${app.color} ${lifted ? "shadow-md" : ""}`} />
                 <span>{app.name}</span>
               </div>
             );
@@ -72,6 +68,39 @@ function LawOfCommonFateServiceExample() {
         </div>
       </div>
     </ServiceExampleFrame>
+  );
+}
+
+const PHOTOS_SELECTED = [true, false, true, false] as const;
+
+function prefersReducedMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
+/** Moves the picked photos out and back every 1.2s; with reduced motion they rest moved. */
+function PhotoDrag({ follow }: { readonly follow: "one" | "both" }) {
+  const [moved, setMoved] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const timer = window.setInterval(() => setMoved((value) => !value), 1200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="grid grid-cols-4 gap-1.5 pt-3">
+      {PHOTOS_SELECTED.map((selected, index) => {
+        const moving = moved && selected && (follow === "both" || index === 0);
+        return (
+          <div
+            key={index}
+            className={`h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 transition-transform duration-500 ${
+              selected ? "ring-2 ring-blue-600" : ""
+            } ${moving ? "translate-x-3 -translate-y-3 shadow-lg" : ""}`}
+          />
+        );
+      })}
+    </div>
   );
 }
 
@@ -85,13 +114,8 @@ function LawOfCommonFateCompare() {
         content: (
           <>
             <p className="text-xs text-slate-500">사진 2장 선택</p>
-            <DiffMark label="한 장만 떠오름" className="mt-2.5">
-              <div className="grid grid-cols-4 gap-1.5 pt-2.5">
-                <div className="h-10 -translate-y-2 scale-105 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 shadow-lg ring-2 ring-blue-600" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 ring-2 ring-blue-600" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-              </div>
+            <DiffMark label="한 장만 움직임" className="mt-2.5">
+              <PhotoDrag follow="one" />
             </DiffMark>
             <p className="mt-2 text-xs text-slate-500">1장만 따라 움직여요</p>
           </>
@@ -99,17 +123,12 @@ function LawOfCommonFateCompare() {
       }}
       right={{
         label: "함께 움직임",
-        note: "고른 사진이 모두 같이 떠올라 한 묶음으로 보여요",
+        note: "고른 사진이 같은 방향·속도로 함께 움직여 한 묶음으로 보여요",
         content: (
           <>
             <p className="text-xs text-slate-500">사진 2장 선택</p>
-            <DiffMark label="고른 사진이 함께 떠오름" className="mt-2.5">
-              <div className="grid grid-cols-4 gap-1.5 pt-2.5">
-                <div className="h-10 -translate-y-2 scale-105 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 shadow-lg ring-2 ring-blue-600" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-                <div className="h-10 -translate-y-2 scale-105 rounded-md bg-linear-to-br from-sky-200 to-indigo-300 shadow-lg ring-2 ring-blue-600" />
-                <div className="h-10 rounded-md bg-linear-to-br from-sky-200 to-indigo-300" />
-              </div>
+            <DiffMark label="고른 사진이 함께 움직임" className="mt-2.5">
+              <PhotoDrag follow="both" />
             </DiffMark>
             <p className="mt-2 text-xs text-slate-500">2장을 함께 옮기는 중</p>
           </>

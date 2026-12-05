@@ -48,7 +48,7 @@ export function HicksLawDemo() {
         : "고를 것이 많을수록 결정이 느려져요"
       : mode === "b"
         ? pickedGroup
-          ? `'${pickedGroup}' 묶음 열림 · 4개에서 먼저 고른 뒤 하위 3개만 보면 빨라요`
+          ? `'${pickedGroup}' 묶음 열림 · 찾는 메뉴의 묶음을 알면 12개를 다 훑지 않고 이 3개만 보면 돼요`
           : "자주 찾는 것부터 묶어 줄이면 빨리 골라요"
         : layout === "portal"
           ? "메뉴가 한꺼번에 많으면 어디부터 눌러야 할지 시선이 흩어져요"

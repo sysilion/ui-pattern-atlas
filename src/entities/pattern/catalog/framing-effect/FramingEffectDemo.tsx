@@ -46,24 +46,24 @@ function NotionExample() {
           <div>
             <div className="flex items-baseline gap-1.5">
               <p className="text-lg font-bold text-slate-900 tabular-nums">
-                {frame === "monthly" ? "월 $8" : "연 $96"}
+                {frame === "monthly" ? "월 $10" : "연 $120"}
               </p>
               {frame === "monthly" ? (
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                  20% 절약
+                  연 결제 시
                 </span>
               ) : null}
             </div>
             <p className="text-[11px] text-slate-500 tabular-nums">
-              {frame === "monthly" ? "연 $96 일시 결제" : "1년치 일시 결제 · 월 $8 환산"}
+              {frame === "monthly" ? "연 $120 일시 결제" : "1년치 일시 결제 · 월 $10 환산"}
             </p>
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
         {frame === "monthly"
-          ? "같은 연 $96 결제도 ‘월 $8 · 20% 절약’으로 표현하면 부담이 작게 느껴져요"
-          : "같은 플랜이지만 ‘연 $96’ 총액을 먼저 보면 결제 부담이 크게 느껴져요"}
+          ? "같은 연 $120 결제도 ‘월 $10’으로 표현하면 부담이 작게 느껴져요"
+          : "같은 플랜이지만 ‘연 $120’ 총액을 먼저 보면 결제 부담이 크게 느껴져요"}
       </p>
     </div>
   );

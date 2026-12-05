@@ -6,6 +6,7 @@ import { AffordanceDemo } from "@/entities/pattern/catalog/affordance/Affordance
 import { BundlePricingDemo } from "@/entities/pattern/catalog/bundle-pricing/BundlePricingDemo";
 import { CognitiveLoadDemo } from "@/entities/pattern/catalog/cognitive-load/CognitiveLoadDemo";
 import { CommitmentConsistencyDemo } from "@/entities/pattern/catalog/commitment-consistency/CommitmentConsistencyDemo";
+import { EndowmentEffectDemo } from "@/entities/pattern/catalog/endowment-effect/EndowmentEffectDemo";
 import { ConstraintsDemo } from "@/entities/pattern/catalog/constraints/ConstraintsDemo";
 import { FigureGroundDemo } from "@/entities/pattern/catalog/figure-ground/FigureGroundDemo";
 import { LawOfClosureDemo } from "@/entities/pattern/catalog/law-of-closure/LawOfClosureDemo";
@@ -17,6 +18,7 @@ import { NielsenHeuristicsDemo } from "@/entities/pattern/catalog/nielsen-heuris
 import { ParkinsonsLawDemo } from "@/entities/pattern/catalog/parkinsons-law/ParkinsonsLawDemo";
 import { ReciprocityDemo } from "@/entities/pattern/catalog/reciprocity/ReciprocityDemo";
 import { SignifierDemo } from "@/entities/pattern/catalog/signifier/SignifierDemo";
+import { SunkCostDemo } from "@/entities/pattern/catalog/sunk-cost-effect/SunkCostDemo";
 import { TeslersLawDemo } from "@/entities/pattern/catalog/teslers-law/TeslersLawDemo";
 import { ZeroPriceEffectDemo } from "@/entities/pattern/catalog/zero-price-effect/ZeroPriceEffectDemo";
 
@@ -77,16 +79,26 @@ describe("concept service examples", () => {
     expect(screen.getByText("1 / 4")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(screen.getByText("2 / 4")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "다음" }));
+    await userEvent.click(screen.getByRole("button", { name: "다음" }));
+    expect(screen.getByText("4 / 4")).toBeInTheDocument();
   });
 
-  it("moves along the Google Maps route line when a stop is selected", async () => {
+  it("follows line 2 straight through the Seolleung junction", async () => {
     render(<LawOfContinuityDemo />);
-    await switchTo("경로 선 연결");
-    const transfer = screen.getByRole("button", { name: /선릉역/ });
-    await userEvent.click(transfer);
-    expect(transfer).toHaveAttribute("aria-current", "step");
+    const line2 = screen.getByRole("button", { name: "2호선 보기" });
+    await userEvent.click(line2);
     expect(screen.getByRole("status")).toHaveTextContent(
-      "경로 선을 따라 선릉역 환승 구간을 확인했어요",
+      "2호선은 삼성으로 꺾이는데, 곧게 이어지는 역삼–한티가 한 노선처럼 보여요",
+    );
+    await switchTo("곧게 교차");
+    expect(screen.getByRole("button", { name: "2호선 보기" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "2호선 보기" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "곧게 이어진 선을 따라 역삼에서 삼성까지 2호선이 한 번에 읽혀요",
     );
   });
 
@@ -102,7 +114,7 @@ describe("concept service examples", () => {
     await switchTo("묶음 동시 이동");
     await userEvent.click(screen.getByRole("button", { name: "함께 옮기기" }));
     expect(screen.getByRole("status")).toHaveTextContent(
-      "선택한 메모·지도가 같은 방향으로 함께 움직여 한 묶음으로 보여요",
+      "메모·지도만 같은 방향으로 함께 움직여 표시 없이도 한 묶음으로 보여요",
     );
   });
 
@@ -152,10 +164,28 @@ describe("concept service examples", () => {
     expect(screen.getByText("우버 X 호출 중 · 4분 뒤 도착")).toBeInTheDocument();
   });
 
-  it("books a 25-minute Google Calendar speedy meeting", async () => {
+  it("books the same agenda in a 30-minute default Google Calendar slot", async () => {
     render(<ParkinsonsLawDemo />);
-    await switchTo("빠른 회의 25분");
-    await userEvent.click(screen.getByRole("button", { name: "25분 일정 저장" }));
-    expect(screen.getByText("오후 2:00 – 2:25 · 예약 완료")).toBeInTheDocument();
+    await switchTo("기본 30분");
+    await userEvent.click(screen.getByRole("button", { name: "30분 일정 저장" }));
+    expect(screen.getByText("오후 2:00 – 2:30 · 예약 완료")).toBeInTheDocument();
+  });
+
+  it("removes a disliked Netflix series from Continue Watching", async () => {
+    render(<SunkCostDemo />);
+    expect(screen.queryByRole("button", { name: "목록에서 빼기" })).toBeNull();
+    await switchTo("그만두기도 함께");
+    await userEvent.click(screen.getByRole("button", { name: "목록에서 빼기" }));
+    expect(screen.getByText("목록에서 뺐어요 · 검색하면 다시 볼 수 있어요")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "되돌리기" }));
+    expect(screen.getByText("한강 미스터리")).toBeInTheDocument();
+  });
+
+  it("counts ad-free videos once the YouTube Premium trial is on", async () => {
+    render(<EndowmentEffectDemo />);
+    await userEvent.click(screen.getByRole("button", { name: "1개월 무료 체험" }));
+    expect(screen.getByText("12월 28일부터 월 14,900원 결제")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "광고 없이 재생" }));
+    expect(screen.getByRole("status")).toHaveTextContent("광고 없이 13번째 영상을 봤어요");
   });
 });

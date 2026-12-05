@@ -26,10 +26,10 @@ export function LawOfSimilarityThumbnail() {
                 <span className="rounded-full bg-emerald-600 px-[4px] py-[1.5px] text-white">
                   복사
                 </span>
+                <span className="rounded bg-blue-600 px-[4px] py-[1.5px] text-white">공유</span>
                 <span className="rounded border border-amber-400 bg-amber-50 px-[4px] py-[1.5px] text-amber-900">
                   내보내기
                 </span>
-                <span className="rounded bg-blue-600 px-[4px] py-[1.5px] text-white">공유</span>
               </div>
             </div>
           </div>
@@ -46,11 +46,11 @@ export function LawOfSimilarityThumbnail() {
                 <span className="rounded border border-slate-300 bg-white px-[4px] py-[1.5px] text-slate-700">
                   복사
                 </span>
-                <span className="rounded border border-slate-300 bg-white px-[4px] py-[1.5px] text-slate-700">
-                  내보내기
-                </span>
                 <span className="rounded bg-blue-600 px-[4px] py-[1.5px] font-medium text-white">
                   공유
+                </span>
+                <span className="rounded border border-slate-300 bg-white px-[4px] py-[1.5px] text-slate-700">
+                  내보내기
                 </span>
               </div>
             </div>

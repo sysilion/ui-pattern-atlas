@@ -7,85 +7,136 @@ import {
   ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
-const STOPS = [
-  { station: "강남역", role: "출발", detail: "2호선 3정거장" },
-  { station: "선릉역", role: "환승", detail: "분당선 2정거장" },
-  { station: "서울숲역", role: "도착", detail: "도보 3분" },
-] as const;
+type Layout = "bent" | "straight";
+
+type Station = {
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly labelX: number;
+  readonly labelY: number;
+  readonly anchor: "start" | "middle";
+};
+
+const MAPS: Record<
+  Layout,
+  { readonly line2: string; readonly bundang: string; readonly stations: readonly Station[] }
+> = {
+  bent: {
+    line2: "M 30 25 L 120 55 L 210 25",
+    bundang: "M 30 85 L 120 55 L 210 85",
+    stations: [
+      { name: "역삼", x: 30, y: 25, labelX: 30, labelY: 14, anchor: "middle" },
+      { name: "삼성", x: 210, y: 25, labelX: 210, labelY: 14, anchor: "middle" },
+      { name: "선정릉", x: 30, y: 85, labelX: 30, labelY: 104, anchor: "middle" },
+      { name: "한티", x: 210, y: 85, labelX: 210, labelY: 104, anchor: "middle" },
+      { name: "선릉", x: 120, y: 55, labelX: 120, labelY: 76, anchor: "middle" },
+    ],
+  },
+  straight: {
+    line2: "M 20 55 L 220 55",
+    bundang: "M 120 8 L 120 102",
+    stations: [
+      { name: "역삼", x: 40, y: 55, labelX: 40, labelY: 45, anchor: "middle" },
+      { name: "삼성", x: 200, y: 55, labelX: 200, labelY: 45, anchor: "middle" },
+      { name: "선정릉", x: 120, y: 18, labelX: 129, labelY: 21, anchor: "start" },
+      { name: "한티", x: 120, y: 92, labelX: 129, labelY: 95, anchor: "start" },
+      { name: "선릉", x: 120, y: 55, labelX: 129, labelY: 48, anchor: "start" },
+    ],
+  },
+};
+
+function SubwayMap({
+  layout,
+  highlight,
+}: {
+  readonly layout: Layout;
+  readonly highlight: boolean;
+}) {
+  const map = MAPS[layout];
+  return (
+    <svg
+      viewBox="0 0 240 110"
+      role="img"
+      aria-label={
+        layout === "bent"
+          ? "2호선과 수인분당선이 선릉역에서 꺾여 만나는 노선도"
+          : "2호선과 수인분당선이 선릉역을 곧게 지나 교차하는 노선도"
+      }
+      className="h-24 w-full"
+    >
+      <path d={map.bundang} fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinejoin="round" />
+      <path
+        d={map.line2}
+        fill="none"
+        stroke={highlight ? "#16a34a" : "#cbd5e1"}
+        strokeWidth={highlight ? 5 : 4}
+        strokeLinejoin="round"
+      />
+      {map.stations.map((station) => (
+        <g key={station.name}>
+          <circle
+            cx={station.x}
+            cy={station.y}
+            r="4"
+            fill="white"
+            stroke="#64748b"
+            strokeWidth="2"
+          />
+          <text
+            x={station.labelX}
+            y={station.labelY}
+            textAnchor={station.anchor}
+            fontSize="11"
+            fill="#334155"
+          >
+            {station.name}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 function LawOfContinuityServiceExample() {
   const [on, setOn] = useState(false);
-  const [activeStep, setActiveStep] = useState(0);
-  const currentStop = STOPS[activeStep] ?? STOPS[0];
+  const [highlight, setHighlight] = useState(false);
 
   return (
     <ServiceExampleFrame
       service="구글 지도"
-      labels={["글로만 안내", "경로 선 연결"]}
+      labels={["역에서 꺾임", "곧게 교차"]}
       on={on}
       onChange={(next) => {
         setOn(next);
-        setActiveStep(0);
+        setHighlight(false);
       }}
       status={
         !on
-          ? "선 없이 글만 나열하면 출발부터 환승·도착 흐름이 한눈에 안 들어와요"
-          : activeStep > 0
-            ? `경로 선을 따라 ${currentStop.station} ${currentStop.role} 구간을 확인했어요`
-            : "한 줄의 경로 선을 따라 출발·환승·도착 순서가 바로 이어져요"
+          ? highlight
+            ? "2호선은 삼성으로 꺾이는데, 곧게 이어지는 역삼–한티가 한 노선처럼 보여요"
+            : "두 노선이 선릉에서 꺾여 만나 어느 선이 어디로 이어지는지 헷갈려요"
+          : highlight
+            ? "곧게 이어진 선을 따라 역삼에서 삼성까지 2호선이 한 번에 읽혀요"
+            : "두 노선이 선릉을 곧게 지나 교차점에서도 각각 한 줄로 이어져 보여요"
       }
     >
-      {on ? (
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3.5 bottom-3.5 left-[10px] z-10 w-0.5 bg-blue-500"
-          />
-          <ol className="relative space-y-1.5 text-[11px]">
-            {STOPS.map((stop, index) => {
-              const current = index === activeStep;
-              return (
-                <li key={stop.station}>
-                  <button
-                    type="button"
-                    aria-current={current ? "step" : undefined}
-                    onClick={() => setActiveStep(index)}
-                    className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors ${
-                      current ? "bg-white ring-1 ring-blue-200" : "hover:bg-white/70"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`relative z-20 size-2.5 shrink-0 rounded-full ${
-                        current
-                          ? "bg-blue-600 ring-2 ring-blue-200"
-                          : "border-2 border-blue-500 bg-white"
-                      }`}
-                    />
-                    <span className="font-semibold text-slate-900">{stop.station}</span>
-                    <span className="text-[10px] text-slate-500">{stop.role}</span>
-                    <span className="ml-auto text-slate-500">{stop.detail}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+      <div className="space-y-1">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-slate-900">선릉역 주변 노선</span>
+          <button
+            type="button"
+            aria-pressed={highlight}
+            onClick={() => setHighlight((current) => !current)}
+            className={`cursor-pointer rounded px-2 py-0.5 text-[10px] font-semibold text-white ${
+              highlight ? "bg-green-600" : "bg-slate-900"
+            }`}
+          >
+            2호선 보기
+          </button>
         </div>
-      ) : (
-        <div className="space-y-1.5 text-[11px] text-slate-700">
-          {STOPS.map((stop) => (
-            <div
-              key={stop.station}
-              className="flex items-center justify-between rounded-md bg-white px-2 py-1.5 ring-1 ring-slate-200"
-            >
-              <span className="font-semibold text-slate-900">
-                {stop.role} · {stop.station}
-              </span>
-              <span className="text-slate-500">{stop.detail}</span>
-            </div>
-          ))}
-        </div>
-      )}
+        <SubwayMap layout={on ? "straight" : "bent"} highlight={highlight} />
+      </div>
     </ServiceExampleFrame>
   );
 }

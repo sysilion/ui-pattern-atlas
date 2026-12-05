@@ -11,7 +11,7 @@ function AppRow({ mode }: { readonly mode: "off" | "ready" | "moved" }) {
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between text-[11px]">
-        <span className="font-semibold text-slate-900">선택 2개</span>
+        <span className="font-semibold text-slate-900">선택 2개 · 메모, 지도</span>
         {mode === "off" ? (
           <span className="text-slate-500">메모만 이동 중</span>
         ) : (
@@ -22,18 +22,17 @@ function AppRow({ mode }: { readonly mode: "off" | "ready" | "moved" }) {
       </div>
       <div className="grid grid-cols-4 gap-2 pt-1.5">
         {APPS.map((app) => {
-          const lifted = mode === "off" ? app.name === "메모" : mode === "moved" && app.selected;
+          const lifted = mode === "off" && app.name === "메모";
+          const moving = mode === "moved" && app.selected;
           return (
             <div
               key={app.name}
-              className={`grid justify-items-center gap-0.5 text-[10px] ${
-                lifted ? "translate-x-1.5 -translate-y-2" : ""
-              } ${!app.selected && mode === "moved" ? "opacity-55" : "text-slate-700"}`}
+              className={`grid justify-items-center gap-0.5 text-[10px] text-slate-700 ${
+                lifted ? "translate-x-3 -translate-y-3" : ""
+              } ${moving ? "thumb-anim thumb-sx-fat-move" : ""}`}
             >
               <span
-                className={`size-9 rounded-lg ${app.color} ${
-                  app.selected ? "ring-2 ring-blue-600 ring-offset-1" : ""
-                } ${lifted ? "shadow-md" : ""}`}
+                className={`size-9 rounded-lg ${app.color} ${lifted || moving ? "shadow-md" : ""}`}
               />
               <span>{app.name}</span>
             </div>
@@ -44,7 +43,7 @@ function AppRow({ mode }: { readonly mode: "off" | "ready" | "moved" }) {
   );
 }
 
-/** Replays the 애플 iOS example in LawOfCommonFateDemo: 하나만 이동 → 묶음 동시 이동, then its key action. */
+/** Replays the 애플 iOS example in LawOfCommonFateDemo: 하나만 이동 → 묶음 동시 이동, then the picked apps slide together. */
 export function LawOfCommonFateThumbnail() {
   return (
     <ThumbStage>

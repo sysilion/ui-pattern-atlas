@@ -1628,7 +1628,7 @@
     "description": "The bandwagon effect pulls users toward whichever choice looks most popular. Pair popularity badges with clear fit criteria so people pick what actually matches their needs.",
     "example": {
       "service": "Musinsa",
-      "title": "How a '#1 trending' surge badge pulls shoppers toward the crowd's pick"
+      "title": "Pairing a '#1 trending' badge with the body type it fits"
     }
   },
   "framing-effect": {
@@ -1636,7 +1636,7 @@
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
     "example": {
       "service": "Notion",
-      "title": "Framing the same $96/year plan as '$8/mo · Save 20%'"
+      "title": "Framing the same $120/year plan as '$10/mo'"
     }
   },
   "compromise-effect": {
@@ -1836,7 +1836,7 @@
     "description": "When time or scope is left wide open, even small tasks stretch to fill the whole slot. Setting realistic timeboxes and tight task bounds keeps people focused on what matters.",
     "example": {
       "service": "Google Calendar",
-      "title": "Shortening 60-minute meetings to a 25-minute Speedy Meetings cap"
+      "title": "Cutting the default event length from 60 to 30 minutes"
     }
   },
   "progressive-disclosure": {
@@ -1873,18 +1873,18 @@
   },
   "endowment-effect": {
     "summary": "People value things more once they feel like theirs.",
-    "description": "Once a feature, benefit, or storage space feels already owned, people value it much more than before trying it—provided data export remains open.",
+    "description": "Once a feature or benefit feels like yours, people value it much more than before they had it. When you offer a free trial, state the billing date and keep cancellation and data export open at all times.",
     "example": {
-      "service": "Dropbox",
-      "title": "Growing attachment as personal files fill free storage"
+      "service": "YouTube Premium",
+      "title": "Attachment to a benefit that became \"your Premium\" during a free trial"
     }
   },
   "sunk-cost-effect": {
     "summary": "Irrecoverable past time and effort make people reluctant to stop or switch.",
-    "description": "When prior time, cost, or history is already invested, people tend to stick with the current path even when resting or switching makes more sense. Pair visible history with rest-day protection and easy export.",
+    "description": "When money, time, or effort is already spent and can't be recovered, people keep going even when there is little left to gain. When you show progress or past payments, give stopping the same weight.",
     "example": {
-      "service": "GitHub",
-      "title": "180 days of accumulated commits with rest-day protection"
+      "service": "Netflix",
+      "title": "Removing a show you rated \"Not for me\" from Continue Watching"
     }
   },
   "repeatable-fields": {
@@ -2508,7 +2508,7 @@
     "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told.",
     "example": {
       "service": "Google Maps",
-      "title": "A route line carrying the eye from start to finish"
+      "title": "Lines that run straight through a junction so each one is easy to follow"
     }
   },
   "figure-ground": {

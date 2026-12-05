@@ -36,7 +36,7 @@ function MusinsaRankingExample() {
                 trending ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
               }`}
             >
-              실시간 급상승
+              급상승 + 맞는 체형
             </button>
           </div>
           <div className="space-y-1 rounded-lg border border-slate-200 bg-white p-2.5">
@@ -46,18 +46,19 @@ function MusinsaRankingExample() {
               </span>
             ) : null}
             <p className="font-semibold text-slate-900">오버핏 후드 집업 · 59,000원</p>
-            <p className="text-[11px] text-slate-500">
-              {trending
-                ? "다수가 고른다는 흐름에 휩쓸리기 쉬워, 적합 체형 기준을 함께 봐야 해요"
-                : "소재와 실측 치수를 차분히 비교해 고를 수 있어요"}
-            </p>
+            <p className="text-[11px] text-slate-500">코튼 100% · 실측 치수 보기</p>
+            {trending ? (
+              <p className="text-[11px] font-medium text-slate-700">
+                어깨 넓은 체형에 추천 · 평소보다 한 치수 작게
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
         {trending
-          ? "실시간 1위·급상승 배지가 붙으면 내 조건과 맞는지 따지기 전에 대세를 따라 고르기 쉬워요"
-          : "인기 순위 표시가 없으면 상품 자체의 소재·가격을 기준으로 판단해요"}
+          ? "‘급상승 1위’ 배지가 붙으면 남들을 따라 고르고 싶어져요. 맞는 체형을 함께 적어 두면 따라 사도 후회가 적어요"
+          : "인기 표시가 없으면 소재와 가격만 보고 판단해요"}
       </p>
     </div>
   );
@@ -85,18 +86,16 @@ export function BandwagonEffectDemo() {
             ),
           }}
           right={{
-            label: "대세 배지 강조",
-            note: "남들이 가장 많이 고른다는 배지가 붙으면 개인 사용자도 상위 요금제로 기울기 쉬워요",
+            label: "인기와 맞는 대상 함께",
+            note: "‘가장 인기’ 배지가 선택을 끌어요. 누구에게 맞는지 함께 밝혀 따라 골라도 후회가 없게 해요",
             content: (
-              <DiffMark label="인기 추종을 유도하는 대세 배지">
+              <DiffMark label="인기 배지와 맞는 대상을 함께 표기">
                 <div className="space-y-1 text-xs">
                   <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
                     지금 84%가 선택 · 가장 인기
                   </span>
                   <p className="font-medium text-slate-900">프로 · 월 29,000원</p>
-                  <p className="text-[11px] text-slate-500">
-                    적합 대상(팀 5인 이상)을 함께 밝혀야 해요
-                  </p>
+                  <p className="text-[11px] text-slate-500">팀 5인 이상에 맞아요</p>
                 </div>
               </DiffMark>
             ),

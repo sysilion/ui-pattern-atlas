@@ -1,14 +1,14 @@
 {
   "origin": "Coined in 1980 by behavioral economist Richard Thaler to describe why people place a higher value on an item simply because they own it.",
   "example": {
-    "commentary": "Uploading just a few personal photos or slides into a free cloud folder turns it into 'my storage' right away. Trust stays intact when export and backup remain easy at any time.",
-    "sourceLabel": "Dropbox Help Center",
-    "sourceUrl": "https://help.dropbox.com"
+    "commentary": "Starting a free trial attaches Premium to your account as \"your Premium\", and ad-free viewing starts to pile up. The same price that looked expensive before trying it now feels like the cost of giving up a benefit you already have. The trial screen should state the billing date too.",
+    "sourceLabel": "YouTube Help",
+    "sourceUrl": "https://support.google.com/youtube"
   },
   "whenToUse": [
-    "Free trials or onboarding where users save one or two real items of their own.",
+    "Letting people try a paid feature in their own account through a free trial first.",
     "Wishlists, bookmarks, and personal collections.",
-    "Upgrade screens reassuring users their saved files and history stay intact."
+    "Upgrade screens reassuring users that benefits and history they already use stay intact."
   ],
   "whenNotToUse": [
     "Holding user data hostage or blocking export upon cancellation.",
@@ -38,9 +38,9 @@
     }
   ],
   "accessibility": [
-    "State saved item counts and storage status in text and role=\"status\".",
-    "Use native buttons for adding or resetting files.",
-    "Provide clear, reachable links for exporting or deleting personal data.",
-    "Render saved items in a semantic ul/li list so screen readers announce the count."
+    "State the trial end date and price in body text, not only in a badge.",
+    "Use native buttons for starting the trial and playing.",
+    "Link to cancellation and data export directly from the trial screen.",
+    "Announce changes such as the play count through role=\"status\"."
   ]
 }

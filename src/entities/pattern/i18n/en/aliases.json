@@ -599,7 +599,7 @@
   "postels-law": ["KakaoBank", "robustness principle", "forgiving input", "input normalization"],
   "parkinsons-law": [
     "Google Calendar",
-    "speedy meetings",
+    "default event duration",
     "parkinsons law",
     "time boxing UX",
     "task scope"
@@ -615,8 +615,8 @@
   "goal-gradient-effect": ["Nike Run Club", "goal gradient", "stamp card", "progress motivation"],
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
-  "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
-  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+  "endowment-effect": ["YouTube Premium", "free trial", "ownership bias", "endowment effect"],
+  "sunk-cost-effect": ["Netflix", "sunk cost fallacy", "continue watching", "concorde fallacy"],
   "repeatable-fields": [
     "repeater",
     "dynamic form fields",
@@ -1068,7 +1068,7 @@
   ],
   "law-of-continuity": [
     "Google Maps",
-    "route line",
+    "transit map",
     "gestalt continuity",
     "good continuation",
     "continuation",

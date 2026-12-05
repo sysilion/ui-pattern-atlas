@@ -80,7 +80,7 @@ export function DecoyEffectDemo() {
             label: "미끼 포함 3안",
             note: "중(6,500원)이 들어가면 500원만 더 내는 대(7,000원)가 압도적으로 유리해 보여요",
             content: (
-              <DiffMark label="비대칭 열세 미끼(중 6,500원) 추가">
+              <DiffMark label="대보다 500원 싼 미끼(중 6,500원) 추가">
                 <div className="space-y-1.5 text-xs">
                   <p className="text-slate-600">팝콘 소 · 4,000원</p>
                   <p className="text-slate-500">팝콘 중 · 6,500원 (미끼)</p>

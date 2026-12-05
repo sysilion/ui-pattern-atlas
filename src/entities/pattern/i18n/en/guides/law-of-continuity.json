@@ -1,13 +1,13 @@
 {
   "origin": "Max Wertheimer described it as \"good continuation\" in his 1923 paper on the principles of perception. It's one of the core principles of gestalt psychology.",
   "example": {
-    "commentary": "Joining the departure, transfer, and arrival stops with one continuous route line carries the eye smoothly from top to bottom. People read the travel order and transfer point at a glance without extra explanation.",
+    "commentary": "When two lines meet at a station, drawing each one straight through the junction keeps the eye on the same line past the crossing. If the lines bend at the station, people easily mistake the other line that runs straight on for the same one.",
     "sourceLabel": "Google Maps Help",
     "sourceUrl": "https://support.google.com/maps"
   },
   "whenToUse": [
     "Showing ordered information such as steps, schedules or delivery status.",
-    "Showing a flow from start to finish, such as a map route or timeline.",
+    "Drawing lines that cross each other, such as a transit map or a chart.",
     "Following values along one line in a chart."
   ],
   "whenNotToUse": [

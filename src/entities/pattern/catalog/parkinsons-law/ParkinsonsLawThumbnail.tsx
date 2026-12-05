@@ -1,13 +1,13 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Replays the 구글 캘린더 example in ParkinsonsLawDemo: 기본 60분 → 빠른 회의 25분, then its key action. */
+/** Replays the 구글 캘린더 example in ParkinsonsLawDemo: 기본 60분 → 기본 30분, then its key action. */
 export function ParkinsonsLawThumbnail() {
   return (
     <ThumbStage>
       <div className="thumb-sx-par contents">
         <div className="absolute top-[5px] right-[12px] left-[12px] flex items-center justify-between text-[6px] text-slate-500">
           <span className="font-semibold text-slate-800">구글 캘린더</span>
-          <span>빠른 회의 25분</span>
+          <span>기본 30분</span>
         </div>
         <div className="absolute top-[16px] left-[12px] h-[92px] w-[152px] overflow-hidden rounded-[8px] border border-slate-200 bg-slate-50">
           <div style={{ zoom: 0.5 }} className="w-[304px] p-3 text-xs">
@@ -21,7 +21,7 @@ export function ParkinsonsLawThumbnail() {
                   className="thumb-anim thumb-sx-par-on absolute inset-0 rounded-md bg-white shadow-xs"
                   style={{ opacity: 0 }}
                 />
-                <span className="relative text-slate-700">빠른 회의 25분</span>
+                <span className="relative text-slate-700">기본 30분</span>
               </span>
             </div>
             <div className="mt-2.5 grid">
@@ -47,14 +47,12 @@ export function ParkinsonsLawThumbnail() {
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">주간 디자인 리뷰</span>
                     <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-                      25분 제한
+                      30분 슬롯
                     </span>
                   </div>
-                  <p className="text-[11px] font-medium text-slate-700">
-                    오후 2:00 – 2:25 · 빠른 회의 켜짐
-                  </p>
+                  <p className="text-[11px] font-medium text-slate-700">오후 2:00 – 2:30 (30분)</p>
                   <p className="w-full rounded bg-blue-600 px-2 py-1 text-center text-[11px] font-semibold text-white">
-                    25분 일정 저장
+                    30분 일정 저장
                   </p>
                 </div>
               </div>
@@ -66,11 +64,11 @@ export function ParkinsonsLawThumbnail() {
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">주간 디자인 리뷰</span>
                     <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
-                      25분 제한
+                      30분 슬롯
                     </span>
                   </div>
                   <p className="rounded-md bg-blue-50 px-2 py-1.5 text-[11px] font-semibold text-blue-800">
-                    오후 2:00 – 2:25 · 예약 완료
+                    오후 2:00 – 2:30 · 예약 완료
                   </p>
                 </div>
               </div>

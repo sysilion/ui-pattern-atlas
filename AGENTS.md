@@ -89,6 +89,11 @@ component in `src/shared/ui/patterns/<slug>/`.
   if the copy is too long for the thumbnail, shorten it in the demo too.
 - When the demo changes (copy, flow, or state rules), update the thumbnail and its
   keyframes in `src/entities/pattern/ui/thumbnail-motion.css` in the same change.
+- In UX psychology entries (UX 법칙, 인지 편향, 습관과 동기, 가격의 심리), the right side of
+  the service toggle and of the comparison is the recommended design that takes the principle
+  into account, whether it uses the principle or guards against it; the left side is the screen
+  without it. Put explanations and cautions in the status line or the note, not inside the
+  mock service UI.
 - `src/entities/pattern/catalog/catalog.test.ts` fails when a thumbnail shows Korean
   text that is not in its demo source. Do not weaken that check to make a change pass.
 - `src/entities/pattern/catalog/thumbnailLayout.browser.test.tsx` (`mise run test:layout`)
