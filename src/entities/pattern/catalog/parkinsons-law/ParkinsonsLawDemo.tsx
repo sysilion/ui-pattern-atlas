@@ -38,7 +38,7 @@ function ParkinsonsLawServiceExample() {
         {!on ? (
           <>
             <p className="text-[11px] font-medium text-slate-700">오후 2:00 – 3:00 (60분)</p>
-            <p className="text-[11px] text-slate-500">안건 2개 · 여유가 남아 논의가 길어져요</p>
+            <p className="text-[11px] text-slate-500">안건 2개 · 시안 검토, 출시 일정</p>
           </>
         ) : saved ? (
           <p className="rounded-md bg-blue-50 px-2 py-1.5 text-[11px] font-semibold text-blue-800">
@@ -82,7 +82,7 @@ export function ParkinsonsLawDemo() {
                       60분 배정
                     </span>
                   </div>
-                  <p>시간이 넉넉해 같은 안건 2개로 60분을 모두 써요.</p>
+                  <p>오후 2:00 – 3:00 · 안건 2개</p>
                 </div>
               </DiffMark>
             ),
@@ -99,7 +99,7 @@ export function ParkinsonsLawDemo() {
                       30분 배정
                     </span>
                   </div>
-                  <p className="text-slate-600">같은 안건 2개를 30분 안에 결정하고 끝내요.</p>
+                  <p className="text-slate-600">오후 2:00 – 2:30 · 안건 2개</p>
                 </div>
               </DiffMark>
             ),

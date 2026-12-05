@@ -27,9 +27,20 @@ async function switchTo(label: string) {
 }
 
 describe("concept service examples", () => {
+  it("seeks the thin YouTube bar with the keyboard before the handle is shown", async () => {
+    render(<AffordanceDemo />);
+    const bar = screen.getByRole("slider", { name: "재생 위치" });
+    expect(bar).toHaveAttribute("aria-valuetext", "1:24");
+    bar.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(bar).toHaveAttribute("aria-valuenow", "89");
+    expect(screen.getByRole("status")).toHaveTextContent("막대를 눌러 1:29로 옮겼지만");
+    await userEvent.keyboard("{End}");
+    expect(bar).toHaveAttribute("aria-valuenow", "220");
+  });
+
   it("lets the YouTube handle be dragged once it is shown", async () => {
     render(<AffordanceDemo />);
-    expect(screen.queryByRole("slider")).toBeNull();
     await switchTo("둥근 손잡이");
     fireEvent.change(screen.getByRole("slider", { name: "재생 위치" }), {
       target: { value: "165" },

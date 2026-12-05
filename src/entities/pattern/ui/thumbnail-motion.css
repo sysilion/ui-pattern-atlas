@@ -43536,6 +43536,12 @@
 .thumb-hm-goal-cursor {
   animation-name: thumb-hm-goal-cursor;
 }
+.thumb-hm-goal-early {
+  animation-name: thumb-hm-goal-early;
+}
+.thumb-hm-goal-near {
+  animation-name: thumb-hm-goal-near;
+}
 .thumb-hm-goal-a {
   animation-name: thumb-hm-goal-a;
 }
@@ -43552,68 +43558,110 @@
   }
   6% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(150px, 104px) scale(1);
   }
-  14%,
-  20% {
-    transform: translate(68px, 91px);
+  14% {
+    transform: translate(126px, 20px) scale(1);
   }
-  28%,
-  34% {
-    transform: translate(68px, 86px);
+  16% {
+    transform: translate(126px, 20px) scale(0.75);
   }
-  40%,
+  18% {
+    transform: translate(126px, 20px) scale(1);
+  }
+  26%,
+  30% {
+    transform: translate(68px, 92px) scale(1);
+  }
+  32% {
+    transform: translate(68px, 92px) scale(0.75);
+  }
+  34%,
+  42% {
+    transform: translate(68px, 92px) scale(1);
+  }
+  44% {
+    transform: translate(68px, 92px) scale(0.75);
+  }
   46% {
-    transform: translate(68px, 91px);
+    transform: translate(68px, 92px) scale(1);
   }
-  58% {
+  60% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(68px, 92px);
   }
-  64%,
+  66%,
   100% {
     opacity: 0;
-    transform: translate(150px, 104px);
+    transform: translate(68px, 92px);
+  }
+}
+@keyframes thumb-hm-goal-early {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  19%,
+  95% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-hm-goal-near {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  19%,
+  95% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
   }
 }
 @keyframes thumb-hm-goal-a {
   0%,
-  19% {
-    opacity: 1;
-  }
-  21%,
-  96% {
+  17% {
     opacity: 0;
   }
-  98%,
-  100% {
+  19%,
+  33% {
     opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
   }
 }
 @keyframes thumb-hm-goal-b {
   0%,
-  19% {
+  33% {
     opacity: 0;
   }
-  21%,
-  44% {
+  35%,
+  45% {
     opacity: 1;
   }
-  46%,
+  47%,
   100% {
     opacity: 0;
   }
 }
 @keyframes thumb-hm-goal-c {
   0%,
-  44% {
+  45% {
     opacity: 0;
   }
-  46%,
-  96% {
+  47%,
+  95% {
     opacity: 1;
   }
-  98%,
+  97%,
   100% {
     opacity: 0;
   }
@@ -65117,7 +65165,7 @@
   --thumb-delay: 0.5s;
 }
 .thumb-t-goal-gradient-effect {
-  --thumb-loop: 5.6s;
+  --thumb-loop: 7.2s;
   --thumb-delay: 0.2s;
 }
 .thumb-t-ikea-effect {

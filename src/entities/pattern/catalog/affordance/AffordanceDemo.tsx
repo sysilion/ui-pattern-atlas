@@ -13,6 +13,25 @@ function clock(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+const KEY_STEP = 5;
+
+function seekByKey(key: string, position: number): number | null {
+  switch (key) {
+    case "ArrowRight":
+    case "ArrowUp":
+      return Math.min(LENGTH, position + KEY_STEP);
+    case "ArrowLeft":
+    case "ArrowDown":
+      return Math.max(0, position - KEY_STEP);
+    case "Home":
+      return 0;
+    case "End":
+      return LENGTH;
+    default:
+      return null;
+  }
+}
+
 function AffordanceServiceExample() {
   const [on, setOn] = useState(false);
   const [position, setPosition] = useState(84);
@@ -52,12 +71,25 @@ function AffordanceServiceExample() {
           />
         ) : (
           <div
+            role="slider"
+            tabIndex={0}
+            aria-label="재생 위치"
+            aria-valuemin={0}
+            aria-valuemax={LENGTH}
+            aria-valuenow={position}
+            aria-valuetext={clock(position)}
             onClick={(event) => {
               const rect = event.currentTarget.getBoundingClientRect();
               const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
               setPosition(Math.round(ratio * LENGTH));
             }}
-            className="relative h-1.5 cursor-pointer rounded-full bg-slate-300"
+            onKeyDown={(event) => {
+              const next = seekByKey(event.key, position);
+              if (next === null) return;
+              event.preventDefault();
+              setPosition(next);
+            }}
+            className="relative h-1.5 cursor-pointer rounded-full bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
           >
             <span
               className="absolute inset-y-0 left-0 rounded-full bg-red-600"

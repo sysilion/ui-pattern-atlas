@@ -34,9 +34,7 @@ export function ParkinsonsLawThumbnail() {
                     </span>
                   </div>
                   <p className="text-[11px] font-medium text-slate-700">오후 2:00 – 3:00 (60분)</p>
-                  <p className="text-[11px] text-slate-500">
-                    안건 2개 · 여유가 남아 논의가 길어져요
-                  </p>
+                  <p className="text-[11px] text-slate-500">안건 2개 · 시안 검토, 출시 일정</p>
                 </div>
               </div>
               <div
