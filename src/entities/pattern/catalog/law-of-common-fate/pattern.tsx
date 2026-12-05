@@ -19,7 +19,7 @@ export const lawOfCommonFatePattern: Pattern = {
   category: "ux-laws",
   example: {
     service: "애플 iOS",
-    title: "편집할 때 함께 흔들리는 홈 화면 아이콘",
+    title: "선택한 여러 앱을 한 방향으로 함께 끌어 옮기기",
   },
   summary: "함께 움직이는 것은 한 묶음으로 보인다",
   description:

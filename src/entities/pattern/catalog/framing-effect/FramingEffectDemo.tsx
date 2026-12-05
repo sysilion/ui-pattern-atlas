@@ -7,7 +7,7 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 function NotionExample() {
-  const [billing, setBilling] = useState<"annual" | "monthly">("annual");
+  const [frame, setFrame] = useState<"monthly" | "lump">("monthly");
 
   return (
     <div className="grid w-full gap-2.5">
@@ -20,50 +20,50 @@ function NotionExample() {
           <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-0.5 text-[11px]">
             <button
               type="button"
-              aria-pressed={billing === "monthly"}
-              onClick={() => setBilling("monthly")}
+              aria-pressed={frame === "lump"}
+              onClick={() => setFrame("lump")}
               className={`cursor-pointer rounded-md py-1 font-medium ${
-                billing === "monthly"
+                frame === "lump"
                   ? "bg-white font-semibold text-slate-900 shadow-xs"
                   : "text-slate-600"
               }`}
             >
-              월 결제
+              연 총액 표시
             </button>
             <button
               type="button"
-              aria-pressed={billing === "annual"}
-              onClick={() => setBilling("annual")}
+              aria-pressed={frame === "monthly"}
+              onClick={() => setFrame("monthly")}
               className={`cursor-pointer rounded-md py-1 font-medium ${
-                billing === "annual"
+                frame === "monthly"
                   ? "bg-white font-semibold text-slate-900 shadow-xs"
                   : "text-slate-600"
               }`}
             >
-              연 결제 · 20% 절약
+              월 환산 표시
             </button>
           </div>
           <div>
             <div className="flex items-baseline gap-1.5">
               <p className="text-lg font-bold text-slate-900 tabular-nums">
-                {billing === "annual" ? "월 $8" : "월 $10"}
+                {frame === "monthly" ? "월 $10" : "연 $120"}
               </p>
-              {billing === "annual" ? (
+              {frame === "monthly" ? (
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                  20% 절약
+                  연 결제 시
                 </span>
               ) : null}
             </div>
             <p className="text-[11px] text-slate-500 tabular-nums">
-              {billing === "annual" ? "연 $96 일시 결제" : "연 환산 $120"}
+              {frame === "monthly" ? "연 $120 일시 결제" : "1년치 일시 결제 · 월 $10 환산"}
             </p>
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
-        {billing === "annual"
-          ? "연 $96 대신 ‘월 $8 · 20% 절약’으로 표현하면 부담이 작게 느껴져요"
-          : "월 단위로 보면 결제 총액보다 매달 나가는 금액에 시선이 가요"}
+        {frame === "monthly"
+          ? "같은 연 $120 결제도 ‘월 $10’으로 표현하면 부담이 작게 느껴져요"
+          : "같은 플랜이지만 ‘연 $120’ 총액을 먼저 보면 결제 부담이 크게 느껴져요"}
       </p>
     </div>
   );

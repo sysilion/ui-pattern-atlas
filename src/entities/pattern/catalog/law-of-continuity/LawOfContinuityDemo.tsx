@@ -7,53 +7,135 @@ import {
   ServiceExampleFrame,
 } from "@/entities/pattern/catalog/ConceptCompare";
 
-const POSTERS = [
-  "from-rose-400 to-rose-700",
-  "from-sky-400 to-indigo-700",
-  "from-amber-300 to-orange-600",
-  "from-emerald-300 to-teal-700",
-  "from-fuchsia-400 to-purple-700",
-  "from-slate-400 to-slate-700",
-] as const;
+type Layout = "bent" | "straight";
+
+type Station = {
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly labelX: number;
+  readonly labelY: number;
+  readonly anchor: "start" | "middle";
+};
+
+const MAPS: Record<
+  Layout,
+  { readonly line2: string; readonly bundang: string; readonly stations: readonly Station[] }
+> = {
+  bent: {
+    line2: "M 30 25 L 120 55 L 210 25",
+    bundang: "M 30 85 L 120 55 L 210 85",
+    stations: [
+      { name: "역삼", x: 30, y: 25, labelX: 30, labelY: 14, anchor: "middle" },
+      { name: "삼성", x: 210, y: 25, labelX: 210, labelY: 14, anchor: "middle" },
+      { name: "선정릉", x: 30, y: 85, labelX: 30, labelY: 104, anchor: "middle" },
+      { name: "한티", x: 210, y: 85, labelX: 210, labelY: 104, anchor: "middle" },
+      { name: "선릉", x: 120, y: 55, labelX: 120, labelY: 76, anchor: "middle" },
+    ],
+  },
+  straight: {
+    line2: "M 20 55 L 220 55",
+    bundang: "M 120 8 L 120 102",
+    stations: [
+      { name: "역삼", x: 40, y: 55, labelX: 40, labelY: 45, anchor: "middle" },
+      { name: "삼성", x: 200, y: 55, labelX: 200, labelY: 45, anchor: "middle" },
+      { name: "선정릉", x: 120, y: 18, labelX: 129, labelY: 21, anchor: "start" },
+      { name: "한티", x: 120, y: 92, labelX: 129, labelY: 95, anchor: "start" },
+      { name: "선릉", x: 120, y: 55, labelX: 129, labelY: 48, anchor: "start" },
+    ],
+  },
+};
+
+function SubwayMap({
+  layout,
+  highlight,
+}: {
+  readonly layout: Layout;
+  readonly highlight: boolean;
+}) {
+  const map = MAPS[layout];
+  return (
+    <svg
+      viewBox="0 0 240 110"
+      role="img"
+      aria-label={
+        layout === "bent"
+          ? "2호선과 수인분당선이 선릉역에서 꺾여 만나는 노선도"
+          : "2호선과 수인분당선이 선릉역을 곧게 지나 교차하는 노선도"
+      }
+      className="h-24 w-full"
+    >
+      <path d={map.bundang} fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinejoin="round" />
+      <path
+        d={map.line2}
+        fill="none"
+        stroke={highlight ? "#16a34a" : "#cbd5e1"}
+        strokeWidth={highlight ? 5 : 4}
+        strokeLinejoin="round"
+      />
+      {map.stations.map((station) => (
+        <g key={station.name}>
+          <circle
+            cx={station.x}
+            cy={station.y}
+            r="4"
+            fill="white"
+            stroke="#64748b"
+            strokeWidth="2"
+          />
+          <text
+            x={station.labelX}
+            y={station.labelY}
+            textAnchor={station.anchor}
+            fontSize="11"
+            fill="#334155"
+          >
+            {station.name}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 function LawOfContinuityServiceExample() {
   const [on, setOn] = useState(false);
+  const [highlight, setHighlight] = useState(false);
 
   return (
     <ServiceExampleFrame
-      service="넷플릭스"
-      labels={["딱 맞게 자름", "반쯤 걸침"]}
+      service="구글 지도"
+      labels={["역에서 꺾임", "곧게 교차"]}
       on={on}
-      onChange={setOn}
+      onChange={(next) => {
+        setOn(next);
+        setHighlight(false);
+      }}
       status={
-        on
-          ? "잘린 포스터를 따라 시선이 옆으로 이어져 넘겨 보게 돼요"
-          : "줄이 화면 끝에서 딱 끝나 더 있는지 몰라요"
+        !on
+          ? highlight
+            ? "2호선은 삼성으로 꺾이는데, 곧게 이어지는 역삼–한티가 한 노선처럼 보여요"
+            : "두 노선이 선릉에서 꺾여 만나 어느 선이 어디로 이어지는지 헷갈려요"
+          : highlight
+            ? "곧게 이어진 선을 따라 역삼에서 삼성까지 2호선이 한 번에 읽혀요"
+            : "두 노선이 선릉을 곧게 지나 교차점에서도 각각 한 줄로 이어져 보여요"
       }
     >
-      <div className="space-y-1.5">
-        <p className="font-semibold text-slate-900">지금 뜨는 콘텐츠</p>
-        {on ? (
-          <div
-            role="group"
-            aria-label="지금 뜨는 콘텐츠 목록"
-            tabIndex={0}
-            className="flex snap-x gap-1.5 overflow-x-auto pb-1"
+      <div className="space-y-1">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-slate-900">선릉역 주변 노선</span>
+          <button
+            type="button"
+            aria-pressed={highlight}
+            onClick={() => setHighlight((current) => !current)}
+            className={`cursor-pointer rounded px-2 py-0.5 text-[10px] font-semibold text-white ${
+              highlight ? "bg-green-600" : "bg-slate-900"
+            }`}
           >
-            {POSTERS.map((colors) => (
-              <span
-                key={colors}
-                className={`h-24 w-[29%] shrink-0 snap-start rounded bg-linear-to-b ${colors}`}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-1.5">
-            {POSTERS.slice(0, 3).map((colors) => (
-              <span key={colors} className={`h-24 rounded bg-linear-to-b ${colors}`} />
-            ))}
-          </div>
-        )}
+            2호선 보기
+          </button>
+        </div>
+        <SubwayMap layout={on ? "straight" : "bent"} highlight={highlight} />
       </div>
     </ServiceExampleFrame>
   );
@@ -130,7 +212,7 @@ export function LawOfContinuityDemo() {
   return (
     <ExampleCompareTabs
       name="law-of-continuity"
-      serviceLabel="넷플릭스 예시"
+      serviceLabel="구글 지도 예시"
       serviceDemo={<LawOfContinuityServiceExample />}
       compareDemo={<LawOfContinuityCompare />}
     />

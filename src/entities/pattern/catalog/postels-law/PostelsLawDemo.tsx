@@ -19,21 +19,29 @@ function KakaoBankPasteExample() {
         <div className="mt-2.5 flex min-h-36 flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
           <div className="space-y-1">
             <p className="text-[11px] text-slate-500">받는 계좌번호</p>
-            <p className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 font-mono text-slate-900">
-              {pasted ? "3333012345678" : "카카오 3333-01-2345678"}
+            <p
+              className={`rounded-lg border px-2.5 py-2 font-mono ${
+                pasted
+                  ? "border-emerald-300 bg-white text-slate-900"
+                  : "border-slate-200 bg-white text-slate-400"
+              }`}
+            >
+              {pasted ? "3333012345678" : "계좌번호 입력"}
             </p>
             {pasted ? (
               <p className="text-[11px] font-medium text-emerald-700">
                 하이픈과 문자를 빼고 계좌번호만 인식했어요
               </p>
-            ) : null}
+            ) : (
+              <p className="text-[11px] text-slate-500">복사한 문구: 카카오 3333-01-2345678</p>
+            )}
           </div>
           <button
             type="button"
             onClick={() => setPasted((value) => !value)}
             className="w-full cursor-pointer rounded-lg bg-slate-900 py-1.5 text-[11px] font-medium text-white hover:bg-slate-800"
           >
-            {pasted ? "원본 문자열 보기" : "계좌번호 붙여넣기"}
+            {pasted ? "입력 칸 비우기" : "계좌번호 붙여넣기"}
           </button>
         </div>
       </div>

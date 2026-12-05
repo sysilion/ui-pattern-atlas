@@ -1,7 +1,7 @@
 {
   "origin": "Named after the 1927 research of the psychologist Bluma Zeigarnik. It's said to have started from the observation that waiters remembered unpaid orders well but forgot them once paid.",
   "example": {
-    "commentary": "Showing profile progress alongside the one missing section keeps the unfinished step in view, nudging people to fill it in and wrap up their profile.",
+    "commentary": "Showing current progress alongside an interrupted section keeps the unfinished task in view, nudging people to resume and close the open loop.",
     "sourceLabel": "LinkedIn Help Center",
     "sourceUrl": "https://www.linkedin.com/help/linkedin"
   },
@@ -16,6 +16,11 @@
     "You'd keep adding new tasks without end."
   ],
   "alternatives": [
+    {
+      "name": "Goal-Gradient Effect",
+      "slug": "goal-gradient-effect",
+      "reason": "Focusing on effort accelerating as the finish line draws near."
+    },
     {
       "name": "Setup Checklist",
       "slug": "setup-checklist",

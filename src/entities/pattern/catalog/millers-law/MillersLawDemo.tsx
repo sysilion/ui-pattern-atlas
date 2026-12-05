@@ -24,7 +24,7 @@ function MillersLawServiceExample() {
       on={on}
       onChange={(next) => {
         setOn(next);
-        setDigits(next ? "" : CARD);
+        if (!digits) setDigits(CARD);
       }}
       status={
         !on

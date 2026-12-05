@@ -17,6 +17,11 @@
   ],
   "alternatives": [
     {
+      "name": "Bandwagon Effect",
+      "slug": "bandwagon-effect",
+      "reason": "Focusing on adoption driven by trending momentum rather than evaluative reviews and ratings."
+    },
+    {
       "name": "Rating Badge",
       "slug": "rating-badge",
       "reason": "Showing the rating with the review count."

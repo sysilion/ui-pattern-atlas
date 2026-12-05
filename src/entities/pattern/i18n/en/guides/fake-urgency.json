@@ -1,4 +1,5 @@
 {
+  "origin": "Brought to wide attention as 'Countdown Timers' in Arunesh Mathur and colleagues' 2019 large-scale study of shopping dark patterns, and later listed as a distinct type in Harry Brignull's taxonomy.",
   "whenToUse": [
     "You review the time display on sale or event banners.",
     "You check that a timer matches the real deadline.",

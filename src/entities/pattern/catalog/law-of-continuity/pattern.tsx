@@ -7,8 +7,9 @@ export const lawOfContinuityPattern: Pattern = {
   name: "Law of Continuity",
   nameKo: "연속성의 법칙",
   aliases: [
-    "넷플릭스",
-    "Netflix",
+    "구글 지도",
+    "Google Maps",
+    "노선도",
     "게슈탈트 연속성",
     "좋은 연속",
     "선 따라 읽기",
@@ -18,8 +19,8 @@ export const lawOfContinuityPattern: Pattern = {
   ],
   category: "ux-laws",
   example: {
-    service: "넷플릭스",
-    title: "반쯤 걸친 포스터로 가로 줄 이어 보기",
+    service: "구글 지도",
+    title: "교차점을 곧게 지나는 노선으로 같은 선 따라 읽기",
   },
   summary: "한 선 위에 놓인 것은 이어진 하나의 흐름으로 본다",
   description:

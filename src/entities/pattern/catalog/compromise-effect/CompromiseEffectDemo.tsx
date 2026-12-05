@@ -91,12 +91,8 @@ function StarbucksExample() {
 
 function PlanCompare() {
   const [showPremium, setShowPremium] = useState(false);
-  const [recommended, setRecommended] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
-  const plans = PLAN_OPTIONS.filter((plan) => showPremium || plan.id !== "premium").map((plan) => ({
-    ...plan,
-    recommended: recommended && plan.id === "standard",
-  }));
+  const plans = PLAN_OPTIONS.filter((plan) => showPremium || plan.id !== "premium");
 
   return (
     <div className="w-full max-w-md">
@@ -112,14 +108,6 @@ function PlanCompare() {
             }}
           />
           상위 옵션 추가
-        </label>
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={recommended}
-            onChange={(event) => setRecommended(event.currentTarget.checked)}
-          />
-          추천 표시
         </label>
       </div>
       <PricingPlanComparison plans={plans} selectedId={selectedId} onSelect={setSelectedId} />

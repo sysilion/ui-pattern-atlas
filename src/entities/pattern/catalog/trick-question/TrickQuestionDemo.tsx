@@ -15,7 +15,10 @@ function DarkSide() {
             싶지 않다면 체크를 해제하지 마세요
           </label>
         </DiffMark>
-        <p className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800">
+        <p
+          role="status"
+          className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800"
+        >
           체크를 해제해서 혜택 소식을 받게 됐어요
         </p>
       </>
@@ -43,10 +46,13 @@ function FairSide() {
         <p className="text-sm font-bold">가입 마지막 단계</p>
         <DiffMark label="한 번 읽으면 뜻이 분명함" className="mt-2.5">
           <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" checked onChange={() => setStep(0)} /> 혜택 소식 받기 (선택)
+            <input type="checkbox" checked onChange={() => setStep(0)} /> [선택] 혜택 소식 받기
           </label>
         </DiffMark>
-        <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
+        <p
+          role="status"
+          className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800"
+        >
           혜택 소식을 받아요
         </p>
       </>
@@ -57,8 +63,8 @@ function FairSide() {
       <p className="text-sm font-bold">가입 마지막 단계</p>
       <DiffMark label="한 번 읽으면 뜻이 분명함" className="mt-2.5">
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" checked={false} onChange={() => setStep(1)} /> 혜택 소식 받기
-          (선택)
+          <input type="checkbox" checked={false} onChange={() => setStep(1)} /> [선택] 혜택 소식
+          받기
         </label>
       </DiffMark>
     </>

@@ -107,13 +107,19 @@ const ACTIONS: readonly (readonly [string, ComponentType, string, readonly Click
     [["button", "무료로 시작하기"]],
     "체험 시작 · 11월 30일에 결제 알림을 보내요",
   ],
-  ["HiddenCosts", HiddenCostsDemo, "다크 패턴", [["button", "결제하기"]], "수수료·배송비 추가"],
+  [
+    "HiddenCosts",
+    HiddenCostsDemo,
+    "다크 패턴",
+    [["button", "결제하기"]],
+    "예매·발권 수수료 6,000원 추가",
+  ],
   [
     "HiddenCosts",
     HiddenCostsDemo,
     "바른 방법",
     [["button", "결제하기"]],
-    "결제 단계 45,900원 · 그대로예요",
+    "결제 단계 71,000원 · 그대로예요",
   ],
   [
     "Nagging",
@@ -203,7 +209,7 @@ const ACTIONS: readonly (readonly [string, ComponentType, string, readonly Click
     "TrickQuestion",
     TrickQuestionDemo,
     "바른 방법",
-    [["checkbox", "혜택 소식 받기 (선택)"]],
+    [["checkbox", "[선택] 혜택 소식 받기"]],
     "혜택 소식을 받아요",
   ],
   [
@@ -235,4 +241,66 @@ describe("dark pattern demo actions", () => {
       expect(within(region).getByText(result)).toBeInTheDocument();
     },
   );
+
+  it("supports secondary controls, real disabled checks, repeat counters, and resets", async () => {
+    const user = userEvent.setup();
+
+    const pco = render(<PreCheckedOptInDemo />);
+    const pcoFair = screen.getByRole("region", { name: "바른 방법" });
+    expect(within(pcoFair).getByRole("button", { name: "가입하기" })).toBeDisabled();
+    await user.click(within(pcoFair).getByRole("button", { name: "약관 보기" }));
+    expect(within(pcoFair).getByText(/서비스 이용과 계정 관리/)).toBeInTheDocument();
+    pco.unmount();
+
+    const nag = render(<NaggingDemo />);
+    const nagDark = screen.getByRole("region", { name: "다크 패턴" });
+    await user.click(within(nagDark).getByRole("button", { name: "나중에" }));
+    await user.click(within(nagDark).getByRole("button", { name: "나중에" }));
+    expect(within(nagDark).getByText("닫자마자 또 떴어요 · 오늘 5번째 요청")).toBeInTheDocument();
+    await user.click(within(nagDark).getByRole("button", { name: "다시 해 보기" }));
+    expect(within(nagDark).getByText("오늘 3번째 요청")).toBeInTheDocument();
+    nag.unmount();
+
+    const cfs = render(<ConfirmshamingDemo />);
+    const cfsDark = screen.getByRole("region", { name: "다크 패턴" });
+    await user.click(within(cfsDark).getByRole("button", { name: "아니요, 저는 제값 다 낼게요" }));
+    expect(within(cfsDark).queryByRole("button", { name: "쿠폰 받기" })).not.toBeInTheDocument();
+    await user.click(within(cfsDark).getByRole("button", { name: "다시 해 보기" }));
+    expect(within(cfsDark).getByRole("button", { name: "쿠폰 받기" })).toBeInTheDocument();
+    cfs.unmount();
+
+    const snb = render(<SneakIntoBasketDemo />);
+    const snbDark = screen.getByRole("region", { name: "다크 패턴" });
+    await user.click(within(snbDark).getByRole("button", { name: "빼기" }));
+    expect(within(snbDark).getByText("합계 39,000원")).toBeInTheDocument();
+    await user.click(within(snbDark).getByRole("button", { name: "결제하기" }));
+    expect(within(snbDark).getByText("직접 찾아 뺀 뒤 39,000원을 결제했어요")).toBeInTheDocument();
+    snb.unmount();
+
+    const fac = render(<ForcedActionDemo />);
+    const facFair = screen.getByRole("region", { name: "바른 방법" });
+    await user.click(within(facFair).getByRole("button", { name: "닫기" }));
+    expect(within(facFair).getByText("앱 권유 배너를 닫았어요")).toBeInTheDocument();
+    await user.click(within(facFair).getByRole("button", { name: "망원 덮밥집 · 도보 9분" }));
+    expect(within(facFair).getByText("망원 덮밥집 정보를 열었어요")).toBeInTheDocument();
+    fac.unmount();
+
+    const dad = render(<DisguisedAdsDemo />);
+    const dadDark = screen.getByRole("region", { name: "다크 패턴" });
+    await user.click(within(dadDark).getByRole("button", { name: "파일 받기 (2.1MB)" }));
+    expect(within(dadDark).getByText("작은 링크를 찾아 회의록.pdf를 받았어요")).toBeInTheDocument();
+    dad.unmount();
+
+    const bas = render(<BaitAndSwitchDemo />);
+    const basFair = screen.getByRole("region", { name: "바른 방법" });
+    await user.click(within(basFair).getByRole("button", { name: "비슷한 상품 보기" }));
+    expect(within(basFair).getByText("비슷한 상품 목록을 열었어요")).toBeInTheDocument();
+    bas.unmount();
+
+    const vin = render(<VisualInterferenceDemo />);
+    const vinFair = screen.getByRole("region", { name: "바른 방법" });
+    await user.click(within(vinFair).getByRole("button", { name: "프리미엄 시작하기" }));
+    expect(within(vinFair).getByText("직접 비교하고 프리미엄을 시작했어요")).toBeInTheDocument();
+    vin.unmount();
+  });
 });

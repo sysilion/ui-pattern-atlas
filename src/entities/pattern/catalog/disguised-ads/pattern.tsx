@@ -6,7 +6,13 @@ export const disguisedAdsPattern: Pattern = {
   kind: "concept",
   name: "Disguised Ads",
   nameKo: "위장 광고",
-  aliases: ["네이티브 광고 위장", "가짜 다운로드 버튼", "disguised advertising", "bait ad"],
+  aliases: [
+    "네이티브 광고 위장",
+    "가짜 다운로드 버튼",
+    "disguised advertising",
+    "fake ad",
+    "native ad",
+  ],
   category: "dark-patterns",
   summary: "콘텐츠처럼 보이는 광고",
   description:

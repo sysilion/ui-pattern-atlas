@@ -1,4 +1,10 @@
 import { useState } from "react";
+
+import {
+  ConceptCompare,
+  DiffMark,
+  ExampleCompareTabs,
+} from "@/entities/pattern/catalog/ConceptCompare";
 import {
   PricingPlanComparison,
   type PricingPlan,
@@ -16,9 +22,10 @@ export const SUBSCRIPTIONS: readonly PricingPlan[] = [
   },
 ];
 
-export function DecoyEffectDemo() {
+function EconomistExample() {
   const [includePrint, setIncludePrint] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
+
   return (
     <div className="w-full max-w-md">
       <div className="mb-2 flex items-center justify-between gap-2 text-[11px] text-slate-500">
@@ -45,5 +52,45 @@ export function DecoyEffectDemo() {
         {includePrint ? "같은 가격에 포함 혜택이 달라요" : "가격과 포함 혜택을 비교해 보세요"}
       </p>
     </div>
+  );
+}
+
+export function DecoyEffectDemo() {
+  return (
+    <ExampleCompareTabs
+      name="decoy-effect"
+      serviceLabel="이코노미스트 예시"
+      serviceDemo={<EconomistExample />}
+      compareDemo={
+        <ConceptCompare
+          tone="compare"
+          left={{
+            label: "미끼 없는 2안",
+            note: "소(4,000원)와 대(7,000원)만 비교하면 가격 차이 3,000원이 크게 느껴져요",
+            content: (
+              <DiffMark label="두 옵션의 직접 가격 비교">
+                <div className="space-y-1.5 text-xs">
+                  <p className="font-medium text-slate-800">팝콘 소 · 4,000원</p>
+                  <p className="font-medium text-slate-800">팝콘 대 · 7,000원</p>
+                </div>
+              </DiffMark>
+            ),
+          }}
+          right={{
+            label: "미끼 포함 3안",
+            note: "중(6,500원)이 들어가면 500원만 더 내는 대(7,000원)가 압도적으로 유리해 보여요",
+            content: (
+              <DiffMark label="대보다 500원 싼 미끼(중 6,500원) 추가">
+                <div className="space-y-1.5 text-xs">
+                  <p className="text-slate-600">팝콘 소 · 4,000원</p>
+                  <p className="text-slate-500">팝콘 중 · 6,500원 (미끼)</p>
+                  <p className="font-bold text-blue-800">팝콘 대 · 7,000원 (+500원)</p>
+                </div>
+              </DiffMark>
+            ),
+          }}
+        />
+      }
+    />
   );
 }

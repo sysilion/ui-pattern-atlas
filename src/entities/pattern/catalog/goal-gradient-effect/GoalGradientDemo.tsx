@@ -7,7 +7,9 @@ import {
 } from "@/entities/pattern/catalog/ConceptCompare";
 
 function NikeRunExample() {
+  const [stage, setStage] = useState<"early" | "near">("near");
   const [km, setKm] = useState(8);
+  const startKm = stage === "early" ? 2 : 8;
   const remaining = Math.max(0, 10 - km);
 
   return (
@@ -17,7 +19,39 @@ function NikeRunExample() {
           <span className="font-semibold text-slate-800">나이키 런 클럽</span>
           <span>공식 동작을 바탕으로 재구성한 예시</span>
         </div>
-        <div className="mt-2.5 flex h-36 flex-col justify-between rounded-xl bg-slate-950 p-3 text-white">
+        <div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-0.5 text-[11px]">
+          <button
+            type="button"
+            aria-pressed={stage === "early"}
+            onClick={() => {
+              setStage("early");
+              setKm(2);
+            }}
+            className={`cursor-pointer rounded-md py-1 font-medium ${
+              stage === "early"
+                ? "bg-white font-semibold text-slate-900 shadow-xs"
+                : "text-slate-600"
+            }`}
+          >
+            초반 구간 (2km)
+          </button>
+          <button
+            type="button"
+            aria-pressed={stage === "near"}
+            onClick={() => {
+              setStage("near");
+              setKm(8);
+            }}
+            className={`cursor-pointer rounded-md py-1 font-medium ${
+              stage === "near"
+                ? "bg-white font-semibold text-slate-900 shadow-xs"
+                : "text-slate-600"
+            }`}
+          >
+            막판 구간 (8km)
+          </button>
+        </div>
+        <div className="mt-2 flex h-32 flex-col justify-between rounded-xl bg-slate-950 p-3 text-white">
           <div>
             <div className="flex items-baseline justify-between text-xs">
               <span className="font-bold">이번 주 목표 10km</span>
@@ -49,10 +83,10 @@ function NikeRunExample() {
             >
               1km 달리기 기록
             </button>
-            {km !== 8 ? (
+            {km !== startKm ? (
               <button
                 type="button"
-                onClick={() => setKm(8)}
+                onClick={() => setKm(startKm)}
                 className="cursor-pointer rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white hover:bg-white/25"
               >
                 초기화
@@ -62,9 +96,11 @@ function NikeRunExample() {
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
-        {remaining > 0
-          ? `목표까지 ${remaining}km만 남았다고 보이면 마지막 구간을 채우고 싶어져요`
-          : "목표를 끝까지 채웠어요 · 남은 거리가 줄수록 달성 의욕이 커져요"}
+        {remaining === 0
+          ? "목표를 끝까지 채웠어요 · 남은 거리가 줄수록 달성 속도가 빨라져요"
+          : remaining >= 6
+            ? `아직 ${remaining}km가 남아 목표가 멀게 느껴지지만, 가까워질수록 속도가 빨라져요`
+            : `목표까지 ${remaining}km만 남았다고 보이면 마지막 구간에 더 강한 의욕이 생겨요`}
       </p>
     </div>
   );

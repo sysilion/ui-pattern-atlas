@@ -6,7 +6,14 @@ export const baitAndSwitchPattern: Pattern = {
   kind: "concept",
   name: "Bait and Switch",
   nameKo: "미끼와 바꿔치기",
-  aliases: ["미끼 상품", "바꿔치기", "미끼 광고", "베이트 앤 스위치", "bait advertising", "switch"],
+  aliases: [
+    "미끼 상품",
+    "바꿔치기",
+    "미끼 광고",
+    "베이트 앤 스위치",
+    "bait advertising",
+    "switch tactic",
+  ],
   category: "dark-patterns",
   summary: "광고한 것과 다른 것을 내미는 수법",
   description:

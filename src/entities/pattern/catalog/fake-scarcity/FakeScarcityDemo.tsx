@@ -8,23 +8,32 @@ function DarkSide() {
   if (step === 1) {
     return (
       <>
-        <p className="text-sm font-bold">린넨 셔츠</p>
+        <p className="text-sm font-bold">가죽 카드지갑</p>
         <DiffMark label="허위 품절·경쟁 압박" className="mt-2">
-          <p className="text-sm font-bold text-rose-700">남은 수량 1개!</p>
-          <p className="text-xs text-slate-600">담았는데도 여전히 1개 남았대요</p>
+          <p className="text-sm font-bold text-rose-700 tabular-nums">남은 수량 1개!</p>
+          <p role="status" className="text-xs text-slate-600 tabular-nums">
+            담았는데도 여전히 1개 남았대요
+          </p>
         </DiffMark>
         <p className="mt-2.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800">
           장바구니에 담았어요
         </p>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
   return (
     <>
-      <p className="text-sm font-bold">린넨 셔츠</p>
+      <p className="text-sm font-bold">가죽 카드지갑</p>
       <DiffMark label="허위 품절·경쟁 압박" className="mt-2">
-        <p className="text-sm font-bold text-rose-700">남은 수량 1개!</p>
-        <p className="text-xs text-slate-600">지금 37명이 보고 있어요</p>
+        <p className="text-sm font-bold text-rose-700 tabular-nums">남은 수량 1개!</p>
+        <p className="text-xs text-slate-600 tabular-nums">지금 37명이 보고 있어요</p>
       </DiffMark>
       <button
         type="button"
@@ -43,21 +52,33 @@ function FairSide() {
   if (step === 1) {
     return (
       <>
-        <p className="text-sm font-bold">린넨 셔츠</p>
+        <p className="text-sm font-bold">가죽 카드지갑</p>
         <DiffMark label="실제 수량만 담담히 표기" className="mt-2">
-          <p className="text-sm text-slate-700">재고 11개</p>
+          <p className="text-sm text-slate-700 tabular-nums">재고 11개</p>
+          <p className="text-xs text-slate-500 tabular-nums">14:20 기준</p>
         </DiffMark>
-        <p className="mt-2.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
+        <p
+          role="status"
+          className="mt-2.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800"
+        >
           장바구니에 담았어요
         </p>
+        <button
+          type="button"
+          onClick={() => setStep(0)}
+          className="mt-2 cursor-pointer text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+        >
+          다시 해 보기
+        </button>
       </>
     );
   }
   return (
     <>
-      <p className="text-sm font-bold">린넨 셔츠</p>
+      <p className="text-sm font-bold">가죽 카드지갑</p>
       <DiffMark label="실제 수량만 담담히 표기" className="mt-2">
-        <p className="text-sm text-slate-700">재고 12개</p>
+        <p className="text-sm text-slate-700 tabular-nums">재고 12개</p>
+        <p className="text-xs text-slate-500 tabular-nums">14:20 기준</p>
       </DiffMark>
       <button
         type="button"

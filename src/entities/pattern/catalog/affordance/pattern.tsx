@@ -21,9 +21,9 @@ export const affordancePattern: Pattern = {
     service: "유튜브",
     title: "끌 수 있어 보이는 재생 막대 손잡이",
   },
-  summary: "생긴 모양이 무엇을 할 수 있는지 알려 준다",
+  summary: "생긴 모양과 구조 자체가 무엇을 할 수 있는지 알려 준다",
   description:
-    "물건이나 화면 요소의 모양이 그것으로 할 수 있는 일을 알려 주는 성질입니다. 도톰한 버튼은 누르고 싶게, 손잡이는 잡고 싶게 생겨야 설명 없이도 쓸 수 있습니다.",
+    "원래는 물건과 사람 사이의 행동 가능성을 뜻하며, 디지털 UI에서는 주로 모양·입체감 자체가 동작을 암시하는 '지각된 어포던스'를 가리킵니다. 도톰한 버튼이나 잡을 수 있는 둥근 노브처럼 형태만으로 조작 방식을 알아채게 설계합니다.",
   tags: ["UX 법칙", "UX 심리"],
   loadGuide: () => import("@/entities/pattern/catalog/affordance/guide").then((m) => m.guide),
   loadPreview: () =>

@@ -1481,7 +1481,7 @@
   },
   "confirmshaming": {
     "summary": "Putting guilt on the decline button.",
-    "description": "Confirmshaming writes the decline option as a jab, such as \"No thanks, I'd rather pay full price\", so people feel ashamed for saying no. The right way is to write both choices in the same tone and weight."
+    "description": "Confirmshaming writes the decline option as a jab, such as \"No thanks, I'd rather pay full price\", so people feel ashamed for saying no. The right way is to write both choices in the same neutral tone."
   },
   "pre-checked-opt-in": {
     "summary": "Turning on marketing consent by default.",
@@ -1493,7 +1493,7 @@
   },
   "hidden-costs": {
     "summary": "Charges that appear at the last step.",
-    "description": "Hidden costs show only a low price on the product page and add fees and shipping at the last step of checkout, so people pay a different amount than they first saw. The right way is to include every unavoidable cost in the first price shown."
+    "description": "Hidden costs show only a low price on the first screen and add mandatory fees such as booking fees or shipping at the last step of checkout, so people pay a different amount than they first saw. The right way is to include every unavoidable cost in the first price shown."
   },
   "fake-urgency": {
     "summary": "A fake deadline that resets after it ends.",
@@ -1564,7 +1564,7 @@
     "description": "The Zeigarnik effect says unfinished tasks stay in memory longer than finished ones and make people want to wrap them up. Showing progress and what's left helps people complete settings or a profile.",
     "example": {
       "service": "LinkedIn",
-      "title": "Finishing the last profile step"
+      "title": "Resuming an interrupted profile section"
     }
   },
   "choice-overload": {
@@ -1609,10 +1609,10 @@
   },
   "halo-effect": {
     "summary": "One standout positive trait colors judgment of the whole product.",
-    "description": "The halo effect describes how a strong single impression—such as a high rating or polished look—leads people to assume other attributes are equally strong. Show practical constraints alongside headline scores for balanced decisions.",
+    "description": "The halo effect describes how a strong single impression—such as an award badge or prestigious brand—leads people to assume unrelated attributes like fees, privacy, or reliability are equally strong. Show objective terms alongside headline accolades.",
     "example": {
-      "service": "Coupang",
-      "title": "Showing delivery time and return terms beside star ratings"
+      "service": "Apple App Store",
+      "title": "Showing subscription fees and privacy labels beside an Editors' Choice badge"
     }
   },
   "status-quo-bias": {
@@ -1628,7 +1628,7 @@
     "description": "The bandwagon effect pulls users toward whichever choice looks most popular. Pair popularity badges with clear fit criteria so people pick what actually matches their needs.",
     "example": {
       "service": "Musinsa",
-      "title": "Filtering real-time rankings by age and body-fit criteria"
+      "title": "Pairing a '#1 trending' badge with the body type it fits"
     }
   },
   "framing-effect": {
@@ -1636,12 +1636,12 @@
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
     "example": {
       "service": "Notion",
-      "title": "Annual billing 20% savings toggle"
+      "title": "Framing the same $120/year plan as '$10/mo'"
     }
   },
   "compromise-effect": {
     "summary": "The middle option feels reasonable depending on the lineup.",
-    "description": "When the top and bottom of price and benefits change, the same plan can look like the middle option. Adding a higher plan or turning on the recommended mark lets you see separately what the lineup implies and what the label stresses.",
+    "description": "When the top and bottom of a lineup shift, the exact same option can become the safe middle choice between two extremes. Adding a higher tier or larger size reveals how extremeness aversion changes perception.",
     "example": {
       "service": "Starbucks",
       "title": "Tall, Grande, and Venti three-size menu"
@@ -1833,10 +1833,10 @@
   },
   "parkinsons-law": {
     "summary": "A task expands to fill the time and scope left open for it.",
-    "description": "Open-ended forms invite procrastination and drop-off. Realistic time estimates, clear step counts, and smart defaults help users finish much faster.",
+    "description": "When time or scope is left wide open, even small tasks stretch to fill the whole slot. Setting realistic timeboxes and tight task bounds keeps people focused on what matters.",
     "example": {
-      "service": "Karrot",
-      "title": "Pre-filling location defaults for a 1-minute listing flow"
+      "service": "Google Calendar",
+      "title": "Cutting the default event length from 60 to 30 minutes"
     }
   },
   "progressive-disclosure": {
@@ -1873,18 +1873,18 @@
   },
   "endowment-effect": {
     "summary": "People value things more once they feel like theirs.",
-    "description": "Once personal files, notes, or preferences live inside a workspace, users value it more strongly than an empty trial—provided data export remains open.",
+    "description": "Once a feature or benefit feels like yours, people value it much more than before they had it. When you offer a free trial, state the billing date and keep cancellation and data export open at all times.",
     "example": {
-      "service": "Dropbox",
-      "title": "Growing attachment as personal files fill free storage"
+      "service": "YouTube Premium",
+      "title": "Attachment to a benefit that became \"your Premium\" during a free trial"
     }
   },
   "sunk-cost-effect": {
-    "summary": "Visible past effort encourages continuing a habit.",
-    "description": "Seeing accumulated days or activity squares makes people want to keep their streak going. Combine streaks with forgiving break options to avoid anxiety.",
+    "summary": "Irrecoverable past time and effort make people reluctant to stop or switch.",
+    "description": "When money, time, or effort is already spent and can't be recovered, people keep going even when there is little left to gain. When you show progress or past payments, give stopping the same weight.",
     "example": {
-      "service": "GitHub",
-      "title": "Continuing a daily contribution graph streak"
+      "service": "Netflix",
+      "title": "Removing a show you rated \"Not for me\" from Continue Watching"
     }
   },
   "repeatable-fields": {
@@ -2448,8 +2448,8 @@
     "description": "A dark pattern that makes the wanted choice big and bright and the way to decline, or an unfavourable term, faint and small so it's easy to miss. The fair way is to highlight a recommendation if you like but keep the other choice clearly visible as a button of the same shape."
   },
   "affordance": {
-    "summary": "The shape of a thing tells you what you can do with it.",
-    "description": "The quality of an object or screen element whose shape suggests what it can do. A raised button invites a press and a handle invites a grip, so they can be used without explanation.",
+    "summary": "The shape and structure of a control suggest what you can do with it.",
+    "description": "Originally the action possibilities between an object and a person; in digital UI it usually refers to perceived affordance—where raised surfaces, tracks, or knobs suggest how to interact without extra explanation.",
     "example": {
       "service": "YouTube",
       "title": "A round handle that looks draggable on the progress bar"
@@ -2457,7 +2457,7 @@
   },
   "signifier": {
     "summary": "A mark that tells you what you can do and where.",
-    "description": "A cue that shows what can be done and where. Like a \"push\" sign on a door or a handle icon beside a list, it lets people notice an action they couldn't otherwise see.",
+    "description": "An explicit added cue showing what can be done and where. Like a \"push\" sign on a door, dots under photos, or a grip (⠿) glyph beside a list item, it reveals actions that shape alone doesn't show.",
     "example": {
       "service": "Instagram",
       "title": "Dots under a multi-photo post"
@@ -2499,16 +2499,16 @@
     "summary": "People see an incomplete shape as a complete one.",
     "description": "A gestalt principle: people fill in the gaps of an incomplete shape and see one whole. Letting a card peek in at the end of a horizontal list makes people read it as a full card and notice there's more.",
     "example": {
-      "service": "Apple Fitness",
-      "title": "Unfinished activity rings still read as circles"
+      "service": "Apple Music",
+      "title": "A peeking album cover that reveals more items off-screen"
     }
   },
   "law-of-continuity": {
     "summary": "Things placed on one line are seen as one continuous flow.",
     "description": "A gestalt principle: elements along a line or curve are seen as one connected flow. Putting steps in one row and joining them with a line makes people read them in order without being told.",
     "example": {
-      "service": "Netflix",
-      "title": "A half-visible poster that carries the row on"
+      "service": "Google Maps",
+      "title": "Lines that run straight through a junction so each one is easy to follow"
     }
   },
   "figure-ground": {
@@ -2524,7 +2524,7 @@
     "description": "A gestalt principle: elements moving in the same direction at the same speed are seen as a group. When several photos are picked up and moved, lifting all the selected ones together shows at once what's being moved.",
     "example": {
       "service": "Apple iOS",
-      "title": "Home Screen icons that jiggle together while editing"
+      "title": "Dragging multiple selected apps together in the same direction"
     }
   },
   "persona": {

@@ -521,10 +521,10 @@
   "chrome-typography": ["Y2K", "metallic type", "chrome text"],
   "confirmshaming": ["manipulink", "guilt-tripping", "shame button"],
   "pre-checked-opt-in": ["pre-ticked box", "opt-out by default", "default consent"],
-  "roach-motel": ["hard to cancel", "subscription trap", "cancellation maze"],
+  "roach-motel": ["hard to cancel", "cancellation maze", "cancel obstacle"],
   "hidden-costs": ["drip pricing", "junk fees", "hidden fees"],
   "fake-urgency": ["fake countdown", "false urgency", "fake timer"],
-  "disguised-ads": ["disguised advertising", "bait ad", "fake download button"],
+  "disguised-ads": ["disguised advertising", "fake ad", "native ad", "fake download button"],
   "nagging": ["nag screen", "persistent prompts", "repeated popups"],
   "sneak-into-basket": ["pre-added items", "sneaked items", "auto-added options"],
   "fake-scarcity": ["false scarcity", "fake stock counter", "fake low stock"],
@@ -544,11 +544,17 @@
   "zeigarnik-effect": ["open loops", "unfinished task effect", "Zeigarnik", "LinkedIn"],
   "choice-overload": ["paradox of choice", "choice paralysis", "Netflix"],
   "loss-aversion": ["Amazon Prime", "prospect theory", "loss avoidance"],
-  "default-effect": ["Apple", "iOS", "status quo bias", "default bias", "defaults"],
-  "social-proof": ["Airbnb", "bandwagon effect", "herd behavior"],
+  "default-effect": ["Apple", "iOS", "default bias", "defaults", "preset option"],
+  "social-proof": ["Airbnb", "social proof", "reviews", "ratings"],
   "scarcity": ["Booking.com", "scarcity principle", "limited availability"],
   "framing-effect": ["Notion", "framing", "positive vs negative framing"],
-  "halo-effect": ["Coupang", "halo bias", "first impression bias", "rating halo"],
+  "halo-effect": [
+    "App Store",
+    "Editors' Choice",
+    "halo bias",
+    "first impression bias",
+    "award halo"
+  ],
   "status-quo-bias": ["GitHub", "inertia bias", "resistance to change", "keeping current state"],
   "bandwagon-effect": ["Musinsa", "herd mentality", "popularity bias", "follow the crowd"],
   "compromise-effect": ["Starbucks", "middle option", "middle plan", "extremeness aversion"],
@@ -591,7 +597,13 @@
   "law-of-similarity": ["Figma", "gestalt similarity", "visual consistency", "matching styles"],
   "serial-position-effect": ["Instagram", "primacy effect", "recency effect", "first and last"],
   "postels-law": ["KakaoBank", "robustness principle", "forgiving input", "input normalization"],
-  "parkinsons-law": ["Karrot", "parkinsons law", "time boxing UX", "task scope"],
+  "parkinsons-law": [
+    "Google Calendar",
+    "default event duration",
+    "parkinsons law",
+    "time boxing UX",
+    "task scope"
+  ],
   "progressive-disclosure": [
     "Apple",
     "staged disclosure",
@@ -603,8 +615,8 @@
   "goal-gradient-effect": ["Nike Run Club", "goal gradient", "stamp card", "progress motivation"],
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
-  "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
-  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+  "endowment-effect": ["YouTube Premium", "free trial", "ownership bias", "endowment effect"],
+  "sunk-cost-effect": ["Netflix", "sunk cost fallacy", "continue watching", "concorde fallacy"],
   "repeatable-fields": [
     "repeater",
     "dynamic form fields",
@@ -1047,7 +1059,7 @@
     "reduce thinking"
   ],
   "law-of-closure": [
-    "Apple Fitness",
+    "Apple Music",
     "gestalt closure",
     "closure",
     "peek",
@@ -1055,7 +1067,8 @@
     "fill in the gaps"
   ],
   "law-of-continuity": [
-    "Netflix",
+    "Google Maps",
+    "transit map",
     "gestalt continuity",
     "good continuation",
     "continuation",

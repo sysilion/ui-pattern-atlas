@@ -111,7 +111,9 @@ export function DefaultEffectDemo() {
                       </label>
                     ))}
                   </div>
-                  <p className="mt-1.5 text-xs text-slate-500">가장 많이 고른 금액이에요</p>
+                  <p className="mt-1.5 text-xs text-slate-500">
+                    기본 선택값 · 다른 금액으로 바로 바꿀 수 있어요
+                  </p>
                 </DiffMark>
               </>
             ),

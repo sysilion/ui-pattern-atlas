@@ -1,7 +1,7 @@
 {
   "origin": "It's the gestalt principle Max Wertheimer described in 1923: dots moving together in the same direction are seen as one group.",
   "example": {
-    "commentary": "In Home Screen editing, every icon jiggles to the same beat. Things that move together read as one group, so people see at once that all of them can be moved or removed.",
+    "commentary": "When dragging multiple selected apps on iOS, only the chosen apps lift and move together in the same direction while the rest stay still. Shared motion instantly shows which items belong to the group being moved.",
     "sourceLabel": "Apple Support",
     "sourceUrl": "https://support.apple.com"
   },

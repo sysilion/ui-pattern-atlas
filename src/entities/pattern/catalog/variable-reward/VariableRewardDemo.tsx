@@ -10,6 +10,8 @@ const FEED_ITEMS = [
   { tag: "요리 팁", title: "1분 계란말이 뒤집기" },
   { tag: "디자인", title: "버튼 여백 4px 규칙" },
   { tag: "여행", title: "교토 아침 산책 코스" },
+  { tag: "생산성", title: "회의록 3줄 요약법" },
+  { tag: "커피", title: "집에서 아이스 라떼 비율" },
 ] as const;
 
 function TikTokExample() {
@@ -29,9 +31,7 @@ function TikTokExample() {
               추천 · {current.tag}
             </span>
             <p className="mt-2 text-sm font-bold">{current.title}</p>
-            <p className="mt-0.5 text-[11px] text-slate-400">
-              {index + 1} / {FEED_ITEMS.length} · 다음 주제는 넘겨 봐야 알아요
-            </p>
+            <p className="mt-0.5 text-[11px] text-slate-400">다음 주제는 넘겨 봐야 알아요</p>
           </div>
           <button
             type="button"

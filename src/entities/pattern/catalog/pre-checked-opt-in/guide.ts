@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "해리 브리그널(Harry Brignull)이 2010년 다크 패턴 유형으로 정리했어요. 유럽연합 개인정보보호규정(GDPR)도 2018년부터 미리 체크된 동의 상자를 유효한 동의로 인정하지 않아요.",
   whenToUse: [
     "가입, 결제 폼의 동의 항목을 검토할 때",
     "필수와 선택 동의를 구분하는 기준을 정할 때",

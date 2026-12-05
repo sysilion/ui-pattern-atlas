@@ -17,6 +17,11 @@
   ],
   "alternatives": [
     {
+      "name": "Endowment Effect",
+      "slug": "endowment-effect",
+      "reason": "Valuing something higher simply from owning it rather than assembling it."
+    },
+    {
       "name": "Profile Setup",
       "slug": "profile-setup",
       "reason": "Light first-run personalization choices."

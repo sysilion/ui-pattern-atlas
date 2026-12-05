@@ -23,7 +23,7 @@ export const signifierPattern: Pattern = {
   },
   summary: "무엇을 어디서 할 수 있는지 알려 주는 표시",
   description:
-    "할 수 있는 일과 그 위치를 알려 주는 표시입니다. 문에 붙은 '미세요' 글자, 목록 옆의 손잡이 아이콘처럼, 보이지 않는 조작이 있다는 것을 사람들이 알아챌 수 있게 합니다.",
+    "할 수 있는 일과 그 위치를 알려 주는 별도의 표시입니다. 문에 붙은 '미세요' 글자, 목록 옆의 그립(⠿) 기호, 사진 아래 점 표시처럼 형태만으로 드러나지 않는 조작을 사람들이 알아챌 수 있게 합니다.",
   tags: ["UX 법칙", "UX 심리"],
   loadGuide: () => import("@/entities/pattern/catalog/signifier/guide").then((m) => m.guide),
   loadPreview: () =>

@@ -22,6 +22,11 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     {
+      name: "보유 효과",
+      slug: "endowment-effect",
+      reason: "직접 만들지 않고 소유한 것만으로 가치를 높게 매기는 원리",
+    },
+    {
       name: "프로필 설정",
       slug: "profile-setup",
       reason: "처음 가입 시 간단한 선택으로 내 공간을 만들 때",

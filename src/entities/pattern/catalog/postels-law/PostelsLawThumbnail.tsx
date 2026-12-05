@@ -13,8 +13,11 @@ export function PostelsLawThumbnail() {
           <div className="thumb-anim thumb-post-a absolute inset-0 flex flex-col justify-between p-[6px]">
             <div>
               <p className="text-[5px] text-slate-500">받는 계좌번호</p>
-              <p className="mt-[3px] rounded border border-slate-200 bg-white px-[5px] py-[4px] font-mono text-slate-800">
-                카카오 3333-01-2345678
+              <p className="mt-[3px] rounded border border-slate-200 bg-white px-[5px] py-[4px] font-mono text-slate-400">
+                계좌번호 입력
+              </p>
+              <p className="mt-[3px] text-[4.8px] text-slate-500">
+                복사한 문구: 카카오 3333-01-2345678
               </p>
             </div>
             <span className="rounded bg-slate-900 py-[4px] text-center text-[5.2px] font-medium text-white">
@@ -35,7 +38,7 @@ export function PostelsLawThumbnail() {
               </p>
             </div>
             <span className="rounded bg-slate-900 py-[4px] text-center text-[5.2px] font-medium text-white">
-              원본 문자열 보기
+              입력 칸 비우기
             </span>
           </div>
         </div>

@@ -6,7 +6,7 @@ export const roachMotelPattern: Pattern = {
   kind: "concept",
   name: "Roach Motel",
   nameKo: "해지 미로",
-  aliases: ["해지 방해", "탈퇴 미로", "hard to cancel", "subscription trap"],
+  aliases: ["해지 방해", "탈퇴 미로", "hard to cancel", "cancellation maze"],
   category: "dark-patterns",
   summary: "가입은 쉽고 해지는 어렵게",
   description:

@@ -30,8 +30,8 @@ function CommitmentConsistencyServiceExample() {
         !on
           ? "처음부터 큰 금액을 약속하면 시작하기 어려워요"
           : weeks > 3
-            ? `${weeks}주째 이어 오니 다음 주도 거르기 싫어져요`
-            : "작은 약속을 지켜 온 기록이 다음 주에도 이어 가게 해요"
+            ? `${weeks}주차까지 스스로 정한 약속을 일관되게 지켜 나가고 있어요`
+            : "스스로 시작한 소액 약속이라 다음 주차도 일관되게 지키고 싶어져요"
       }
     >
       {on ? (
@@ -69,39 +69,43 @@ function CommitmentConsistencyCompare() {
     <ConceptCompare
       tone="compare"
       left={{
-        label: "큰 목표부터",
-        note: "처음부터 큰 약속을 요구하면 시작을 미뤄요",
+        label: "사전 약속 없이 큰 요청",
+        note: "스스로 정한 작은 약속이 없으면 큰 목표 요청을 미루기 쉬워요",
         content: (
           <>
             <p className="text-sm font-bold">운동 습관 만들기</p>
-            <DiffMark label="처음부터 큰 목표" className="mt-2.5">
+            <DiffMark label="선행 약속 없이 바로 큰 목표 요구" className="mt-2.5">
               <p className="text-xs text-slate-700">주 5회, 30분씩 운동 계획을 세워요</p>
               <button
                 type="button"
-                className="rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full"
+                className="mt-2 w-full rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white"
               >
-                시작하기
+                주 5회 시작하기
               </button>
             </DiffMark>
           </>
         ),
       }}
       right={{
-        label: "작은 약속부터",
-        note: "작게 약속하고 지키면 다음 약속도 지키려 해요",
+        label: "작은 약속 후 일관성 확장",
+        note: "사용자가 직접 선언한 작은 약속을 되짚어 주면 일관성을 지키려 다음 단계에 응해요",
         content: (
           <>
             <p className="text-sm font-bold">운동 습관 만들기</p>
-            <DiffMark label="작게 약속하고 조금씩 키움" className="mt-2.5">
-              <p className="text-xs text-slate-700">오늘 5분만 걸어 볼까요?</p>
+            <DiffMark label="1단계 작은 선언 → 2단계 일관된 확장" className="mt-2.5">
+              <p className="text-[11px] font-medium text-blue-800">
+                1단계 완료 · “하루 5분 걷기” 직접 약속
+              </p>
+              <p className="mt-1 text-xs text-slate-700">
+                지난 약속을 지키셨네요. 이번 주는 10분으로 이어 갈까요?
+              </p>
               <button
                 type="button"
-                className="rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white mt-2 w-full"
+                className="mt-2 w-full rounded-lg bg-blue-600 py-1.5 text-center text-xs font-semibold text-white"
               >
-                5분 걷기 약속
+                10분으로 이어 가기
               </button>
             </DiffMark>
-            <p className="mt-2 text-xs text-slate-500">3일 연속 지키면 10분으로 늘려요</p>
           </>
         ),
       }}

@@ -156,18 +156,17 @@ describe("new pattern demos", () => {
       </>,
     );
     expect(screen.getByRole("radio", { name: "스타벅스 예시" })).toBeChecked();
-    expect(screen.getByText("이코노미스트")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "이코노미스트 예시" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "이케아 예시" })).toBeChecked();
 
     const compareTabs = screen.getAllByRole("radio", { name: "원리 비교" });
     await userEvent.click(compareTabs[0]!);
-    await userEvent.click(compareTabs[1]!);
+    await userEvent.click(compareTabs[2]!);
 
     const addPremium = screen.getByRole("checkbox", { name: "상위 옵션 추가" });
     await userEvent.click(addPremium);
     const premium = screen.getByRole("radio", { name: /프리미엄/ });
     expect(screen.getByText("스탠다드가 중간 옵션이 됐어요")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("checkbox", { name: "추천 표시" }));
     expect(screen.getByRole("radio", { name: /스탠다드/ })).not.toBeChecked();
     await userEvent.click(premium);
     await userEvent.click(addPremium);
@@ -179,6 +178,9 @@ describe("new pattern demos", () => {
     expect(screen.getByText("같은 가격에 포함 혜택이 달라요")).toBeInTheDocument();
     await userEvent.click(addPrint);
     expect(screen.queryByRole("radio", { name: /^종이\s*12,900원/ })).not.toBeInTheDocument();
+
+    await userEvent.click(compareTabs[1]!);
+    expect(screen.getByRole("region", { name: "미끼 포함 3안" })).toBeInTheDocument();
 
     expect(screen.getByText(/가격 차이 100원/)).toHaveTextContent("첫 자리가 같아요");
     await userEvent.click(screen.getByRole("checkbox", { name: "첫 자리 바꾸기" }));

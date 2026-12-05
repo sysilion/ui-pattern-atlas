@@ -24,22 +24,37 @@ const PORTAL_MENUS = [
   "책",
 ] as const;
 
+const GROUPED_MENUS = {
+  "주문과 배송": ["주문 조회", "배송 문의", "주소"],
+  "환불과 교환": ["환불", "교환", "결제 수단"],
+  혜택: ["쿠폰", "포인트", "알림"],
+  "내 정보": ["회원 정보", "비밀번호", "탈퇴"],
+} as const;
+
+type GroupKey = keyof typeof GROUPED_MENUS;
+
 export function HicksLawDemo() {
   const [mode, setMode] = useState<Mode>("example");
   const [layout, setLayout] = useState<HomeLayout>("single");
   const [query, setQuery] = useState("근처 카페");
   const [searched, setSearched] = useState(false);
+  const [pickedFlat, setPickedFlat] = useState<string | null>(null);
+  const [pickedGroup, setPickedGroup] = useState<GroupKey | null>(null);
 
   const statusText =
     mode === "a"
-      ? "고를 것이 많을수록 결정이 느려져요"
+      ? pickedFlat
+        ? `'${pickedFlat}' 선택 · 12개 항목을 한꺼번에 훑느라 결정이 느려져요`
+        : "고를 것이 많을수록 결정이 느려져요"
       : mode === "b"
-        ? "자주 찾는 것부터 묶어 줄이면 빨리 골라요"
+        ? pickedGroup
+          ? `'${pickedGroup}' 묶음 열림 · 찾는 메뉴의 묶음을 알면 12개를 다 훑지 않고 이 3개만 보면 돼요`
+          : "자주 찾는 것부터 묶어 줄이면 빨리 골라요"
         : layout === "portal"
           ? "메뉴가 한꺼번에 많으면 어디부터 눌러야 할지 시선이 흩어져요"
           : searched
-            ? `'${query || "근처 카페"}' 검색 결과 · 첫 화면에 검색창 하나만 두면 망설임 없이 바로 시작해요`
-            : "첫 화면에 검색창 하나만 두어 바로 검색을 시작해 보세요";
+            ? `'${query || "근처 카페"}' 검색 결과 · 첫 행동 선택지를 검색창 하나로 줄여 바로 시작해요`
+            : "첫 화면의 행동 선택지를 검색창 하나로 줄여 바로 검색을 시작해 보세요";
 
   return (
     <section className="grid w-80 gap-3 text-slate-900">
@@ -166,7 +181,13 @@ export function HicksLawDemo() {
                 <button
                   key={item}
                   type="button"
-                  className="rounded-md border border-slate-200 py-1.5"
+                  aria-pressed={pickedFlat === item}
+                  onClick={() => setPickedFlat(item)}
+                  className={`cursor-pointer rounded-md border py-1.5 ${
+                    pickedFlat === item
+                      ? "border-blue-600 bg-blue-50 font-semibold text-blue-800"
+                      : "border-slate-200 hover:bg-slate-50"
+                  }`}
                 >
                   {item}
                 </button>
@@ -177,16 +198,34 @@ export function HicksLawDemo() {
           <>
             <p className="mb-2 text-sm font-bold">무엇을 도와드릴까요?</p>
             <div className="grid grid-cols-2 gap-2 text-sm">
-              {["주문과 배송", "환불과 교환", "혜택", "내 정보"].map((item) => (
+              {(Object.keys(GROUPED_MENUS) as GroupKey[]).map((item) => (
                 <button
                   key={item}
                   type="button"
-                  className="rounded-lg border border-slate-200 py-3 font-semibold"
+                  aria-pressed={pickedGroup === item}
+                  onClick={() => setPickedGroup(item)}
+                  className={`cursor-pointer rounded-lg border py-2.5 font-semibold ${
+                    pickedGroup === item
+                      ? "border-blue-600 bg-blue-50 text-blue-800"
+                      : "border-slate-200 hover:bg-slate-50"
+                  }`}
                 >
                   {item}
                 </button>
               ))}
             </div>
+            {pickedGroup ? (
+              <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                {GROUPED_MENUS[pickedGroup].map((sub) => (
+                  <span
+                    key={sub}
+                    className="rounded-md bg-slate-100 px-2 py-1 font-medium text-slate-700"
+                  >
+                    {sub}
+                  </span>
+                ))}
+              </div>
+            ) : null}
           </>
         )}
       </div>

@@ -76,10 +76,12 @@ export function SerialPositionEffectDemo() {
               <DiffMark label="중요 항목이 가운데 위치">
                 <div className="grid grid-cols-5 gap-1 rounded-lg border border-slate-200 bg-white p-1.5 text-center text-[11px]">
                   <span className="py-1 text-slate-500">소식</span>
-                  <span className="py-1 text-slate-500">탐색</span>
                   <span className="rounded bg-slate-100 py-1 font-semibold text-slate-800">홈</span>
+                  <span className="rounded bg-slate-100 py-1 font-semibold text-slate-800">
+                    내 정보
+                  </span>
+                  <span className="py-1 text-slate-500">탐색</span>
                   <span className="py-1 text-slate-500">저장</span>
-                  <span className="py-1 text-slate-500">설정</span>
                 </div>
               </DiffMark>
             ),

@@ -10,8 +10,8 @@ export const guide: PatternGuide = {
     sourceLabel: "Starbucks 공식 메뉴",
     sourceUrl: "https://www.starbucks.com/menu",
   },
-  whenToUse: ["같은 요금제가 비교 대상의 구성에 따라 어떻게 보이는지 확인할 때"],
-  whenNotToUse: ["추천 표시 하나만 보고 요금제의 실제 선택 비율을 단정할 때"],
+  whenToUse: ["같은 요금제나 크기가 2단계·3단계 구성에 따라 어떻게 보이는지 설계할 때"],
+  whenNotToUse: ["중간 요금제로 유도하려고 실제 가치 없는 과장된 최상위 옵션을 덧붙일 때"],
   alternatives: [
     {
       name: "미끼 효과",
@@ -24,5 +24,5 @@ export const guide: PatternGuide = {
       reason: "청구 주기와 포함 혜택을 같은 기준으로 표시",
     },
   ],
-  accessibility: ["추천은 텍스트로 표시하고 요금제를 대신 선택하지 않습니다."],
+  accessibility: ["옵션별 가격과 용량·혜택 차이를 같은 기준의 텍스트로 나란히 제공합니다."],
 };

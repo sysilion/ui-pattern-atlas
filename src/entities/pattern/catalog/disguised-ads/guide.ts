@@ -2,6 +2,8 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  origin:
+    "해리 브리그널(Harry Brignull)이 2010년 다크 패턴 유형으로 정리한 개념이에요. 미국 연방거래위원회(FTC)도 2015년 네이티브 광고 지침에서 광고를 일반 콘텐츠나 기능으로 위장하지 못하도록 기준을 세웠어요.",
   whenToUse: [
     "광고 지면과 기능 버튼이 한 화면에 있을 때",
     "광고 표시 기준을 정할 때",
@@ -15,6 +17,11 @@ export const guide: PatternGuide = {
   alternatives: [
     { name: "버튼", slug: "button", reason: "주요 행동을 분명히 하는 버튼 위계" },
     { name: "카드 그리드", slug: "card-grid", reason: "콘텐츠와 광고를 구분해 배치할 때" },
+    {
+      name: "시각적 간섭",
+      slug: "visual-interference",
+      reason: "광고가 아니라 서비스 안의 선택지 무게를 치우치게 만드는 경우",
+    },
   ],
   accessibility: [
     "광고 영역에 광고라는 글자를 둡니다.",
