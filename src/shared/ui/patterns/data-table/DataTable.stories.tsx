@@ -7,9 +7,16 @@ interface Row {
   readonly orders: number;
 }
 
-function Table({ caption }: { readonly caption: string }) {
+function Table({
+  caption,
+  resizable = false,
+}: {
+  readonly caption: string;
+  readonly resizable?: boolean;
+}) {
   return (
     <DataTable<Row>
+      resizable={resizable}
       reorderable
       caption={caption}
       rowKey={(row) => row.name}
@@ -36,4 +43,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Branches: Story = {};
+export const Resizable: Story = { args: { resizable: true } };
 export const OtherCaption: Story = { args: { caption: "지점별 11월 주문" } };

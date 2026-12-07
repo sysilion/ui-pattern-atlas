@@ -376,8 +376,8 @@
     "description": "A list gathers an icon, a title, a second line, and a value on the right into one row so people can scan many items. The whole row is one button, so pressing anywhere opens it."
   },
   "data-table": {
-    "summary": "Sort values and rearrange columns for comparison.",
-    "description": "Click a header to sort the rows and click again to reverse the order. A lifted header follows the pointer as you drag. Release at the insertion line to move its column. Headers stay visible as you scroll down inside the table."
+    "summary": "Sort, move, and resize columns to compare branch sales.",
+    "description": "Click a header to sort the rows and click again to reverse the order. A lifted header follows the pointer as you drag. Release at the insertion line to move its column. Drag the right edge of a header to resize that column, or double-click the edge to fit its longest value or heading. Headers stay visible as you scroll down inside the table."
   },
   "selectable-table": {
     "summary": "Select a page or all matching orders and archive the selection.",

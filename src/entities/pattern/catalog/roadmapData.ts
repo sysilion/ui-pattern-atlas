@@ -1522,7 +1522,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "데이터 테이블",
         name: "Data Table",
-        description: "열 머리글로 정렬하고 열 순서를 바꿔 값 비교",
+        description: "열을 정렬하고 순서와 너비를 바꿔 지점별 매출 비교",
         priority: "완료",
         group: "",
       },

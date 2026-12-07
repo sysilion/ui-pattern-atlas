@@ -8,7 +8,7 @@ interface Branch {
 
 const ROWS: readonly Branch[] = [
   { name: "강남점", orders: 412, sales: 18_240_000 },
-  { name: "부산점", orders: 298, sales: 12_870_000 },
+  { name: "부산국제여객터미널점", orders: 298, sales: 12_870_000 },
   { name: "대전점", orders: 184, sales: 7_920_000 },
   { name: "홍대점", orders: 365, sales: 15_100_000 },
   { name: "송도점", orders: 238, sales: 16_480_000 },
@@ -21,11 +21,12 @@ const ROWS: readonly Branch[] = [
 
 export function DataTableDemo() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-sm min-w-0">
       <DataTable
         caption="지점별 11월 매출"
         rowKey={(row) => row.name}
         rows={ROWS}
+        resizable
         reorderable
         sortLabel={(label) => `${label} 기준 정렬`}
         columns={[

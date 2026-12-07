@@ -29,6 +29,25 @@ describe("table workflows", () => {
     await user.keyboard("{ArrowRight}{ArrowRight}");
     expect(screen.getAllByRole("columnheader")[2]).toBe(branch);
   });
+  it("resizes from the edge without sorting or moving the column and restores a canceled drag", () => {
+    render(<DataTableDemo />);
+    const headers = screen.getAllByRole("columnheader");
+    const [branch, orders] = screen.getAllByRole("separator");
+    if (!branch || !orders) throw new Error("Missing resize handles");
+    const initial = Number(branch.getAttribute("aria-valuenow"));
+    const other = orders.getAttribute("aria-valuenow");
+    const pointer = { pointerId: 4, isPrimary: true, button: 0 };
+    branch.setPointerCapture = vi.fn();
+    fireEvent.pointerDown(branch, { ...pointer, clientX: 120 });
+    fireEvent.pointerMove(branch, { ...pointer, clientX: 153 });
+    expect(branch).toHaveAttribute("aria-valuenow", String(initial + 33));
+    expect(orders).toHaveAttribute("aria-valuenow", other);
+    expect(document.querySelector("[data-edge], [aria-sort]")).toBeNull();
+    fireEvent.pointerCancel(branch, pointer);
+    fireEvent.lostPointerCapture(branch, pointer);
+    expect(branch).toHaveAttribute("aria-valuenow", String(initial));
+    expect(screen.getAllByRole("columnheader")).toEqual(headers);
+  });
   it.each([
     ["주문 수", "광주점", "대전점"],
     ["매출", "수원점", "대전점"],

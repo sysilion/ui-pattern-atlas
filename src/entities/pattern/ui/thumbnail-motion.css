@@ -10678,9 +10678,14 @@
     opacity: 0;
   }
 }
-/* Sort by branch, drag its header past orders, then drop at the marked boundary. */
+/* Widen the branch column, fit its contents, then sort and move it past orders. */
+@property --thumb-branch-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 64px;
+}
 .thumb-table-initial {
-  animation-name: thumb-table-initial;
+  animation-name: thumb-table-initial, thumb-table-resize;
 }
 .thumb-table-sorted {
   animation-name: thumb-table-sorted;
@@ -10701,6 +10706,9 @@
 .thumb-table-moved {
   animation-timing-function: steps(1, end);
 }
+.thumb-table-initial {
+  animation-timing-function: steps(1, end), linear;
+}
 .thumb-table-pointer {
   animation-name: thumb-table-pointer;
 }
@@ -10710,27 +10718,27 @@
   100% {
     opacity: 1;
   }
-  20% {
+  33% {
     opacity: 0;
   }
 }
 @keyframes thumb-table-sorted {
   0%,
-  40%,
+  48%,
   100% {
     opacity: 0;
   }
-  20% {
+  33% {
     opacity: 1;
   }
 }
 @keyframes thumb-table-drag {
   0%,
-  71%,
+  74%,
   100% {
     opacity: 0;
   }
-  40% {
+  48% {
     opacity: 1;
   }
 }
@@ -10739,7 +10747,7 @@
   100% {
     opacity: 0;
   }
-  52% {
+  60% {
     opacity: 1;
   }
 }
@@ -10749,27 +10757,50 @@
   100% {
     opacity: 0;
   }
-  71% {
+  74% {
     opacity: 1;
+  }
+}
+@keyframes thumb-table-resize {
+  0%,
+  6% {
+    --thumb-branch-width: 47px;
+  }
+  17%,
+  24% {
+    --thumb-branch-width: 57px;
+  }
+  25%,
+  100% {
+    --thumb-branch-width: 64px;
   }
 }
 @keyframes thumb-table-pointer {
   0%,
   100% {
     opacity: 0;
-    transform: translate(138px, 90px);
+    transform: translate(54px, 43px);
   }
-  15%,
-  38% {
+  6% {
     opacity: 1;
-    transform: translate(33px, 29px);
+    transform: translate(55px, 26px);
   }
-  59%,
-  71% {
+  17%,
+  25% {
     opacity: 1;
-    transform: translate(108px, 29px);
+    transform: translate(65px, 26px);
   }
-  85% {
+  32%,
+  48% {
+    opacity: 1;
+    transform: translate(38px, 28px);
+  }
+  65%,
+  74% {
+    opacity: 1;
+    transform: translate(115px, 28px);
+  }
+  89% {
     opacity: 0;
     transform: translate(137px, 84px);
   }
@@ -10780,12 +10811,12 @@
 }
 @keyframes thumb-table-lift {
   0%,
-  38% {
+  48% {
     transform: translateX(0) rotate(-2deg);
   }
-  59%,
+  65%,
   100% {
-    transform: translateX(75px) rotate(-2deg);
+    transform: translateX(77px) rotate(-2deg);
   }
 }
 .thumb-table-scroll-rows {

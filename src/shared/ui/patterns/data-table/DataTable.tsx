@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 
 export interface Column<Row> {
   readonly key: keyof Row & string;
@@ -13,6 +13,7 @@ export interface DataTableProps<Row> {
   readonly rows: readonly Row[];
   readonly rowKey: (row: Row) => string;
   readonly reorderable?: boolean;
+  readonly resizable?: boolean;
   readonly sortLabel?: (label: string) => string;
 }
 
@@ -75,6 +76,7 @@ export function DataTable<Row>({
   rows,
   rowKey,
   reorderable = false,
+  resizable = false,
   sortLabel = (label) => `${label} 기준 정렬`,
 }: DataTableProps<Row>) {
   const [sort, setSort] = useState<Sort<Row>>(null);
@@ -82,6 +84,51 @@ export function DataTable<Row>({
   const [order, setOrder] = useState<readonly string[]>([]);
   const floatingHeader = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [viewportWidth, setViewportWidth] = useState(0);
+  const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
+  const resize = useRef<{ id: number; x: number; width: number; previous?: number } | null>(null);
+  const [resizing, setResizing] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (!resizable || !viewport) return;
+    const measure = () => setViewportWidth(viewport.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [resizable]);
+  const defaultWidth = Math.max(80, viewportWidth / Math.max(1, columns.length));
+  function columnWidth(key: string) {
+    return widths[key] ?? defaultWidth;
+  }
+  function setColumnWidth(key: string, width: number) {
+    setWidths((current) => ({
+      ...current,
+      [key]: Math.min(4096, Math.max(80, Math.round(width))),
+    }));
+  }
+  function fitColumn(key: string, index: number) {
+    const table = tableRef.current;
+    if (!table) return;
+    // Measure natural text widths even when a cell is clipped or scrolled out of view.
+    let width = 80;
+    for (const row of table.rows) {
+      const cell = row.cells[index];
+      const content = cell?.querySelector<HTMLElement>("[data-measure]");
+      if (!content || !cell) continue;
+      const container = cell.querySelector("button") ?? cell;
+      const style = getComputedStyle(container);
+      width = Math.max(
+        width,
+        content.getBoundingClientRect().width +
+          parseFloat(style.paddingLeft) +
+          parseFloat(style.paddingRight),
+      );
+    }
+    setColumnWidth(key, Math.ceil(width));
+  }
   const pointer = useRef<{ id: number; key: string; x: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
   const [drag, setDrag] = useState<{ key: string; slot: number | null } | null>(null);
@@ -193,15 +240,31 @@ export function DataTable<Row>({
 
   const lifted = drag && ordered.find((column) => column.key === drag.key);
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <div
+        ref={viewportRef}
         role="region"
         aria-label={caption}
         tabIndex={0}
         className="max-h-56 overflow-auto overscroll-contain rounded-xl border border-slate-200 bg-white focus-visible:outline-indigo-600"
       >
-        <table ref={tableRef} className="w-full border-collapse text-sm">
+        <table
+          ref={tableRef}
+          className={`border-collapse text-sm ${resizable ? "table-fixed" : "w-full"}`}
+          style={
+            resizable
+              ? { width: ordered.reduce((sum, column) => sum + columnWidth(column.key), 0) }
+              : undefined
+          }
+        >
           <caption className="sr-only">{caption}</caption>
+          {resizable && (
+            <colgroup>
+              {ordered.map((column) => (
+                <col key={column.key} style={{ width: columnWidth(column.key) }} />
+              ))}
+            </colgroup>
+          )}
           <thead className="sticky top-0 z-10 bg-slate-50">
             <tr>
               {ordered.map((column, index) => {
@@ -223,7 +286,7 @@ export function DataTable<Row>({
                       }
                     }}
                     aria-sort={active ? sort.direction : undefined}
-                    className={`border-b border-slate-200 p-0 font-medium text-slate-600 ${column.numeric ? "text-right" : "text-left"} ${marker} ${reorderable ? "cursor-grab touch-pan-y select-none" : ""} ${drag?.key === column.key ? "cursor-grabbing bg-indigo-100" : ""}`}
+                    className={`relative border-b border-slate-200 p-0 font-medium text-slate-600 ${column.numeric ? "text-right" : "text-left"} ${marker} ${reorderable ? "cursor-grab touch-pan-y select-none" : ""} ${drag?.key === column.key ? "cursor-grabbing bg-indigo-100" : ""}`}
                   >
                     <button
                       type="button"
@@ -246,16 +309,77 @@ export function DataTable<Row>({
                         requestAnimationFrame(() => button.focus({ preventScroll: true }));
                       }}
                       onClick={() => toggle(column.key)}
-                      className={`flex w-full items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-left hover:bg-indigo-50/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 ${drag ? "cursor-grabbing" : "cursor-pointer"}`}
+                      className={`flex w-full items-center overflow-hidden whitespace-nowrap px-3 py-2.5 text-left hover:bg-indigo-50/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 ${drag ? "cursor-grabbing" : "cursor-pointer"}`}
                     >
-                      {reorderable && <Grip />}
                       <span
-                        className={`flex flex-1 items-center gap-1 ${column.numeric ? "justify-end" : ""} ${active ? "font-semibold text-indigo-800" : ""}`}
+                        data-measure
+                        className={`flex w-max shrink-0 items-center gap-1.5 ${column.numeric ? "ml-auto" : ""}`}
                       >
-                        {column.label}
-                        <SortIndicator direction={active ? sort.direction : undefined} />
+                        {reorderable && <Grip />}
+                        <span
+                          className={`flex flex-1 items-center gap-1 ${column.numeric ? "justify-end" : ""} ${active ? "font-semibold text-indigo-800" : ""}`}
+                        >
+                          {column.label}
+                          <SortIndicator direction={active ? sort.direction : undefined} />
+                        </span>
                       </span>
                     </button>
+                    {resizable && (
+                      <span
+                        role="separator"
+                        tabIndex={0}
+                        aria-label={`${column.label} 열 너비 조절`}
+                        aria-orientation="vertical"
+                        aria-valuemin={80}
+                        aria-valuemax={4096}
+                        aria-valuenow={Math.round(columnWidth(column.key))}
+                        aria-valuetext={`${Math.round(columnWidth(column.key))}픽셀`}
+                        title="끌어서 너비 조절 · 두 번 눌러 내용에 맞춤"
+                        className={`absolute inset-y-0 right-0 flex w-3 cursor-col-resize touch-none items-center justify-end pr-0.5 outline-indigo-600 after:h-5 after:w-0.5 after:rounded after:bg-slate-300 hover:after:bg-indigo-600 focus-visible:-outline-offset-2 focus-visible:after:bg-indigo-600 ${resizing === column.key ? "after:bg-indigo-600" : ""}`}
+                        onPointerDown={(event) => {
+                          event.stopPropagation();
+                          if (!event.isPrimary || event.button !== 0) return;
+                          resize.current = {
+                            id: event.pointerId,
+                            x: event.clientX,
+                            width: columnWidth(column.key),
+                            previous: widths[column.key],
+                          };
+                          event.currentTarget.setPointerCapture(event.pointerId);
+                          setResizing(column.key);
+                        }}
+                        onPointerMove={(event) => {
+                          const start = resize.current;
+                          if (start?.id === event.pointerId)
+                            setColumnWidth(column.key, start.width + event.clientX - start.x);
+                        }}
+                        onLostPointerCapture={() => {
+                          resize.current = null;
+                          setResizing(null);
+                        }}
+                        onPointerCancel={() => {
+                          const start = resize.current;
+                          if (!start) return;
+                          setWidths((current) => {
+                            const next = { ...current };
+                            if (start.previous === undefined) delete next[column.key];
+                            else next[column.key] = start.previous;
+                            return next;
+                          });
+                        }}
+                        onDoubleClick={() => fitColumn(column.key, index)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") fitColumn(column.key, index);
+                          else if (event.key === "ArrowLeft" || event.key === "ArrowRight")
+                            setColumnWidth(
+                              column.key,
+                              columnWidth(column.key) + (event.key === "ArrowRight" ? 8 : -8),
+                            );
+                          else return;
+                          event.preventDefault();
+                        }}
+                      />
+                    )}
                   </th>
                 );
               })}
@@ -277,9 +401,10 @@ export function DataTable<Row>({
                       key={column.key}
                       scope={isRowHeader ? "row" : undefined}
                       data-edge={insertionEdge(index)}
-                      className={`${marker} ${drag?.key === column.key ? "bg-indigo-50" : ""} px-3 py-2 text-slate-800 ${isRowHeader ? "font-medium" : ""} ${column.numeric ? "text-right tabular-nums" : "text-left"}`}
+                      title={resizable ? text : undefined}
+                      className={`${resizable ? "truncate" : ""} ${marker} ${drag?.key === column.key ? "bg-indigo-50" : ""} px-3 py-2 text-slate-800 ${isRowHeader ? "font-medium" : ""} ${column.numeric ? "text-right tabular-nums" : "text-left"}`}
                     >
-                      {text}
+                      {resizable ? <span data-measure>{text}</span> : text}
                     </Cell>
                   );
                 })}

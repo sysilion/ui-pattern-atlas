@@ -216,7 +216,9 @@
     "column order",
     "reorder columns",
     "drag columns",
-    "move column"
+    "move column",
+    "resize columns",
+    "autofit column width"
   ],
   "selectable-table": [
     "bulk actions",
