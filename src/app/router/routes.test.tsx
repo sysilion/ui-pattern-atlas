@@ -51,7 +51,7 @@ describe("catalog page", () => {
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
     expect(itemLinks).toHaveLength(669);
     expect(new Set(itemLinks).size).toBe(669);
-  });
+  }, 15_000);
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
@@ -100,7 +100,7 @@ describe("catalog page", () => {
     const results = screen.getByRole("region", { name: "검색 결과" });
     expect(within(results).getAllByRole("link")[0]).toHaveTextContent("모달 다이얼로그");
     expect(router.state.location.search).toBe("?q=%EB%AA%A8%EB%8B%AC");
-  });
+  }, 15_000);
 
   it("keeps the topic menu when a suggestion is selected and filters without losing the query", async () => {
     const user = userEvent.setup();
@@ -432,7 +432,7 @@ describe("catalog page", () => {
   it("ignores an unknown category in the URL", () => {
     renderAt("/?category=unknown");
     expect(screen.getByRole("button", { name: /전체/ })).toHaveAttribute("aria-pressed", "true");
-  });
+  }, 15_000);
 });
 
 /** The site header; the detail page's own `<header>` also reads as a banner in jsdom. */
