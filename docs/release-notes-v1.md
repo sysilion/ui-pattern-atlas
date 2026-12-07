@@ -53,7 +53,8 @@ a live demo on its page.
   looks like (for example "확인 창" or "토글").
 - Search by everyday words or by product area, such as "admin" or "e-commerce". When a card does
   not contain your words, it says which name or area matched.
-- If a search of two or more words finds nothing, patterns that match some of the words are shown.
+- If a search of two or more words across all tabs, or in ⌘K, finds nothing, patterns that match
+  some of the words are shown.
 - Press ⌘K (Ctrl+K) on any page to search from where you are.
 - Narrow a search to one tab or topic. If nothing matches there, one button searches everything.
 
