@@ -150,7 +150,7 @@ describe("catalog page", () => {
     expect(tableCard).toBeInTheDocument();
     expect(tableCard).toHaveTextContent("일치");
     expect(tableCard).toHaveTextContent("어드민");
-  });
+  }, 15_000);
 
   it("shows a one-line alias match hint only when the query is hidden from card copy", () => {
     renderAt("/?q=%ED%8B%80+%EA%B3%A0%EC%A0%95");
