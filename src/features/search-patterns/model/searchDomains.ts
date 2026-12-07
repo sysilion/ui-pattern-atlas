@@ -530,6 +530,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "export",
       "zoom-controls",
       "search-term-highlight",
+      "find-in-document",
       "saved-views",
     ],
   },

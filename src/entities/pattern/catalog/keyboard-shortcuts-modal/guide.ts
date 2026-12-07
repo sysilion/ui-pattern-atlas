@@ -3,6 +3,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
+    "단축키를 바꿀 때 다른 기능과 겹치는지 확인해야 할 때",
     "생산성 도구, 메일, 이슈 트래커처럼 키보드 단축키가 많은 웹 앱에서 전체 목록을 한눈에 안내할 때",
     "물음표(?) 키나 도움말 버튼으로 현재 작업을 벗어나지 않고 단축키를 빠르게 조회하게 할 때",
     "macOS(⌘)와 Windows(Ctrl) 키 표기를 OS에 맞춰 정리해 보여 줄 때",

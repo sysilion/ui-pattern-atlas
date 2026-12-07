@@ -1,47 +1,83 @@
-import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
-
-/** Same flow as KeyboardShortcutsModalDemo: click ? 단축키 보기 → opens shortcut sheet modal. */
+import { ThumbnailSequence } from "@/entities/pattern/catalog/ThumbnailSequence";
+function Screen({ step }: { step: number }) {
+  const open = step >= 1 && step <= 4;
+  const binding = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ + K" : "Ctrl + K";
+  return (
+    <div className="absolute inset-x-[10px] top-[6px] rounded-lg border border-slate-200 p-[6px] text-[6px]">
+      {open ? (
+        <>
+          <div className="flex justify-between">
+            <b className="text-[8px]">단축키 안내</b>
+            <span>닫기</span>
+          </div>
+          {[
+            ["빠른 검색", binding],
+            ["새 문서 만들기", "N"],
+            ["단축키 안내 열기", "?"],
+          ].map(([label, key]) => (
+            <div
+              key={label}
+              className="flex h-[12px] items-center justify-between border-b border-slate-100"
+            >
+              <span>{label}</span>
+              <kbd>{key}</kbd>
+            </div>
+          ))}
+          {step === 1 ? (
+            <span className="mt-[4px] inline-block rounded border px-[3px] py-px">
+              빠른 검색 단축키 변경
+            </span>
+          ) : (
+            <div className="mt-[3px] space-y-[2px]">
+              <p>
+                새 키 조합{" "}
+                <b className="rounded border border-blue-500 px-[3px]">
+                  {step === 2 ? "키 조합을 누르세요" : step === 3 ? "N" : "J"}
+                </b>
+              </p>
+              {step === 3 && <p className="text-amber-800">이미 사용 중 · 새 문서 만들기</p>}
+              <span
+                className={`inline-block rounded bg-slate-900 px-[3px] text-white ${step !== 4 ? "opacity-40" : ""}`}
+              >
+                저장
+              </span>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="flex items-center justify-between">
+            <b>내 문서</b>
+            <span className="rounded border px-[3px]">? 단축키 보기</span>
+          </div>
+          <span className="mt-[3px] inline-block rounded border px-[3px]">
+            빠른 검색 {step >= 5 ? "J" : binding}
+          </span>
+          {step === 6 && (
+            <div className="mt-[3px]">
+              빠른 검색 <span className="block h-[11px] rounded border border-blue-500" />
+            </div>
+          )}
+          <p className="mt-[4px]">주간 회의록</p>
+          <p>디자인 검토</p>
+        </>
+      )}
+    </div>
+  );
+}
 export function KeyboardShortcutsModalThumbnail() {
   return (
-    <ThumbStage>
-      <div className="thumb-t-keyboard-shortcuts-modal contents">
-        <div className="absolute inset-0 bg-slate-50 p-[12px]">
-          <div className="mt-[28px] flex items-center justify-between rounded-lg border border-slate-200 bg-white px-[8px] py-[7px]">
-            <span className="text-[5.8px] text-slate-600">단축키 목록 확인</span>
-            <span className="rounded border border-slate-200 bg-slate-50 px-[5px] py-[2px] text-[5.5px] font-medium text-slate-800">
-              ? 단축키 보기
-            </span>
-          </div>
-        </div>
-
-        <div className="thumb-anim thumb-kbdm-sheet absolute inset-[10px] rounded-xl border border-slate-200 bg-white p-[8px] shadow-md opacity-0">
-          <div className="mb-[5px] flex items-center justify-between">
-            <span className="text-[7px] font-semibold text-slate-900">단축키 안내</span>
-            <span className="text-[5.5px] text-slate-400">Esc</span>
-          </div>
-          <div className="divide-y divide-slate-100 text-[5.5px]">
-            <p className="flex items-center justify-between py-[4px]">
-              <span className="text-slate-700">빠른 검색</span>
-              <span className="rounded border border-slate-300 bg-slate-50 px-[3px] font-mono">
-                ⌘ K
-              </span>
-            </p>
-            <p className="flex items-center justify-between py-[4px]">
-              <span className="text-slate-700">새 문서 만들기</span>
-              <span className="rounded border border-slate-300 bg-slate-50 px-[3px] font-mono">
-                N
-              </span>
-            </p>
-            <p className="flex items-center justify-between py-[4px]">
-              <span className="text-slate-700">단축키 안내 열기</span>
-              <span className="rounded border border-slate-300 bg-slate-50 px-[3px] font-mono">
-                ?
-              </span>
-            </p>
-          </div>
-        </div>
-        <ThumbCursor motion="thumb-kbdm-cursor" />
-      </div>
-    </ThumbStage>
+    <ThumbnailSequence
+      rest={3}
+      frames={[
+        { screen: <Screen step={0} />, target: [136, 17] },
+        { screen: <Screen step={1} />, target: [47, 71] },
+        { screen: <Screen step={2} /> },
+        { screen: <Screen step={3} /> },
+        { screen: <Screen step={4} />, target: [23, 81] },
+        { screen: <Screen step={5} /> },
+        { screen: <Screen step={6} /> },
+      ]}
+    />
   );
 }

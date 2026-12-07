@@ -123,6 +123,7 @@ import { timeSlotsPattern } from "@/entities/pattern/catalog/time-slots/pattern"
 import { monthPickerPattern } from "@/entities/pattern/catalog/month-picker/pattern";
 import { wheelPickerPattern } from "@/entities/pattern/catalog/wheel-picker/pattern";
 import { recurrencePickerPattern } from "@/entities/pattern/catalog/recurrence-picker/pattern";
+import { recurringEventScopePattern } from "@/entities/pattern/catalog/recurring-event-scope/pattern";
 import { buttonPattern } from "@/entities/pattern/catalog/button/pattern";
 import { iconButtonPattern } from "@/entities/pattern/catalog/icon-button/pattern";
 import { loadingButtonPattern } from "@/entities/pattern/catalog/loading-button/pattern";
@@ -408,6 +409,7 @@ import { savedViewsPattern } from "@/entities/pattern/catalog/saved-views/patter
 import { searchFiltersPattern } from "@/entities/pattern/catalog/search-filters/pattern";
 import { searchSortPattern } from "@/entities/pattern/catalog/search-sort/pattern";
 import { searchTermHighlightPattern } from "@/entities/pattern/catalog/search-term-highlight/pattern";
+import { findInDocumentPattern } from "@/entities/pattern/catalog/find-in-document/pattern";
 import { searchScopeTabsPattern } from "@/entities/pattern/catalog/search-scope-tabs/pattern";
 import { barChartPattern } from "@/entities/pattern/catalog/bar-chart/pattern";
 import { lineChartPattern } from "@/entities/pattern/catalog/line-chart/pattern";
@@ -725,6 +727,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   monthPickerPattern,
   wheelPickerPattern,
   recurrencePickerPattern,
+  recurringEventScopePattern,
   buttonPattern,
   iconButtonPattern,
   loadingButtonPattern,
@@ -1010,6 +1013,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   savedViewsPattern,
   searchSortPattern,
   searchTermHighlightPattern,
+  findInDocumentPattern,
   searchScopeTabsPattern,
   barChartPattern,
   lineChartPattern,

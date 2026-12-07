@@ -3,6 +3,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
+    "일부 항목이 실패해도 성공한 항목을 다시 처리하지 않아야 할 때",
     "메일, 파일처럼 같은 작업을 여러 항목에 할 때",
     "고른 개수가 결과를 좌우할 때",
     "처리 뒤 되돌릴 수 있을 때",

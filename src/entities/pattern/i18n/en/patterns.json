@@ -44,8 +44,8 @@
     "description": "A confirmation dialog asks whether to continue or cancel right before something hard to undo. Wrapped in a Promise, it reads as one line, await confirm(), so each screen doesn't have to manage its own modal state."
   },
   "keyboard-shortcuts-modal": {
-    "summary": "A quick reference dialog listing keyboard shortcuts opened with ?.",
-    "description": "Keyboard shortcuts modal groups key chords with semantic <kbd> tags in one scannable sheet so power users can check shortcuts and press Escape to return straight to their work."
+    "summary": "Inspect shortcuts and reassign quick search with conflict feedback.",
+    "description": "Open the shortcut sheet from the document workspace, record a new combination for quick search, and check whether another command already uses it. The saved binding opens search inside the workspace."
   },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
@@ -1300,8 +1300,8 @@
     "description": "An unsaved changes warning asks only when people try to leave without saving changes. Save and leave, Leave without saving, and Keep editing are named by their result, and when nothing changed it leaves without asking."
   },
   "bulk-actions": {
-    "summary": "Acting on several items at once while showing how many are selected.",
-    "description": "Bulk actions show an action bar with the number selected once items in a list are chosen. Even large actions such as delete report how many were handled, with undo right beside, so they can run without asking first."
+    "summary": "Act on selected files and retry only the ones that failed.",
+    "description": "Archive or delete selected files. A failed archive shows a reason and a retry action next to the file. Undo restores only files successfully processed in the latest batch."
   },
   "version-history": {
     "summary": "Previewing an old version and restoring it as a new one.",
@@ -2594,5 +2594,13 @@
   "csv-row-repair": {
     "summary": "Import valid rows first, then correct and retry the remaining rows.",
     "description": "Import the customer records that have valid phone numbers. Keep the original line number and a field error for each remaining record. On retry, import only the newly valid rows and update the totals."
+  },
+  "recurring-event-scope": {
+    "summary": "Preview which occurrences will change before saving a recurring meeting.",
+    "description": "Choose one meeting, this and following meetings, or the whole series. Preview the affected dates and times, then save or cancel the edit."
+  },
+  "find-in-document": {
+    "summary": "Step through matching words across the pages of a document.",
+    "description": "Search the document text and headings. See the active match and total, and use Previous, Next, Enter, or Shift+Enter to move between matches on the same page or across page boundaries."
   }
 }

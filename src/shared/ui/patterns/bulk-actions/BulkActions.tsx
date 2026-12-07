@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 export interface BulkItem {
   readonly id: string;
   readonly name: string;
@@ -5,6 +6,7 @@ export interface BulkItem {
 }
 
 export interface BulkActionsProps {
+  readonly rowFeedback?: (item: BulkItem) => ReactNode;
   readonly items: readonly BulkItem[];
   readonly selected: ReadonlySet<string>;
   readonly onSelectedChange: (selected: ReadonlySet<string>) => void;
@@ -33,6 +35,7 @@ const DEFAULT_LABELS = {
  */
 export function BulkActions({
   items,
+  rowFeedback,
   selected,
   onSelectedChange,
   onAction,
@@ -90,6 +93,7 @@ export function BulkActions({
               <span className="flex-1 text-slate-900">{item.name}</span>
               {item.detail ? <span className="text-xs text-slate-500">{item.detail}</span> : null}
             </label>
+            {rowFeedback?.(item)}
           </li>
         ))}
       </ul>

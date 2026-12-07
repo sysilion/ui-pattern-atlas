@@ -87,7 +87,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "단축키 안내 모달",
         name: "Keyboard Shortcuts Modal",
-        description: "? 키나 버튼으로 앱의 키보드 단축키 목록을 한눈에 보여 주는 안내 모달",
+        description: "단축키를 확인하고 충돌을 피해서 빠른 검색 키를 변경",
         priority: "완료",
         group: "",
       },
@@ -1745,6 +1745,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         group: "",
       },
       {
+        nameKo: "반복 일정 수정 범위 선택",
+        name: "Recurring Event Edit Scope",
+        description: "반복 회의에서 변경할 회차를 미리 보고 시간 수정",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "좌석 선택기",
         name: "Seat Map",
         description: "배치도에서 빈 좌석을 골라 예매 내역에 바로 반영",
@@ -2977,6 +2984,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         group: "",
       },
       {
+        nameKo: "문서 안에서 찾기",
+        name: "Find in Document",
+        description: "문서 전체에서 일치하는 단어를 찾아 페이지 사이로 이동",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "검색 범위 탭",
         name: "Search Scope Tabs",
         description: "전체·상품·브랜드처럼 검색 대상 범위를 전환",
@@ -3362,7 +3376,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "일괄 작업",
         name: "Bulk Actions",
-        description: "고른 개수를 보여 주며 여러 항목을 한 번에 처리",
+        description: "파일을 함께 처리하고 실패한 항목만 재시도",
         priority: "완료",
         group: "",
       },

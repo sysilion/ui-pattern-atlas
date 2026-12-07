@@ -487,7 +487,13 @@
   "language-picker": ["language switcher", "locale picker", "language settings"],
   "privacy-settings": ["privacy controls", "visibility settings", "data download"],
   "connected-accounts": ["linked accounts", "sign-in methods", "social accounts"],
-  "keyboard-shortcuts-modal": ["shortcuts cheat sheet", "hotkey modal", "keyboard help"],
+  "keyboard-shortcuts-modal": [
+    "shortcuts cheat sheet",
+    "hotkey modal",
+    "keyboard help",
+    "remap shortcut",
+    "shortcut conflict"
+  ],
   "cookie-consent-banner": ["cookie banner", "GDPR consent", "cookie preferences"],
   "type-to-confirm": ["type to delete", "confirm by typing", "delete confirmation"],
   "trash": ["recycle bin", "recently deleted", "soft delete"],
@@ -498,7 +504,14 @@
     "discard changes",
     "warn before leaving with unsaved edits"
   ],
-  "bulk-actions": ["batch actions", "bulk delete", "multi-select toolbar", "select multiple"],
+  "bulk-actions": [
+    "batch actions",
+    "bulk delete",
+    "multi-select toolbar",
+    "select multiple",
+    "partial failure",
+    "retry failed items"
+  ],
   "version-history": ["revision history", "restore version", "change history"],
   "session-timeout": ["session expiry", "idle timeout", "keep me signed in"],
   "resume-prompt": ["continue watching", "pick up where you left off", "welcome back"],
@@ -1215,5 +1228,7 @@
     "document viewer"
   ],
   "map-marker-clustering": ["marker clustering", "clustered pins", "map clusters"],
-  "csv-row-repair": ["partial import", "CSV import errors", "retry failed rows"]
+  "csv-row-repair": ["partial import", "CSV import errors", "retry failed rows"],
+  "recurring-event-scope": ["edit recurring event", "this and following events", "edit series"],
+  "find-in-document": ["find in page", "search within document", "next match"]
 }
