@@ -70,6 +70,11 @@ export function rpcResult(id: JsonRpcId, result: unknown): HttpAnswer {
   return { status: 200, body: { jsonrpc: "2.0", id, result } };
 }
 
+/**
+ * A JSON-RPC error answer. When the request id is unknown (bad JSON, bad id, rejected headers)
+ * the `id` member is left out rather than set to null: plain JSON-RPC 2.0 asks for null, but the
+ * MCP schema types the error id as an optional string or number, and the MCP SDK rejects null.
+ */
 export function rpcError(id: JsonRpcId | null, error: RpcError): HttpAnswer {
   return {
     status: error.httpStatus,

@@ -280,6 +280,8 @@ describe("MCP over HTTP", () => {
     const badJson = await send(post("{"));
     expect(badJson.status).toBe(400);
     expect(badJson.body.error.code).toBe(-32700);
+    // MCP types the error id as an optional string or number, so an unknown id is left out.
+    expect(badJson.body).not.toHaveProperty("id");
     const batch = await send(post([{ jsonrpc: "2.0", id: 1, method: "ping" }]));
     expect(batch.status).toBe(400);
   });
