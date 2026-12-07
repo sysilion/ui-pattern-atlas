@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { isPatternCategoryId } from "@/entities/pattern/model/category";
 import { loadCatalogText, localizedPatterns } from "@/entities/pattern/i18n/catalogText";
 
+import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
+import { SEARCH_DOMAINS } from "@/features/search-patterns/model/searchDomains";
 import {
   normalizeSearchText,
+  patternMatchHint,
+  searchPartialPatterns,
   searchPatterns,
 } from "@/features/search-patterns/model/searchPatterns";
-import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 
 function slugsFor(
   text: string,
@@ -17,10 +21,13 @@ function slugsFor(
 }
 
 describe("normalizeSearchText", () => {
-  it("ignores case, whitespace, hyphens and underscores", () => {
+  it("ignores case, whitespace, hyphens, underscores, middle dots and apostrophes", () => {
     expect(normalizeSearchText(" Bottom-Sheet ")).toBe("bottomsheet");
     expect(normalizeSearchText("바텀 시트")).toBe(normalizeSearchText("바텀시트"));
     expect(normalizeSearchText("empty_state")).toBe("emptystate");
+    expect(normalizeSearchText("반품·교환")).toBe("반품교환");
+    expect(normalizeSearchText("What's New")).toBe("whatsnew");
+    expect(normalizeSearchText("Hick’s Law")).toBe("hickslaw");
   });
 });
 
@@ -79,6 +86,92 @@ describe("searchPatterns", () => {
 
   it("requires every token to match when the phrase does not", () => {
     expect(slugsFor("modal zzzz")).toEqual([]);
+    expect(slugsFor("modal zzzzs")).toEqual([]);
+    expect(slugsFor("필터 없는단어하기")).toEqual([]);
+  });
+
+  it.each([
+    ["파일 업로드", "file-upload"],
+    ["시간 선택", "time-picker"],
+    ["범위 슬라이더", "range-slider"],
+    ["햄버거 메뉴", "mobile-menu"],
+    ["Bento Grid", "bento-grid"],
+    ["Calendar Heatmap", "calendar-heatmap"],
+    ["표", "data-table"],
+    ["table", "data-table"],
+    ["컨펌", "confirmation-dialog"],
+    ["tree", "tree-view"],
+    ["필터", "search-filters"],
+    ["달력", "calendar"],
+    ["세션 만료", "session-timeout"],
+    ["방금 전", "relative-time"],
+    ["red dot", "notification-dot"],
+  ])("ranks exact name and alias match %s first (%s)", (query, expectedSlug) => {
+    expect(slugsFor(query)[0]).toBe(expectedSlug);
+  });
+
+  it.each([
+    ["열 고정", "column-pinning"],
+    ["틀 고정", "column-pinning"],
+    ["틀고정", "column-pinning"],
+    ["엑셀 틀고정", "column-pinning"],
+    ["열 고정하기", "column-pinning"],
+    ["freeze panes", "column-pinning"],
+    ["pin column", "column-pinning"],
+    ["frozen columns", "column-pinning"],
+    ["열 숨기기", "column-chooser"],
+    ["열 숨김", "column-chooser"],
+    ["컬럼 숨기기", "column-chooser"],
+    ["표 열 숨기기", "column-chooser"],
+    ["show hide columns", "column-chooser"],
+    ["toggle columns", "column-chooser"],
+    ["필터 저장", "saved-views"],
+    ["필터 저장하기", "saved-views"],
+    ["필터 즐겨찾기", "saved-views"],
+    ["저장된 뷰", "saved-views"],
+    ["filter presets", "saved-views"],
+    ["custom view", "saved-views"],
+    ["PDF 미리보기", "attachment-preview"],
+    ["PDF 뷰어", "attachment-preview"],
+    ["첨부파일 미리보기", "attachment-preview"],
+    ["문서 뷰어", "attachment-preview"],
+    ["pdf preview", "attachment-preview"],
+    ["pdf viewer", "attachment-preview"],
+    ["열 순서 바꾸기", "data-table"],
+    ["컬럼 순서 바꾸기", "data-table"],
+    ["열 드래그", "data-table"],
+    ["drag columns", "data-table"],
+    ["표 아코디언", "expandable-row"],
+    ["엑셀 채우기", "fill-handle"],
+    ["엑셀 다운로드", "export"],
+    ["변경 이력", "activity-feed"],
+    ["Cmd+K", "command-palette"],
+    ["비밀번호 눈 아이콘", "password-field"],
+    ["유튜브 배속", "playback-speed"],
+    ["PIP 플레이어", "mini-player"],
+    ["카톡 숫자 1", "unread-count"],
+    ["은행 보안 키패드", "secure-keypad"],
+    ["출석체크", "attendance-check"],
+    ["복권 긁기", "scratch-card"],
+    ["AI 답변 재생성", "regenerate-response"],
+    ["구독 잠깐 멈추기", "pause-subscription"],
+    ["반품교환", "return-exchange"],
+    ["필수선택", "required-mark"],
+    ["whats new", "whats-new"],
+    ["hicks law", "hicks-law"],
+    ["modals", "modal-dialog"],
+    ["tooltips", "tooltip"],
+    ["sticky headers", "sticky-header"],
+    ["dropdown menus", "dropdown-menu"],
+    ["switches", "switch"],
+  ])("finds %s as the top result on Korean and English pages", async (query, expectedSlug) => {
+    await loadCatalogText("en");
+    for (const locale of ["ko", "en"] as const) {
+      expect(
+        searchPatterns(localizedPatterns(locale), { text: query, category: "all" })[0]?.slug,
+        `${locale}: ${query}`,
+      ).toBe(expectedSlug);
+    }
   });
 
   it("filters by category before matching text", () => {
@@ -161,5 +254,202 @@ describe("searchPatterns", () => {
         (pattern) => pattern.slug,
       ),
     ).toContain(expectedSlug);
+  });
+
+  it("keeps SEARCH_DOMAINS aligned with real categories, slugs and non-empty terms", () => {
+    const validSlugs = new Set(PATTERNS.map((pattern) => pattern.slug));
+    for (const domain of SEARCH_DOMAINS) {
+      expect(domain.terms.length, domain.id).toBeGreaterThan(0);
+      for (const term of domain.terms) {
+        expect(term.trim(), domain.id).not.toBe("");
+      }
+      for (const category of domain.categories ?? []) {
+        expect(isPatternCategoryId(category), `${domain.id}: ${category}`).toBe(true);
+      }
+      for (const slug of [...(domain.coreSlugs ?? []), ...(domain.slugs ?? [])]) {
+        expect(validSlugs.has(slug), `${domain.id}: unknown slug ${slug}`).toBe(true);
+      }
+    }
+  });
+
+  it.each([
+    ["어드민", ["dashboard-layout", "data-table", "column-pinning", "saved-views"]],
+    ["백오피스", ["dashboard-layout", "data-table", "column-chooser", "bulk-actions"]],
+    ["SaaS", ["dashboard-layout", "data-table", "pricing-plan-comparison"]],
+    ["이커머스", ["cart", "checkout-summary", "discount-badge", "product-variant-selector"]],
+    ["쇼핑몰", ["cart", "coupon-claim", "order-tracking", "wishlist-bookmark"]],
+    ["핀테크", ["pin-pad", "secure-keypad", "transfer-amount", "transaction-history"]],
+    ["뱅킹", ["secure-keypad", "recipient-account", "transaction-history"]],
+    ["AI", ["inline-ai", "chat-interface", "streaming-text", "agent-steps"]],
+    ["LLM", ["model-picker", "chat-interface", "streaming-text", "prompt-input"]],
+    ["메신저", ["chat-interface", "message-grouping", "unread-count", "message-reply"]],
+    ["SNS", ["like-button", "comment-thread", "stories", "repost"]],
+    ["커뮤니티", ["comment-thread", "mention", "follow", "emoji-reaction"]],
+    ["여행", ["stay-search-bar", "fare-calendar", "stay-availability", "seat-map"]],
+    ["티켓", ["seat-map", "waitlist", "booking-confirmation"]],
+    ["OTT", ["video-controls", "mini-player", "playback-speed", "autoplay-next"]],
+    ["모바일 앱", ["bottom-sheet", "bottom-tab-bar", "pull-to-refresh", "safe-area"]],
+    ["게이미피케이션", ["attendance-check", "prize-wheel", "scratch-card", "streak"]],
+    ["협업", ["edit-conflict", "version-history", "presence", "kanban-board"]],
+    ["데이터 분석", ["dashboard-layout", "funnel-analysis", "bar-chart", "data-table"]],
+    ["구독", ["pricing-plan-comparison", "subscription-cancellation", "pause-subscription"]],
+    ["ecommerce", ["cart", "checkout-summary", "discount-badge"]],
+    ["backoffice", ["dashboard-layout", "data-table", "saved-views"]],
+    ["fintech", ["pin-pad", "secure-keypad", "transfer-amount"]],
+    ["gamification", ["attendance-check", "prize-wheel", "leaderboard"]],
+  ])(
+    "surfaces core patterns for domain query %s on Korean and English pages",
+    async (query, expectedSlugs) => {
+      await loadCatalogText("en");
+      for (const locale of ["ko", "en"] as const) {
+        const slugs = searchPatterns(localizedPatterns(locale), {
+          text: query,
+          category: "all",
+        }).map((pattern) => pattern.slug);
+        expect(slugs, `${locale}: ${query}`).toEqual(expect.arrayContaining(expectedSlugs));
+      }
+    },
+  );
+
+  it.each([
+    ["어드민 표", ["data-table", "column-pinning", "column-chooser"]],
+    ["어드민 필터", ["search-filters", "saved-views", "rule-builder"]],
+    ["이커머스 필터", ["search-filters", "filter-chip", "range-slider"]],
+    ["이커머스 리뷰", ["written-review", "rating-summary", "rating-badge"]],
+    ["핀테크 키패드", ["numeric-keypad", "secure-keypad", "pin-pad"]],
+    ["OTT 플레이어", ["video-controls", "mini-player", "audio-player"]],
+    ["SaaS 구독", ["subscription-cancellation", "pause-subscription", "pricing-plan-comparison"]],
+    ["모바일 메뉴", ["mobile-menu", "bottom-sheet", "bottom-tab-bar"]],
+    ["여행 달력", ["fare-calendar", "stay-availability", "date-range-picker"]],
+  ])("composes domain and UI terms for %s", (query, expectedSlugs) => {
+    const slugs = slugsFor(query);
+    expect(slugs).toEqual(expect.arrayContaining(expectedSlugs));
+  });
+
+  it("prevents short ASCII acronyms from matching unrelated substrings", () => {
+    const aiSlugs = slugsFor("AI");
+    expect(aiSlugs).toContain("chat-interface");
+    expect(aiSlugs).not.toContain("image-trail");
+    expect(aiSlugs).not.toContain("navigation-rail");
+    expect(aiSlugs.length).toBeLessThan(40);
+
+    expect(slugsFor("OTT")).not.toContain("bottom-sheet");
+    expect(slugsFor("LLM")).not.toContain("notification-center");
+    expect(slugsFor("OTP")).toEqual(["otp-input", "two-factor-auth"]);
+    expect(slugsFor("CTA")).not.toContain("selectable-table");
+    expect(slugsFor("TOC")).toEqual(["table-of-contents"]);
+    expect(slugsFor("tag")).not.toContain("stagger");
+
+    const darkSlugs = slugsFor("다크 패턴");
+    expect(darkSlugs.indexOf("confirmshaming")).toBeLessThan(darkSlugs.indexOf("social-proof"));
+  });
+});
+
+describe("searchPartialPatterns", () => {
+  it("returns nothing for empty, single-token, or completely unmatched queries", () => {
+    expect(searchPartialPatterns(PATTERNS, { text: "   ", category: "all" })).toEqual([]);
+    expect(searchPartialPatterns(PATTERNS, { text: "모달", category: "all" })).toEqual([]);
+    expect(searchPartialPatterns(PATTERNS, { text: "zzzz", category: "all" })).toEqual([]);
+    expect(
+      searchPartialPatterns(PATTERNS, { text: "없는단어1 없는단어2", category: "all" }),
+    ).toEqual([]);
+    expect(searchPartialPatterns(PATTERNS, { text: "모달 없는단어", category: "all" }, 0)).toEqual(
+      [],
+    );
+  });
+
+  it("ranks close multi-word partial matches by matched token count and score", () => {
+    expect(
+      searchPartialPatterns(PATTERNS, { text: "더보기 누르면 로딩", category: "all" }, 6)[0]?.slug,
+    ).toBe("load-more");
+    expect(
+      searchPartialPatterns(PATTERNS, { text: "조건 추가 삭제", category: "all" }, 6)[0]?.slug,
+    ).toBe("repeatable-fields");
+    const modalFallback = searchPartialPatterns(
+      PATTERNS,
+      { text: "모달 없는단어", category: "all" },
+      3,
+    );
+    expect(modalFallback).toHaveLength(3);
+    expect(modalFallback[0]?.slug).toBe("modal-dialog");
+  });
+});
+
+describe("patternMatchHint", () => {
+  const bySlug = (slug: string, list = PATTERNS) => {
+    const pattern = list.find((candidate) => candidate.slug === slug);
+    if (!pattern) throw new Error(`Missing pattern: ${slug}`);
+    return pattern;
+  };
+
+  it("omits the hint when the query is empty or already visible in card text", async () => {
+    await loadCatalogText("en");
+    const columnPinning = bySlug("column-pinning");
+    expect(patternMatchHint(columnPinning, "   ", "ko", [columnPinning.nameKo])).toBeNull();
+    expect(
+      patternMatchHint(columnPinning, "열 고정", "ko", [
+        columnPinning.nameKo,
+        columnPinning.name,
+        columnPinning.summary,
+      ]),
+    ).toBeNull();
+
+    const savedViews = bySlug("saved-views");
+    expect(
+      patternMatchHint(savedViews, "필터 저장", "ko", [
+        savedViews.nameKo,
+        savedViews.name,
+        savedViews.summary,
+      ]),
+    ).toBeNull();
+
+    const englishModal = bySlug("modal-dialog", localizedPatterns("en"));
+    expect(patternMatchHint(englishModal, "modals", "en", [englishModal.name])).toBeNull();
+  });
+
+  it("surfaces the matched alias or domain when hidden from visible text", async () => {
+    await loadCatalogText("en");
+    const columnPinning = bySlug("column-pinning");
+    expect(
+      patternMatchHint(columnPinning, "틀 고정", "ko", [
+        columnPinning.nameKo,
+        columnPinning.name,
+        columnPinning.summary,
+      ]),
+    ).toBe("틀 고정");
+
+    const attachmentPreview = bySlug("attachment-preview");
+    expect(
+      patternMatchHint(attachmentPreview, "PDF 미리보기", "ko", [
+        attachmentPreview.nameKo,
+        attachmentPreview.name,
+        attachmentPreview.summary,
+      ]),
+    ).toBe("PDF 미리보기");
+
+    const dataTable = bySlug("data-table");
+    expect(
+      patternMatchHint(dataTable, "어드민", "ko", [
+        dataTable.nameKo,
+        dataTable.name,
+        dataTable.summary,
+      ]),
+    ).toBe("어드민");
+
+    const compoundHint = patternMatchHint(dataTable, "어드민 표", "ko", [
+      dataTable.nameKo,
+      dataTable.name,
+      dataTable.summary,
+    ]);
+    expect(compoundHint).toContain("어드민");
+    expect(compoundHint).toContain("표");
+
+    const englishColumnPinning = bySlug("column-pinning", localizedPatterns("en"));
+    expect(
+      patternMatchHint(englishColumnPinning, "freeze panes", "en", [
+        englishColumnPinning.name,
+        englishColumnPinning.summary,
+      ]),
+    ).toBe("freeze panes");
   });
 });

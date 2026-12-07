@@ -11,6 +11,11 @@
   ],
   "alternatives": [
     {
+      "name": "Share Link Settings",
+      "slug": "share-link-settings",
+      "reason": "Set permissions and an expiration before distributing a link."
+    },
+    {
       "name": "Copy Button",
       "slug": "copy-button",
       "reason": "Copying a code or number."

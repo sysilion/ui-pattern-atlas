@@ -127,7 +127,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   suggestions under it are pills: `rule` border on `field`.
 - **Pattern card**: outlined with `rule` in `rounded-surface`, darkening to `rule-strong` on
   hover. The looping thumbnail fills the top on `field`; under a rule, a semibold headword with the
-  English term beside it in `graphite`, an optional `service · scene` example line in `caption`
+  English term on the next line in `graphite`, an optional `service · scene` example line in `caption`
   `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
   field.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected

@@ -12,7 +12,14 @@ export const guide: PatternGuide = {
     "규칙이 아주 복잡할 때(고급 설정으로 따로 두기)",
     "한 번만 일어나는 일정",
   ],
-  alternatives: [{ name: "셀렉트", slug: "select", reason: "정해진 주기 몇 개" }],
+  alternatives: [
+    {
+      name: "반복 일정 수정 범위 선택",
+      slug: "recurring-event-scope",
+      reason: "만들어 둔 반복 회의의 변경 대상을 정할 때",
+    },
+    { name: "셀렉트", slug: "select", reason: "정해진 주기 몇 개" },
+  ],
   accessibility: [
     "요일은 aria-pressed 버튼 묶음이고, 매주일 때만 보입니다.",
     "종료 조건은 fieldset의 radio이며 횟수 입력에 따로 이름이 있습니다.",

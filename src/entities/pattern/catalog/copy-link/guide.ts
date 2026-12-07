@@ -13,6 +13,11 @@ export const guide: PatternGuide = {
     "복사할 필요 없이 바로 열면 될 때",
   ],
   alternatives: [
+    {
+      name: "공유 링크 권한·만료 설정",
+      slug: "share-link-settings",
+      reason: "전달할 링크의 권한과 유효 기간도 정해야 할 때",
+    },
     { name: "복사 버튼", slug: "copy-button", reason: "코드나 번호를 복사할 때" },
     { name: "공유 시트", slug: "share-sheet", reason: "기기의 앱으로 보낼 때" },
   ],

@@ -209,8 +209,24 @@
   "split-button": ["button with menu", "dropdown button", "menu button"],
   "hold-to-confirm": ["press and hold", "long press confirm", "hold to delete"],
   "list": ["list item", "row list", "list rows"],
-  "data-table": ["table", "sortable table", "data grid"],
-  "selectable-table": ["bulk actions", "row selection", "checkbox table"],
+  "data-table": [
+    "table",
+    "sortable table",
+    "data grid",
+    "column order",
+    "reorder columns",
+    "drag columns",
+    "move column",
+    "resize columns",
+    "autofit column width"
+  ],
+  "selectable-table": [
+    "bulk actions",
+    "row selection",
+    "checkbox table",
+    "select all matching results",
+    "select across pages"
+  ],
   "description-list": ["key value list", "dl", "details list"],
   "timeline": ["activity log", "history", "order tracking", "event timeline"],
   "kanban-board": ["task board", "status columns", "kanban"],
@@ -425,7 +441,15 @@
   "countdown": ["countdown timer", "deal timer", "time left"],
   "coupon-claim": ["claim coupon", "coupon download", "discount coupon"],
   "bundle-deal": ["multi-buy", "quantity discount", "buy one get one"],
-  "low-stock-indicator": ["low stock", "sold out", "items left", "stock status"],
+  "low-stock-indicator": [
+    "low stock",
+    "sold out",
+    "items left",
+    "stock status",
+    "back in stock",
+    "restock notification",
+    "variant subscription"
+  ],
   "lowest-price-label": ["lowest price", "price history", "best price"],
   "reward-points": ["cashback", "points earned", "loyalty points"],
   "free-shipping-progress": ["free shipping bar", "shipping threshold", "cart progress"],
@@ -463,7 +487,13 @@
   "language-picker": ["language switcher", "locale picker", "language settings"],
   "privacy-settings": ["privacy controls", "visibility settings", "data download"],
   "connected-accounts": ["linked accounts", "sign-in methods", "social accounts"],
-  "keyboard-shortcuts-modal": ["shortcuts cheat sheet", "hotkey modal", "keyboard help"],
+  "keyboard-shortcuts-modal": [
+    "shortcuts cheat sheet",
+    "hotkey modal",
+    "keyboard help",
+    "remap shortcut",
+    "shortcut conflict"
+  ],
   "cookie-consent-banner": ["cookie banner", "GDPR consent", "cookie preferences"],
   "type-to-confirm": ["type to delete", "confirm by typing", "delete confirmation"],
   "trash": ["recycle bin", "recently deleted", "soft delete"],
@@ -474,7 +504,14 @@
     "discard changes",
     "warn before leaving with unsaved edits"
   ],
-  "bulk-actions": ["batch actions", "multi-select toolbar", "select multiple"],
+  "bulk-actions": [
+    "batch actions",
+    "bulk delete",
+    "multi-select toolbar",
+    "select multiple",
+    "partial failure",
+    "retry failed items"
+  ],
   "version-history": ["revision history", "restore version", "change history"],
   "session-timeout": ["session expiry", "idle timeout", "keep me signed in"],
   "resume-prompt": ["continue watching", "pick up where you left off", "welcome back"],
@@ -662,7 +699,14 @@
   "marquee-selection": ["rubber band selection", "drag to select", "box select", "lasso selection"],
   "fill-handle": ["autofill", "fill series", "fill right", "drag to fill cells"],
   "minimap": ["overview map", "navigator", "canvas overview", "where am i on the canvas"],
-  "upload-queue": ["upload list", "multiple file upload progress", "retry failed upload"],
+  "upload-queue": [
+    "upload list",
+    "multiple file upload progress",
+    "retry failed upload",
+    "pause upload",
+    "resumable upload",
+    "resume transfer"
+  ],
   "interactive-transcript": [
     "synced transcript",
     "clickable transcript",
@@ -764,6 +808,8 @@
   "expandable-row": [
     "row expansion",
     "expandable table",
+    "accordion table",
+    "expand row",
     "nested row",
     "detail row",
     "collapsible row"
@@ -1155,5 +1201,43 @@
     "motion tokens",
     "transition time",
     "easing"
-  ]
+  ],
+  "column-pinning": [
+    "frozen column",
+    "freeze panes",
+    "freeze column",
+    "pin column",
+    "sticky column",
+    "locked column"
+  ],
+  "column-chooser": [
+    "column visibility",
+    "hide columns",
+    "show hide columns",
+    "toggle columns",
+    "column selector",
+    "field chooser"
+  ],
+  "saved-views": [
+    "saved filters",
+    "filter presets",
+    "custom view",
+    "bookmark filters",
+    "saved search"
+  ],
+  "attachment-preview": [
+    "PDF preview",
+    "PDF viewer",
+    "attachment viewer",
+    "preview attachment",
+    "file preview",
+    "document preview",
+    "document viewer"
+  ],
+  "map-marker-clustering": ["marker clustering", "clustered pins", "map clusters"],
+  "csv-row-repair": ["partial import", "CSV import errors", "retry failed rows"],
+  "recurring-event-scope": ["edit recurring event", "this and following events", "edit series"],
+  "find-in-document": ["find in page", "search within document", "next match"],
+  "paste-cell-range": ["paste a range", "spreadsheet paste", "paste multiple cells"],
+  "share-link-settings": ["link expiration", "share permissions", "view-only link"]
 }

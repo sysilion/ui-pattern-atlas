@@ -4,10 +4,12 @@ import { chartBrushingPattern } from "@/entities/pattern/catalog/chart-brushing/
 import { overflowTabsPattern } from "@/entities/pattern/catalog/overflow-tabs/pattern";
 import { ruleBuilderPattern } from "@/entities/pattern/catalog/rule-builder/pattern";
 import { columnMappingPattern } from "@/entities/pattern/catalog/column-mapping/pattern";
+import { csvRowRepairPattern } from "@/entities/pattern/catalog/csv-row-repair/pattern";
 import { repeatableFieldsPattern } from "@/entities/pattern/catalog/repeatable-fields/pattern";
 import { seatMapPattern } from "@/entities/pattern/catalog/seat-map/pattern";
 import { marqueeSelectionPattern } from "@/entities/pattern/catalog/marquee-selection/pattern";
 import { fillHandlePattern } from "@/entities/pattern/catalog/fill-handle/pattern";
+import { pasteCellRangePattern } from "@/entities/pattern/catalog/paste-cell-range/pattern";
 import { minimapPattern } from "@/entities/pattern/catalog/minimap/pattern";
 import { uploadQueuePattern } from "@/entities/pattern/catalog/upload-queue/pattern";
 import { interactiveTranscriptPattern } from "@/entities/pattern/catalog/interactive-transcript/pattern";
@@ -19,6 +21,7 @@ import { splitBillPattern } from "@/entities/pattern/catalog/split-bill/pattern"
 import { serviceBookingPattern } from "@/entities/pattern/catalog/service-booking/pattern";
 import { pickupStoreFinderPattern } from "@/entities/pattern/catalog/pickup-store-finder/pattern";
 import { searchThisAreaPattern } from "@/entities/pattern/catalog/search-this-area/pattern";
+import { mapMarkerClusteringPattern } from "@/entities/pattern/catalog/map-marker-clustering/pattern";
 import { ganttChartPattern } from "@/entities/pattern/catalog/gantt-chart/pattern";
 import { candlestickChartPattern } from "@/entities/pattern/catalog/candlestick-chart/pattern";
 import { choroplethMapPattern } from "@/entities/pattern/catalog/choropleth-map/pattern";
@@ -107,6 +110,7 @@ import { sliderPattern } from "@/entities/pattern/catalog/slider/pattern";
 import { rangeSliderPattern } from "@/entities/pattern/catalog/range-slider/pattern";
 import { listboxPattern } from "@/entities/pattern/catalog/listbox/pattern";
 import { datePickerPattern } from "@/entities/pattern/catalog/date-picker/pattern";
+import { attachmentPreviewPattern } from "@/entities/pattern/catalog/attachment-preview/pattern";
 import { fileUploadPattern } from "@/entities/pattern/catalog/file-upload/pattern";
 import { dateRangePickerPattern } from "@/entities/pattern/catalog/date-range-picker/pattern";
 import { timePickerPattern } from "@/entities/pattern/catalog/time-picker/pattern";
@@ -120,6 +124,7 @@ import { timeSlotsPattern } from "@/entities/pattern/catalog/time-slots/pattern"
 import { monthPickerPattern } from "@/entities/pattern/catalog/month-picker/pattern";
 import { wheelPickerPattern } from "@/entities/pattern/catalog/wheel-picker/pattern";
 import { recurrencePickerPattern } from "@/entities/pattern/catalog/recurrence-picker/pattern";
+import { recurringEventScopePattern } from "@/entities/pattern/catalog/recurring-event-scope/pattern";
 import { buttonPattern } from "@/entities/pattern/catalog/button/pattern";
 import { iconButtonPattern } from "@/entities/pattern/catalog/icon-button/pattern";
 import { loadingButtonPattern } from "@/entities/pattern/catalog/loading-button/pattern";
@@ -151,6 +156,8 @@ import { treeViewPattern } from "@/entities/pattern/catalog/tree-view/pattern";
 import { collapsiblePanelPattern } from "@/entities/pattern/catalog/collapsible-panel/pattern";
 import { scrollableTabsPattern } from "@/entities/pattern/catalog/scrollable-tabs/pattern";
 import { listPattern } from "@/entities/pattern/catalog/list/pattern";
+import { columnPinningPattern } from "@/entities/pattern/catalog/column-pinning/pattern";
+import { columnChooserPattern } from "@/entities/pattern/catalog/column-chooser/pattern";
 import { dataTablePattern } from "@/entities/pattern/catalog/data-table/pattern";
 import { selectableTablePattern } from "@/entities/pattern/catalog/selectable-table/pattern";
 import { descriptionListPattern } from "@/entities/pattern/catalog/description-list/pattern";
@@ -264,6 +271,7 @@ import { emojiReactionPattern } from "@/entities/pattern/catalog/emoji-reaction/
 import { thumbsFeedbackPattern } from "@/entities/pattern/catalog/thumbs-feedback/pattern";
 import { ratingSummaryPattern } from "@/entities/pattern/catalog/rating-summary/pattern";
 import { copyLinkPattern } from "@/entities/pattern/catalog/copy-link/pattern";
+import { shareLinkSettingsPattern } from "@/entities/pattern/catalog/share-link-settings/pattern";
 import { npsScalePattern } from "@/entities/pattern/catalog/nps-scale/pattern";
 import { inviteDialogPattern } from "@/entities/pattern/catalog/invite-dialog/pattern";
 import { mentionPattern } from "@/entities/pattern/catalog/mention/pattern";
@@ -399,9 +407,11 @@ import { freeShippingProgressPattern } from "@/entities/pattern/catalog/free-shi
 import { searchSuggestionsPattern } from "@/entities/pattern/catalog/search-suggestions/pattern";
 import { recentSearchesPattern } from "@/entities/pattern/catalog/recent-searches/pattern";
 import { trendingSearchesPattern } from "@/entities/pattern/catalog/trending-searches/pattern";
+import { savedViewsPattern } from "@/entities/pattern/catalog/saved-views/pattern";
 import { searchFiltersPattern } from "@/entities/pattern/catalog/search-filters/pattern";
 import { searchSortPattern } from "@/entities/pattern/catalog/search-sort/pattern";
 import { searchTermHighlightPattern } from "@/entities/pattern/catalog/search-term-highlight/pattern";
+import { findInDocumentPattern } from "@/entities/pattern/catalog/find-in-document/pattern";
 import { searchScopeTabsPattern } from "@/entities/pattern/catalog/search-scope-tabs/pattern";
 import { barChartPattern } from "@/entities/pattern/catalog/bar-chart/pattern";
 import { lineChartPattern } from "@/entities/pattern/catalog/line-chart/pattern";
@@ -607,6 +617,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   seatMapPattern,
   marqueeSelectionPattern,
   fillHandlePattern,
+  pasteCellRangePattern,
   minimapPattern,
   uploadQueuePattern,
   interactiveTranscriptPattern,
@@ -620,6 +631,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   waitlistPattern,
   pickupStoreFinderPattern,
   searchThisAreaPattern,
+  mapMarkerClusteringPattern,
   modalDialogPattern,
   drawerPattern,
   popoverPattern,
@@ -689,6 +701,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   overflowTabsPattern,
   ruleBuilderPattern,
   columnMappingPattern,
+  csvRowRepairPattern,
   repeatableFieldsPattern,
   multiStepFormPattern,
   floatingLabelPattern,
@@ -704,6 +717,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   listboxPattern,
   datePickerPattern,
   fileUploadPattern,
+  attachmentPreviewPattern,
   dateRangePickerPattern,
   timePickerPattern,
   calendarPattern,
@@ -716,6 +730,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   monthPickerPattern,
   wheelPickerPattern,
   recurrencePickerPattern,
+  recurringEventScopePattern,
   buttonPattern,
   iconButtonPattern,
   loadingButtonPattern,
@@ -748,6 +763,8 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   scrollableTabsPattern,
   listPattern,
   dataTablePattern,
+  columnChooserPattern,
+  columnPinningPattern,
   selectableTablePattern,
   descriptionListPattern,
   timelinePattern,
@@ -860,6 +877,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   thumbsFeedbackPattern,
   ratingSummaryPattern,
   copyLinkPattern,
+  shareLinkSettingsPattern,
   npsScalePattern,
   inviteDialogPattern,
   mentionPattern,
@@ -996,8 +1014,10 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   recentSearchesPattern,
   trendingSearchesPattern,
   searchFiltersPattern,
+  savedViewsPattern,
   searchSortPattern,
   searchTermHighlightPattern,
+  findInDocumentPattern,
   searchScopeTabsPattern,
   barChartPattern,
   lineChartPattern,

@@ -3,6 +3,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
+    "다른 전송은 계속하면서 특정 파일만 잠시 멈출 수 있어야 할 때",
     "여러 파일을 한 번에 올리고 일부만 실패할 수 있을 때",
     "파일이 커서 업로드가 몇 초 이상 걸릴 때",
     "실패한 파일만 다시 올려야 전체를 다시 올리지 않아도 될 때",

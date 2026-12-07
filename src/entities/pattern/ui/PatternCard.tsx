@@ -26,6 +26,8 @@ export interface PatternCardProps {
   readonly pattern: Pattern;
   /** Current search text; matching parts of the name and summary are highlighted. */
   readonly query?: string;
+  /** Matched alias or domain shown when the query does not appear in the visible copy. */
+  readonly matchHint?: string | null;
   /** Catalog search string to restore when the user comes back from the detail page. */
   readonly returnSearch?: string;
 }
@@ -34,7 +36,7 @@ export interface PatternCardProps {
  * Dictionary-style entry: a live miniature of the pattern, the Korean headword with
  * its English term, and a one-line definition. The whole entry is one link.
  */
-export function PatternCard({ pattern, query = "", returnSearch }: PatternCardProps) {
+export function PatternCard({ pattern, query = "", matchHint, returnSearch }: PatternCardProps) {
   const locale = useLocale();
   const messages = useMessages();
   const secondaryName = patternSecondaryName(pattern, locale);
@@ -42,7 +44,7 @@ export function PatternCard({ pattern, query = "", returnSearch }: PatternCardPr
     <Link to={patternPath(pattern)} state={{ returnSearch }} className={catalogCardClassName}>
       <ThumbnailFrame load={pattern.loadThumbnail} />
       <div className={catalogCardBodyClassName}>
-        <h3 className="flex flex-wrap items-baseline gap-x-2">
+        <h3 className="flex flex-col">
           <span className={catalogCardHeadwordClassName}>
             <Highlight text={patternHeadword(pattern, locale)} query={query} />
           </span>
@@ -56,16 +58,26 @@ export function PatternCard({ pattern, query = "", returnSearch }: PatternCardPr
           ) : null}
         </h3>
         {pattern.example ? (
-          <p className="mt-1 text-caption font-medium text-graphite">
+          <p className="mt-2 text-caption font-medium text-graphite">
             <Highlight
               text={`${pattern.example.service} · ${pattern.example.title}`}
               query={query}
             />
           </p>
         ) : null}
-        <p className="mt-1 text-body-sm text-ink/80">
+        <p
+          className={
+            pattern.example ? "mt-1 text-body-sm text-ink/80" : "mt-2 text-body-sm text-ink/80"
+          }
+        >
           <Highlight text={pattern.summary} query={query} />
         </p>
+        {matchHint ? (
+          <p className="mt-2 truncate text-micro text-graphite">
+            <span className="mr-1 font-medium">{messages.search.matchedBy}</span>{" "}
+            <Highlight text={matchHint} query={query} />
+          </p>
+        ) : null}
       </div>
       <span className="sr-only">{messages.catalog.demo}</span>
     </Link>

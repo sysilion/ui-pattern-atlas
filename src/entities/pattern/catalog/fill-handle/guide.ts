@@ -15,6 +15,11 @@ export const guide: PatternGuide = {
     "모바일처럼 작은 핸들을 정확히 끌기 어려운 환경이 주일 때",
   ],
   alternatives: [
+    {
+      name: "여러 셀 붙여넣기",
+      slug: "paste-cell-range",
+      reason: "다른 표에서 복사한 값을 직사각형 범위로 넣을 때",
+    },
     { name: "데이터 테이블", slug: "data-table", reason: "값을 읽고 정렬하는 표일 때" },
     { name: "인라인 편집", slug: "inline-edit", reason: "셀 하나씩 그 자리에서 고칠 때" },
   ],

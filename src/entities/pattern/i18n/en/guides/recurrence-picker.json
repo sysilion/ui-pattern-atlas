@@ -11,6 +11,11 @@
   ],
   "alternatives": [
     {
+      "name": "Recurring Event Edit Scope",
+      "slug": "recurring-event-scope",
+      "reason": "Choose which occurrences of an existing series to edit."
+    },
+    {
       "name": "Select",
       "slug": "select",
       "reason": "A few fixed intervals."

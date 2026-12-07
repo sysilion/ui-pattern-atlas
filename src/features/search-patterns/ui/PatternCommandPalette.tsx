@@ -13,7 +13,11 @@ import { useMessages } from "@/shared/i18n/messages";
 import { commandKLabel, isCommandK } from "@/shared/lib/keyboard";
 import { Highlight } from "@/shared/ui/Highlight";
 
-import { searchPatterns } from "@/features/search-patterns/model/searchPatterns";
+import {
+  patternMatchHint,
+  searchPartialPatterns,
+  searchPatterns,
+} from "@/features/search-patterns/model/searchPatterns";
 
 /**
  * Site-wide ⌘K (Ctrl+K) palette with an optional header button. Type to filter, ↑/↓ to move, Enter to open.
@@ -95,10 +99,16 @@ function PaletteContent({ onClose }: { readonly onClose: () => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
   const listboxId = useId();
-  const results = searchPatterns(localizedPatterns(locale), { text: query, category: "all" });
-  const active = Math.min(activeIndex, results.length - 1);
+  const patterns = localizedPatterns(locale);
+  const results = searchPatterns(patterns, { text: query, category: "all" });
+  const partialResults =
+    results.length === 0
+      ? searchPartialPatterns(patterns, { text: query, category: "all" }, 5)
+      : [];
+  const displayed = results.length > 0 ? results : partialResults;
+  const active = Math.min(activeIndex, displayed.length - 1);
   const optionId = (pattern: Pattern) => `${listboxId}-${pattern.slug}`;
-  const activePattern = results[active];
+  const activePattern = displayed[active];
 
   useEffect(() => {
     if (!activePattern) return;
@@ -131,7 +141,7 @@ function PaletteContent({ onClose }: { readonly onClose: () => void }) {
           type="text"
           role="combobox"
           aria-label={messages.search.input}
-          aria-expanded={results.length > 0}
+          aria-expanded={displayed.length > 0}
           aria-controls={listboxId}
           aria-activedescendant={activePattern ? optionId(activePattern) : undefined}
           aria-autocomplete="list"
@@ -144,7 +154,7 @@ function PaletteContent({ onClose }: { readonly onClose: () => void }) {
             if (event.nativeEvent.isComposing) return;
             if (event.key === "ArrowDown") {
               event.preventDefault();
-              setActiveIndex(Math.min(active + 1, results.length - 1));
+              setActiveIndex(Math.min(active + 1, displayed.length - 1));
             } else if (event.key === "ArrowUp") {
               event.preventDefault();
               setActiveIndex(Math.max(active - 1, 0));
@@ -160,37 +170,66 @@ function PaletteContent({ onClose }: { readonly onClose: () => void }) {
         />
       </div>
 
-      {results.length > 0 ? (
-        <ul
-          id={listboxId}
-          role="listbox"
-          aria-label={messages.search.results}
-          className="max-h-96 overflow-y-auto p-2"
-        >
-          {results.map((pattern, index) => (
-            <li
-              key={pattern.slug}
-              id={optionId(pattern)}
-              role="option"
-              aria-selected={index === active}
-              onPointerMove={() => setActiveIndex(index)}
-              onClick={() => openPattern(pattern)}
-              className="flex cursor-pointer items-baseline gap-2 rounded-control px-3 py-2.5 aria-selected:bg-field"
-            >
-              <span className="text-headword font-semibold">
-                <Highlight text={patternHeadword(pattern, locale)} query={query} />
-              </span>
-              {patternSecondaryName(pattern, locale) ? (
-                <span className="text-caption text-graphite">
-                  <Highlight text={pattern.name} query={query} />
-                </span>
-              ) : null}
-              <span className="ml-auto shrink-0 text-micro text-graphite">
-                {categoryName(pattern.category, locale)}
-              </span>
-            </li>
-          ))}
-        </ul>
+      {displayed.length > 0 ? (
+        <>
+          {results.length === 0 ? (
+            <div className="border-b border-rule px-4 py-3">
+              <p className="text-body-sm text-graphite">{messages.search.noMatch(query.trim())}</p>
+              <p className="mt-1 text-micro font-medium text-graphite">
+                {messages.search.partialResults}
+              </p>
+            </div>
+          ) : null}
+          <ul
+            id={listboxId}
+            role="listbox"
+            aria-label={
+              results.length > 0 ? messages.search.results : messages.search.partialResults
+            }
+            className="max-h-96 overflow-y-auto p-2"
+          >
+            {displayed.map((pattern, index) => {
+              const headword = patternHeadword(pattern, locale);
+              const secondaryName = patternSecondaryName(pattern, locale);
+              const hint = query.trim()
+                ? patternMatchHint(pattern, query, locale, [headword, secondaryName])
+                : null;
+              return (
+                <li
+                  key={pattern.slug}
+                  id={optionId(pattern)}
+                  role="option"
+                  aria-selected={index === active}
+                  onPointerMove={() => setActiveIndex(index)}
+                  onClick={() => openPattern(pattern)}
+                  className="flex cursor-pointer items-baseline gap-2 rounded-control px-3 py-2.5 aria-selected:bg-field"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-headword font-semibold">
+                        <Highlight text={headword} query={query} />
+                      </span>
+                      {secondaryName ? (
+                        <span className="text-caption text-graphite">
+                          <Highlight text={secondaryName} query={query} />
+                        </span>
+                      ) : null}
+                    </span>
+                    {hint ? (
+                      <span className="mt-0.5 block truncate text-micro text-graphite">
+                        <span className="mr-1 font-medium">{messages.search.matchedBy}</span>{" "}
+                        <Highlight text={hint} query={query} />
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="ml-auto shrink-0 text-micro text-graphite">
+                    {categoryName(pattern.category, locale)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ) : (
         <p className="px-4 py-10 text-center text-body-sm text-graphite">
           {messages.search.noMatch(query)}

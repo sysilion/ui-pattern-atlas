@@ -10678,202 +10678,512 @@
     opacity: 0;
   }
 }
-/* Data table: sort by 지점. */
-.thumb-dt-cursor {
-  animation-name: thumb-dt-cursor;
+/* Widen the branch column, fit its contents, then sort and move it past orders. */
+@property --thumb-branch-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 64px;
 }
-.thumb-dt-given {
-  animation-name: thumb-dt-given;
+.thumb-table-initial {
+  animation-name: thumb-table-initial, thumb-table-resize;
 }
-.thumb-dt-sorted {
-  animation-name: thumb-dt-sorted;
+.thumb-table-sorted {
+  animation-name: thumb-table-sorted;
 }
-@keyframes thumb-dt-cursor {
-  0% {
+.thumb-table-drag {
+  animation-name: thumb-table-drag;
+}
+.thumb-table-drop {
+  animation-name: thumb-table-drop;
+}
+.thumb-table-moved {
+  animation-name: thumb-table-moved;
+}
+.thumb-table-initial,
+.thumb-table-sorted,
+.thumb-table-drag,
+.thumb-table-drop,
+.thumb-table-moved {
+  animation-timing-function: steps(1, end);
+}
+.thumb-table-initial {
+  animation-timing-function: steps(1, end), linear;
+}
+.thumb-table-pointer {
+  animation-name: thumb-table-pointer;
+}
+@keyframes thumb-table-initial {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  33% {
     opacity: 0;
-    transform: translate(150px, 104px);
   }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  14%,
-  28% {
-    transform: translate(30px, 15px);
-  }
-  42% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
+}
+@keyframes thumb-table-sorted {
+  0%,
   48%,
   100% {
     opacity: 0;
-    transform: translate(150px, 104px);
   }
-}
-@keyframes thumb-dt-given {
-  0%,
-  27% {
-    opacity: 1;
-  }
-  28%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
+  33% {
     opacity: 1;
   }
 }
-@keyframes thumb-dt-sorted {
+@keyframes thumb-table-drag {
   0%,
-  27% {
-    opacity: 0;
-  }
-  28%,
-  96% {
-    opacity: 1;
-  }
-  97%,
+  74%,
   100% {
     opacity: 0;
   }
+  48% {
+    opacity: 1;
+  }
 }
-/* Selectable table: check two orders → 보관하기. */
-.thumb-stbl-cursor {
-  animation-name: thumb-stbl-cursor;
-}
-.thumb-stbl-c1 {
-  animation-name: thumb-stbl-c1;
-}
-.thumb-stbl-c3 {
-  animation-name: thumb-stbl-c3;
-}
-.thumb-stbl-bar1 {
-  animation-name: thumb-stbl-bar1;
-}
-.thumb-stbl-bar2 {
-  animation-name: thumb-stbl-bar2;
-}
-.thumb-stbl-before {
-  animation-name: thumb-stbl-before;
-}
-.thumb-stbl-after {
-  animation-name: thumb-stbl-after;
-}
-@keyframes thumb-stbl-cursor {
-  0% {
+@keyframes thumb-table-drop {
+  0%,
+  100% {
     opacity: 0;
-    transform: translate(150px, 104px);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-moved {
+  0%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-resize {
+  0%,
+  6% {
+    --thumb-branch-width: 47px;
+  }
+  17%,
+  24% {
+    --thumb-branch-width: 57px;
+  }
+  25%,
+  100% {
+    --thumb-branch-width: 64px;
+  }
+}
+@keyframes thumb-table-pointer {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(54px, 43px);
   }
   6% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(55px, 26px);
   }
-  12%,
-  22% {
-    transform: translate(23px, 39px);
+  17%,
+  25% {
+    opacity: 1;
+    transform: translate(65px, 26px);
+  }
+  32%,
+  48% {
+    opacity: 1;
+    transform: translate(38px, 28px);
+  }
+  65%,
+  74% {
+    opacity: 1;
+    transform: translate(115px, 28px);
+  }
+  89% {
+    opacity: 0;
+    transform: translate(137px, 84px);
+  }
+}
+/* The lifted header follows the pointer. Only the body moves on the final scroll. */
+.thumb-table-lift {
+  animation-name: thumb-table-lift;
+}
+@keyframes thumb-table-lift {
+  0%,
+  48% {
+    transform: translateX(0) rotate(-2deg);
+  }
+  65%,
+  100% {
+    transform: translateX(77px) rotate(-2deg);
+  }
+}
+.thumb-table-scroll-rows {
+  animation-name: thumb-table-scroll-rows;
+}
+@keyframes thumb-table-scroll-rows {
+  0%,
+  77% {
+    transform: translateY(0);
+  }
+  90%,
+  100% {
+    transform: translateY(-32px);
+  }
+}
+/* Upload bars and their percent labels read the same value, including during a pause. */
+@property --thumb-upload-percent {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.thumb-upload-percent::after {
+  counter-reset: upload-percent calc(var(--thumb-upload-percent));
+  content: counter(upload-percent) "%";
+}
+@keyframes thumb-upload-phase {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes thumb-upload-minutes {
+  0% {
+    --thumb-upload-percent: 0;
+  }
+  22.5%,
+  40% {
+    --thumb-upload-percent: 45;
+  }
+  67.5%,
+  100% {
+    --thumb-upload-percent: 100;
+  }
+}
+@keyframes thumb-upload-photos {
+  0% {
+    --thumb-upload-percent: 0;
+  }
+  30% {
+    --thumb-upload-percent: 60;
+    animation-timing-function: steps(1, end);
+  }
+  45% {
+    --thumb-upload-percent: 0;
+  }
+  95%,
+  100% {
+    --thumb-upload-percent: 100;
+  }
+}
+@keyframes thumb-upload-quote {
+  0% {
+    --thumb-upload-percent: 0;
+  }
+  25%,
+  100% {
+    --thumb-upload-percent: 100;
+  }
+}
+@keyframes thumb-upload-pointer {
+  0%,
+  15% {
+    opacity: 0;
+    transform: translate(157px, 41px);
+  }
+  20%,
+  22.5% {
+    opacity: 1;
+    transform: translate(149px, 33px);
+  }
+  25%,
+  34% {
+    opacity: 0;
+    transform: translate(157px, 41px);
+  }
+  38%,
+  40% {
+    opacity: 1;
+    transform: translate(149px, 33px);
+  }
+  44%,
+  45% {
+    opacity: 1;
+    transform: translate(149px, 59px);
+  }
+  49%,
+  100% {
+    opacity: 0;
+    transform: translate(157px, 67px);
+  }
+}
+
+/* Expand the store cluster, select the bookshop, then zoom back to the overview. */
+@keyframes thumb-map-camera {
+  0%,
+  18%,
+  91%,
+  100% {
+    transform: translate(0, 0) scale(1);
   }
   30%,
-  36% {
-    transform: translate(23px, 65px);
-  }
-  48%,
-  58% {
-    transform: translate(142px, 13px);
-  }
-  72% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  78%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
+  79% {
+    transform: var(--map-view);
   }
 }
-@keyframes thumb-stbl-c1 {
+@keyframes thumb-map-pin {
   0%,
-  20% {
-    opacity: 0;
-  }
-  21%,
-  61% {
-    opacity: 1;
-  }
-  62%,
+  18%,
+  91%,
   100% {
+    transform: var(--map-start);
     opacity: 0;
   }
-}
-@keyframes thumb-stbl-c3 {
-  0%,
-  34% {
-    opacity: 0;
-  }
-  35%,
-  61% {
-    opacity: 1;
-  }
-  62%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-stbl-bar1 {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  21%,
-  34% {
-    opacity: 1;
-  }
-  35%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-stbl-bar2 {
-  0%,
-  34% {
-    opacity: 0;
-  }
-  35%,
-  61% {
-    opacity: 1;
-  }
-  62%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-stbl-before {
-  0%,
-  61% {
-    opacity: 1;
-  }
-  62%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
+  30%,
+  79% {
+    transform: var(--map-end);
     opacity: 1;
   }
 }
-@keyframes thumb-stbl-after {
+@keyframes thumb-map-cluster {
   0%,
-  61% {
-    opacity: 0;
-  }
-  62%,
-  96% {
+  18%,
+  91%,
+  100% {
     opacity: 1;
   }
-  97%,
+  30%,
+  79% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-map-back {
+  0%,
+  18%,
+  91%,
+  100% {
+    opacity: 0.4;
+  }
+  30%,
+  79% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-count {
+  0%,
+  22%,
+  51%,
   100% {
     opacity: 0;
+  }
+  30%,
+  49% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-selection {
+  0%,
+  49%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+  51%,
+  79% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-pointer {
+  0%,
+  5%,
+  99%,
+  100% {
+    opacity: 0;
+    transform: translate(100px, 67px);
+  }
+  14%,
+  22% {
+    opacity: 1;
+    transform: translate(90px, 57px);
+  }
+  43%,
+  53% {
+    opacity: 1;
+    transform: translate(35px, 46px);
+  }
+  72%,
+  81% {
+    opacity: 1;
+    transform: translate(148px, 13px);
+  }
+  87% {
+    opacity: 0;
+    transform: translate(148px, 13px);
+  }
+}
+
+/* Discrete workflow frames share a clock with the cursor inside each frame. */
+@keyframes thumb-sequence-2 {
+  0% {
+    opacity: 1;
+  }
+  50.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-3 {
+  0% {
+    opacity: 1;
+  }
+  33.333333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-4 {
+  0% {
+    opacity: 1;
+  }
+  25.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-5 {
+  0% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-9 {
+  0% {
+    opacity: 1;
+  }
+  11.111111%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-7 {
+  0% {
+    opacity: 1;
+  }
+  14.285714%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-6 {
+  0% {
+    opacity: 1;
+  }
+  16.666667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-sequence-pointer {
+  animation-name: thumb-sequence-pointer;
+  animation-duration: 1.55s;
+}
+@keyframes thumb-sequence-pointer {
+  0% {
+    opacity: 0;
+    transform: translate(8px, 8px);
+  }
+  25%,
+  78% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+/* Pin the branch, then drag the horizontal scrollbar across the months. */
+.thumb-pin-checked {
+  animation-name: thumb-pin-checked;
+}
+.thumb-pin-months {
+  animation-name: thumb-pin-months;
+  transform: translateX(-114px);
+}
+.thumb-pin-scroll {
+  animation-name: thumb-pin-scroll;
+  transform: translateX(70px);
+}
+.thumb-pin-pointer {
+  animation-name: thumb-pin-pointer;
+}
+@keyframes thumb-pin-checked {
+  0%,
+  23%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  97% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pin-months {
+  0%,
+  49%,
+  100% {
+    transform: translateX(0);
+  }
+  70%,
+  92% {
+    transform: translateX(-114px);
+  }
+}
+@keyframes thumb-pin-scroll {
+  0%,
+  49%,
+  100% {
+    transform: translateX(0);
+  }
+  70%,
+  92% {
+    transform: translateX(70px);
+  }
+}
+@keyframes thumb-pin-pointer {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(132px, 98px);
+  }
+  18%,
+  25% {
+    opacity: 1;
+    transform: translate(16px, 15px);
+  }
+  42%,
+  49% {
+    opacity: 1;
+    transform: translate(56px, 87px);
+  }
+  70%,
+  83% {
+    opacity: 1;
+    transform: translate(126px, 87px);
+  }
+  89% {
+    opacity: 0;
+    transform: translate(126px, 87px);
   }
 }
 /* Description list: copy the 주문 번호. */
@@ -29679,116 +29989,6 @@
   }
 }
 
-/* Low stock: S 재고 있음 → M 남은 수량 3개 → L 품절, 재입고 알림 받기. */
-
-.thumb-pls-cursor {
-  animation-name: thumb-pls-cursor;
-}
-
-.thumb-pls-s0 {
-  animation-name: thumb-pls-s0;
-}
-
-.thumb-pls-s1 {
-  animation-name: thumb-pls-s1;
-}
-
-.thumb-pls-s2 {
-  animation-name: thumb-pls-s2;
-}
-
-.thumb-pls-buy {
-  animation-name: thumb-pls-buy;
-}
-
-@keyframes thumb-pls-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  18%,
-  24% {
-    transform: translate(65px, 44px);
-  }
-  42%,
-  48% {
-    transform: translate(84px, 44px);
-  }
-  62% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  68%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-
-@keyframes thumb-pls-s0 {
-  0%,
-  23% {
-    opacity: 1;
-  }
-  24%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes thumb-pls-s1 {
-  0%,
-  23% {
-    opacity: 0;
-  }
-  24%,
-  47% {
-    opacity: 1;
-  }
-  48%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-pls-s2 {
-  0%,
-  47% {
-    opacity: 0;
-  }
-  48%,
-  96% {
-    opacity: 1;
-  }
-  97%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-pls-buy {
-  0%,
-  47% {
-    opacity: 1;
-  }
-  48%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
-    opacity: 1;
-  }
-}
-
 /* Lowest price label: 기준 보기 shows the period and what was compared. */
 
 .thumb-plp-cursor {
@@ -42143,36 +42343,6 @@
 .thumb-ra-uc-v-to {
   animation-name: thumb-ra-uc-v-to;
 }
-.thumb-ra-ba-cursor {
-  animation-name: thumb-ra-ba-cursor;
-}
-.thumb-ra-ba-bar {
-  animation-name: thumb-ra-ba-bar;
-}
-.thumb-ra-ba-n1 {
-  animation-name: thumb-ra-ba-n1;
-}
-.thumb-ra-ba-n2 {
-  animation-name: thumb-ra-ba-n2;
-}
-.thumb-ra-ba-c1 {
-  animation-name: thumb-ra-ba-c1;
-}
-.thumb-ra-ba-c2 {
-  animation-name: thumb-ra-ba-c2;
-}
-.thumb-ra-ba-r1 {
-  animation-name: thumb-ra-ba-r1;
-}
-.thumb-ra-ba-r2 {
-  animation-name: thumb-ra-ba-r2;
-}
-.thumb-ra-ba-toast {
-  animation-name: thumb-ra-ba-toast;
-}
-.thumb-ra-ba-up {
-  animation-name: thumb-ra-ba-up;
-}
 .thumb-ra-vh-cursor {
   animation-name: thumb-ra-vh-cursor;
 }
@@ -42542,175 +42712,6 @@
   97%,
   100% {
     opacity: 0;
-  }
-}
-
-/* Bulk actions: two rows checked, one bar deletes both, undo stays in reach. */
-
-@keyframes thumb-ra-ba-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  10%,
-  16% {
-    transform: translate(30px, 39px);
-  }
-  24%,
-  30% {
-    transform: translate(30px, 53px);
-  }
-  42%,
-  48% {
-    transform: translate(118px, 21px);
-  }
-  62% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  68%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-
-@keyframes thumb-ra-ba-bar {
-  0%,
-  15% {
-    opacity: 0;
-  }
-  16%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-ra-ba-n1 {
-  0%,
-  29% {
-    opacity: 1;
-  }
-  30%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes thumb-ra-ba-n2 {
-  0%,
-  29% {
-    opacity: 0;
-  }
-  30%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-ra-ba-c1 {
-  0%,
-  15% {
-    opacity: 0;
-  }
-  16%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-ra-ba-c2 {
-  0%,
-  29% {
-    opacity: 0;
-  }
-  30%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-ra-ba-r1 {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes thumb-ra-ba-r2 {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  96% {
-    opacity: 0;
-  }
-  97%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes thumb-ra-ba-toast {
-  0%,
-  49% {
-    opacity: 0;
-  }
-  50%,
-  96% {
-    opacity: 1;
-  }
-  97%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes thumb-ra-ba-up {
-  0%,
-  49% {
-    transform: translateY(0);
-  }
-  52%,
-  96% {
-    transform: translateY(-28px);
-  }
-  98%,
-  100% {
-    transform: translateY(0);
   }
 }
 
@@ -45011,56 +45012,6 @@
   }
 }
 @keyframes thumb-skiplk-focus {
-  0%,
-  24% {
-    opacity: 0;
-  }
-  26%,
-  92% {
-    opacity: 1;
-  }
-  94%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* Keyboard shortcuts modal: click ? 단축키 보기 → opens shortcut sheet. */
-.thumb-kbdm-cursor {
-  animation-name: thumb-kbdm-cursor;
-}
-.thumb-kbdm-sheet {
-  animation-name: thumb-kbdm-sheet;
-}
-@keyframes thumb-kbdm-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  6% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  20% {
-    transform: translate(134px, 50px) scale(1);
-  }
-  23% {
-    transform: translate(134px, 50px) scale(0.75);
-  }
-  26% {
-    transform: translate(134px, 50px) scale(1);
-  }
-  42% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  48%,
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-@keyframes thumb-kbdm-sheet {
   0%,
   24% {
     opacity: 0;
@@ -48063,462 +48014,6 @@
   }
   100% {
     transform: translate(0px, 0px) scale(1);
-  }
-}
-
-/* Upload queue: one file fails at 60%; retrying restarts only that row. */
-.thumb-upq {
-  --thumb-loop: 7s;
-}
-.thumb-upq-cursor {
-  animation-name: thumb-upq-cursor;
-}
-.thumb-upq-r1bar {
-  animation-name: thumb-upq-r1bar;
-}
-.thumb-upq-r3bar {
-  animation-name: thumb-upq-r3bar;
-}
-.thumb-upq-r2bar {
-  animation-name: thumb-upq-r2bar;
-}
-.thumb-upq-r2red {
-  animation-name: thumb-upq-r2red;
-}
-.thumb-upq-r1up {
-  animation-name: thumb-upq-r1up;
-}
-.thumb-upq-r1done {
-  animation-name: thumb-upq-r1done;
-}
-.thumb-upq-r3up {
-  animation-name: thumb-upq-r3up;
-}
-.thumb-upq-r3done {
-  animation-name: thumb-upq-r3done;
-}
-.thumb-upq-r2up {
-  animation-name: thumb-upq-r2up;
-}
-.thumb-upq-r2fail {
-  animation-name: thumb-upq-r2fail;
-}
-.thumb-upq-r2done {
-  animation-name: thumb-upq-r2done;
-}
-.thumb-upq-s0 {
-  animation-name: thumb-upq-s0;
-}
-.thumb-upq-s1 {
-  animation-name: thumb-upq-s1;
-}
-.thumb-upq-s2 {
-  animation-name: thumb-upq-s2;
-}
-.thumb-upq-s2f {
-  animation-name: thumb-upq-s2f;
-}
-.thumb-upq-s3 {
-  animation-name: thumb-upq-s3;
-}
-@keyframes thumb-upq-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  5% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  34% {
-    transform: translate(150px, 92px);
-  }
-  44% {
-    transform: translate(151px, 60.5px);
-  }
-  46% {
-    transform: translate(151px, 60.5px) scale(0.75);
-  }
-  48% {
-    transform: translate(151px, 60.5px);
-  }
-  66% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  74% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(150px, 104px);
-  }
-}
-@keyframes thumb-upq-r1bar {
-  0% {
-    transform: scaleX(0);
-  }
-  5% {
-    transform: scaleX(0);
-  }
-  20% {
-    transform: scaleX(1);
-  }
-  94% {
-    transform: scaleX(1);
-  }
-  97% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-@keyframes thumb-upq-r3bar {
-  0% {
-    transform: scaleX(0);
-  }
-  5% {
-    transform: scaleX(0);
-  }
-  26% {
-    transform: scaleX(1);
-  }
-  94% {
-    transform: scaleX(1);
-  }
-  97% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-@keyframes thumb-upq-r2bar {
-  0% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  5% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  30% {
-    opacity: 1;
-    transform: scaleX(0.6);
-  }
-  30.5% {
-    opacity: 0;
-    transform: scaleX(0.6);
-  }
-  48% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  48.5% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  72% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  94% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  97% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(0);
-  }
-}
-@keyframes thumb-upq-r2red {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0;
-  }
-  30.5% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 1;
-  }
-  48.5% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-r1up {
-  0% {
-    opacity: 1;
-  }
-  20% {
-    opacity: 1;
-  }
-  21% {
-    opacity: 0;
-  }
-  95% {
-    opacity: 0;
-  }
-  96% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-upq-r1done {
-  0% {
-    opacity: 0;
-  }
-  19.5% {
-    opacity: 0;
-  }
-  20.5% {
-    opacity: 1;
-  }
-  93% {
-    opacity: 1;
-  }
-  94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-r3up {
-  0% {
-    opacity: 1;
-  }
-  26% {
-    opacity: 1;
-  }
-  27% {
-    opacity: 0;
-  }
-  95% {
-    opacity: 0;
-  }
-  96% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-upq-r3done {
-  0% {
-    opacity: 0;
-  }
-  25.5% {
-    opacity: 0;
-  }
-  26.5% {
-    opacity: 1;
-  }
-  93% {
-    opacity: 1;
-  }
-  94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-r2up {
-  0% {
-    opacity: 1;
-  }
-  30% {
-    opacity: 1;
-  }
-  30.5% {
-    opacity: 0;
-  }
-  48% {
-    opacity: 0;
-  }
-  48.5% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-  }
-  72.5% {
-    opacity: 0;
-  }
-  95.5% {
-    opacity: 0;
-  }
-  96% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-upq-r2fail {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0;
-  }
-  30.5% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 1;
-  }
-  48.5% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-r2done {
-  0% {
-    opacity: 0;
-  }
-  71.5% {
-    opacity: 0;
-  }
-  72.5% {
-    opacity: 1;
-  }
-  93% {
-    opacity: 1;
-  }
-  94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-s0 {
-  0% {
-    opacity: 1;
-  }
-  20% {
-    opacity: 1;
-  }
-  21% {
-    opacity: 0;
-  }
-  95% {
-    opacity: 0;
-  }
-  96% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes thumb-upq-s1 {
-  0% {
-    opacity: 0;
-  }
-  19.5% {
-    opacity: 0;
-  }
-  20.5% {
-    opacity: 1;
-  }
-  26% {
-    opacity: 1;
-  }
-  27% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-s2 {
-  0% {
-    opacity: 0;
-  }
-  26% {
-    opacity: 0;
-  }
-  26.5% {
-    opacity: 1;
-  }
-  30% {
-    opacity: 1;
-  }
-  30.5% {
-    opacity: 0;
-  }
-  48% {
-    opacity: 0;
-  }
-  48.5% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-  }
-  72.5% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-s2f {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0;
-  }
-  30.5% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 1;
-  }
-  48.5% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes thumb-upq-s3 {
-  0% {
-    opacity: 0;
-  }
-  71.5% {
-    opacity: 0;
-  }
-  72.5% {
-    opacity: 1;
-  }
-  93% {
-    opacity: 1;
-  }
-  94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
   }
 }
 
@@ -66317,10 +65812,6 @@
   --thumb-loop: 5.08s;
   --thumb-delay: 0.1s;
 }
-.thumb-t-low-stock-indicator {
-  --thumb-loop: 6.33s;
-  --thumb-delay: 0.55s;
-}
 .thumb-t-lowest-price-label {
   --thumb-loop: 5.92s;
   --thumb-delay: 0.3s;
@@ -66456,10 +65947,6 @@
 .thumb-t-autosave-indicator {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;
-}
-.thumb-t-bulk-actions {
-  --thumb-loop: 7.4s;
-  --thumb-delay: 0.45s;
 }
 .thumb-t-trash {
   --thumb-loop: 5.5s;
@@ -67124,10 +66611,6 @@
   --thumb-loop: 6.2s;
   --thumb-delay: 0.2s;
 }
-.thumb-t-data-table {
-  --thumb-loop: 4.93s;
-  --thumb-delay: 0.7s;
-}
 .thumb-t-description-list {
   --thumb-loop: 6.07s;
   --thumb-delay: 0.1s;
@@ -67155,10 +66638,6 @@
 .thumb-t-list {
   --thumb-loop: 5.31s;
   --thumb-delay: 0.35s;
-}
-.thumb-t-selectable-table {
-  --thumb-loop: 6.6s;
-  --thumb-delay: 0.9s;
 }
 .thumb-t-sortable-list {
   --thumb-loop: 5.69s;
@@ -67434,10 +66913,6 @@
   --thumb-loop: 6s;
   --thumb-delay: 0.6s;
 }
-.thumb-t-keyboard-shortcuts-modal {
-  --thumb-loop: 5.2s;
-  --thumb-delay: 0.35s;
-}
 .thumb-t-modal-dialog {
   --thumb-loop: 5.8s;
   --thumb-delay: 0.9s;
@@ -67577,9 +67052,6 @@
 }
 .thumb-t-time-zone-converter {
   --thumb-delay: 0.65s;
-}
-.thumb-t-upload-queue {
-  --thumb-delay: 0s;
 }
 .thumb-t-character-counter {
   --thumb-loop: 5.8s;

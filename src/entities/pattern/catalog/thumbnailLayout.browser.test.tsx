@@ -23,6 +23,13 @@ const INTENDED: readonly (Omit<Finding, "text"> & {
   readonly reason: string;
 })[] = [
   {
+    slug: "data-table",
+    kind: "overflow-x",
+    textStart: "부산국제여객터미널점",
+    reason:
+      "The narrow branch column ellipsizes its longest value until the resize interaction reveals it.",
+  },
+  {
     slug: "f-pattern",
     kind: "overflow-x",
     textStart: "핵심 키워드를",

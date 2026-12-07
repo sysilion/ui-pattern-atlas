@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
 
 export interface ShortcutEntry {
   readonly keys: readonly string[];
@@ -8,10 +8,13 @@ export interface ShortcutEntry {
 export interface KeyboardShortcutsModalProps {
   readonly open: boolean;
   readonly shortcuts: readonly ShortcutEntry[];
+  readonly closeLabel?: string;
+  readonly children?: ReactNode;
   readonly onClose: () => void;
 }
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
  * Keyboard shortcut reference sheet opened with `?` or a help button, grouping key chords
@@ -19,7 +22,13 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
  * Opening moves focus into the sheet, Tab stays inside it, Escape closes it, and focus
  * returns to whatever opened it.
  */
-export function KeyboardShortcutsModal({ open, shortcuts, onClose }: KeyboardShortcutsModalProps) {
+export function KeyboardShortcutsModal({
+  open,
+  shortcuts,
+  onClose,
+  children,
+  closeLabel = "닫기",
+}: KeyboardShortcutsModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -69,7 +78,7 @@ export function KeyboardShortcutsModal({ open, shortcuts, onClose }: KeyboardSho
           onClick={onClose}
           className="rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
         >
-          닫기
+          {closeLabel}
         </button>
       </header>
       <dl className="divide-y divide-slate-100 text-xs">
@@ -89,6 +98,7 @@ export function KeyboardShortcutsModal({ open, shortcuts, onClose }: KeyboardSho
           </div>
         ))}
       </dl>
+      {children}
     </div>
   );
 }

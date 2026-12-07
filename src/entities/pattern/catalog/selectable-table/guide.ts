@@ -3,6 +3,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
+    "페이지 선택과 검색 결과 전체 선택을 구분하고 작업 전에 선택 개수를 확인해야 할 때",
     "주문, 메일, 파일처럼 여러 개를 함께 처리하는 목록",
     "같은 작업을 반복해야 할 때",
     "모두 선택이 필요할 때",

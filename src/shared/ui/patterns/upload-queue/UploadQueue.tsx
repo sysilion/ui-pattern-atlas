@@ -1,4 +1,4 @@
-export type UploadStatus = "uploading" | "done" | "failed";
+export type UploadStatus = "uploading" | "paused" | "done" | "failed";
 
 export interface UploadItem {
   readonly id: string;
@@ -24,6 +24,13 @@ export interface UploadQueueLabels {
 
 export interface UploadQueueProps {
   readonly items: readonly UploadItem[];
+  readonly controls?: {
+    readonly pause: string;
+    readonly resume: string;
+    readonly paused: string;
+    readonly onPause: (id: string) => void;
+    readonly onResume: (id: string) => void;
+  };
   readonly onRetry: (id: string) => void;
   readonly labels: UploadQueueLabels;
 }
@@ -33,7 +40,7 @@ export interface UploadQueueProps {
  * shows the reason and its own retry button; retrying restarts only that row while finished
  * files stay finished. States are spelled out in text and icons as well as colour.
  */
-export function UploadQueue({ items, onRetry, labels }: UploadQueueProps) {
+export function UploadQueue({ items, onRetry, labels, controls }: UploadQueueProps) {
   const counts = {
     total: items.length,
     done: items.filter((item) => item.status === "done").length,
@@ -58,8 +65,8 @@ export function UploadQueue({ items, onRetry, labels }: UploadQueueProps) {
               className="h-1.5 overflow-hidden rounded-full bg-slate-100"
             >
               <div
-                className={`h-full rounded-full transition-[width] duration-200 motion-reduce:transition-none ${item.status === "failed" ? "bg-rose-500" : item.status === "done" ? "bg-emerald-500" : "bg-blue-600"}`}
-                style={{ width: `${item.progress}%` }}
+                className={`h-full origin-left rounded-full ${item.status === "failed" ? "bg-rose-500" : item.status === "paused" ? "bg-amber-500" : item.status === "done" ? "bg-emerald-500" : "bg-blue-600"}`}
+                style={{ transform: `scaleX(${item.progress / 100})` }}
               />
             </div>
             <div className="flex min-h-5 items-center justify-between gap-2 text-xs">
@@ -67,6 +74,27 @@ export function UploadQueue({ items, onRetry, labels }: UploadQueueProps) {
                 <span className="text-slate-500 tabular-nums">
                   {labels.uploading} {Math.round(item.progress)}%
                 </span>
+              )}
+              {item.status === "paused" && (
+                <span className="text-amber-800 tabular-nums">
+                  {controls?.paused ?? "일시정지"} {Math.round(item.progress)}%
+                </span>
+              )}
+              {controls && (item.status === "uploading" || item.status === "paused") && (
+                <button
+                  type="button"
+                  aria-label={
+                    item.name + " " + (item.status === "paused" ? controls.resume : controls.pause)
+                  }
+                  onClick={() =>
+                    item.status === "paused"
+                      ? controls.onResume(item.id)
+                      : controls.onPause(item.id)
+                  }
+                  className="shrink-0 rounded-md border border-slate-300 px-2 py-0.5 text-slate-700"
+                >
+                  {item.status === "paused" ? controls.resume : controls.pause}
+                </button>
               )}
               {item.status === "done" && (
                 <span className="text-emerald-700">

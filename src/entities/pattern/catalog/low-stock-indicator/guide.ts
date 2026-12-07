@@ -3,6 +3,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   whenToUse: [
+    "품절 옵션마다 알림 신청과 취소 상태를 따로 관리해야 할 때",
     "사이즈, 색상마다 재고가 다를 때",
     "남은 수량이 결정에 영향을 줄 때",
     "품절 옵션을 고르기 전에 알려야 할 때",
