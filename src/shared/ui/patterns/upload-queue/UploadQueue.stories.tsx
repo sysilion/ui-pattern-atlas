@@ -44,3 +44,19 @@ export const AllDone: Story = {
     ],
   },
 };
+
+export const Paused: Story = {
+  args: {
+    items: [
+      { id: "a", name: "회의록.pdf", size: "1.2MB", progress: 45, status: "paused" },
+      { id: "c", name: "견적서.xlsx", size: "0.4MB", progress: 100, status: "done" },
+    ],
+    controls: {
+      pause: "일시정지",
+      resume: "이어서 전송",
+      paused: "일시정지됨",
+      onPause: () => {},
+      onResume: () => {},
+    },
+  },
+};

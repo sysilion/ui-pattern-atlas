@@ -1,5 +1,6 @@
 {
   "whenToUse": [
+    "People need to pause a single transfer while the rest of the queue keeps running.",
     "Several files go up at once and some of them may fail.",
     "Files are large enough that uploads take more than a few seconds.",
     "Retrying only the failed files saves re-uploading everything."

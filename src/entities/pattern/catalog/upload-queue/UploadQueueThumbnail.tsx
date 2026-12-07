@@ -1,76 +1,164 @@
+import type { CSSProperties, ReactNode } from "react";
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-const FILES = [
-  { key: "r1", name: "회의록.pdf", size: "1.2MB" },
-  { key: "r2", name: "현장 사진.zip", size: "18MB" },
-  { key: "r3", name: "견적서.xlsx", size: "0.4MB" },
-];
-// Rows start at y 16 and are 26px apart: name, bar (+10), status (+15).
-const rowY = (index: number) => 16 + index * 26;
+type State = "uploading" | "paused" | "failed" | "done";
+type Segment = readonly [start: number, end: number, state: State];
 
-/**
- * Same flow as UploadQueueDemo: three files upload, 현장 사진.zip stops at 60% and fails,
- * 다시 시도 restarts only that row while the finished files stay finished.
- * Base frame: all three done.
- */
+// Percentages of one loop. The photo retry restarts at zero; resuming the PDF keeps its offset.
+const FILES = [
+  {
+    name: "회의록.pdf",
+    size: "1.2MB",
+    motion: "thumb-upload-minutes",
+    rest: 45,
+    phases: [
+      [0, 22.5, "uploading"],
+      [22.5, 40, "paused"],
+      [40, 67.5, "uploading"],
+      [67.5, 100, "done"],
+    ],
+  },
+  {
+    name: "현장 사진.zip",
+    size: "18MB",
+    motion: "thumb-upload-photos",
+    rest: 60,
+    phases: [
+      [0, 30, "uploading"],
+      [30, 45, "failed"],
+      [45, 95, "uploading"],
+      [95, 100, "done"],
+    ],
+  },
+  {
+    name: "견적서.xlsx",
+    size: "0.4MB",
+    motion: "thumb-upload-quote",
+    rest: 100,
+    phases: [
+      [0, 25, "uploading"],
+      [25, 100, "done"],
+    ],
+  },
+] as const satisfies readonly {
+  name: string;
+  size: string;
+  motion: string;
+  rest: number;
+  phases: readonly Segment[];
+}[];
+
+const SUMMARY = [
+  [0, 25, "3개 중 0개 완료"],
+  [25, 30, "3개 중 1개 완료"],
+  [30, 45, "3개 중 1개 완료 · 1개 실패"],
+  [45, 67.5, "3개 중 1개 완료"],
+  [67.5, 95, "3개 중 2개 완료"],
+  [95, 100, "3개 중 3개 완료"],
+] as const;
+
+// Status labels switch at the boundary; their progress comes from the continuously animated row.
+function Phase({ start, end, children }: { start: number; end: number; children: ReactNode }) {
+  const stops = [
+    ...(start > 0 ? [`0 0%`, `0 ${start}%`] : []),
+    `1 ${start}%`,
+    `1 ${end}%`,
+    ...(end < 100 ? [`0 ${end}%`, "0 100%"] : []),
+  ];
+  return (
+    <span
+      className="thumb-anim absolute inset-0"
+      style={{
+        opacity: start <= 35 && 35 < end ? 1 : 0,
+        animationName: "thumb-upload-phase",
+        animationTimingFunction: `linear(${stops.join(", ")})`,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+const labels = {
+  uploading: "업로드 중",
+  paused: "일시정지됨",
+  failed: "! 실패 · 연결이 끊겼어요",
+  done: "✓ 완료",
+};
+const controls = { uploading: "일시정지", paused: "이어서 전송", failed: "다시 시도", done: "" };
+const colors = {
+  uploading: "bg-blue-600",
+  paused: "bg-amber-500",
+  failed: "bg-rose-500",
+  done: "bg-emerald-500",
+};
+
 export function UploadQueueThumbnail() {
   return (
     <ThumbStage>
-      <div className="thumb-t-upload-queue contents">
-        <div className="thumb-upq absolute inset-0">
-          <p className="absolute top-[3px] left-[8px] text-[7px] font-semibold">파일 업로드</p>
-          {FILES.map((file, index) => (
+      <div className="contents [--thumb-loop:16s]">
+        <div className="absolute inset-x-[8px] top-[3px] text-[6px]">
+          <div className="relative flex items-center justify-between">
+            <b className="text-[7px]">파일 업로드</b>
+            <span className="relative h-[9px] w-[25px] text-right">
+              <Phase start={95} end={100}>
+                처음부터
+              </Phase>
+            </span>
+          </div>
+          {FILES.map((file) => (
             <div
-              key={file.key}
-              className="absolute left-[8px] h-[24px] w-[160px]"
-              style={{ top: rowY(index) }}
+              key={file.name}
+              className="thumb-anim mt-[2px] h-[24px]"
+              style={
+                {
+                  animationName: file.motion,
+                  animationTimingFunction: "linear",
+                  "--thumb-upload-percent": file.rest,
+                } as CSSProperties
+              }
             >
-              <p className="flex justify-between text-[6px] leading-[8px]">
-                <span className="font-medium">{file.name}</span>
-                <span className="text-[5px] text-slate-500">{file.size}</span>
-              </p>
-              <span className="absolute top-[10px] h-[3px] w-full rounded-full bg-slate-100" />
-              <span
-                className={`thumb-anim thumb-upq-${file.key}bar absolute top-[10px] h-[3px] w-full origin-left rounded-full bg-blue-600`}
-              />
-              {index === 1 && (
-                <span className="thumb-anim thumb-upq-r2red absolute top-[10px] h-[3px] w-[60%] rounded-full bg-rose-500 opacity-0" />
-              )}
-              <span
-                className={`thumb-anim thumb-upq-${file.key}up absolute top-[15px] text-[5px] leading-[8px] text-slate-500 opacity-0`}
-              >
-                업로드 중
-              </span>
-              <span
-                className={`thumb-anim thumb-upq-${file.key}done absolute top-[15px] text-[5px] leading-[8px] text-emerald-700`}
-              >
-                ✓ 완료
-              </span>
-              {index === 1 && (
-                <span className="thumb-anim thumb-upq-r2fail absolute inset-x-0 top-[14px] flex items-center justify-between opacity-0">
-                  <span className="text-[5px] leading-[8px] text-rose-700">
-                    ! 실패 · 연결이 끊겼어요
-                  </span>
-                  <span className="rounded-[2px] border border-slate-300 px-[3px] text-[5px] leading-[8px] text-slate-700">
-                    다시 시도
-                  </span>
-                </span>
-              )}
+              <div className="flex justify-between">
+                <b>{file.name}</b>
+                <span>{file.size}</span>
+              </div>
+              <div className="relative h-[17px]">
+                {file.phases.map(([start, end, state]) => (
+                  <Phase key={start} start={start} end={end}>
+                    <span className="my-px block h-[3px] overflow-hidden rounded bg-slate-100">
+                      <span
+                        className={`block h-full origin-left rounded ${colors[state]}`}
+                        style={{ transform: "scaleX(calc(var(--thumb-upload-percent) / 100))" }}
+                      />
+                    </span>
+                    <span className="flex items-center justify-between">
+                      <span>
+                        {labels[state]}
+                        {(state === "uploading" || state === "paused") && (
+                          <span className="thumb-upload-percent ml-[2px] tabular-nums" />
+                        )}
+                      </span>
+                      {state !== "done" && (
+                        <span className="rounded border border-slate-300 px-[2px]">
+                          {controls[state]}
+                        </span>
+                      )}
+                    </span>
+                  </Phase>
+                ))}
+              </div>
             </div>
           ))}
-
-          <div className="absolute top-[96px] right-[8px] left-[8px] border-t border-slate-100 pt-[3px] text-[6px] text-slate-600">
-            <span className="thumb-anim thumb-upq-s0 absolute opacity-0">3개 중 0개 완료</span>
-            <span className="thumb-anim thumb-upq-s1 absolute opacity-0">3개 중 1개 완료</span>
-            <span className="thumb-anim thumb-upq-s2 absolute opacity-0">3개 중 2개 완료</span>
-            <span className="thumb-anim thumb-upq-s2f absolute opacity-0">
-              3개 중 2개 완료 · 1개 실패
+          <p className="mt-[3px] border-t border-slate-200 pt-[2px]">
+            <span className="relative block h-[9px]">
+              {SUMMARY.map(([start, end, label]) => (
+                <Phase key={start} start={start} end={end}>
+                  {label}
+                </Phase>
+              ))}
             </span>
-            <span className="thumb-anim thumb-upq-s3 absolute">3개 중 3개 완료</span>
-          </div>
-
-          <ThumbCursor motion="thumb-upq-cursor" />
+          </p>
         </div>
+        <ThumbCursor motion="[animation-name:thumb-upload-pointer]" />
       </div>
     </ThumbStage>
   );

@@ -150,7 +150,7 @@ describe("UploadQueue", () => {
   it("retries only the failed file", () => {
     vi.useFakeTimers();
     render(<UploadQueueDemo />);
-    act(() => vi.advanceTimersByTime(250 * 6));
+    act(() => vi.advanceTimersByTime(700 * 20));
     expect(screen.getByRole("status")).toHaveTextContent("3개 중 2개 완료 · 1개 실패");
     expect(screen.getByRole("progressbar", { name: "현장 사진.zip" })).toHaveAttribute(
       "aria-valuenow",
@@ -166,7 +166,7 @@ describe("UploadQueue", () => {
       "aria-valuenow",
       "100",
     );
-    act(() => vi.advanceTimersByTime(250 * 10));
+    act(() => vi.advanceTimersByTime(700 * 20));
     expect(screen.getByRole("status")).toHaveTextContent("3개 중 3개 완료");
   });
 });

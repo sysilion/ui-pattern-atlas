@@ -1597,6 +1597,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         group: "",
       },
       {
+        nameKo: "여러 셀 붙여넣기",
+        name: "Paste Cell Range",
+        description: "시작 셀에 여러 행과 열을 붙여넣고 적용할 범위를 확인",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "경유지 순서 편집",
         name: "Waypoint Reorder",
         description: "일정 목록의 순서를 바꾸면 지도 번호·경로·소요 시간이 함께 바뀜",
@@ -1761,7 +1768,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "파일 업로드 대기열",
         name: "Upload Queue",
-        description: "여러 파일의 업로드 진행을 줄마다 보여 주고 실패한 것만 다시 시도",
+        description: "파일별로 전송을 멈췄다 이어가고 실패한 파일만 재시도",
         priority: "완료",
         group: "",
       },
@@ -2754,6 +2761,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "링크 복사",
         name: "Copy Link",
         description: "주소를 복사하고 알려 주기",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "공유 링크 권한·만료 설정",
+        name: "Share Link Settings",
+        description: "같은 링크의 열람·편집 권한과 만료 결과를 받는 사람 화면에서 확인",
         priority: "완료",
         group: "",
       },

@@ -12,6 +12,11 @@
   ],
   "alternatives": [
     {
+      "name": "Paste Cell Range",
+      "slug": "paste-cell-range",
+      "reason": "Insert a rectangular selection copied from a different spreadsheet."
+    },
+    {
       "name": "Data Table",
       "slug": "data-table",
       "reason": "A table for reading and sorting values."

@@ -9,6 +9,7 @@ import { repeatableFieldsPattern } from "@/entities/pattern/catalog/repeatable-f
 import { seatMapPattern } from "@/entities/pattern/catalog/seat-map/pattern";
 import { marqueeSelectionPattern } from "@/entities/pattern/catalog/marquee-selection/pattern";
 import { fillHandlePattern } from "@/entities/pattern/catalog/fill-handle/pattern";
+import { pasteCellRangePattern } from "@/entities/pattern/catalog/paste-cell-range/pattern";
 import { minimapPattern } from "@/entities/pattern/catalog/minimap/pattern";
 import { uploadQueuePattern } from "@/entities/pattern/catalog/upload-queue/pattern";
 import { interactiveTranscriptPattern } from "@/entities/pattern/catalog/interactive-transcript/pattern";
@@ -270,6 +271,7 @@ import { emojiReactionPattern } from "@/entities/pattern/catalog/emoji-reaction/
 import { thumbsFeedbackPattern } from "@/entities/pattern/catalog/thumbs-feedback/pattern";
 import { ratingSummaryPattern } from "@/entities/pattern/catalog/rating-summary/pattern";
 import { copyLinkPattern } from "@/entities/pattern/catalog/copy-link/pattern";
+import { shareLinkSettingsPattern } from "@/entities/pattern/catalog/share-link-settings/pattern";
 import { npsScalePattern } from "@/entities/pattern/catalog/nps-scale/pattern";
 import { inviteDialogPattern } from "@/entities/pattern/catalog/invite-dialog/pattern";
 import { mentionPattern } from "@/entities/pattern/catalog/mention/pattern";
@@ -615,6 +617,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   seatMapPattern,
   marqueeSelectionPattern,
   fillHandlePattern,
+  pasteCellRangePattern,
   minimapPattern,
   uploadQueuePattern,
   interactiveTranscriptPattern,
@@ -874,6 +877,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   thumbsFeedbackPattern,
   ratingSummaryPattern,
   copyLinkPattern,
+  shareLinkSettingsPattern,
   npsScalePattern,
   inviteDialogPattern,
   mentionPattern,

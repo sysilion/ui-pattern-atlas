@@ -1932,8 +1932,8 @@
     "description": "A minimap shows a small overview of a diagram, map or document larger than the screen, with a rectangle for the part currently in view. Dragging the rectangle moves the main view; zooming in makes the rectangle smaller."
   },
   "upload-queue": {
-    "summary": "Per-file upload progress, retrying only the files that failed.",
-    "description": "An upload queue gives each file its own row with progress and outcome. A failed file shows why with its own retry button; retrying restarts only that row, and finished files stay finished."
+    "summary": "Pause individual uploads, resume from the same point and retry failed files.",
+    "description": "Each file has its own progress and controls. Pause one while other transfers continue, then resume at its retained percentage. A connection failure can be retried independently from zero."
   },
   "interactive-transcript": {
     "summary": "Highlighting the sentence being played and seeking to any sentence.",
@@ -2602,5 +2602,13 @@
   "find-in-document": {
     "summary": "Step through matching words across the pages of a document.",
     "description": "Search the document text and headings. See the active match and total, and use Previous, Next, Enter, or Shift+Enter to move between matches on the same page or across page boundaries."
+  },
+  "paste-cell-range": {
+    "summary": "Preview a pasted rectangle before replacing quantities in a table.",
+    "description": "Choose a starting cell and paste tab-separated spreadsheet data or try the sample. Inspect every highlighted value, apply or cancel the change, and undo the last replacement."
+  },
+  "share-link-settings": {
+    "summary": "Set a shared document link’s permissions and expiration, then open the recipient view.",
+    "description": "Create a document link with view or edit access and a limited lifetime. Check what the recipient can do, then expire the link and revisit the same address. The demo stores the document and permissions locally in this browser."
   }
 }

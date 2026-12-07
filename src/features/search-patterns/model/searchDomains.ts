@@ -81,6 +81,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "description-list",
       "transfer-list",
       "fill-handle",
+      "paste-cell-range",
       "marquee-selection",
       "search-filters",
       "search-sort",
@@ -279,6 +280,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
     slugs: [
       "double-tap",
       "copy-link",
+      "share-link-settings",
       "qr-sharing",
       "send-forward",
       "wishlist-bookmark",
@@ -515,6 +517,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "minimap",
       "marquee-selection",
       "fill-handle",
+      "paste-cell-range",
       "drag-and-drop",
       "sortable-list",
       "unsaved-changes",

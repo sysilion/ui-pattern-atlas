@@ -699,7 +699,14 @@
   "marquee-selection": ["rubber band selection", "drag to select", "box select", "lasso selection"],
   "fill-handle": ["autofill", "fill series", "fill right", "drag to fill cells"],
   "minimap": ["overview map", "navigator", "canvas overview", "where am i on the canvas"],
-  "upload-queue": ["upload list", "multiple file upload progress", "retry failed upload"],
+  "upload-queue": [
+    "upload list",
+    "multiple file upload progress",
+    "retry failed upload",
+    "pause upload",
+    "resumable upload",
+    "resume transfer"
+  ],
   "interactive-transcript": [
     "synced transcript",
     "clickable transcript",
@@ -1230,5 +1237,7 @@
   "map-marker-clustering": ["marker clustering", "clustered pins", "map clusters"],
   "csv-row-repair": ["partial import", "CSV import errors", "retry failed rows"],
   "recurring-event-scope": ["edit recurring event", "this and following events", "edit series"],
-  "find-in-document": ["find in page", "search within document", "next match"]
+  "find-in-document": ["find in page", "search within document", "next match"],
+  "paste-cell-range": ["paste a range", "spreadsheet paste", "paste multiple cells"],
+  "share-link-settings": ["link expiration", "share permissions", "view-only link"]
 }
