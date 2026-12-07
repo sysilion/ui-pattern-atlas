@@ -14,6 +14,11 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     {
+      name: "문서 안에서 찾기",
+      slug: "find-in-document",
+      reason: "긴 문서에서 다음 일치 위치로 직접 이동할 때",
+    },
+    {
       name: "검색어 추천",
       slug: "search-suggestions",
       reason: "입력 중에 덧붙일 부분을 굵게 보여 줄 때",

@@ -90,7 +90,8 @@ describe("BulkActions", () => {
     expect(screen.queryByText("영수증_3월.pdf")).toBeNull();
     expect(screen.getByText("파일 2개를 지웠어요")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "되돌리기" }));
-    expect(screen.getAllByRole("checkbox")).toHaveLength(4);
+    expect(screen.getByRole("checkbox", { name: "파일 전체 선택" })).not.toBeChecked();
+    expect(screen.getAllByRole("checkbox")).toHaveLength(5);
     await user.click(screen.getByRole("checkbox", { name: /계약서/ }));
     await user.click(screen.getByRole("button", { name: "선택 해제" }));
     expect(screen.queryByRole("toolbar")).toBeNull();

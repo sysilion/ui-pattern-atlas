@@ -6,6 +6,8 @@ export const keyboardShortcutsModalPattern: Pattern = {
   name: "Keyboard Shortcuts Modal",
   nameKo: "단축키 안내 모달",
   aliases: [
+    "단축키 재지정",
+    "키 조합 충돌",
     "단축키 치트시트",
     "키보드 단축키 목록",
     "핫키 안내",
@@ -14,9 +16,9 @@ export const keyboardShortcutsModalPattern: Pattern = {
     "물음표 눌러서 단축키 보기",
   ],
   category: "overlay",
-  summary: "? 키나 버튼으로 앱의 키보드 단축키 목록을 한눈에 보여 주는 안내 모달",
+  summary: "단축키를 확인하고 충돌을 피해서 빠른 검색 키를 변경",
   description:
-    "생산성 도구에서 지원하는 키보드 단축키를 기능별로 정리해 띄워 주는 참조 모달입니다. `<kbd>` 태그로 키 조합을 또렷하게 보여 주고 Escape로 바로 닫아 작업 흐름으로 돌아갑니다.",
+    "문서 작업 공간에서 ? 키나 버튼으로 단축키 안내를 엽니다. 빠른 검색의 새 키 조합을 입력하면 충돌하는 기능을 알려 주고, 저장하면 새 조합으로 검색을 열 수 있습니다.",
   tags: [...BASE_TAGS, "kbd", "Shortcuts", "Dialog"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/keyboard-shortcuts-modal/guide").then((m) => m.guide),

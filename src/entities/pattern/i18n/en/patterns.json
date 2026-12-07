@@ -44,8 +44,8 @@
     "description": "A confirmation dialog asks whether to continue or cancel right before something hard to undo. Wrapped in a Promise, it reads as one line, await confirm(), so each screen doesn't have to manage its own modal state."
   },
   "keyboard-shortcuts-modal": {
-    "summary": "A quick reference dialog listing keyboard shortcuts opened with ?.",
-    "description": "Keyboard shortcuts modal groups key chords with semantic <kbd> tags in one scannable sheet so power users can check shortcuts and press Escape to return straight to their work."
+    "summary": "Inspect shortcuts and reassign quick search with conflict feedback.",
+    "description": "Open the shortcut sheet from the document workspace, record a new combination for quick search, and check whether another command already uses it. The saved binding opens search inside the workspace."
   },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
@@ -376,12 +376,12 @@
     "description": "A list gathers an icon, a title, a second line, and a value on the right into one row so people can scan many items. The whole row is one button, so pressing anywhere opens it."
   },
   "data-table": {
-    "summary": "Comparing and sorting data by column.",
-    "description": "A data table compares values in rows and columns and sorts them when a column header is pressed. Numbers align right with fixed-width digits, and the header stays in place on scroll."
+    "summary": "Sort, move, and resize columns to compare branch sales.",
+    "description": "Click a header to sort the rows and click again to reverse the order. A lifted header follows the pointer as you drag. Release at the insertion line to move its column. Drag the right edge of a header to resize that column, or double-click the edge to fit its longest value or heading. Headers stay visible as you scroll down inside the table."
   },
   "selectable-table": {
-    "summary": "Choosing several rows and acting on them at once.",
-    "description": "A selectable table puts a checkbox on each row so people can choose several and archive or delete them at once. Once rows are chosen, the count and the action buttons appear above."
+    "summary": "Select a page or all matching orders and archive the selection.",
+    "description": "Select orders on the current page, extend the selection to every search result, and exclude individual orders. Archiving removes only the selected orders from the list."
   },
   "description-list": {
     "summary": "Pairs of labels and values.",
@@ -1152,8 +1152,8 @@
     "description": "A bundle deal is a quantity picker that calculates right away when the bundle discount starts and what the price becomes. Below the threshold, it says how many more to add; once it applies, the original total is shown struck through."
   },
   "low-stock-indicator": {
-    "summary": "Stating the real remaining stock and sold-out status.",
-    "description": "A low stock indicator shows in stock, the number left, or sold out based on the real stock of the chosen option. It shows a number only when few are left, and when sold out, it offers what people can do next, such as a restock alert, instead of buying."
+    "summary": "Check stock by size and manage restock alerts for each sold-out option.",
+    "description": "Choose a size to see available, low, or sold-out inventory. Subscribe to or cancel a restock alert for each sold-out size independently, including after switching options."
   },
   "lowest-price-label": {
     "summary": "A lowest price that states its comparison period and scope.",
@@ -1300,8 +1300,8 @@
     "description": "An unsaved changes warning asks only when people try to leave without saving changes. Save and leave, Leave without saving, and Keep editing are named by their result, and when nothing changed it leaves without asking."
   },
   "bulk-actions": {
-    "summary": "Acting on several items at once while showing how many are selected.",
-    "description": "Bulk actions show an action bar with the number selected once items in a list are chosen. Even large actions such as delete report how many were handled, with undo right beside, so they can run without asking first."
+    "summary": "Act on selected files and retry only the ones that failed.",
+    "description": "Archive or delete selected files. A failed archive shows a reason and a retry action next to the file. Undo restores only files successfully processed in the latest batch."
   },
   "version-history": {
     "summary": "Previewing an old version and restoring it as a new one.",
@@ -1932,8 +1932,8 @@
     "description": "A minimap shows a small overview of a diagram, map or document larger than the screen, with a rectangle for the part currently in view. Dragging the rectangle moves the main view; zooming in makes the rectangle smaller."
   },
   "upload-queue": {
-    "summary": "Per-file upload progress, retrying only the files that failed.",
-    "description": "An upload queue gives each file its own row with progress and outcome. A failed file shows why with its own retry button; retrying restarts only that row, and finished files stay finished."
+    "summary": "Pause individual uploads, resume from the same point and retry failed files.",
+    "description": "Each file has its own progress and controls. Pause one while other transfers continue, then resume at its retained percentage. A connection failure can be retried independently from zero."
   },
   "interactive-transcript": {
     "summary": "Highlighting the sentence being played and seeking to any sentence.",
@@ -2570,5 +2570,45 @@
   "motion-duration": {
     "summary": "Set animation length by how far and how much things move.",
     "description": "The basics of deciding how many milliseconds an animation runs. Keeping small changes such as a colour shift short and big transitions across the screen a little longer feels fast while letting people follow what changed."
+  },
+  "column-pinning": {
+    "summary": "Keep the branch name visible during horizontal scrolling.",
+    "description": "Pin the identifier column and scroll across monthly sales without losing track of the row."
+  },
+  "column-chooser": {
+    "summary": "Choose which order columns to show and restore the defaults.",
+    "description": "Keep the order identifier visible while showing or hiding the amount, carrier and tracking number."
+  },
+  "saved-views": {
+    "summary": "Name and recall a combination of filters and sorting.",
+    "description": "Save an order query under a name, then reapply its filters and sort order on a later visit."
+  },
+  "attachment-preview": {
+    "summary": "Verify the first page and replace an attachment before sending.",
+    "description": "Review the first page of a quote and select the correct revision before sending the displayed document."
+  },
+  "map-marker-clustering": {
+    "summary": "Group nearby stores and zoom in to inspect individual locations.",
+    "description": "A numbered marker counts nearby stores. Open the cluster to fit its members in view, select a pin to read the store name, and return to the overview to group the pins again."
+  },
+  "csv-row-repair": {
+    "summary": "Import valid rows first, then correct and retry the remaining rows.",
+    "description": "Import the customer records that have valid phone numbers. Keep the original line number and a field error for each remaining record. On retry, import only the newly valid rows and update the totals."
+  },
+  "recurring-event-scope": {
+    "summary": "Preview which occurrences will change before saving a recurring meeting.",
+    "description": "Choose one meeting, this and following meetings, or the whole series. Preview the affected dates and times, then save or cancel the edit."
+  },
+  "find-in-document": {
+    "summary": "Step through matching words across the pages of a document.",
+    "description": "Search the document text and headings. See the active match and total, and use Previous, Next, Enter, or Shift+Enter to move between matches on the same page or across page boundaries."
+  },
+  "paste-cell-range": {
+    "summary": "Preview a pasted rectangle before replacing quantities in a table.",
+    "description": "Choose a starting cell and paste tab-separated spreadsheet data or try the sample. Inspect every highlighted value, apply or cancel the change, and undo the last replacement."
+  },
+  "share-link-settings": {
+    "summary": "Set a shared document link’s permissions and expiration, then open the recipient view.",
+    "description": "Create a document link with view or edit access and a limited lifetime. Check what the recipient can do, then expire the link and revisit the same address. The demo stores the document and permissions locally in this browser."
   }
 }

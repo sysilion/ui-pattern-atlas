@@ -5,11 +5,18 @@ export const bulkActionsPattern: Pattern = {
 
   name: "Bulk Actions",
   nameKo: "일괄 작업",
-  aliases: ["여러 개 선택", "선택 항목 삭제", "batch actions", "multi-select toolbar"],
+  aliases: [
+    "일괄 작업 부분 실패",
+    "실패 항목 재시도",
+    "여러 개 선택",
+    "선택 항목 삭제",
+    "batch actions",
+    "multi-select toolbar",
+  ],
   category: "risky-actions",
-  summary: "고른 개수를 보여 주며 여러 항목을 한 번에 처리",
+  summary: "파일을 함께 처리하고 실패한 항목만 재시도",
   description:
-    "목록에서 항목을 고르면 몇 개를 골랐는지와 함께 작업 막대가 나타나는 패턴입니다. 삭제처럼 큰 작업도 처리한 개수를 알려 주고 되돌리기를 바로 옆에 둬, 묻지 않고 처리할 수 있습니다.",
+    "파일을 선택해 보관하거나 삭제합니다. 보관 중 연결이 끊긴 파일은 이유와 다시 시도 버튼이 남습니다. 되돌리기는 현재 작업에서 실제로 처리된 파일만 복원합니다.",
   tags: [...BASE_TAGS, "toolbar", "checkbox", "aria-live"],
   loadGuide: () => import("@/entities/pattern/catalog/bulk-actions/guide").then((m) => m.guide),
   loadPreview: () =>

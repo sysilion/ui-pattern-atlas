@@ -1,5 +1,6 @@
 {
   "whenToUse": [
+    "Restock subscriptions and cancellations apply to individual sold-out variants.",
     "Stock differs by size or color.",
     "The remaining quantity affects the decision.",
     "People must know before choosing a sold-out option."

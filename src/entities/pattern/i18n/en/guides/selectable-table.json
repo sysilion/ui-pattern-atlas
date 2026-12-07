@@ -1,5 +1,6 @@
 {
   "whenToUse": [
+    "A bulk action can apply to the current page or every matching result, and people need to confirm the count.",
     "Lists acted on several at a time, such as orders, emails, or files.",
     "The same action must be repeated.",
     "Select all is needed."

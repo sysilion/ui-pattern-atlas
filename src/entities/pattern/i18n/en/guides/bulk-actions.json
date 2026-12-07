@@ -1,5 +1,6 @@
 {
   "whenToUse": [
+    "Some items can fail independently and successful work must not be repeated.",
     "The same action applies to many items, such as emails or files.",
     "The number chosen decides the result.",
     "The action can be undone afterward."

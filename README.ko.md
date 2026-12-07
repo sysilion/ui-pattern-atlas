@@ -66,7 +66,7 @@ mise run storybook  # Storybook에서 모든 컴포넌트·상태 확인
 
 새로운 패턴 제안과 오류 수정을 환영합니다.
 
-- 빠진 패턴이나 비교 가이드 제안, 버그 제보는 [GitHub Issues](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose)에 남겨 주세요.
+- 빠진 패턴이나 비교 가이드 제안, 버그 제보, 질문과 의견은 [GitHub Issues](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose)에 남겨 주세요.
 - Pull Request를 올리기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 먼저 확인해 주세요. 프로젝트 규칙은 [AGENTS.md](AGENTS.md), 디자인 규칙은 [DESIGN.md](DESIGN.md)에 정리되어 있습니다.
 
 ## 라이선스

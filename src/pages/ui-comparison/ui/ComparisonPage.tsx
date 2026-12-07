@@ -21,7 +21,7 @@ import {
 } from "@/entities/pattern/i18n/catalogText";
 import { patternHeadword } from "@/entities/pattern/model/pattern";
 import { normalizeSearchText } from "@/features/search-patterns/model/searchPatterns";
-import { roadmapMatcher } from "@/features/search-patterns/model/searchRoadmap";
+import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { NotFoundView } from "@/shared/ui/feedback/NotFoundView";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
@@ -63,20 +63,9 @@ function ComparisonIndex() {
   const messages = useMessages();
   const [query, setQuery] = useState("");
   const trimmedQuery = query.trim();
-  const matches = roadmapMatcher(query);
-  const matching = comparisons.filter((pair) => {
-    const slug = comparisonSlug(pair);
-    const koreanQuestion = COMPARISON_GUIDES[slug]?.question ?? "";
-    const question = pairQuestion(slug, locale);
-    return matches(
-      pair.nameKo,
-      pair.name,
-      koreanQuestion,
-      question,
-      pair.description,
-      pairDescription(pair, locale),
-    );
-  });
+  const matches = roadmapEntryMatcher(query, locale);
+  const topic = COMPARISON_TOPIC;
+  const matching = topic ? comparisons.filter((pair) => matches(topic, pair)) : [];
 
   return (
     <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
@@ -121,7 +110,7 @@ function ComparisonIndex() {
                       to={`/compare/${slug}`}
                       className="group block h-full rounded-surface bg-field p-4 hover:bg-field-hover"
                     >
-                      <h3 className="flex flex-wrap items-baseline gap-x-2">
+                      <h3 className="flex flex-col">
                         <span className="text-headword font-semibold underline-offset-4 group-hover:underline">
                           <Highlight text={title} query={query} />
                         </span>
@@ -135,7 +124,7 @@ function ComparisonIndex() {
                         )}
                       </h3>
                       {question ? (
-                        <p className="mt-1.5 text-body-sm text-ink/80">
+                        <p className="mt-2 text-body-sm text-ink/80">
                           <Highlight text={question} query={query} />
                         </p>
                       ) : null}

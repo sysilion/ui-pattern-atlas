@@ -38,7 +38,18 @@ describe("DataTable", () => {
       within(table)
         .getAllByRole("rowheader")
         .map((cell) => cell.textContent),
-    ).toEqual(["홍대점", "부산점", "대전점", "강남점"]);
+    ).toEqual([
+      "홍대점",
+      "인천점",
+      "수원점",
+      "송도점",
+      "성수점",
+      "부산국제여객터미널점",
+      "대전점",
+      "대구점",
+      "광주점",
+      "강남점",
+    ]);
     await user.click(screen.getByRole("button", { name: "지점 기준 정렬" }));
     expect(within(table).getAllByRole("rowheader")[0]).toHaveTextContent("강남점");
   });
@@ -49,7 +60,7 @@ describe("SelectableTable", () => {
     const user = userEvent.setup();
     render(<SelectableTableDemo />);
     await user.click(screen.getByRole("checkbox", { name: "A-1021 선택" }));
-    expect(screen.getByRole("checkbox", { name: "주문 모두 선택" })).toHaveProperty(
+    expect(screen.getByRole("checkbox", { name: "현재 페이지 주문 모두 선택" })).toHaveProperty(
       "indeterminate",
       true,
     );
@@ -57,7 +68,8 @@ describe("SelectableTable", () => {
     expect(screen.getByText("2개 선택")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "보관하기" }));
     expect(screen.queryByText("A-1021")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("rowheader")).toHaveLength(2);
+    expect(screen.getAllByRole("rowheader")).toHaveLength(20);
+    expect(screen.getByRole("status")).toHaveTextContent("검색 결과 246개 · 2개 보관");
   });
 });
 

@@ -248,4 +248,20 @@ describe("English pages", () => {
       "/en/patterns/file-upload",
     );
   });
+
+  it("shows English alias match hints and partial suggestions on English search", () => {
+    renderIn("en", "/?q=freeze+panes");
+    const pinnedCard = screen.getByRole("link", { name: /Column Pinning/ });
+    const matchLine = within(pinnedCard).getByText("Matched").closest("p");
+    expect(matchLine).toHaveTextContent("Matched freeze panes");
+    expect(matchLine?.textContent).not.toMatch(HANGUL);
+
+    renderIn("en", "/?q=modal+zzzz");
+    expect(screen.getByText("No patterns match 'modal zzzz'")).toBeInTheDocument();
+    const partial = within(screen.getByRole("region", { name: "Patterns matching some words" }));
+    expect(partial.getByRole("link", { name: /Modal Dialog/ })).toHaveAttribute(
+      "href",
+      "/en/patterns/modal-dialog",
+    );
+  });
 });

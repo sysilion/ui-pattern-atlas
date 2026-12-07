@@ -5,6 +5,9 @@ export const uploadQueuePattern: Pattern = {
   name: "Upload Queue",
   nameKo: "파일 업로드 대기열",
   aliases: [
+    "업로드 일시정지",
+    "이어서 전송",
+    "업로드 재개",
     "업로드 목록",
     "업로드 진행 목록",
     "재시도",
@@ -13,9 +16,9 @@ export const uploadQueuePattern: Pattern = {
     "multi file upload progress",
   ],
   category: "special-input",
-  summary: "여러 파일의 업로드 진행을 줄마다 보여 주고 실패한 것만 다시 시도",
+  summary: "파일별로 전송을 멈췄다 이어가고 실패한 파일만 재시도",
   description:
-    "여러 파일을 올릴 때 파일마다 진행률과 결과를 한 줄씩 보여 주는 패턴입니다. 실패한 파일에는 이유와 다시 시도 버튼이 붙고, 다시 시도하면 그 줄만 처음부터 올라가며 완료된 파일은 그대로 남습니다.",
+    "여러 파일을 전송할 때 각 파일의 진행률을 보여 줍니다. 한 파일을 일시정지해도 나머지는 계속 전송됩니다. 이어서 전송은 멈춘 지점부터 진행하고, 연결 오류가 난 파일은 해당 파일만 처음부터 다시 시도합니다.",
   tags: [...BASE_TAGS, "Progress", "Retry"],
   loadGuide: () => import("@/entities/pattern/catalog/upload-queue/guide").then((m) => m.guide),
   loadPreview: () =>

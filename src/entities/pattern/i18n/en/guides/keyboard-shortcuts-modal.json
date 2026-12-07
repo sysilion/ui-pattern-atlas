@@ -1,5 +1,6 @@
 {
   "whenToUse": [
+    "People can customize shortcuts and need to know when another command owns the same combination.",
     "Productivity apps, mail clients, and issue trackers with a rich set of keyboard shortcuts.",
     "Letting users press ? or click a help button to glance at shortcuts without leaving their current view.",
     "Presenting OS-appropriate modifier keys (⌘ on macOS, Ctrl on Windows) in one scannable sheet."

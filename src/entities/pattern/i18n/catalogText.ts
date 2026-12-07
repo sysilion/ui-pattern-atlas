@@ -65,6 +65,7 @@ function catalogText(locale: Locale): CatalogText | undefined {
 }
 
 const localizedCopies = new Map<Pattern, Pattern>();
+const sourceAliases = new WeakMap<Pattern, readonly string[]>();
 
 /**
  * The pattern with its summary, description, aliases and detail guidance in the page
@@ -85,8 +86,17 @@ export function localizePattern(pattern: Pattern, locale: Locale): Pattern {
       loadGuide: englishGuideLoader(pattern.slug) ?? pattern.loadGuide,
     };
     localizedCopies.set(pattern, copy);
+    sourceAliases.set(copy, pattern.aliases);
   }
   return copy;
+}
+
+/**
+ * Original Korean aliases of a localized pattern copy, kept separate from `pattern.aliases`
+ * so English pages still display English terms while search matches aliases in both languages.
+ */
+export function sourcePatternAliases(pattern: Pattern): readonly string[] | undefined {
+  return sourceAliases.get(pattern);
 }
 
 const localizedLists = new Map<Locale, readonly Pattern[]>();

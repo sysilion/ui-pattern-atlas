@@ -118,8 +118,13 @@ describe("KeyboardShortcutsModal", () => {
     await user.click(trigger);
     const close = screen.getByRole("button", { name: "닫기" });
     expect(close).toHaveFocus();
+    const change = screen.getByRole("button", { name: "빠른 검색 단축키 변경" });
+    await user.tab();
+    expect(change).toHaveFocus();
     await user.tab();
     expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(change).toHaveFocus();
     await user.tab({ shift: true });
     expect(close).toHaveFocus();
     await user.keyboard("{Escape}");

@@ -5,11 +5,18 @@ export const selectableTablePattern: Pattern = {
 
   name: "Selectable Table",
   nameKo: "선택 테이블",
-  aliases: ["체크박스 표", "일괄 작업", "bulk actions", "row selection"],
+  aliases: [
+    "검색 결과 전체 선택",
+    "페이지 전체 선택",
+    "체크박스 표",
+    "일괄 작업",
+    "bulk actions",
+    "row selection",
+  ],
   category: "list-table",
-  summary: "여러 행을 골라 한 번에 처리",
+  summary: "현재 페이지에서 검색 결과 전체로 선택 범위를 넓혀 일괄 보관",
   description:
-    "행마다 체크박스를 두고 여러 행을 골라 보관, 삭제 같은 작업을 한 번에 하는 패턴입니다. 고르면 위에 선택 개수와 작업 버튼이 나타납니다.",
+    "머리글 체크박스는 현재 페이지의 주문을 선택합니다. 검색 결과 전체로 선택을 넓힌 뒤 개별 주문을 제외할 수 있습니다. 보관하기를 누르면 선택한 주문만 목록에서 빠집니다.",
   tags: [...BASE_TAGS, "Checkbox", "aria-live"],
   loadGuide: () => import("@/entities/pattern/catalog/selectable-table/guide").then((m) => m.guide),
   loadPreview: () =>

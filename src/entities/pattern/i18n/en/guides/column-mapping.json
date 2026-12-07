@@ -11,6 +11,11 @@
   ],
   "alternatives": [
     {
+      "name": "CSV Row Repair",
+      "slug": "csv-row-repair",
+      "reason": "Repair only the failed rows after the columns have been mapped."
+    },
+    {
       "name": "File Upload",
       "slug": "file-upload",
       "reason": "Picking the file and reporting format errors before any columns are mapped."

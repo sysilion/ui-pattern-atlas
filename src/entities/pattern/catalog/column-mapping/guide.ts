@@ -14,6 +14,11 @@ export const guide: PatternGuide = {
   ],
   alternatives: [
     {
+      name: "CSV 오류 행 수정",
+      slug: "csv-row-repair",
+      reason: "열 연결을 마친 뒤 실패한 행만 고쳐 반영할 때",
+    },
+    {
       name: "파일 업로드",
       slug: "file-upload",
       reason: "열 연결 전에 파일을 고르고 형식 오류를 먼저 알려 줄 때",
