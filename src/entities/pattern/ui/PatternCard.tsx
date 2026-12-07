@@ -44,7 +44,7 @@ export function PatternCard({ pattern, query = "", matchHint, returnSearch }: Pa
     <Link to={patternPath(pattern)} state={{ returnSearch }} className={catalogCardClassName}>
       <ThumbnailFrame load={pattern.loadThumbnail} />
       <div className={catalogCardBodyClassName}>
-        <h3 className="flex flex-wrap items-baseline gap-x-2">
+        <h3 className="flex flex-col">
           <span className={catalogCardHeadwordClassName}>
             <Highlight text={patternHeadword(pattern, locale)} query={query} />
           </span>
@@ -58,14 +58,18 @@ export function PatternCard({ pattern, query = "", matchHint, returnSearch }: Pa
           ) : null}
         </h3>
         {pattern.example ? (
-          <p className="mt-1 text-caption font-medium text-graphite">
+          <p className="mt-2 text-caption font-medium text-graphite">
             <Highlight
               text={`${pattern.example.service} · ${pattern.example.title}`}
               query={query}
             />
           </p>
         ) : null}
-        <p className="mt-1 text-body-sm text-ink/80">
+        <p
+          className={
+            pattern.example ? "mt-1 text-body-sm text-ink/80" : "mt-2 text-body-sm text-ink/80"
+          }
+        >
           <Highlight text={pattern.summary} query={query} />
         </p>
         {matchHint ? (

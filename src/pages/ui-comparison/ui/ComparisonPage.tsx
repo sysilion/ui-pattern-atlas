@@ -110,7 +110,7 @@ function ComparisonIndex() {
                       to={`/compare/${slug}`}
                       className="group block h-full rounded-surface bg-field p-4 hover:bg-field-hover"
                     >
-                      <h3 className="flex flex-wrap items-baseline gap-x-2">
+                      <h3 className="flex flex-col">
                         <span className="text-headword font-semibold underline-offset-4 group-hover:underline">
                           <Highlight text={title} query={query} />
                         </span>
@@ -124,7 +124,7 @@ function ComparisonIndex() {
                         )}
                       </h3>
                       {question ? (
-                        <p className="mt-1.5 text-body-sm text-ink/80">
+                        <p className="mt-2 text-body-sm text-ink/80">
                           <Highlight text={question} query={query} />
                         </p>
                       ) : null}

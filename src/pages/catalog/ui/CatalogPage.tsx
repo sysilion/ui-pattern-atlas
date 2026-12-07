@@ -201,7 +201,7 @@ function ComparisonGrid({
             <Link to={href} state={{ returnSearch }} className={catalogCardClassName}>
               <ThumbnailFrame load={loadThumbnail} />
               <div className={catalogCardBodyClassName}>
-                <h3 className="flex flex-wrap items-baseline gap-x-2">
+                <h3 className="flex flex-col">
                   <span className={catalogCardHeadwordClassName}>
                     <Highlight text={text.title} query={query} />
                   </span>
@@ -214,7 +214,7 @@ function ComparisonGrid({
                     </>
                   ) : null}
                 </h3>
-                <p className="mt-1 text-body-sm text-ink/80">
+                <p className="mt-2 text-body-sm text-ink/80">
                   <Highlight text={text.description} query={query} />
                 </p>
                 <p className="mt-1 text-micro text-graphite">{messages.entryStatus[status]}</p>
