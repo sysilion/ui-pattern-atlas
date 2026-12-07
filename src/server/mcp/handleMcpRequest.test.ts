@@ -284,6 +284,41 @@ describe("MCP over HTTP", () => {
     expect(batch.status).toBe(400);
   });
 
+  it("rejects a body over 64 KiB, counted in bytes", async () => {
+    // 21,846 three-byte characters are 65,538 bytes but only 21,846 UTF-16 units.
+    const tooLarge = await send(post(`"${"가".repeat(21_846)}"`));
+    expect(tooLarge.status).toBe(413);
+    expect(tooLarge.body.error.code).toBe(-32600);
+    const declared = await send(post("{}", { "Content-Length": "70000" }));
+    expect(declared.status).toBe(413);
+  });
+
+  it("stops reading a chunked body once it passes the limit", async () => {
+    // A body without Content-Length that would never end: the handler has to cancel it.
+    const chunk = new Uint8Array(16 * 1024).fill(0x20);
+    let pulls = 0;
+    let cancelled = false;
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulls += 1;
+        controller.enqueue(chunk);
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const request = new Request(`${ORIGIN}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: endless,
+      duplex: "half",
+    } as RequestInit);
+    const { status } = await send(request);
+    expect(status).toBe(413);
+    expect(cancelled).toBe(true);
+    expect(pulls).toBeLessThanOrEqual(6);
+  });
+
   it("returns an internal error when the catalog cannot load", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const response = await handleMcpRequest(
