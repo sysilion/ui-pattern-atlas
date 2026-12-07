@@ -38,7 +38,18 @@ describe("DataTable", () => {
       within(table)
         .getAllByRole("rowheader")
         .map((cell) => cell.textContent),
-    ).toEqual(["홍대점", "부산점", "대전점", "강남점"]);
+    ).toEqual([
+      "홍대점",
+      "인천점",
+      "수원점",
+      "송도점",
+      "성수점",
+      "부산점",
+      "대전점",
+      "대구점",
+      "광주점",
+      "강남점",
+    ]);
     await user.click(screen.getByRole("button", { name: "지점 기준 정렬" }));
     expect(within(table).getAllByRole("rowheader")[0]).toHaveTextContent("강남점");
   });

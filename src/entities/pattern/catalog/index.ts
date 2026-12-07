@@ -107,6 +107,7 @@ import { sliderPattern } from "@/entities/pattern/catalog/slider/pattern";
 import { rangeSliderPattern } from "@/entities/pattern/catalog/range-slider/pattern";
 import { listboxPattern } from "@/entities/pattern/catalog/listbox/pattern";
 import { datePickerPattern } from "@/entities/pattern/catalog/date-picker/pattern";
+import { attachmentPreviewPattern } from "@/entities/pattern/catalog/attachment-preview/pattern";
 import { fileUploadPattern } from "@/entities/pattern/catalog/file-upload/pattern";
 import { dateRangePickerPattern } from "@/entities/pattern/catalog/date-range-picker/pattern";
 import { timePickerPattern } from "@/entities/pattern/catalog/time-picker/pattern";
@@ -151,6 +152,8 @@ import { treeViewPattern } from "@/entities/pattern/catalog/tree-view/pattern";
 import { collapsiblePanelPattern } from "@/entities/pattern/catalog/collapsible-panel/pattern";
 import { scrollableTabsPattern } from "@/entities/pattern/catalog/scrollable-tabs/pattern";
 import { listPattern } from "@/entities/pattern/catalog/list/pattern";
+import { columnPinningPattern } from "@/entities/pattern/catalog/column-pinning/pattern";
+import { columnChooserPattern } from "@/entities/pattern/catalog/column-chooser/pattern";
 import { dataTablePattern } from "@/entities/pattern/catalog/data-table/pattern";
 import { selectableTablePattern } from "@/entities/pattern/catalog/selectable-table/pattern";
 import { descriptionListPattern } from "@/entities/pattern/catalog/description-list/pattern";
@@ -399,6 +402,7 @@ import { freeShippingProgressPattern } from "@/entities/pattern/catalog/free-shi
 import { searchSuggestionsPattern } from "@/entities/pattern/catalog/search-suggestions/pattern";
 import { recentSearchesPattern } from "@/entities/pattern/catalog/recent-searches/pattern";
 import { trendingSearchesPattern } from "@/entities/pattern/catalog/trending-searches/pattern";
+import { savedViewsPattern } from "@/entities/pattern/catalog/saved-views/pattern";
 import { searchFiltersPattern } from "@/entities/pattern/catalog/search-filters/pattern";
 import { searchSortPattern } from "@/entities/pattern/catalog/search-sort/pattern";
 import { searchTermHighlightPattern } from "@/entities/pattern/catalog/search-term-highlight/pattern";
@@ -704,6 +708,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   listboxPattern,
   datePickerPattern,
   fileUploadPattern,
+  attachmentPreviewPattern,
   dateRangePickerPattern,
   timePickerPattern,
   calendarPattern,
@@ -748,6 +753,8 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   scrollableTabsPattern,
   listPattern,
   dataTablePattern,
+  columnChooserPattern,
+  columnPinningPattern,
   selectableTablePattern,
   descriptionListPattern,
   timelinePattern,
@@ -996,6 +1003,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   recentSearchesPattern,
   trendingSearchesPattern,
   searchFiltersPattern,
+  savedViewsPattern,
   searchSortPattern,
   searchTermHighlightPattern,
   searchScopeTabsPattern,

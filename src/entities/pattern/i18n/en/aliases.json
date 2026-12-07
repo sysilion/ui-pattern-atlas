@@ -209,7 +209,7 @@
   "split-button": ["button with menu", "dropdown button", "menu button"],
   "hold-to-confirm": ["press and hold", "long press confirm", "hold to delete"],
   "list": ["list item", "row list", "list rows"],
-  "data-table": ["table", "sortable table", "data grid"],
+  "data-table": ["table", "sortable table", "data grid", "column order", "reorder columns"],
   "selectable-table": ["bulk actions", "row selection", "checkbox table"],
   "description-list": ["key value list", "dl", "details list"],
   "timeline": ["activity log", "history", "order tracking", "event timeline"],
@@ -1155,5 +1155,9 @@
     "motion tokens",
     "transition time",
     "easing"
-  ]
+  ],
+  "column-pinning": ["frozen column", "sticky column", "locked column"],
+  "column-chooser": ["column visibility", "hide columns", "field chooser"],
+  "saved-views": ["saved filters", "filter preset", "saved search"],
+  "attachment-preview": ["attachment viewer", "file preview", "document preview"]
 }

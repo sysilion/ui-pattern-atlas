@@ -24,7 +24,8 @@
   "accessibility": [
     "Use a real table, caption, and th scope so each cell is read with its header.",
     "Sort buttons sit inside the headers, and the sorted column announces its direction with aria-sort.",
-    "The first cell of each row is th scope=\"row\", which becomes the row's name.",
+    "Branch names remain row headers after their column moves.",
+    "Focus a header and use the left or right arrow key to move it and hear its new position. Press Escape to cancel a drag.",
     "Numbers use tabular-nums so the digits line up."
   ]
 }

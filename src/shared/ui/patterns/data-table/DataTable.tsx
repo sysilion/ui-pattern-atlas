@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 export interface Column<Row> {
   readonly key: keyof Row & string;
@@ -12,6 +12,7 @@ export interface DataTableProps<Row> {
   readonly columns: readonly Column<Row>[];
   readonly rows: readonly Row[];
   readonly rowKey: (row: Row) => string;
+  readonly reorderable?: boolean;
   readonly sortLabel?: (label: string) => string;
 }
 
@@ -19,6 +20,49 @@ type Sort<Row> = {
   readonly key: keyof Row & string;
   readonly direction: "ascending" | "descending";
 } | null;
+
+function Grip() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 8 14"
+      className="h-3.5 w-2 shrink-0 cursor-grab fill-current text-slate-400"
+    >
+      <circle cx="2" cy="2" r="1.35" />
+      <circle cx="6" cy="2" r="1.35" />
+      <circle cx="2" cy="7" r="1.35" />
+      <circle cx="6" cy="7" r="1.35" />
+      <circle cx="2" cy="12" r="1.35" />
+      <circle cx="6" cy="12" r="1.35" />
+    </svg>
+  );
+}
+
+function SortIndicator({ direction }: { readonly direction?: "ascending" | "descending" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-3 shrink-0"
+    >
+      <path
+        d="m3 6 3-3 3 3"
+        className={direction === "ascending" ? "text-indigo-700" : "text-slate-400"}
+        opacity={direction === "descending" ? 0.35 : 1}
+      />
+      <path
+        d="m3 10 3 3 3-3"
+        className={direction === "descending" ? "text-indigo-700" : "text-slate-400"}
+        opacity={direction === "ascending" ? 0.35 : 1}
+      />
+    </svg>
+  );
+}
 
 /**
  * Real <table> for comparing rows by column. Column headers are buttons that sort; the
@@ -30,9 +74,105 @@ export function DataTable<Row>({
   columns,
   rows,
   rowKey,
+  reorderable = false,
   sortLabel = (label) => `${label} 기준 정렬`,
 }: DataTableProps<Row>) {
   const [sort, setSort] = useState<Sort<Row>>(null);
+
+  const [order, setOrder] = useState<readonly string[]>([]);
+  const floatingHeader = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const pointer = useRef<{ id: number; key: string; x: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+  const [drag, setDrag] = useState<{ key: string; slot: number | null } | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const dragging = drag !== null;
+  useEffect(() => {
+    if (!dragging) return;
+    function cancel(event: globalThis.KeyboardEvent) {
+      if (event.key === "Escape") {
+        pointer.current = null;
+        setDrag(null);
+      }
+    }
+    window.addEventListener("keydown", cancel);
+    return () => window.removeEventListener("keydown", cancel);
+  }, [dragging]);
+  const byKey = new Map(columns.map((column) => [column.key as string, column]));
+  const ordered = order
+    .flatMap((key) => {
+      const column = byKey.get(key);
+      byKey.delete(key);
+      return column ? [column] : [];
+    })
+    .concat([...byKey.values()]);
+  function move(key: string, target: number) {
+    const keys = ordered.map((column) => column.key);
+    const from = keys.findIndex((id) => id === key);
+    if (from < 0 || target < 0 || target >= keys.length || from === target) return;
+    keys.splice(target, 0, ...keys.splice(from, 1));
+    setOrder(keys);
+    setAnnouncement(`${ordered[from]?.label}, ${keys.length}개 열 중 ${target + 1}번째`);
+  }
+
+  function insertionSlot(event: PointerEvent<HTMLTableCellElement>, key: string) {
+    const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest("th, td");
+    if (!(hit instanceof HTMLTableCellElement) || hit.closest("table") !== tableRef.current)
+      return null;
+    const bounds = hit.getBoundingClientRect();
+    const slot = hit.cellIndex + Number(event.clientX >= bounds.left + bounds.width / 2);
+    const from = ordered.findIndex((column) => column.key === key);
+    return slot === from || slot === from + 1 ? null : slot;
+  }
+
+  function startPointer(event: PointerEvent<HTMLTableCellElement>, key: string) {
+    if (!reorderable || !event.isPrimary || event.button !== 0) return;
+    suppressClick.current = false;
+    pointer.current = { id: event.pointerId, key, x: event.clientX, moved: false };
+    // Capture on the original target so a stationary click still sorts via the button.
+    if (event.target instanceof Element) event.target.setPointerCapture?.(event.pointerId);
+  }
+
+  function trackPointer(event: PointerEvent<HTMLTableCellElement>) {
+    const current = pointer.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (!current.moved && Math.abs(event.clientX - current.x) < 5) return;
+    current.moved = true;
+    suppressClick.current = true;
+    const header = event.currentTarget.getBoundingClientRect();
+    const surface = floatingHeader.current;
+    if (surface && surface.offsetParent instanceof HTMLElement) {
+      const origin = surface.offsetParent.getBoundingClientRect();
+      surface.style.width = `${header.width}px`;
+      surface.style.transform = `translate3d(${header.left - origin.left + event.clientX - current.x}px,${event.clientY - origin.top - header.height - 8}px,0)`;
+    }
+    const slot = insertionSlot(event, current.key);
+    setDrag((previous) =>
+      previous?.key === current.key && previous.slot === slot
+        ? previous
+        : { key: current.key, slot },
+    );
+  }
+
+  function endPointer(event: PointerEvent<HTMLTableCellElement>) {
+    const current = pointer.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (current.moved && event.type === "pointerup") {
+      const slot = insertionSlot(event, current.key);
+      const from = ordered.findIndex((column) => column.key === current.key);
+      if (slot !== null) move(current.key, slot - Number(slot > from));
+    }
+    pointer.current = null;
+    setDrag(null);
+  }
+
+  function insertionEdge(index: number) {
+    if (drag?.slot === index) return "left";
+    if (drag?.slot === ordered.length && index === ordered.length - 1) return "right";
+    return undefined;
+  }
+  const marker =
+    "data-[edge=left]:shadow-[inset_3px_0_0_var(--color-indigo-600)] data-[edge=right]:shadow-[inset_-3px_0_0_var(--color-indigo-600)]";
 
   const sorted = sort
     ? [...rows].sort((a, b) => {
@@ -51,64 +191,121 @@ export function DataTable<Row>({
     );
   }
 
+  const lifted = drag && ordered.find((column) => column.key === drag.key);
   return (
-    <div className="max-h-72 overflow-auto rounded-xl border border-slate-200 bg-white">
-      <table className="w-full border-collapse text-sm">
-        <caption className="sr-only">{caption}</caption>
-        <thead className="sticky top-0 bg-slate-50">
-          <tr>
-            {columns.map((column) => {
-              const active = sort?.key === column.key;
-              return (
-                <th
-                  key={column.key}
-                  scope="col"
-                  aria-sort={active ? sort.direction : undefined}
-                  className={`border-b border-slate-200 px-3 py-2 font-medium text-slate-600 ${column.numeric ? "text-right" : "text-left"}`}
-                >
-                  <button
-                    type="button"
-                    aria-label={sortLabel(column.label)}
-                    onClick={() => toggle(column.key)}
-                    className={`inline-flex items-center gap-1 rounded hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${column.numeric ? "flex-row-reverse" : ""}`}
-                  >
-                    {column.label}
-                    <span
-                      aria-hidden="true"
-                      className={active ? "text-slate-900" : "text-slate-300"}
-                    >
-                      {active && sort.direction === "ascending" ? "▲" : "▼"}
-                    </span>
-                  </button>
-                </th>
-              );
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((row) => (
-            <tr
-              key={rowKey(row)}
-              className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50"
-            >
-              {columns.map((column, index) => {
-                const value = row[column.key];
-                const text = column.format ? column.format(value) : String(value);
-                const Cell = index === 0 ? "th" : "td";
+    <div className="relative">
+      <div
+        role="region"
+        aria-label={caption}
+        tabIndex={0}
+        className="max-h-56 overflow-auto overscroll-contain rounded-xl border border-slate-200 bg-white focus-visible:outline-indigo-600"
+      >
+        <table ref={tableRef} className="w-full border-collapse text-sm">
+          <caption className="sr-only">{caption}</caption>
+          <thead className="sticky top-0 z-10 bg-slate-50">
+            <tr>
+              {ordered.map((column, index) => {
+                const active = sort?.key === column.key;
                 return (
-                  <Cell
+                  <th
                     key={column.key}
-                    scope={index === 0 ? "row" : undefined}
-                    className={`px-3 py-2 text-slate-800 ${index === 0 ? "font-medium" : ""} ${column.numeric ? "text-right tabular-nums" : "text-left"}`}
+                    scope="col"
+                    data-edge={insertionEdge(index)}
+                    onPointerDown={(event) => startPointer(event, column.key)}
+                    onPointerMove={trackPointer}
+                    onPointerUp={endPointer}
+                    onPointerCancel={endPointer}
+                    onLostPointerCapture={endPointer}
+                    onClickCapture={(event) => {
+                      if (suppressClick.current && event.detail > 0) {
+                        event.stopPropagation();
+                        suppressClick.current = false;
+                      }
+                    }}
+                    aria-sort={active ? sort.direction : undefined}
+                    className={`border-b border-slate-200 p-0 font-medium text-slate-600 ${column.numeric ? "text-right" : "text-left"} ${marker} ${reorderable ? "cursor-grab touch-pan-y select-none" : ""} ${drag?.key === column.key ? "cursor-grabbing bg-indigo-100" : ""}`}
                   >
-                    {text}
-                  </Cell>
+                    <button
+                      type="button"
+                      aria-label={sortLabel(column.label)}
+                      aria-keyshortcuts={reorderable ? "ArrowLeft ArrowRight" : undefined}
+                      title={
+                        reorderable
+                          ? "클릭해서 정렬 · 드래그하거나 좌우 방향키로 열 이동"
+                          : undefined
+                      }
+                      onKeyDown={(event) => {
+                        if (
+                          !reorderable ||
+                          (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+                        )
+                          return;
+                        event.preventDefault();
+                        const button = event.currentTarget;
+                        move(column.key, index + (event.key === "ArrowLeft" ? -1 : 1));
+                        requestAnimationFrame(() => button.focus({ preventScroll: true }));
+                      }}
+                      onClick={() => toggle(column.key)}
+                      className={`flex w-full items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-left hover:bg-indigo-50/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 ${drag ? "cursor-grabbing" : "cursor-pointer"}`}
+                    >
+                      {reorderable && <Grip />}
+                      <span
+                        className={`flex flex-1 items-center gap-1 ${column.numeric ? "justify-end" : ""} ${active ? "font-semibold text-indigo-800" : ""}`}
+                      >
+                        {column.label}
+                        <SortIndicator direction={active ? sort.direction : undefined} />
+                      </span>
+                    </button>
+                  </th>
                 );
               })}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {sorted.map((row) => (
+              <tr
+                key={rowKey(row)}
+                className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50"
+              >
+                {ordered.map((column, index) => {
+                  const value = row[column.key];
+                  const text = column.format ? column.format(value) : String(value);
+                  const isRowHeader = column.key === columns[0]?.key;
+                  const Cell = isRowHeader ? "th" : "td";
+                  return (
+                    <Cell
+                      key={column.key}
+                      scope={isRowHeader ? "row" : undefined}
+                      data-edge={insertionEdge(index)}
+                      className={`${marker} ${drag?.key === column.key ? "bg-indigo-50" : ""} px-3 py-2 text-slate-800 ${isRowHeader ? "font-medium" : ""} ${column.numeric ? "text-right tabular-nums" : "text-left"}`}
+                    >
+                      {text}
+                    </Cell>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div
+        aria-hidden="true"
+        ref={floatingHeader}
+        className="pointer-events-none absolute top-0 left-0 z-20"
+      >
+        {lifted && (
+          <div className="flex -rotate-2 items-center gap-2 rounded-md border border-indigo-400 bg-white px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-indigo-800 shadow-lg">
+            <Grip />
+            <span className="flex-1">{lifted.label}</span>
+            <SortIndicator direction={sort?.key === lifted.key ? sort.direction : undefined} />
+          </div>
+        )}
+      </div>
+      {reorderable && (
+        <span role="status" className="sr-only">
+          {announcement}
+        </span>
+      )}
     </div>
   );
 }

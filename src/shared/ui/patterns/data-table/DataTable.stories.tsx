@@ -10,6 +10,7 @@ interface Row {
 function Table({ caption }: { readonly caption: string }) {
   return (
     <DataTable<Row>
+      reorderable
       caption={caption}
       rowKey={(row) => row.name}
       rows={[

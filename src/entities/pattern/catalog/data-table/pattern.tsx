@@ -5,11 +5,19 @@ export const dataTablePattern: Pattern = {
 
   name: "Data Table",
   nameKo: "데이터 테이블",
-  aliases: ["표", "정렬 표", "table", "sortable table"],
+  aliases: [
+    "표",
+    "정렬 표",
+    "열 순서 변경",
+    "열 위치 변경",
+    "컬럼 이동",
+    "table",
+    "sortable table",
+  ],
   category: "list-table",
-  summary: "열 기준으로 데이터를 비교하고 정렬",
+  summary: "열 머리글로 정렬하고 열 순서를 바꿔 값 비교",
   description:
-    "행과 열로 된 표에서 열 머리글을 눌러 정렬하며 값을 비교하는 패턴입니다. 숫자는 오른쪽 정렬과 같은 폭 숫자로 자릿수를 맞추고, 스크롤해도 머리글이 남습니다.",
+    "머리글을 누르면 해당 열을 기준으로 행이 정렬되고, 다시 누르면 방향이 바뀝니다. 머리글을 잡아 끌면 포인터를 따라 움직이며, 세로선이 나타난 자리에 놓으면 열 순서가 바뀝니다. 표 안에서 아래로 스크롤해도 머리글은 상단에 남습니다.",
   tags: [...BASE_TAGS, "aria-sort", "table"],
   loadGuide: () => import("@/entities/pattern/catalog/data-table/guide").then((m) => m.guide),
   loadPreview: () =>

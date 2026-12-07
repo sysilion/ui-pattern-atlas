@@ -376,8 +376,8 @@
     "description": "A list gathers an icon, a title, a second line, and a value on the right into one row so people can scan many items. The whole row is one button, so pressing anywhere opens it."
   },
   "data-table": {
-    "summary": "Comparing and sorting data by column.",
-    "description": "A data table compares values in rows and columns and sorts them when a column header is pressed. Numbers align right with fixed-width digits, and the header stays in place on scroll."
+    "summary": "Sort values and rearrange columns for comparison.",
+    "description": "Click a header to sort the rows and click again to reverse the order. A lifted header follows the pointer as you drag. Release at the insertion line to move its column. Headers stay visible as you scroll down inside the table."
   },
   "selectable-table": {
     "summary": "Choosing several rows and acting on them at once.",
@@ -2570,5 +2570,21 @@
   "motion-duration": {
     "summary": "Set animation length by how far and how much things move.",
     "description": "The basics of deciding how many milliseconds an animation runs. Keeping small changes such as a colour shift short and big transitions across the screen a little longer feels fast while letting people follow what changed."
+  },
+  "column-pinning": {
+    "summary": "Keep the branch name visible during horizontal scrolling.",
+    "description": "Pin the identifier column and scroll across monthly sales without losing track of the row."
+  },
+  "column-chooser": {
+    "summary": "Choose which order columns to show and restore the defaults.",
+    "description": "Keep the order identifier visible while showing or hiding the amount, carrier and tracking number."
+  },
+  "saved-views": {
+    "summary": "Name and recall a combination of filters and sorting.",
+    "description": "Save an order query under a name, then reapply its filters and sort order on a later visit."
+  },
+  "attachment-preview": {
+    "summary": "Verify the first page and replace an attachment before sending.",
+    "description": "Review the first page of a quote and select the correct revision before sending the displayed document."
   }
 }

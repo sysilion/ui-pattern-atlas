@@ -10678,65 +10678,261 @@
     opacity: 0;
   }
 }
-/* Data table: sort by 지점. */
-.thumb-dt-cursor {
-  animation-name: thumb-dt-cursor;
+/* Sort by branch, drag its header past orders, then drop at the marked boundary. */
+.thumb-table-initial {
+  animation-name: thumb-table-initial;
 }
-.thumb-dt-given {
-  animation-name: thumb-dt-given;
+.thumb-table-sorted {
+  animation-name: thumb-table-sorted;
 }
-.thumb-dt-sorted {
-  animation-name: thumb-dt-sorted;
+.thumb-table-drag {
+  animation-name: thumb-table-drag;
 }
-@keyframes thumb-dt-cursor {
+.thumb-table-drop {
+  animation-name: thumb-table-drop;
+}
+.thumb-table-moved {
+  animation-name: thumb-table-moved;
+}
+.thumb-table-initial,
+.thumb-table-sorted,
+.thumb-table-drag,
+.thumb-table-drop,
+.thumb-table-moved {
+  animation-timing-function: steps(1, end);
+}
+.thumb-table-pointer {
+  animation-name: thumb-table-pointer;
+}
+@keyframes thumb-table-initial {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-table-sorted {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-drag {
+  0%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-drop {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-moved {
+  0%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  71% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-table-pointer {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(138px, 90px);
+  }
+  15%,
+  38% {
+    opacity: 1;
+    transform: translate(33px, 29px);
+  }
+  59%,
+  71% {
+    opacity: 1;
+    transform: translate(108px, 29px);
+  }
+  85% {
+    opacity: 0;
+    transform: translate(137px, 84px);
+  }
+}
+/* The lifted header follows the pointer. Only the body moves on the final scroll. */
+.thumb-table-lift {
+  animation-name: thumb-table-lift;
+}
+@keyframes thumb-table-lift {
+  0%,
+  38% {
+    transform: translateX(0) rotate(-2deg);
+  }
+  59%,
+  100% {
+    transform: translateX(75px) rotate(-2deg);
+  }
+}
+.thumb-table-scroll-rows {
+  animation-name: thumb-table-scroll-rows;
+}
+@keyframes thumb-table-scroll-rows {
+  0%,
+  77% {
+    transform: translateY(0);
+  }
+  90%,
+  100% {
+    transform: translateY(-32px);
+  }
+}
+/* Discrete workflow frames share a clock with the cursor inside each frame. */
+@keyframes thumb-sequence-2 {
+  0% {
+    opacity: 1;
+  }
+  50.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-3 {
+  0% {
+    opacity: 1;
+  }
+  33.333333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-4 {
+  0% {
+    opacity: 1;
+  }
+  25.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-6 {
+  0% {
+    opacity: 1;
+  }
+  16.666667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-sequence-pointer {
+  animation-name: thumb-sequence-pointer;
+  animation-duration: 1.55s;
+}
+@keyframes thumb-sequence-pointer {
   0% {
     opacity: 0;
-    transform: translate(150px, 104px);
+    transform: translate(8px, 8px);
   }
-  6% {
+  25%,
+  78% {
     opacity: 1;
-    transform: translate(150px, 104px);
+    transform: translate(0, 0);
   }
-  14%,
-  28% {
-    transform: translate(30px, 15px);
-  }
-  42% {
-    opacity: 1;
-    transform: translate(150px, 104px);
-  }
-  48%,
+  90%,
   100% {
     opacity: 0;
-    transform: translate(150px, 104px);
+    transform: translate(0, 0);
   }
 }
-@keyframes thumb-dt-given {
+
+/* Pin the branch, then drag the horizontal scrollbar across the months. */
+.thumb-pin-checked {
+  animation-name: thumb-pin-checked;
+}
+.thumb-pin-months {
+  animation-name: thumb-pin-months;
+  transform: translateX(-114px);
+}
+.thumb-pin-scroll {
+  animation-name: thumb-pin-scroll;
+  transform: translateX(70px);
+}
+.thumb-pin-pointer {
+  animation-name: thumb-pin-pointer;
+}
+@keyframes thumb-pin-checked {
   0%,
-  27% {
-    opacity: 1;
-  }
-  28%,
-  96% {
+  23%,
+  98%,
+  100% {
     opacity: 0;
   }
-  97%,
-  100% {
+  24%,
+  97% {
     opacity: 1;
   }
 }
-@keyframes thumb-dt-sorted {
+@keyframes thumb-pin-months {
   0%,
-  27% {
-    opacity: 0;
+  49%,
+  100% {
+    transform: translateX(0);
   }
-  28%,
-  96% {
-    opacity: 1;
+  70%,
+  92% {
+    transform: translateX(-114px);
   }
-  97%,
+}
+@keyframes thumb-pin-scroll {
+  0%,
+  49%,
+  100% {
+    transform: translateX(0);
+  }
+  70%,
+  92% {
+    transform: translateX(70px);
+  }
+}
+@keyframes thumb-pin-pointer {
+  0%,
   100% {
     opacity: 0;
+    transform: translate(132px, 98px);
+  }
+  18%,
+  25% {
+    opacity: 1;
+    transform: translate(16px, 15px);
+  }
+  42%,
+  49% {
+    opacity: 1;
+    transform: translate(56px, 87px);
+  }
+  70%,
+  83% {
+    opacity: 1;
+    transform: translate(126px, 87px);
+  }
+  89% {
+    opacity: 0;
+    transform: translate(126px, 87px);
   }
 }
 /* Selectable table: check two orders → 보관하기. */
@@ -67123,10 +67319,6 @@
 .thumb-t-comparison-table {
   --thumb-loop: 6.2s;
   --thumb-delay: 0.2s;
-}
-.thumb-t-data-table {
-  --thumb-loop: 4.93s;
-  --thumb-delay: 0.7s;
 }
 .thumb-t-description-list {
   --thumb-loop: 6.07s;
