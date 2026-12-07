@@ -4,6 +4,7 @@ import { chartBrushingPattern } from "@/entities/pattern/catalog/chart-brushing/
 import { overflowTabsPattern } from "@/entities/pattern/catalog/overflow-tabs/pattern";
 import { ruleBuilderPattern } from "@/entities/pattern/catalog/rule-builder/pattern";
 import { columnMappingPattern } from "@/entities/pattern/catalog/column-mapping/pattern";
+import { csvRowRepairPattern } from "@/entities/pattern/catalog/csv-row-repair/pattern";
 import { repeatableFieldsPattern } from "@/entities/pattern/catalog/repeatable-fields/pattern";
 import { seatMapPattern } from "@/entities/pattern/catalog/seat-map/pattern";
 import { marqueeSelectionPattern } from "@/entities/pattern/catalog/marquee-selection/pattern";
@@ -19,6 +20,7 @@ import { splitBillPattern } from "@/entities/pattern/catalog/split-bill/pattern"
 import { serviceBookingPattern } from "@/entities/pattern/catalog/service-booking/pattern";
 import { pickupStoreFinderPattern } from "@/entities/pattern/catalog/pickup-store-finder/pattern";
 import { searchThisAreaPattern } from "@/entities/pattern/catalog/search-this-area/pattern";
+import { mapMarkerClusteringPattern } from "@/entities/pattern/catalog/map-marker-clustering/pattern";
 import { ganttChartPattern } from "@/entities/pattern/catalog/gantt-chart/pattern";
 import { candlestickChartPattern } from "@/entities/pattern/catalog/candlestick-chart/pattern";
 import { choroplethMapPattern } from "@/entities/pattern/catalog/choropleth-map/pattern";
@@ -624,6 +626,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   waitlistPattern,
   pickupStoreFinderPattern,
   searchThisAreaPattern,
+  mapMarkerClusteringPattern,
   modalDialogPattern,
   drawerPattern,
   popoverPattern,
@@ -693,6 +696,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   overflowTabsPattern,
   ruleBuilderPattern,
   columnMappingPattern,
+  csvRowRepairPattern,
   repeatableFieldsPattern,
   multiStepFormPattern,
   floatingLabelPattern,

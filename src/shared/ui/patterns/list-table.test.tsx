@@ -60,7 +60,7 @@ describe("SelectableTable", () => {
     const user = userEvent.setup();
     render(<SelectableTableDemo />);
     await user.click(screen.getByRole("checkbox", { name: "A-1021 선택" }));
-    expect(screen.getByRole("checkbox", { name: "주문 모두 선택" })).toHaveProperty(
+    expect(screen.getByRole("checkbox", { name: "현재 페이지 주문 모두 선택" })).toHaveProperty(
       "indeterminate",
       true,
     );
@@ -68,7 +68,8 @@ describe("SelectableTable", () => {
     expect(screen.getByText("2개 선택")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "보관하기" }));
     expect(screen.queryByText("A-1021")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("rowheader")).toHaveLength(2);
+    expect(screen.getAllByRole("rowheader")).toHaveLength(20);
+    expect(screen.getByRole("status")).toHaveTextContent("검색 결과 246개 · 2개 보관");
   });
 });
 

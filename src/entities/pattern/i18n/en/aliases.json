@@ -218,7 +218,13 @@
     "drag columns",
     "move column"
   ],
-  "selectable-table": ["bulk actions", "row selection", "checkbox table"],
+  "selectable-table": [
+    "bulk actions",
+    "row selection",
+    "checkbox table",
+    "select all matching results",
+    "select across pages"
+  ],
   "description-list": ["key value list", "dl", "details list"],
   "timeline": ["activity log", "history", "order tracking", "event timeline"],
   "kanban-board": ["task board", "status columns", "kanban"],
@@ -433,7 +439,15 @@
   "countdown": ["countdown timer", "deal timer", "time left"],
   "coupon-claim": ["claim coupon", "coupon download", "discount coupon"],
   "bundle-deal": ["multi-buy", "quantity discount", "buy one get one"],
-  "low-stock-indicator": ["low stock", "sold out", "items left", "stock status"],
+  "low-stock-indicator": [
+    "low stock",
+    "sold out",
+    "items left",
+    "stock status",
+    "back in stock",
+    "restock notification",
+    "variant subscription"
+  ],
   "lowest-price-label": ["lowest price", "price history", "best price"],
   "reward-points": ["cashback", "points earned", "loyalty points"],
   "free-shipping-progress": ["free shipping bar", "shipping threshold", "cart progress"],
@@ -1197,5 +1211,7 @@
     "file preview",
     "document preview",
     "document viewer"
-  ]
+  ],
+  "map-marker-clustering": ["marker clustering", "clustered pins", "map clusters"],
+  "csv-row-repair": ["partial import", "CSV import errors", "retry failed rows"]
 }

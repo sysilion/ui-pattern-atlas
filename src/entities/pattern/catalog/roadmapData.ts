@@ -1492,6 +1492,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         group: "",
       },
       {
+        nameKo: "CSV 오류 행 수정",
+        name: "CSV Row Repair",
+        description: "정상 행을 먼저 가져오고 오류 행만 수정해 다시 적용",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "리스트",
         name: "List",
         description: "아이콘·제목·부가 정보가 있는 행",
@@ -1522,7 +1529,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "선택 테이블",
         name: "Selectable Table",
-        description: "여러 행을 골라 한 번에 처리",
+        description: "현재 페이지에서 검색 결과 전체로 선택 범위를 넓혀 일괄 보관",
         priority: "완료",
         group: "",
       },
@@ -2475,7 +2482,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "재고 표시",
         name: "Low Stock Indicator",
-        description: "실제 남은 재고나 품절 여부를 안내",
+        description: "옵션마다 재고를 확인하고 품절 사이즈의 재입고 알림을 신청·취소",
         priority: "완료",
         group: "",
       },
@@ -2980,6 +2987,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "이 지역 다시 검색",
         name: "Search This Area",
         description: "지도를 옮겨도 결과는 유지하고 버튼을 눌러 새 영역으로 교체",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "지도 마커 묶기",
+        name: "Map Marker Clustering",
+        description: "가까운 매장을 개수로 묶고 확대해 개별 위치 확인",
         priority: "완료",
         group: "",
       },

@@ -13,6 +13,11 @@ export const guide: PatternGuide = {
     "지도 없이 목록만 보여 줄 때(검색 결과 필터 사용)",
   ],
   alternatives: [
+    {
+      name: "지도 마커 묶기",
+      slug: "map-marker-clustering",
+      reason: "가까운 핀을 하나로 묶어 지도 겹침을 줄일 때",
+    },
     { name: "검색 결과 필터", slug: "search-filters", reason: "지역 대신 조건으로 결과를 좁힐 때" },
     { name: "무한 스크롤", slug: "infinite-scroll", reason: "목록을 계속 이어서 불러올 때" },
   ],

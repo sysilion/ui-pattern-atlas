@@ -52,6 +52,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "expandable-row",
       "rule-builder",
       "column-mapping",
+      "csv-row-repair",
       "export",
       "activity-feed",
       "attachment-preview",
@@ -326,6 +327,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
     coreSlugs: ["fare-calendar", "stay-availability", "seat-map", "waypoint-reorder", "time-slots"],
     slugs: [
       "search-this-area",
+      "map-marker-clustering",
       "date-range-picker",
       "date-picker",
       "calendar",

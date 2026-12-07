@@ -11,6 +11,11 @@
   ],
   "alternatives": [
     {
+      "name": "Map Marker Clustering",
+      "slug": "map-marker-clustering",
+      "reason": "Group nearby pins to reduce overlap on the map."
+    },
+    {
       "name": "Search Filters",
       "slug": "search-filters",
       "reason": "Narrowing results by criteria rather than by area."

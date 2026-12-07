@@ -380,8 +380,8 @@
     "description": "Click a header to sort the rows and click again to reverse the order. A lifted header follows the pointer as you drag. Release at the insertion line to move its column. Headers stay visible as you scroll down inside the table."
   },
   "selectable-table": {
-    "summary": "Choosing several rows and acting on them at once.",
-    "description": "A selectable table puts a checkbox on each row so people can choose several and archive or delete them at once. Once rows are chosen, the count and the action buttons appear above."
+    "summary": "Select a page or all matching orders and archive the selection.",
+    "description": "Select orders on the current page, extend the selection to every search result, and exclude individual orders. Archiving removes only the selected orders from the list."
   },
   "description-list": {
     "summary": "Pairs of labels and values.",
@@ -1152,8 +1152,8 @@
     "description": "A bundle deal is a quantity picker that calculates right away when the bundle discount starts and what the price becomes. Below the threshold, it says how many more to add; once it applies, the original total is shown struck through."
   },
   "low-stock-indicator": {
-    "summary": "Stating the real remaining stock and sold-out status.",
-    "description": "A low stock indicator shows in stock, the number left, or sold out based on the real stock of the chosen option. It shows a number only when few are left, and when sold out, it offers what people can do next, such as a restock alert, instead of buying."
+    "summary": "Check stock by size and manage restock alerts for each sold-out option.",
+    "description": "Choose a size to see available, low, or sold-out inventory. Subscribe to or cancel a restock alert for each sold-out size independently, including after switching options."
   },
   "lowest-price-label": {
     "summary": "A lowest price that states its comparison period and scope.",
@@ -2586,5 +2586,13 @@
   "attachment-preview": {
     "summary": "Verify the first page and replace an attachment before sending.",
     "description": "Review the first page of a quote and select the correct revision before sending the displayed document."
+  },
+  "map-marker-clustering": {
+    "summary": "Group nearby stores and zoom in to inspect individual locations.",
+    "description": "A numbered marker counts nearby stores. Open the cluster to fit its members in view, select a pin to read the store name, and return to the overview to group the pins again."
+  },
+  "csv-row-repair": {
+    "summary": "Import valid rows first, then correct and retry the remaining rows.",
+    "description": "Import the customer records that have valid phone numbers. Keep the original line number and a field error for each remaining record. On retry, import only the newly valid rows and update the totals."
   }
 }
