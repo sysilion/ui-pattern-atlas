@@ -51,7 +51,7 @@ Requires [mise](https://mise.jdx.dev/). See [CONTRIBUTING.md](CONTRIBUTING.md) f
 
 New patterns and fixes are welcome:
 
-- Suggest a missing pattern or comparison guide, report a bug, or ask a question on [GitHub Issues](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose).
+- Suggest a missing pattern or comparison guide, report a bug, ask a question, or share an idea on [GitHub Issues](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose).
 - To submit a pull request, start with [CONTRIBUTING.md](CONTRIBUTING.md); project rules are in [AGENTS.md](AGENTS.md) and the visual rules in [DESIGN.md](DESIGN.md).
 
 ## License

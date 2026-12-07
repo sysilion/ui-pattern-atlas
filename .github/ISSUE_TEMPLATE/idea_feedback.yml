@@ -1,0 +1,32 @@
+name: Idea or Feedback
+description: Suggest an idea for the site or its tools, or share other feedback.
+title: "[Idea] "
+labels: ["enhancement"]
+assignees: ["ydj515"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea or feedback about UI Pattern Atlas (you may write in English or Korean).
+        To suggest a missing pattern or comparison, use the pattern request form instead.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea or Feedback
+      description: What would you like to suggest or change?
+      placeholder: "e.g., An MCP server so AI agents can search patterns and fetch their code."
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why It Helps
+      description: Optional. Who would use it, and how.
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional. Links to related pages, issues, or examples.

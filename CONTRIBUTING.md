@@ -5,7 +5,8 @@ translation fixes are all welcome.
 
 - **Found a bug or a missing pattern?** Open an issue with the
   [bug report or pattern request form](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose).
-- **Have a question or an idea?** Use the question or feedback form on the same page.
+- **Have a question or an idea?** Use the question form or the idea and feedback form on the same
+  page.
 - **Want to add a pattern?** Open a pattern request first, so we can agree on the name and the
   demo scenario before you build it.
 - **Small fixes** (typos, wording, a broken style) can go straight to a pull request.
