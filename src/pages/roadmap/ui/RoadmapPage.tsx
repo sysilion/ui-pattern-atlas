@@ -11,7 +11,7 @@ import {
   roadmapEntryAnchor,
 } from "@/entities/pattern/catalog/roadmapLinks";
 import { roadmapEntryText, topicDescription, topicName } from "@/entities/pattern/i18n/catalogText";
-import { roadmapMatcher } from "@/features/search-patterns/model/searchRoadmap";
+import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -38,20 +38,11 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
   const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === params.get("category"));
   const category = selectedTopic?.id ?? "";
   const [query, setQuery] = useState(initialQuery);
-  const matches = roadmapMatcher(query);
+  const matches = roadmapEntryMatcher(query, locale);
   const sections = ROADMAP_TOPICS.filter((topic) => !category || topic.id === category)
     .map((topic) => ({
       ...topic,
-      entries: topic.entries.filter((entry) =>
-        matches(
-          entry.nameKo,
-          entry.name,
-          entry.description,
-          topic.nameKo,
-          roadmapEntryText(topic, entry, locale).description,
-          topicName(topic, locale),
-        ),
-      ),
+      entries: topic.entries.filter((entry) => matches(topic, entry)),
     }))
     .filter((topic) => topic.entries.length > 0);
 

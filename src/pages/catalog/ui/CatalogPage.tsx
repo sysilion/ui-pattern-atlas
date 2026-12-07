@@ -24,7 +24,11 @@ import {
   roadmapEntryHref,
   type RoadmapEntryStatus,
 } from "@/entities/pattern/catalog/roadmapLinks";
-import type { Pattern } from "@/entities/pattern/model/pattern";
+import {
+  patternHeadword,
+  patternSecondaryName,
+  type Pattern,
+} from "@/entities/pattern/model/pattern";
 import {
   catalogCardBodyClassName,
   catalogCardClassName,
@@ -32,8 +36,12 @@ import {
   PatternCard,
 } from "@/entities/pattern/ui/PatternCard";
 import { ThumbnailFrame } from "@/entities/pattern/ui/ThumbnailFrame";
-import { searchPatterns } from "@/features/search-patterns/model/searchPatterns";
-import { roadmapMatcher } from "@/features/search-patterns/model/searchRoadmap";
+import {
+  patternMatchHint,
+  searchPartialPatterns,
+  searchPatterns,
+} from "@/features/search-patterns/model/searchPatterns";
+import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
 import { useLocale } from "@/shared/i18n/locale";
@@ -97,13 +105,30 @@ interface PatternGridProps {
 }
 
 function PatternGrid({ label, patterns, query, returnSearch }: PatternGridProps) {
+  const locale = useLocale();
+  const hasQuery = query.trim() !== "";
   return (
     <ul aria-label={label} className={GRID_CLASS_NAME}>
-      {patterns.map((pattern) => (
-        <li key={pattern.slug}>
-          <PatternCard pattern={pattern} query={query} returnSearch={returnSearch} />
-        </li>
-      ))}
+      {patterns.map((pattern) => {
+        const matchHint = hasQuery
+          ? patternMatchHint(pattern, query, locale, [
+              patternHeadword(pattern, locale),
+              patternSecondaryName(pattern, locale),
+              pattern.example ? `${pattern.example.service} ${pattern.example.title}` : null,
+              pattern.summary,
+            ])
+          : null;
+        return (
+          <li key={pattern.slug}>
+            <PatternCard
+              pattern={pattern}
+              query={query}
+              matchHint={matchHint}
+              returnSearch={returnSearch}
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -247,21 +272,12 @@ export function CatalogPage() {
     return category === "all" || topic.id === category;
   });
   const returnSearch = searchParams.toString() ? `?${searchParams.toString()}` : "";
-  const patternMatches = searchPatterns(localizedPatterns(locale), { text, category: "all" });
-  const matchesReference = roadmapMatcher(text);
+  const allLocalizedPatterns = localizedPatterns(locale);
+  const patternMatches = searchPatterns(allLocalizedPatterns, { text, category: "all" });
+  const matchesReference = roadmapEntryMatcher(text, locale);
   const groups = visibleTopics.map((topic) => {
     const patterns = patternMatches.filter((pattern) => pattern.category === topic.id);
-    const references = topic.references.filter(({ entry }) =>
-      matchesReference(
-        entry.nameKo,
-        entry.name,
-        entry.description,
-        topic.nameKo,
-        entry.group,
-        roadmapEntryText(topic, entry, locale).description,
-        topicName(topic, locale),
-      ),
-    );
+    const references = topic.references.filter(({ entry }) => matchesReference(topic, entry));
     return { topic, patterns, references, count: patterns.length + references.length };
   });
   const resultGroups =
@@ -274,6 +290,10 @@ export function CatalogPage() {
   const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
   const total = results.length + related.length;
   const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
+  const partialResults =
+    total === 0 && trimmedText && !currentScopeLabel
+      ? searchPartialPatterns(allLocalizedPatterns, { text, category: "all" }, 6)
+      : [];
 
   function updateParams(next: { text?: string; category?: string }) {
     if (next.text !== undefined) setText(next.text);
@@ -464,6 +484,25 @@ export function CatalogPage() {
                   </Button>
                 )}
               </div>
+              {partialResults.length > 0 ? (
+                <section
+                  aria-labelledby="partial-search-results"
+                  className="mt-12 border-t border-rule pt-8"
+                >
+                  <h2 id="partial-search-results" className="text-title font-medium">
+                    {messages.search.partialResults}
+                  </h2>
+                  <p className="mt-1.5 text-body-sm text-graphite">{messages.search.partialHint}</p>
+                  <div className="mt-5">
+                    <PatternGrid
+                      label={messages.search.partialResults}
+                      patterns={partialResults}
+                      query={text}
+                      returnSearch={returnSearch}
+                    />
+                  </div>
+                </section>
+              ) : null}
             </div>
           ) : isBrowsing ? (
             groups.map(({ topic, patterns, references, count }) => {

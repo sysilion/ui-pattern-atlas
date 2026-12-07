@@ -141,6 +141,38 @@ describe("catalog page", () => {
     expect(within(results).getAllByRole("link").length).toBeGreaterThan(0);
   });
 
+  it("shows domain demos when a domain suggestion chip is clicked", async () => {
+    renderAt("/");
+    await userEvent.click(screen.getByRole("button", { name: "어드민" }));
+    expect(screen.getByRole("searchbox")).toHaveValue("어드민");
+    const results = within(screen.getByRole("region", { name: "검색 결과" }));
+    const tableCard = results.getByRole("link", { name: /데이터 테이블/ });
+    expect(tableCard).toBeInTheDocument();
+    expect(tableCard).toHaveTextContent("일치");
+    expect(tableCard).toHaveTextContent("어드민");
+  });
+
+  it("shows a one-line alias match hint only when the query is hidden from card copy", () => {
+    renderAt("/?q=%ED%8B%80+%EA%B3%A0%EC%A0%95");
+    const pinnedCard = screen.getByRole("link", { name: /열 고정/ });
+    expect(pinnedCard).toHaveTextContent("일치");
+    expect(pinnedCard).toHaveTextContent("틀 고정");
+
+    renderAt("/?q=%EC%97%B4+%EA%B3%A0%EC%A0%95");
+    const directCard = screen.getAllByRole("link", { name: /열 고정/ }).at(-1)!;
+    expect(directCard).not.toHaveTextContent("일치");
+  });
+
+  it("suggests close partial matches when a multi-word catalog search has zero exact hits", () => {
+    renderAt("/?q=%EB%8D%94%EB%B3%B4%EA%B8%B0+%EB%88%84%EB%A5%B4%EB%A9%B4+%EB%A1%9C%EB%94%A9");
+    expect(screen.getByText("'더보기 누르면 로딩'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    const partial = within(screen.getByRole("region", { name: "일부 단어가 맞는 패턴" }));
+    expect(partial.getByRole("link", { name: /더 보기 버튼/ })).toHaveAttribute(
+      "href",
+      "/patterns/load-more",
+    );
+  });
+
   it("keeps each keystroke in the search box while the URL catches up (Korean IME)", async () => {
     // Router updates run in a React transition. If the input reads its value back from the URL,
     // React restores the stale value right after the input event, which breaks IME composition
@@ -623,6 +655,28 @@ describe("header search (⌘K)", () => {
 
     dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
     await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+  });
+
+  it("shows alias match hints and navigable partial matches inside the command palette", async () => {
+    const router = renderAt("/patterns/toast");
+    await userEvent.click(screen.getByRole("button", { name: /패턴 검색/ }));
+    const dialog = screen.getByRole("dialog", { name: "패턴 검색" });
+    const input = within(dialog).getByRole("combobox");
+
+    await userEvent.type(input, "틀 고정");
+    const firstOption = within(dialog).getAllByRole("option")[0]!;
+    expect(firstOption).toHaveTextContent("열 고정");
+    expect(firstOption).toHaveTextContent("일치");
+    expect(firstOption).toHaveTextContent("틀 고정");
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "모달 없는단어");
+    expect(within(dialog).getByText("'모달 없는단어'에 맞는 패턴이 없어요")).toBeInTheDocument();
+    expect(within(dialog).getByText("일부 단어가 맞는 패턴")).toBeInTheDocument();
+    expect(within(dialog).getAllByRole("option")[0]).toHaveTextContent("모달 다이얼로그");
+
+    await userEvent.keyboard("{Enter}");
+    expect(router.state.location.pathname).toBe("/patterns/modal-dialog");
   });
 
   it("says when nothing matches", async () => {

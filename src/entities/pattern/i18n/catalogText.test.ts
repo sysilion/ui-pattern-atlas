@@ -20,6 +20,7 @@ import {
   localizePattern,
   localizedPatterns,
   roadmapEntryText,
+  sourcePatternAliases,
   topicName,
 } from "@/entities/pattern/i18n/catalogText";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
@@ -153,6 +154,8 @@ describe("localized catalog", () => {
     const english = localizePattern(toast, "en");
     expect(english.summary).toBe(CATALOG_TEXT_EN.patterns.toast?.summary);
     expect(english.aliases).toContain("notification");
+    expect(sourcePatternAliases(english)).toBe(toast.aliases);
+    expect(sourcePatternAliases(toast)).toBeUndefined();
     expect(english.loadThumbnail).toBe(toast.loadThumbnail);
     expect(english.loadGuide).toBe(englishGuideLoader("toast"));
     expect(english.loadPreview).toBe(toast.loadPreview);

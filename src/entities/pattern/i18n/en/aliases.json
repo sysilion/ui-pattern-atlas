@@ -209,7 +209,15 @@
   "split-button": ["button with menu", "dropdown button", "menu button"],
   "hold-to-confirm": ["press and hold", "long press confirm", "hold to delete"],
   "list": ["list item", "row list", "list rows"],
-  "data-table": ["table", "sortable table", "data grid", "column order", "reorder columns"],
+  "data-table": [
+    "table",
+    "sortable table",
+    "data grid",
+    "column order",
+    "reorder columns",
+    "drag columns",
+    "move column"
+  ],
   "selectable-table": ["bulk actions", "row selection", "checkbox table"],
   "description-list": ["key value list", "dl", "details list"],
   "timeline": ["activity log", "history", "order tracking", "event timeline"],
@@ -474,7 +482,7 @@
     "discard changes",
     "warn before leaving with unsaved edits"
   ],
-  "bulk-actions": ["batch actions", "multi-select toolbar", "select multiple"],
+  "bulk-actions": ["batch actions", "bulk delete", "multi-select toolbar", "select multiple"],
   "version-history": ["revision history", "restore version", "change history"],
   "session-timeout": ["session expiry", "idle timeout", "keep me signed in"],
   "resume-prompt": ["continue watching", "pick up where you left off", "welcome back"],
@@ -764,6 +772,8 @@
   "expandable-row": [
     "row expansion",
     "expandable table",
+    "accordion table",
+    "expand row",
     "nested row",
     "detail row",
     "collapsible row"
@@ -1156,8 +1166,36 @@
     "transition time",
     "easing"
   ],
-  "column-pinning": ["frozen column", "sticky column", "locked column"],
-  "column-chooser": ["column visibility", "hide columns", "field chooser"],
-  "saved-views": ["saved filters", "filter preset", "saved search"],
-  "attachment-preview": ["attachment viewer", "file preview", "document preview"]
+  "column-pinning": [
+    "frozen column",
+    "freeze panes",
+    "freeze column",
+    "pin column",
+    "sticky column",
+    "locked column"
+  ],
+  "column-chooser": [
+    "column visibility",
+    "hide columns",
+    "show hide columns",
+    "toggle columns",
+    "column selector",
+    "field chooser"
+  ],
+  "saved-views": [
+    "saved filters",
+    "filter presets",
+    "custom view",
+    "bookmark filters",
+    "saved search"
+  ],
+  "attachment-preview": [
+    "PDF preview",
+    "PDF viewer",
+    "attachment viewer",
+    "preview attachment",
+    "file preview",
+    "document preview",
+    "document viewer"
+  ]
 }
