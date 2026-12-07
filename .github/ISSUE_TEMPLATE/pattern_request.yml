@@ -2,6 +2,7 @@ name: Pattern or Comparison Request
 description: Suggest a missing UI pattern, design style, UX psychology entry, or UI comparison guide.
 title: "[Pattern] "
 labels: ["enhancement"]
+assignees: ["ydj515"]
 body:
   - type: markdown
     attributes:

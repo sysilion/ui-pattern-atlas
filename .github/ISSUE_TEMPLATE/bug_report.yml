@@ -2,6 +2,7 @@ name: Bug Report
 description: Report a broken demo or thumbnail, an accessibility issue, inaccurate guidance copy, or a site UI bug.
 title: "[Bug] "
 labels: ["bug"]
+assignees: ["ydj515"]
 body:
   - type: input
     id: target
