@@ -1,0 +1,32 @@
+name: Question
+description: Ask how to use a pattern, the site, or its components.
+title: "[Question] "
+labels: ["question"]
+assignees: ["ydj515"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a question about UI Pattern Atlas (you may write in English or Korean).
+        To suggest an idea, use the idea or feedback form. To report something broken, use the bug report form.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would you like to know?
+      placeholder: "e.g., Can I use the data table component with my own sorting logic?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Optional. What you are building, what you have already tried, or the page you were on.
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional. Links to related pages, issues, or examples.
